@@ -1,37 +1,25 @@
-# Checks on every push and pull request. Every job runs tools/ci_local.sh, so each of them can be repeated on your own Mac.
-# Nothing in the documentation claims a hosted result.
+# Short checks on every push to main and every pull request: one machine, one installation. The long test series are in heavy.yml and are started
+# by hand. The steps are those of tools/ci_local.sh, so each of them can be repeated on your own Mac. Nothing in the documentation claims a hosted result.
 name: checks
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: checks-${{ github.ref }}
+concurrency:                   # a newer push ends the run of the older one
+  group: short-checks-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  repository:
-    name: scan, file list, builds, installer tests (offline)
+  checks:
+    name: builds, web client, first check, checker tests
     runs-on: macos-15          # Apple silicon: the installers refuse every other machine
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803          # v6.1.0
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1      # v6.3.0
-        with:
-          python-version: "3.13"
-      - run: sh tools/ci_local.sh scan files pins build tools
-
-  web:
-    name: web client (npm registry)
-    runs-on: macos-15
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803          # v6.1.0
         with:
@@ -42,27 +30,14 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38        # v6.5.0
         with:
           node-version: "24"
-      - run: sh tools/ci_local.sh web
-
-  tests:
-    name: ${{ matrix.steps }} (CAD packages)
-    needs: repository
-    runs-on: macos-15
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        steps: ["quickstart core", "smoke workbench", "checker", "modules ecad autoscan printability"]
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803          # v6.1.0
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1      # v6.3.0
-        with:
-          python-version: "3.13"
+      - name: Scan, file list, builds, installer tests
+        run: sh tools/ci_local.sh scan files pins build tools
+      - name: Web client, built again and compared
+        run: sh tools/ci_local.sh web
       - name: Install the hash-locked packages the way a user does (pypi.org)
         run: sh workbench/install.sh --python "$(command -v python3.13)"
-      - run: sh tools/ci_local.sh ${{ matrix.steps }}
+      - name: Quick start, the application, the checker's tests
+        run: sh tools/ci_local.sh quickstart smoke checker
         env:
           MC_JOBS: "3"
           MC_CI_OUT: ${{ runner.temp }}/ci
@@ -70,7 +45,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f   # v6.0.0
         with:
-          name: logs-${{ strategy.job-index }}
+          name: logs
           path: |
             ${{ runner.temp }}/ci/tests-*
             ${{ runner.temp }}/ci/smoke

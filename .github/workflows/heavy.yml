@@ -1,4 +1,4 @@
-# Long checks, started by hand only (Actions > long checks > Run workflow). Not run on GitHub yet.
+# Long checks, started by hand only (Actions > long checks > Run workflow).
 name: long checks
 
 on:
@@ -8,6 +8,22 @@ permissions:
   contents: read
 
 jobs:
+  tests:
+    name: core, application and module tests
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803          # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1      # v6.3.0
+        with:
+          python-version: "3.13"
+      - run: sh workbench/install.sh --python "$(command -v python3.13)"
+      - run: sh tools/ci_local.sh core workbench modules ecad autoscan printability
+        env:
+          MC_JOBS: "3"
+
   core-full:
     name: numerical controls and sealed analytic suites of the core
     runs-on: macos-15
