@@ -1,0 +1,58 @@
+{
+ "basis": "derived from the declared geometry (motioncheck-core examples/cartridge/make_cartridge.py) and sealed before any run (motioncheck-core tests/analytic/answers.json, section cartridge.workbench_checker; SEAL.txt). The cartridge (sled, sensor, window, connector, shield_can) moves by s * [1, 0, 0], s from 0 to 50. Revision A latch boss: X 34..36, Y 7..10, tip Z 10.30. The connector (X 28..32, Y 6.5..10.5, top Z 10.10) passes 0.20 mm under the tip: distance sqrt((2 - s)^2 + 0.2^2) before s = 2, 0.20 for s in [2, 8]; it first drops below 0.3 - 0.005 = 0.295 at s = 2 - sqrt(0.295^2 - 0.2^2) = 1.783148 (bracketed to 0.002). The shield can (X 18..24, top Z 10.60, 0.30 above the tip) meets the boss head-on at s = 10 and overlaps it until s = 18 (closest approach 0.0, a different pair later in the stroke). Both ends are clear. Revision B: the boss is 2.40 mm tall (tip Z 11.10): connector 1.00 mm and shield can 0.50 mm below it; lowest 0.500 (shield_can / latch_boss, s 10..18); every position must be proved >= 0.3 + 0.005. keepout: window top Z 12.5, bezel underside Z 13.5, the bezel covers the window rim: 1.000 mm >= 0.5 + 0.005 (PASS). rear_gap: the sled's rear face X 0, the rear wall X -0.503: 0.503 mm, inside 0.5 +/- 0.005 (INCONCLUSIVE). The key rail is the cartridge's sliding support (excluded). Every value is a declared test value.",
+ "inputs_sha256": {
+  "cartridge_revA.step": "56a365114be99c027032d6b34ac01c1f1c897060487078ae60a05aa8da8733ae",
+  "cartridge_revB.step": "d53c24b55c0a212ab88260179957e54e905d8b53b11673b1d4a9d3414f3e090c"
+ },
+ "revA": {
+  "extract": {
+   "closest_approach": {
+    "distance_mm": 0.0,
+    "moving": "shield_can",
+    "obstacle": "latch_boss"
+   },
+   "first_violation": {
+    "moving": "connector",
+    "obstacle": "latch_boss",
+    "travel_mm": [
+     1.7831475155779857,
+     1.7851475155779857
+    ]
+   },
+   "verdict": "FAIL"
+  },
+  "keepout": {
+   "distance_mm": 1.0,
+   "verdict": "PASS"
+  },
+  "project_exit": 1
+ },
+ "revB": {
+  "extract": {
+   "certified_lower_bound_min_mm": 0.305,
+   "closest_approach": {
+    "distance_mm": 0.5,
+    "moving": "shield_can",
+    "obstacle": "latch_boss"
+   },
+   "verdict": "PASS"
+  },
+  "keepout": {
+   "distance_mm": 1.0,
+   "verdict": "PASS"
+  },
+  "project_exit": 0
+ },
+ "borderline": {
+  "project_exit": 3,
+  "rear_gap": {
+   "distance_mm": 0.503,
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ "replay": {
+  "revA": 0,
+  "revB": 0
+ },
+ "tol_mm": 1e-06
+}

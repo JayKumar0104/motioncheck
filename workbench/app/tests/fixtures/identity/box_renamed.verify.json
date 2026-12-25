@@ -1,0 +1,35 @@
+{
+ "fixture": "box_renamed.step",
+ "synthetic": true,
+ "source": "tests/fixtures/identity/box_base.step",
+ "source_sha256": "1ef71780dd9840bfc75309c3c27955519898a8eafae941aed23911a0fab65f39",
+ "variant_sha256": "3b48d3e63eff876fcd71e68bc6074f866198f54d34c8c1073eba26f294de5ffe",
+ "intended_change": "Liner renamed to Port_insert (geometry unchanged)",
+ "observed": {
+  "identical": 11,
+  "path_changed": [
+   [
+    "Liner",
+    "Port_insert"
+   ]
+  ],
+  "translated": [],
+  "changed": [],
+  "removed": [],
+  "added": [],
+  "solids": [
+   12,
+   12
+  ]
+ },
+ "expected": {
+  "path_changed": [
+   [
+    "Liner",
+    "Port_insert"
+   ]
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

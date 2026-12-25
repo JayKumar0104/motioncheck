@@ -1,0 +1,7 @@
+{"thickness": 1.6, "title": "scale test", "outline": {"rect": [0, 0, 40, 30], "radius": 0},
+ "footprints": [
+  {"lib": "Resistor_SMD", "name": "R_1206_3216Metric", "ref": "R1", "x": 10, "y": 10},
+  {"lib": "Resistor_SMD", "name": "R_1206_3216Metric", "ref": "R2", "x": 25, "y": 10, "models": [{"scale": [1, 1, 2]}]},
+  {"lib": "Resistor_SMD", "name": "R_1206_3216Metric", "ref": "R3", "x": 10, "y": 20, "models": [{"scale": [0.3937, 0.3937, 0.3937]}]},
+  {"lib": "Resistor_SMD", "name": "R_1206_3216Metric", "ref": "R4", "x": 25, "y": 20, "models": [{"file": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.wrl"}]}
+ ]}

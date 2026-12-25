@@ -1,0 +1,7 @@
+Phase 17 analytic suite, addendum on solids inside each other (lane motion). Sealed 2026-12-21T23:39:47Z in lanes/motion/SEAL.txt, before the
+containment fix was written or run; these copies are byte-identical (checked by run_analytic17.py).
+40d0f2db3414b6947f8d238e78aac1c34a87c246cd641db81dbaf8450a9d320f  cases17b.py
+4465d954f601f09172bee4ee8c7e880ccdc9d7870efaad27c5d09f2cdbc7668e  derive17b.py
+d61eb3a22fc26139a871c2641d196d2812ed2cae4ff79ad126bd81c648d4a71e  make_analytic17b.py
+30e5cb7b53a9afde4731312f65046ccba9d8d3fd5b21171b7e7028e3a3f3a65f  answers17b.json
+c4db7deefbce431c77b77d6e0fc66fde9c9fffa01834ab2fd8e187faa19a4b9e  ANSWERS17B.md

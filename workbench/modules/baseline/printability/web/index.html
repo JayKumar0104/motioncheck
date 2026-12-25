@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MotionCheck · Printability</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="1" y="1" width="26" height="26" rx="6" fill="#203455"/><path d="M5 20 10 7 16 19 20 10 24 20" stroke="#7db2ff" stroke-width="2.5" stroke-linejoin="round"/></svg> MotionCheck <span>Printability</span></div>
+  <i></i>
+  <button id="part" title="Examples and geometry details"><b data-icon="cube"></b><span id="fileName">Loading…</span><b data-icon="down"></b></button>
+  <button id="metadata" data-icon="info" title="Geometry and analysis coverage"></button>
+  <div class="grow"></div>
+  <button id="profile"><b data-icon="printer"></b><span id="machine">Profile</span></button>
+  <button id="save" data-icon="download" title="Download advisory JSON"></button>
+  <i></i>
+  <button id="open" class="primary"><b data-icon="folder"></b>Open part</button>
+  <input id="input" type="file" accept=".stl,.step,.stp,.3mf" hidden>
+</header>
+<main>
+  <section id="work">
+    <div id="stage">
+      <nav id="modes" class="strip">
+        <button data-mode="review"><b data-icon="scan"></b>Review</button>
+        <button data-mode="wall"><b data-icon="layers"></b>Thickness</button>
+        <button data-mode="support"><b data-icon="overhang"></b>Overhangs</button>
+        <button data-mode="plate"><b data-icon="plate"></b>Contact</button>
+      </nav>
+      <div id="views">
+        <div class="view" id="first"><div class="poseLabel"></div><div class="anchor"></div><div class="dimension"></div><svg class="compass"></svg></div>
+        <div class="view" id="second" hidden><div class="poseLabel"></div><div class="anchor"></div><div class="dimension"></div><svg class="compass"></svg></div>
+      </div>
+      <div id="tools" class="strip">
+        <button id="home" data-icon="cube" title="Isometric view (I)"></button>
+        <button id="fit" data-icon="fit" title="Fit part (F)"></button>
+        <div></div>
+        <button id="cut" data-icon="cut" title="Cross-section (S)"></button>
+        <button id="measure" data-icon="ruler" title="Measure between two surface points (M)"></button>
+        <button id="finish" data-icon="star" title="Mark cosmetic faces"></button>
+        <div></div>
+        <button id="xray" data-icon="layers" hidden title="Reveal overhangs through walls"></button>
+        <button id="edges" data-icon="edges" title="Show feature edges"></button>
+        <button id="grid" data-icon="grid" title="Show build plate"></button>
+      </div>
+      <div id="sect" class="strip" hidden><b data-icon="cut"></b><select id="axis" aria-label="Section normal"><option>X</option><option>Y</option><option selected>Z</option></select>
+        <input type="range" id="offset" min="1" max="999" value="500" aria-label="Section offset"><output id="mm"></output>
+        <button id="flip" data-icon="reverse" title="Reverse cut"></button>
+        <button id="uncut" data-icon="close" title="Close section"></button>
+      </div>
+      <div id="legend"></div>
+      <div id="feedback" hidden></div>
+      <div id="scale"></div>
+      <div id="busy" role="status"><span class="spinner"></span><span id="loading">Preparing review…</span></div>
+    </div>
+    <section id="orient">
+      <div class="bar">
+        <h2><b data-icon="rotate"></b>Build orientation</h2>
+        <span id="ranked"></span>
+        <div class="grow"></div>
+        <button id="weights"><b data-icon="tune"></b>Priorities</button>
+        <button id="compare"><b data-icon="split"></b>Compare</button>
+        <button id="collapse" data-icon="down" title="Collapse or open orientation table"></button>
+      </div>
+      <div id="rankScroll">
+      <table><thead><tr><th>Rank</th><th>Build up</th><th title="Projected over-limit area including bridges. Overlaps can be counted twice.">Exposure ↓ <em>mm²</em></th><th>Contact ↑ <em>mm²</em></th><th>Height ↓ <em>mm</em></th><th>Bridge ↓ <em>mm</em></th><th title="Sum of squared sine of each detected bore axis tilt">Bore tilt ↓</th><th title="Marked area on the bed or beyond the angle guide">Finish ↓ <em>mm²</em></th><th>Fit</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+    </section>
+  </section>
+  <aside>
+    <div class="bar"><h2>Findings <span id="number"></span></h2><div class="grow"></div><button id="method" data-icon="info" title="How to read this analysis"></button></div>
+    <div class="filters"></div>
+    <div id="list"></div>
+    <section id="detail"></section>
+  </aside>
+</main>
+<footer><span class="advisory">FDM advisory</span><i></i><span id="validity"></span><i></i><span id="dimensions"></span><i></i><span id="coverage"></span><div class="grow"></div><span id="hint">Drag to orbit · Shift-drag to pan · Scroll to zoom</span><button id="help" data-icon="help" title="Controls and review guide"></button></footer>
+<dialog id="modal"><div id="modalBody"></div></dialog>
+<script type="module" src="app.js"></script></body></html>

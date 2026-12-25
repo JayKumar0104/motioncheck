@@ -1,0 +1,14 @@
+# Rule for benchmark case near_contact__b. Motion and requirement transcribed from
+# ../expected/near_contact.json (variant b_threshold_0.501); expected results stay in that file.
+[check]
+name = "near_contact__b"
+assembly = "near_contact.step"
+
+[motion]
+moving = ["probe"]
+direction = [0, 1, 0]
+travel = 20
+
+[clearance]
+min = 0.501
+obstacles = ["*"]

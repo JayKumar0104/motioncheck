@@ -1,0 +1,5 @@
+MotionCheck designer example: module into its bay: FAIL (nominal n/a, tolerance none applied)
+procedure fit_module: FAIL
+  assumed: every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation
+  first blocked: lower_module (move, state assembled), pair @1:module / @1:cable_clip, first violation at s = -25.2949 mm, smallest margin of this pair at the measured positions -0.8000 mm (between them it can be smaller)
+    lower_module (move, state assembled): FAIL

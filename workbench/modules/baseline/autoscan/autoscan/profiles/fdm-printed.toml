@@ -1,0 +1,24 @@
+[profile]
+name = "fdm-printed"
+title = "FDM 3D-printed parts"
+description = "Typical fused-filament printing allowances. Assumption, not a requirement: calibrate with printed test coupons."
+
+[values]
+static_clearance_mm = 0.40
+near_band_mm = 0.10
+alignment_tol_mm = 0.10
+tool_margin_mm = 0.50
+tool_length_mm = 40.0
+corridor_length_mm = 40.0
+mouth_zone_mm = 1.5
+near_miss_mm = 2.0
+
+[basis]
+static_clearance_mm = "assumption: 0.4 mm is a common FDM clearance for parts that must not fuse or bind"
+near_band_mm = "assumption: faces within 0.1 mm of touching print as touching"
+alignment_tol_mm = "assumption: printed hole positions vary by about 0.1 mm"
+tool_margin_mm = "assumption: head diameter plus 0.5 mm per side for a tool in printed parts"
+tool_length_mm = "assumption: a 40 mm straight tool approach"
+corridor_length_mm = "assumption: openings checked 40 mm outward"
+mouth_zone_mm = "assumption: material within 1.5 mm of a mouth closes it"
+near_miss_mm = "assumption: a direction blocked by 2 mm or less is worth a look"

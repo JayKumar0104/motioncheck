@@ -1,0 +1,28 @@
+{
+ "basis": "derived from the declared geometry (make_designer.py), before any run. The module (X -11..11, Y -4..4, Z 3..13) moves by s * [0, 0, -1], s from -27 to 0: its bottom is at Z 3 - s, its top at Z 13 - s. Revision A clip: X -3..3, Y 3.5..5, Z 26..28, so it covers the module's footprint over X -3..3, Y 3.5..4 (0.5 mm into the path). Above the clip the gap is (3 - s) - 28 = -25 - s; a verified violation needs a gap below 0.3 - 0.005 (band) = 0.295, i.e. s > -25.295. The module touches or overlaps the clip for s in [-25, -13] (overlap volume up to 6 x 0.5 x 2 = 6 mm^3) and is below the floor until its top is 0.295 below Z 26, i.e. s < -12.705. Both ends are clear: at s = -27 the module is 2 mm above the clip, at s = 0 it is 13 mm below it and 1 mm above the floor. The change: 0.5 mm overlap + 0.3 mm floor = move the clip face 0.8 mm toward +Y (margin -0.8). The opening edges are 1.0 mm from the module (X 12 vs 11, Y 5 vs 4). Revision B clip: Y 4.5..5, so 0.5 mm from the module's +Y face (margin +0.2); PASS needs every position proved >= 0.3 + 0.005. Every value is a declared test value.",
+ "inputs_sha256": {
+  "designer_revA.step": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a",
+  "designer_revB.step": "3dbb3ee3580fbc5b983ef94624aa0be827ec70e35f9bc2f39f03d8dc06ebb38f"
+ },
+ "revA": {
+  "project_exit_code": 1,
+  "overall": "FAIL",
+  "blocking_part": "cable_clip",
+  "first_failure_s_mm": -25.295, "first_failure_tol_mm": 0.002,
+  "lowest_distance_mm": 0.0,
+  "margin_mm": -0.8,
+  "change": {"part": "cable_clip", "axis": "Y", "direction": "+Y", "overlap_mm": 0.5, "change_mm": 0.8},
+  "housing_lowest_distance_mm": 1.0,
+  "tol_mm": 1e-6
+ },
+ "revB": {
+  "project_exit_code": 0,
+  "overall": "PASS",
+  "lowest_distance_mm": 0.5,
+  "margin_mm": 0.2,
+  "proved_at_least_mm": 0.305,
+  "tol_mm": 1e-6
+ },
+ "compare": {"exit_code": 0, "verified_fixes": 0, "fail_to_pass": ["fit_module/lower_module"], "new_failures": 0},
+ "replay": {"exit_code": 0, "all_agree": true}
+}

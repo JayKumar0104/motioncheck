@@ -1,0 +1,23 @@
+[
+ "motioncheck",
+ "motioncheck.check",
+ "motioncheck.datums",
+ "motioncheck.engine",
+ "motioncheck.envelopes",
+ "motioncheck.errors",
+ "motioncheck.groups",
+ "motioncheck.identity",
+ "motioncheck.mating",
+ "motioncheck.procedure",
+ "motioncheck.project",
+ "motioncheck.project_types",
+ "motioncheck.replay",
+ "motioncheck.rules",
+ "motioncheck.seat",
+ "motioncheck.seat_variation",
+ "motioncheck.sections",
+ "motioncheck.slide",
+ "motioncheck.step_loader",
+ "motioncheck.swing",
+ "motioncheck.witnesses"
+]

@@ -1,0 +1,29 @@
+{
+ "fixture": "box_post_lost.step",
+ "synthetic": true,
+ "source": "tests/fixtures/identity/box_base.step",
+ "source_sha256": "1ef71780dd9840bfc75309c3c27955519898a8eafae941aed23911a0fab65f39",
+ "variant_sha256": "234c48ae1a5eb306b9a65b44f4816aba157bb2ef83923cfe029f0ec3c1c14c84",
+ "intended_change": "H4_post deleted",
+ "observed": {
+  "identical": 11,
+  "path_changed": [],
+  "translated": [],
+  "changed": [],
+  "removed": [
+   "H4_post"
+  ],
+  "added": [],
+  "solids": [
+   12,
+   11
+  ]
+ },
+ "expected": {
+  "removed": [
+   "H4_post"
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

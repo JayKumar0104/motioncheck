@@ -1,0 +1,19 @@
+#!/bin/sh
+# Python with OCP (OpenCASCADE) + numpy for motioncheck-ecad. Reuses an existing environment read-only: MCECAD_PYTHON,
+# else MOTIONCHECK_PYTHON, else the one that the Workbench's installer or launcher remembered. No environment is created here.
+set -eu
+here="$(cd "$(dirname "$0")/.." && pwd)"
+py="${MCECAD_PYTHON:-${MOTIONCHECK_PYTHON:-}}"
+if [ -z "$py" ]; then
+  if [ -n "${MOTIONCHECK_APP_HOME:-}" ]; then set_in="$MOTIONCHECK_APP_HOME/python"; else
+    set_in="$HOME/.motioncheck-app/python"; [ -f "$set_in" ] || set_in="$HOME/.motioncheck-workbench-preview/python"; fi
+  [ ! -f "$set_in" ] || py="$(head -n 1 "$set_in")"
+fi
+if [ -z "$py" ] || [ ! -x "$py" ]; then
+  echo "motioncheck-ecad needs a Python 3.10+ with OCP (tested: cadquery-ocp 8.0.1, Python 3.13) and numpy." >&2
+  echo "Not usable: ${py:-no Python chosen}. Run the Workbench's install.sh, or set MCECAD_PYTHON." >&2
+  exit 2
+fi
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}"
+exec "$py" -B "$@"

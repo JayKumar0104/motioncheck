@@ -1,0 +1,8 @@
+Phase 17 analytic suite (lane motion). Sealed 2026-12-21T21:13:21Z in lanes/motion/SEAL.txt, before any Phase 17
+core code was written or run; these copies are byte-identical (checked by run_analytic17.py). run_analytic17.py was written
+after the seal: it applies the sealed keys and contains no expected value.
+4e975872c94f2af7e3cae8db947c06384c7cf651c6206053ed50ef03a13bb565  cases17.py
+f3b9063d340d7bcc53957b39a6d9288ea1f248683082e294526890f606c5901b  derive17.py
+74d7a2413925b4dab4699d4a67965fe7a8c8ac7b30c68f9f7f0c3789d9093603  make_analytic17.py
+9fb6a8e708b1a03de4537d5143abb9853332952862235633a3a917df13f8c382  answers17.json
+529d9fddf87add5ecc8e3ade8f6ee8d8c2fa651b71d74f11eb1548b27e50cda8  ANSWERS17.md

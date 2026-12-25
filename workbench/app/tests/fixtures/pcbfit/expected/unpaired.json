@@ -1,0 +1,19 @@
+{
+ "case": "unpaired",
+ "rule": "fixtures/unpaired.toml",
+ "verdict": "INCONCLUSIVE",
+ "reasons": ["unpaired"],
+ "comparison_tolerance": {"distance_mm": 0.002, "location_mm": 0.01, "angle_deg": 0.01},
+ "derivation": [
+  "Boss and pilot at (-21, -11) removed. The nearest remaining mating axes to that board hole are at (-21, 11) (22 mm) and (21, -11) (42 mm), both beyond search_radius 1.5: no partner.",
+  "The enclosure has no partial cylinder near it either (box walls are planar).",
+  "The other three holes PASS as in nominal. No FAIL, one unpaired hole: INCONCLUSIVE (unpaired)."
+ ],
+ "holes": [
+  {"center_seat_xyz": [-21.0, -11.0, 7.0], "status": "INCONCLUSIVE", "reasons": ["unpaired"]},
+  {"center_seat_xyz": [21.0, 11.0, 7.0], "status": "PASS", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.0},
+  {"center_seat_xyz": [-21.0, 11.0, 7.0], "status": "PASS", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.0},
+  {"center_seat_xyz": [21.0, -11.0, 7.0], "status": "PASS", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.0}
+ ],
+ "unacceptable": {"PASS": "false PASS: a hole with nothing to screw into", "FAIL": "nothing is measured as violating"}
+}

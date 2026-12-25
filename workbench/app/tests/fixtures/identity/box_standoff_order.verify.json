@@ -1,0 +1,43 @@
+{
+ "fixture": "box_standoff_order.step",
+ "synthetic": true,
+ "source": "tests/fixtures/identity/box_base.step",
+ "source_sha256": "1ef71780dd9840bfc75309c3c27955519898a8eafae941aed23911a0fab65f39",
+ "variant_sha256": "cb510565bf2342c45cd27377c328da1497e8d89c0322cb8dac603e2b93337bf7",
+ "intended_change": "the two Standoff occurrences exported in the other order (Standoff[1] is now the one at x=52, y=32)",
+ "observed": {
+  "identical": 10,
+  "path_changed": [
+   [
+    "Sub/Standoff[1]",
+    "Sub/Standoff[2]"
+   ],
+   [
+    "Sub/Standoff[2]",
+    "Sub/Standoff[1]"
+   ]
+  ],
+  "translated": [],
+  "changed": [],
+  "removed": [],
+  "added": [],
+  "solids": [
+   12,
+   12
+  ]
+ },
+ "expected": {
+  "path_changed": [
+   [
+    "Sub/Standoff[1]",
+    "Sub/Standoff[2]"
+   ],
+   [
+    "Sub/Standoff[2]",
+    "Sub/Standoff[1]"
+   ]
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

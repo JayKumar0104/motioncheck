@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ -n "${MOTIONCHECK_APP_HOME:-}" ]; then set_in="$MOTIONCHECK_APP_HOME/python"; else
+  set_in="$HOME/.motioncheck-app/python"; [ -f "$set_in" ] || set_in="$HOME/.motioncheck-workbench-preview/python"; fi
+remembered="$([ ! -f "$set_in" ] || head -n 1 "$set_in")"
+for py in "${PRINTABILITY_PYTHON:-}" "${MOTIONCHECK_PYTHON:-}" "$remembered" "python3"; do
+  if [ -n "$py" ] && "$py" -B -c 'import OCP, numpy, scipy' >/dev/null 2>&1; then
+    export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+    if [ "$#" = 0 ]; then set -- serve; fi
+    exec "$py" -B -m printability "$@"
+  fi
+done
+echo "printability: no Python with OCP, numpy and scipy was found. Run the Workbench's install.sh, or set PRINTABILITY_PYTHON to a Python" >&2
+echo "that has the packages of requirements.txt." >&2
+exit 1

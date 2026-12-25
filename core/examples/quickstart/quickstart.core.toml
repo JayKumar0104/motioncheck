@@ -1,0 +1,66 @@
+# motioncheck-core quickstart (first cut): the MotionCheck quick example's tiny assembly, checked only with
+# motion.clearance and motion.move. Every value is a declared demo value; expected answers: expected.json.
+# The original example's lift-off of the seated lid allows contact near the seat: that is outside the first cut, so
+# the lid's lift is checked here only from 0.5 mm above its pads.
+schema = "motioncheck.core/1"
+
+[project]
+name = "Quickstart: lid and card (first cut)"
+units = "mm"
+
+[inputs.a]
+file = "quickstart.step"
+sha256 = "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6"
+
+[parts.base]
+input = "a"
+select = "base"
+confirmed_by = "demo fixture: solid names match make_quickstart.py (declared demo geometry)"
+
+[parts.lid]
+input = "a"
+select = "lid"
+confirmed_by = "demo fixture: solid names match make_quickstart.py (declared demo geometry)"
+
+[parts.card]
+input = "a"
+select = "card"
+confirmed_by = "demo fixture: solid names match make_quickstart.py (declared demo geometry)"
+
+[[clearance]]
+id = "card_to_lid"
+parts = ["card"]
+against = ["lid"]
+min_clearance_mm = 0.2
+band_mm = 0.005
+basis = "demo floor 0.2 mm"
+
+[[clearance]]
+id = "card_to_rails"
+parts = ["card"]
+against = ["base"]
+min_clearance_mm = 0.2
+band_mm = 0.005
+basis = "demo floor 0.2 mm (the card sits 0.1 mm from each rail)"
+
+[[move]]
+id = "insert_card"
+moving = "card"
+direction = [0.0, 0.0, -1.0]
+from_mm = -15.0
+to_mm = 0.0
+min_clearance_mm = 0.2
+band_mm = 0.005
+obstacles = ["base", "lid"]
+basis = "the card lowered straight down from 15 mm above into its drawn pose"
+
+[[move]]
+id = "lift_lid_clear"
+moving = "lid"
+direction = [0.0, 0.0, 1.0]
+from_mm = 0.5
+to_mm = 5.0
+min_clearance_mm = 0.2
+band_mm = 0.005
+obstacles = ["base", "card"]
+basis = "the lid lifted straight up, from 0.5 mm above its pads (seated contact is outside the first cut)"

@@ -1,0 +1,26 @@
+{
+  "name": "Bambu Lab A1",
+  "material": "PETG",
+  "nozzle": 0.4,
+  "width": 0.42,
+  "firstWidth": 0.5,
+  "layer": 0.2,
+  "bedX": 256,
+  "bedY": 256,
+  "bedZ": 256,
+  "wall": 0.8,
+  "boss": 1.2,
+  "hole": 1,
+  "angle": 45,
+  "preset": "A1 PETG",
+  "bridge": 10,
+  "aspect": 8,
+  "contact": 5,
+  "spread": null,
+  "sources": {
+    "machine": "Bambu Lab A1 Technical Specification, included nozzle and nominal build box. https://store.bblcdn.com/8137fad1525a4454ac8a28502edbc919.pdf",
+    "process": "Example job settings for the A1 (not measured). PETG, layer_height 0.20, line_width 0.42, initial_layer_line_width 0.50 mm. Nominal settings only.",
+    "rules": "Screening assumptions. Wall, hole, angle and bridge follow MotionCheck DFMA generic defaults. Boss, aspect and contact are local review thresholds. No machine accuracy assigned.",
+    "edits": []
+  }
+}

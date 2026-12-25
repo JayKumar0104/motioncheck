@@ -1,0 +1,8 @@
+agree          earth_screw_service/swing_door/start_volume: distance 0.0000000 mm (expected 0.0000000), volume 0.000000 mm3, claim no_penetration: holds
+agree          earth_screw_service/swing_door/interface_contact_door_knuckle_on_pin: distance 0.0000000 mm (expected 0.0000000), claim contact: holds
+agree          earth_screw_service/swing_door/limiting: distance 0.4000000 mm (expected 0.4000000), volume 0.000000 mm3, claim value: holds
+agree          earth_screw_service/reach_earth_screw/first_violation: distance 0.194504 mm (expected 0.194504), volume 0.000000 mm3, margin -0.005496 mm
+agree          earth_screw_service/reach_earth_screw/interference: distance 0.000000 mm (expected 0.000000), volume 0.045295 mm3, margin -0.200000 mm
+agree          earth_screw_service/reach_earth_screw/limiting: distance 0.000000 mm (expected 0.000000), volume 0.045295 mm3, margin -0.200000 mm
+6 witness(es): 6 agree, 0 disagree, 0 cannot be replayed
+NOT PROVEN: door, driver, enclosure, hinge_pin and 2 more: curved, or not looked at. Between curved parts the geometry kernel searches for the closest place and can miss it, and its box around a tilted ring can be too small. What these checks say was measured and is not proven: parts that collide can look clear. For a proof run them in the Workbench, which repeats them with a search of its own, or use motioncheck-core. Where the checker alone would have said PASS, the verdict here is INCONCLUSIVE, and the exit code is 3. Checks of flat parts alone are not concerned.

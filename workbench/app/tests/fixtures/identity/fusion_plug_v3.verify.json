@@ -1,0 +1,35 @@
+{
+ "fixture": "fusion_plug_v3.step",
+ "synthetic": true,
+ "source": "tests/fixtures/export/fusion_plug_at_origin.step",
+ "source_sha256": "3fd3702a7ec62b4cab5308614d3343a57b3ddca6f1dfdb7c24ad78d46a57255a",
+ "variant_sha256": "255383a58e6ed92485cdb3e16b47db2e1026bd099a71098cc5f2e66344ece589",
+ "intended_change": "Fusion-like: the plug's own design saved again, 'usb_plug v2' -> 'usb_plug v3' (the version suffix is part of the only selector)",
+ "observed": {
+  "identical": 0,
+  "path_changed": [
+   [
+    "usb_plug_v2",
+    "usb_plug_v3"
+   ]
+  ],
+  "translated": [],
+  "changed": [],
+  "removed": [],
+  "added": [],
+  "solids": [
+   1,
+   1
+  ]
+ },
+ "expected": {
+  "path_changed": [
+   [
+    "usb_plug_v2",
+    "usb_plug_v3"
+   ]
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

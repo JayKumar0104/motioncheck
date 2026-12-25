@@ -1,0 +1,28 @@
+{
+ "case": "nominal",
+ "rule": "fixtures/nominal.toml",
+ "verdict": "PASS",
+ "reasons": [],
+ "comparison_tolerance": {"distance_mm": 0.002, "location_mm": 0.01, "angle_deg": 0.01},
+ "given": {"r_b": 1.6, "r_s": 1.5, "r_m": 1.25, "boss_r": 3.0, "boss_top_z": 7.0, "board_bottom_z": 7.0,
+           "T_clearance": 0.05, "max_offset": 0.25, "max_gap": 0.1, "max_angle_deg": 0.5, "delta": 0.005},
+ "derivation": [
+  "Each board hole axis is the vertical line through (x, y) = (+-21, +-11); each pilot axis is the same line, so e = 0 and theta = 0.",
+  "c = r_b - r_s - e = 1.6 - 1.5 - 0 = 0.1 >= T + delta = 0.055: clear.",
+  "r_m = 1.25 < r_s = 1.5: pilot fit, radial engagement 0.25.",
+  "Board bottom face z = 7.0 (board_assy placed at z = 7), boss top z = 2 + 5 = 7.0: seating gap 0 (contact), no overlap. 0 <= max_gap - delta = 0.095: clear.",
+  "Via d = 0.8 and the 12 x 8 cut-out (min extent 8) are outside [2.4, 6.0]: ignored. 4 candidates = expected_holes."
+ ],
+ "holes": [
+  {"center_seat_xyz": [21.0, 11.0, 7.0], "status": "PASS", "partner_axis_xy": [21.0, 11.0], "fit": "pilot", "r_b": 1.6, "r_m": 1.25,
+   "offset_mm": 0.0, "clearance_mm": 0.1, "angle_deg": 0.0, "seating_gap_mm": 0.0},
+  {"center_seat_xyz": [-21.0, 11.0, 7.0], "status": "PASS", "partner_axis_xy": [-21.0, 11.0], "fit": "pilot", "r_b": 1.6, "r_m": 1.25,
+   "offset_mm": 0.0, "clearance_mm": 0.1, "angle_deg": 0.0, "seating_gap_mm": 0.0},
+  {"center_seat_xyz": [-21.0, -11.0, 7.0], "status": "PASS", "partner_axis_xy": [-21.0, -11.0], "fit": "pilot", "r_b": 1.6, "r_m": 1.25,
+   "offset_mm": 0.0, "clearance_mm": 0.1, "angle_deg": 0.0, "seating_gap_mm": 0.0},
+  {"center_seat_xyz": [21.0, -11.0, 7.0], "status": "PASS", "partner_axis_xy": [21.0, -11.0], "fit": "pilot", "r_b": 1.6, "r_m": 1.25,
+   "offset_mm": 0.0, "clearance_mm": 0.1, "angle_deg": 0.0, "seating_gap_mm": 0.0}
+ ],
+ "ignored_openings": 2,
+ "unacceptable": {"FAIL": "false alarm", "INCONCLUSIVE": "nothing is near a threshold"}
+}

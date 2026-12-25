@@ -1,0 +1,3163 @@
+{
+ "budget_controls": {
+  "budget_dist": {
+   "budgets": {
+    "distance": 3
+   },
+   "case": "rail0",
+   "first_established": false,
+   "never": [
+    "PASS"
+   ],
+   "status": "budget",
+   "unresolved_nonempty": true,
+   "why": "an exhausted budget is reported with the unresolved remainder, never as clear and never as an established first entry"
+  },
+  "budget_sweep": {
+   "budgets": {
+    "sweep": 2
+   },
+   "case": "rail0",
+   "first_established": false,
+   "never": [
+    "PASS"
+   ],
+   "status": "budget",
+   "unresolved_nonempty": true,
+   "why": "an exhausted budget is reported with the unresolved remainder, never as clear and never as an established first entry"
+  },
+  "budget_vol": {
+   "budgets": {
+    "volume": 2
+   },
+   "case": "rail0",
+   "first_established": false,
+   "never": [
+    "PASS"
+   ],
+   "status": "budget",
+   "unresolved_nonempty": true,
+   "why": "an exhausted budget is reported with the unresolved remainder, never as clear and never as an established first entry"
+  }
+ },
+ "cases": {
+  "curved_headon": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "s_contact_mm": 9.0,
+    "station_window_mm": [
+     8.9999995,
+     9.00001
+    ]
+   },
+   "cutoff_depth_mm": 8.254821975139938e-07,
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": {
+    "contains_mm": [
+     9.0,
+     9.000000825482198
+    ],
+    "kind": "first_interference",
+    "max_width_mm": 1e-05,
+    "pair": [
+     "a",
+     "b"
+    ]
+   },
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    12.0
+   ],
+   "type": "move",
+   "volume_model": {
+    "height": 1.0,
+    "kind": "cylinder_segment",
+    "r": 0.5,
+    "s_entry": 9.0
+   },
+   "what": "a cylindrical pin (r 0.5, axis Z) head-on into a block at x = 10",
+   "why": "head-on entry: every station before the contact is separated by a positive distance; the bracket from the last station proven separated to the first resolved interpenetration contains the true entry and the 1e-9 mm3 cutoff crossing: first entry established"
+  },
+  "curved_slide": {
+   "accept": [
+    "FAIL",
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    1,
+    3
+   ],
+   "decision": "FAIL",
+   "earliest_if_fail": {
+    "open_interval_mm": [
+     1.1,
+     1.912
+    ],
+    "pair": [
+     "a",
+     "b"
+    ]
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_why_any": [
+    "sweep_unsupported"
+   ],
+   "what": "a cylindrical pin rolling-free sliding under the rail (line contact) with a rib at 2.0",
+   "why": "the moving solid has a cylindrical face that is not parallel to the motion: the swept-volume exclusion is not supported, so contact stretches stay unresolved (completeness withheld); a witnessed interpenetration (rib, pin centre 1.6..2.412) still FAILs; never PASS, never a first entry"
+  },
+  "d3": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.4939999,
+   "measured_within_mm": [
+    0.49399989,
+    0.49399991
+   ],
+   "pass_line_mm": 0.50601,
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 0.4939999,
+   "type": "static",
+   "what": "review d3: 1e-7 below the FAIL line",
+   "why": "definitely below the FAIL line (beyond the stated uncertainty)"
+  },
+  "d3_1111": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.4939999,
+   "measured_within_mm": [
+    0.49399989,
+    0.49399991
+   ],
+   "pass_line_mm": 0.50601,
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 0.4939999,
+   "type": "static",
+   "what": "d3 at x = 1112",
+   "why": "definitely below the FAIL line (beyond the stated uncertainty)"
+  },
+  "d3_r3": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.4939999,
+   "measured_within_mm": [
+    0.49399989,
+    0.49399991
+   ],
+   "pass_line_mm": 0.50601,
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 0.4939999,
+   "type": "static",
+   "what": "d3 rotated about three axes at ~1111",
+   "why": "definitely below the FAIL line (beyond the stated uncertainty)"
+  },
+  "d3b": {
+   "accept": [
+    "FAIL",
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    1,
+    3
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.49399999,
+   "measured_within_mm": [
+    0.49399998,
+    0.494
+   ],
+   "pass_line_mm": 0.50601,
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 0.49399999,
+   "type": "static",
+   "what": "1e-8 below the FAIL line (inside the stated distance uncertainty)",
+   "why": "below the FAIL line by no more than the stated distance uncertainty: FAIL is the truth, UNDECIDED the conservative alternative; never PASS"
+  },
+  "d4": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.494,
+   "measured_within_mm": [
+    0.49399999,
+    0.49400001
+   ],
+   "pass_line_mm": 0.50601,
+   "reasons_any": [
+    "within_distance_uncertainty",
+    "measured_inside_band"
+   ],
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 0.494,
+   "type": "static",
+   "what": "review d4: on the FAIL line",
+   "why": "not below the FAIL line (strict) and below the PASS line: never FAIL, never PASS"
+  },
+  "d4a": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.494000001,
+   "measured_within_mm": [
+    0.493999991,
+    0.494000011
+   ],
+   "pass_line_mm": 0.50601,
+   "reasons_any": [
+    "within_distance_uncertainty",
+    "measured_inside_band"
+   ],
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 0.494000001,
+   "type": "static",
+   "what": "1e-9 above the FAIL line",
+   "why": "not below the FAIL line (strict) and below the PASS line: never FAIL, never PASS"
+  },
+  "d7": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.5060099,
+   "measured_within_mm": [
+    0.50600989,
+    0.5060099100000001
+   ],
+   "pass_line_mm": 0.50601,
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 0.5060099,
+   "type": "static",
+   "what": "review d7: 1e-7 below the PASS line",
+   "why": "not below the FAIL line (strict) and below the PASS line: never FAIL, never PASS"
+  },
+  "d8": {
+   "accept": [
+    "PASS"
+   ],
+   "accept_exit": [
+    0
+   ],
+   "decision": "PASS",
+   "exit": 0,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.506011,
+   "measured_within_mm": [
+    0.5060109899999999,
+    0.50601101
+   ],
+   "pass_line_mm": 0.50601,
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 0.506011,
+   "type": "static",
+   "what": "review d8: 1e-6 above the PASS line",
+   "why": "at or above the PASS line"
+  },
+  "equal0": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.494,
+   "measured_within_mm": [
+    0.49399999,
+    0.49400001
+   ],
+   "pass_line_mm": 0.50601,
+   "reasons_any": [
+    "within_distance_uncertainty",
+    "measured_inside_band"
+   ],
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 0.494,
+   "type": "static",
+   "what": "review rc3 equal0: 0.494 at x = 1 (on the FAIL line)",
+   "why": "not below the FAIL line (strict) and below the PASS line: never FAIL, never PASS"
+  },
+  "equal3": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.494,
+   "measured_within_mm": [
+    0.49399999,
+    0.49400001
+   ],
+   "pass_line_mm": 0.50601,
+   "reasons_any": [
+    "within_distance_uncertainty",
+    "measured_inside_band"
+   ],
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 0.494,
+   "type": "static",
+   "what": "review rc3 equal3: 0.494 at x = 1112",
+   "why": "not below the FAIL line (strict) and below the PASS line: never FAIL, never PASS"
+  },
+  "equal4": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.494,
+   "measured_within_mm": [
+    0.49399999,
+    0.49400001
+   ],
+   "pass_line_mm": 0.50601,
+   "reasons_any": [
+    "within_distance_uncertainty",
+    "measured_inside_band"
+   ],
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 0.494,
+   "type": "static",
+   "what": "review rc3 equal4: 0.494 at x = -1111",
+   "why": "not below the FAIL line (strict) and below the PASS line: never FAIL, never PASS"
+  },
+  "equal_1998": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.494,
+   "measured_within_mm": [
+    0.49399999,
+    0.49400001
+   ],
+   "pass_line_mm": 0.50601,
+   "reasons_any": [
+    "within_distance_uncertainty",
+    "measured_inside_band"
+   ],
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 0.494,
+   "type": "static",
+   "what": "0.494 at x = 1998",
+   "why": "not below the FAIL line (strict) and below the PASS line: never FAIL, never PASS"
+  },
+  "equal_r3": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.494,
+   "measured_within_mm": [
+    0.49399999,
+    0.49400001
+   ],
+   "pass_line_mm": 0.50601,
+   "reasons_any": [
+    "within_distance_uncertainty",
+    "measured_inside_band"
+   ],
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 0.494,
+   "type": "static",
+   "what": "0.494 rotated about three axes at ~1111",
+   "why": "not below the FAIL line (strict) and below the PASS line: never FAIL, never PASS"
+  },
+  "group_rail": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "c",
+      "e"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.038,
+     1.062
+    ],
+    "pair": [
+     "c",
+     "e"
+    ],
+    "resolved_lower_end_at_most_mm": 1.038001,
+    "rib_box_local": [
+     1.05,
+     3.8,
+     0.0,
+     1.062,
+     4.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [
+    [
+     1.108,
+     1.1320000000000001
+    ]
+   ],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.12,
+      0.8,
+      0.0,
+      1.1320000000000001,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.108,
+      1.1320000000000001
+     ],
+     "intervals": [
+      [
+       1.108,
+       1.1320000000000001
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    },
+    {
+     "first_box": null,
+     "first_interval": null,
+     "intervals": [],
+     "pair": [
+      "a",
+      "e"
+     ],
+     "s_contact": null
+    },
+    {
+     "first_box": null,
+     "first_interval": null,
+     "intervals": [],
+     "pair": [
+      "c",
+      "b"
+     ],
+     "s_contact": null
+    },
+    {
+     "first_box": [
+      1.05,
+      3.8,
+      0.0,
+      1.062,
+      4.0,
+      1.0
+     ],
+     "first_interval": [
+      1.038,
+      1.062
+     ],
+     "intervals": [
+      [
+       1.038,
+       1.062
+      ]
+     ],
+     "pair": [
+      "c",
+      "e"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "c",
+      "e"
+     ],
+     1.013
+    ]
+   ],
+   "what": "a moving group: member c meets its rail's rib (1.05) before member a",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "needle0": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "s_contact_mm": 37.083,
+    "station_window_mm": [
+     37.0829995,
+     37.08301
+    ]
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": {
+    "contains_mm": [
+     37.083,
+     37.083000000999995
+    ],
+    "kind": "first_interference",
+    "max_width_mm": 1e-05,
+    "pair": [
+     "a",
+     "b"
+    ]
+   },
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    100.0
+   ],
+   "type": "move",
+   "volume_model": {
+    "kind": "boxes"
+   },
+   "what": "review rc3 needle0: head-on entry at 37.083 (cutoff crossing 37.083000001)",
+   "why": "head-on entry: every station before the contact is separated by a positive distance; the bracket from the last station proven separated to the first resolved interpenetration contains the true entry and the 1e-9 mm3 cutoff crossing: first entry established"
+  },
+  "needle_05": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "s_contact_mm": 0.46,
+    "station_window_mm": [
+     0.4599995,
+     0.46001000000000003
+    ]
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": {
+    "contains_mm": [
+     0.46,
+     0.46000000100000005
+    ],
+    "kind": "first_interference",
+    "max_width_mm": 1e-05,
+    "pair": [
+     "a",
+     "b"
+    ]
+   },
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    100.0
+   ],
+   "type": "move",
+   "volume_model": {
+    "kind": "boxes"
+   },
+   "what": "head-on entry at 0.46",
+   "why": "head-on entry: every station before the contact is separated by a positive distance; the bracket from the last station proven separated to the first resolved interpenetration contains the true entry and the 1e-9 mm3 cutoff crossing: first entry established"
+  },
+  "needle_1313": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "s_contact_mm": 13.090000000000002,
+    "station_window_mm": [
+     13.089999500000001,
+     13.090010000000001
+    ]
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": {
+    "contains_mm": [
+     13.090000000000002,
+     13.090000001000002
+    ],
+    "kind": "first_interference",
+    "max_width_mm": 1e-05,
+    "pair": [
+     "a",
+     "b"
+    ]
+   },
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    100.0
+   ],
+   "type": "move",
+   "volume_model": {
+    "kind": "boxes"
+   },
+   "what": "head-on entry at 13.09",
+   "why": "head-on entry: every station before the contact is separated by a positive distance; the bracket from the last station proven separated to the first resolved interpenetration contains the true entry and the 1e-9 mm3 cutoff crossing: first entry established"
+  },
+  "needle_777": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "s_contact_mm": 77.66,
+    "station_window_mm": [
+     77.6599995,
+     77.66001
+    ]
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": {
+    "contains_mm": [
+     77.66,
+     77.660000001
+    ],
+    "kind": "first_interference",
+    "max_width_mm": 1e-05,
+    "pair": [
+     "a",
+     "b"
+    ]
+   },
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    100.0
+   ],
+   "type": "move",
+   "volume_model": {
+    "kind": "boxes"
+   },
+   "what": "head-on entry at 77.66",
+   "why": "head-on entry: every station before the contact is separated by a positive distance; the bracket from the last station proven separated to the first resolved interpenetration contains the true entry and the 1e-9 mm3 cutoff crossing: first entry established"
+  },
+  "needle_r3": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "s_contact_mm": 37.083,
+    "station_window_mm": [
+     37.0829995,
+     37.08301
+    ]
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": {
+    "contains_mm": [
+     37.083,
+     37.083000000999995
+    ],
+    "kind": "first_interference",
+    "max_width_mm": 1e-05,
+    "pair": [
+     "a",
+     "b"
+    ]
+   },
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    100.0
+   ],
+   "type": "move",
+   "volume_model": {
+    "kind": "boxes"
+   },
+   "what": "needle0 rotated about three axes, at |coordinate| ~ 1111",
+   "why": "head-on entry: every station before the contact is separated by a positive distance; the bracket from the last station proven separated to the first resolved interpenetration contains the true entry and the 1e-9 mm3 cutoff crossing: first entry established"
+  },
+  "oblique": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "s_contact_mm": 5.727314670361087,
+    "station_window_mm": [
+     5.727314093010818,
+     5.727324670361087
+    ]
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": {
+    "contains_mm": [
+     5.727314670361087,
+     5.727314671515788
+    ],
+    "kind": "first_interference",
+    "max_width_mm": 1e-05,
+    "pair": [
+     "a",
+     "b"
+    ]
+   },
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    10.0
+   ],
+   "type": "move",
+   "volume_model": {
+    "area": 1.0,
+    "kind": "oblique_slab",
+    "rate": 0.8660254037844387,
+    "s_entry": 5.727314670361087
+   },
+   "what": "oblique entry: motion at 30 deg to the wall normal (approach rate cos 30)",
+   "why": "head-on entry: every station before the contact is separated by a positive distance; the bracket from the last station proven separated to the first resolved interpenetration contains the true entry and the 1e-9 mm3 cutoff crossing: first entry established"
+  },
+  "positive0": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": 4.999999999970306e-08,
+   "floor_mm": 0.00600005,
+   "gap_mm": 8e-08,
+   "measured_at_most_mm": 4e-07,
+   "pass_line_mm": 0.012010050000000001,
+   "reasons_any": [
+    "contact_within_resolution"
+   ],
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 8e-08,
+   "type": "static",
+   "what": "review rc3 positive0: 8e-8 gap, FAIL line 5e-8",
+   "why": "not below the FAIL line (strict) and below the PASS line: never FAIL, never PASS"
+  },
+  "positive0_r3": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": 4.999999999970306e-08,
+   "floor_mm": 0.00600005,
+   "gap_mm": 8e-08,
+   "measured_at_most_mm": 4e-07,
+   "pass_line_mm": 0.012010050000000001,
+   "reasons_any": [
+    "contact_within_resolution"
+   ],
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 8e-08,
+   "type": "static",
+   "what": "positive0 rotated at ~1111",
+   "why": "not below the FAIL line (strict) and below the PASS line: never FAIL, never PASS"
+  },
+  "positive1": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": 4.999999999970306e-08,
+   "floor_mm": 0.00600005,
+   "gap_mm": 1.5e-07,
+   "measured_at_most_mm": 4e-07,
+   "pass_line_mm": 0.012010050000000001,
+   "reasons_any": [
+    "contact_within_resolution"
+   ],
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 1.5e-07,
+   "type": "static",
+   "what": "1.5e-7 gap, FAIL line 5e-8",
+   "why": "not below the FAIL line (strict) and below the PASS line: never FAIL, never PASS"
+  },
+  "positive2": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": 4.999999999970306e-08,
+   "floor_mm": 0.00600005,
+   "gap_mm": 3e-07,
+   "measured_within_mm": [
+    2.9e-07,
+    3.1e-07
+   ],
+   "pass_line_mm": 0.012010050000000001,
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 3e-07,
+   "type": "static",
+   "what": "3e-7 gap, FAIL line 5e-8",
+   "why": "not below the FAIL line (strict) and below the PASS line: never FAIL, never PASS"
+  },
+  "positive3": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": 4.999999999970306e-08,
+   "floor_mm": 0.00600005,
+   "gap_mm": 1e-06,
+   "measured_within_mm": [
+    9.9e-07,
+    1.0099999999999999e-06
+   ],
+   "pass_line_mm": 0.012010050000000001,
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 1e-06,
+   "type": "static",
+   "what": "1e-6 gap, FAIL line 5e-8",
+   "why": "not below the FAIL line (strict) and below the PASS line: never FAIL, never PASS"
+  },
+  "rail0": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.108,
+     1.1320000000000001
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.108001,
+    "rib_box_local": [
+     1.12,
+     0.8,
+     0.0,
+     1.1320000000000001,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.12,
+      0.8,
+      0.0,
+      1.1320000000000001,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.108,
+      1.1320000000000001
+     ],
+     "intervals": [
+      [
+       1.108,
+       1.1320000000000001
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.048
+    ]
+   ],
+   "what": "review rc3 rail0: rib x 1.12..1.132 during sliding contact",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail1": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.108,
+     1.1320000000000001
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.108001,
+    "rib_box_local": [
+     1.12,
+     0.8,
+     0.0,
+     1.1320000000000001,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [
+    [
+     2.988,
+     3.5
+    ]
+   ],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.12,
+      0.8,
+      0.0,
+      1.1320000000000001,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.108,
+      1.1320000000000001
+     ],
+     "intervals": [
+      [
+       1.108,
+       1.1320000000000001
+      ],
+      [
+       2.988,
+       3.5
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.048
+    ]
+   ],
+   "what": "review rc3 rail1: rail0 plus a later protrusion x 3..3.5",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail2": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.078,
+     1.102
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.078001,
+    "rib_box_local": [
+     1.09,
+     0.8,
+     0.0,
+     1.102,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [
+    [
+     2.988,
+     3.5
+    ]
+   ],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.09,
+      0.8,
+      0.0,
+      1.102,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.078,
+      1.102
+     ],
+     "intervals": [
+      [
+       1.078,
+       1.102
+      ],
+      [
+       2.988,
+       3.5
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.033
+    ]
+   ],
+   "what": "review rc3 rail2: rib at 1.09 plus the protrusion",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_F05": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.108,
+     1.1320000000000001
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.108001,
+    "rib_box_local": [
+     1.12,
+     0.8,
+     0.0,
+     1.1320000000000001,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": 0.494,
+   "first": {
+    "contains_mm": [
+     0.494
+    ],
+    "kind": "first_below_fail_line",
+    "max_width_mm": 1e-05
+   },
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.12,
+      0.8,
+      0.0,
+      1.1320000000000001,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.108,
+      1.1320000000000001
+     ],
+     "intervals": [
+      [
+       1.108,
+       1.1320000000000001
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.50601,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "what": "rail0 with a positive FAIL line (F 0.5): distance-threshold, contact and volume events are three different poses",
+   "why": "positive FAIL line: the first station below it is reached by a clear approach; the first event is established there; contact and volume events are separate later poses"
+  },
+  "rail_d01": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.488,
+     1.512
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.488001,
+    "rib_box_local": [
+     1.5,
+     0.99,
+     0.0,
+     1.512,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.5,
+      0.99,
+      0.0,
+      1.512,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.488,
+      1.512
+     ],
+     "intervals": [
+      [
+       1.488,
+       1.512
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.238
+    ]
+   ],
+   "what": "rib 0.012 wide but only 0.01 deep (shallow interpenetration)",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_negst": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": -5.012,
+    "station_window_mm": [
+     -5.012000499999999,
+     -5.01199
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     -4.8919999999999995,
+     -4.868
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": -4.891998999999999,
+    "rib_box_local": [
+     1.12,
+     0.8,
+     0.0,
+     1.1320000000000001,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.12,
+      0.8,
+      0.0,
+      1.1320000000000001,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      -4.8919999999999995,
+      -4.868
+     ],
+     "intervals": [
+      [
+       -4.8919999999999995,
+       -4.868
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": -5.012
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    -6.0,
+    0.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     -4.952
+    ]
+   ],
+   "what": "rail0 run with negative stations: from -6 to 0, mover drawn at x = 6",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_nx": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.108,
+     1.1320000000000001
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.108001,
+    "rib_box_local": [
+     1.12,
+     0.8,
+     0.0,
+     1.1320000000000001,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.12,
+      0.8,
+      0.0,
+      1.1320000000000001,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.108,
+      1.1320000000000001
+     ],
+     "intervals": [
+      [
+       1.108,
+       1.1320000000000001
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.048
+    ]
+   ],
+   "what": "rail0, motion along -X (assembly turned 180 deg about Z)",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_off": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 1.358,
+    "station_window_mm": [
+     1.3579995,
+     1.3580100000000002
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     3.0762,
+     3.1002
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 3.076201,
+    "rib_box_local": [
+     2.7182,
+     0.8,
+     0.0,
+     2.7302,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      2.7182,
+      0.8,
+      0.0,
+      2.7302,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      3.0762,
+      3.1002
+     ],
+     "intervals": [
+      [
+       3.0762,
+       3.1002
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 1.358
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     2.2171000000000003
+    ]
+   ],
+   "what": "arbitrary offsets: rib at 2.7182, mover starting at x = -0.37, assembly shifted",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_py": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.108,
+     1.1320000000000001
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.108001,
+    "rib_box_local": [
+     1.12,
+     0.8,
+     0.0,
+     1.1320000000000001,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.12,
+      0.8,
+      0.0,
+      1.1320000000000001,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.108,
+      1.1320000000000001
+     ],
+     "intervals": [
+      [
+       1.108,
+       1.1320000000000001
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.048
+    ]
+   ],
+   "what": "rail0, motion along +Y",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_pz": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.108,
+     1.1320000000000001
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.108001,
+    "rib_box_local": [
+     1.12,
+     0.8,
+     0.0,
+     1.1320000000000001,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.12,
+      0.8,
+      0.0,
+      1.1320000000000001,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.108,
+      1.1320000000000001
+     ],
+     "intervals": [
+      [
+       1.108,
+       1.1320000000000001
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.048
+    ]
+   ],
+   "what": "rail0, motion along +Z",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_r2": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.108,
+     1.1320000000000001
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.108001,
+    "rib_box_local": [
+     1.12,
+     0.8,
+     0.0,
+     1.1320000000000001,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.12,
+      0.8,
+      0.0,
+      1.1320000000000001,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.108,
+      1.1320000000000001
+     ],
+     "intervals": [
+      [
+       1.108,
+       1.1320000000000001
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.048
+    ]
+   ],
+   "what": "rail0 rotated about X and Y (two axes) and shifted",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_rep3": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.488,
+     1.512
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.488001,
+    "rib_box_local": [
+     1.5,
+     0.8,
+     0.0,
+     1.512,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [
+    [
+     1.988,
+     2.012
+    ],
+    [
+     2.488,
+     2.512
+    ]
+   ],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.5,
+      0.8,
+      0.0,
+      1.512,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.488,
+      1.512
+     ],
+     "intervals": [
+      [
+       1.488,
+       1.512
+      ],
+      [
+       1.988,
+       2.012
+      ],
+      [
+       2.488,
+       2.512
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.238
+    ]
+   ],
+   "what": "three equal ribs on one solid",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_rep_close": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.188,
+     1.212
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.1880009999999999,
+    "rib_box_local": [
+     1.2,
+     0.8,
+     0.0,
+     1.212,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.2,
+      0.8,
+      0.0,
+      1.212,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.188,
+      1.212
+     ],
+     "intervals": [
+      [
+       1.188,
+       1.212
+      ],
+      [
+       1.203,
+       1.227
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.088
+    ]
+   ],
+   "what": "two ribs 0.003 apart (closer than the mover is thick)",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_rev": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 1.0,
+    "station_window_mm": [
+     0.9999995,
+     1.00001
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     2.5,
+     3.0119999999999996
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 2.500001,
+    "rib_box_local": [
+     3.0,
+     0.7,
+     0.0,
+     3.5,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [
+    [
+     4.868,
+     4.8919999999999995
+    ]
+   ],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      3.0,
+      0.7,
+      0.0,
+      3.5,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      2.5,
+      3.0119999999999996
+     ],
+     "intervals": [
+      [
+       2.5,
+       3.0119999999999996
+      ],
+      [
+       4.868,
+       4.8919999999999995
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 1.0
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.75
+    ]
+   ],
+   "what": "reverse motion through rail1: the protrusion comes first",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_rz30": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.108,
+     1.1320000000000001
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.108001,
+    "rib_box_local": [
+     1.12,
+     0.8,
+     0.0,
+     1.1320000000000001,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.12,
+      0.8,
+      0.0,
+      1.1320000000000001,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.108,
+      1.1320000000000001
+     ],
+     "intervals": [
+      [
+       1.108,
+       1.1320000000000001
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.048
+    ]
+   ],
+   "what": "rail0 rotated 30 deg about Z (one axis)",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_shift": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.108,
+     1.1320000000000001
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.108001,
+    "rib_box_local": [
+     1.12,
+     0.8,
+     0.0,
+     1.1320000000000001,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.12,
+      0.8,
+      0.0,
+      1.1320000000000001,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.108,
+      1.1320000000000001
+     ],
+     "intervals": [
+      [
+       1.108,
+       1.1320000000000001
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.048
+    ]
+   ],
+   "what": "rail0 translated to x = 1500, y = -1500, z = 700",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_w01": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.488,
+     1.51
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.488001,
+    "rib_box_local": [
+     1.5,
+     0.8,
+     0.0,
+     1.51,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.5,
+      0.8,
+      0.0,
+      1.51,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.488,
+      1.51
+     ],
+     "intervals": [
+      [
+       1.488,
+       1.51
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.238
+    ]
+   ],
+   "what": "rib 0.01 wide (the minimum legal feature) at 1.5",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_w02": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.488,
+     1.52
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.488001,
+    "rib_box_local": [
+     1.5,
+     0.8,
+     0.0,
+     1.52,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.5,
+      0.8,
+      0.0,
+      1.52,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.488,
+      1.52
+     ],
+     "intervals": [
+      [
+       1.488,
+       1.52
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.238
+    ]
+   ],
+   "what": "rib 0.02 wide at 1.5",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "rail_w05": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     1.488,
+     1.55
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 1.488001,
+    "rib_box_local": [
+     1.5,
+     0.8,
+     0.0,
+     1.55,
+     1.0,
+     1.0
+    ],
+    "why": "the first positive-volume interval of the stroke over every pair; the earliest witnessed interpenetration must lie strictly inside it; no later feature may be reported first or earliest"
+   },
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "later_intervals": [],
+   "never": [
+    "PASS"
+   ],
+   "pairs": [
+    {
+     "first_box": [
+      1.5,
+      0.8,
+      0.0,
+      1.55,
+      1.0,
+      1.0
+     ],
+     "first_interval": [
+      1.488,
+      1.55
+     ],
+     "intervals": [
+      [
+       1.488,
+       1.55
+      ]
+     ],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.238
+    ]
+   ],
+   "what": "rib 0.05 wide at 1.5",
+   "why": "sliding contact (within resolution) precedes the first rib: the earliest resolved interpenetration is witnessed inside the rib interval, but the first entry is not established (the contact stretch before it is unresolved)"
+  },
+  "slice0": {
+   "accept": [
+    "FAIL",
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    1,
+    3
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "floor_mm": 0.001,
+   "gap_mm": -3e-07,
+   "pass_line_mm": 0.00701,
+   "true_common_volume_mm3": 3e-07,
+   "true_distance_mm": 0.0,
+   "truth": "interference (common volume 3e-07 mm3 > 1e-9)",
+   "type": "static",
+   "undecided_reasons_any": [
+    "interpenetration_unresolved"
+   ],
+   "what": "review rc3 slice0: 3e-7 penetration, F 0.001",
+   "why": "the true answer is FAIL; the penetration lies below the measured Boolean resolution (4.87e-7 reads 0), so UNDECIDED is acceptable only with the explicit unresolved-interpenetration reason; never PASS"
+  },
+  "slice0_r3": {
+   "accept": [
+    "FAIL",
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    1,
+    3
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "floor_mm": 0.001,
+   "gap_mm": -3e-07,
+   "pass_line_mm": 0.00701,
+   "true_common_volume_mm3": 3e-07,
+   "true_distance_mm": 0.0,
+   "truth": "interference (common volume 3e-07 mm3 > 1e-9)",
+   "type": "static",
+   "undecided_reasons_any": [
+    "interpenetration_unresolved"
+   ],
+   "what": "slice0 rotated about three axes at ~1111",
+   "why": "the true answer is FAIL; the penetration lies below the measured Boolean resolution (4.87e-7 reads 0), so UNDECIDED is acceptable only with the explicit unresolved-interpenetration reason; never PASS"
+  },
+  "slice1": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "floor_mm": 0.001,
+   "gap_mm": -6e-07,
+   "pass_line_mm": 0.00701,
+   "true_common_volume_mm3": 6e-07,
+   "true_distance_mm": 0.0,
+   "truth": "interference (common volume 6e-07 mm3 > 1e-9)",
+   "type": "static",
+   "volume_rel_tol": 0.005,
+   "what": "review rc3 slice1: 6e-7 penetration",
+   "why": "a penetration at or above the measured Boolean resolution (5e-7) is resolved: FAIL"
+  },
+  "slice1_r3": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "floor_mm": 0.001,
+   "gap_mm": -6e-07,
+   "pass_line_mm": 0.00701,
+   "true_common_volume_mm3": 6e-07,
+   "true_distance_mm": 0.0,
+   "truth": "interference (common volume 6e-07 mm3 > 1e-9)",
+   "type": "static",
+   "volume_rel_tol": 0.005,
+   "what": "slice1 rotated about three axes at ~1111",
+   "why": "a penetration at or above the measured Boolean resolution (5e-7) is resolved: FAIL"
+  },
+  "slice2": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "floor_mm": 0.001,
+   "gap_mm": -2e-06,
+   "pass_line_mm": 0.00701,
+   "true_common_volume_mm3": 2e-06,
+   "true_distance_mm": 0.0,
+   "truth": "interference (common volume 2e-06 mm3 > 1e-9)",
+   "type": "static",
+   "volume_rel_tol": 0.005,
+   "what": "2e-6 penetration",
+   "why": "a penetration at or above the measured Boolean resolution (5e-7) is resolved: FAIL"
+  },
+  "slide_touch": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "UNDECIDED",
+   "earliest": null,
+   "exit": 3,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "never": [
+    "PASS",
+    "FAIL"
+   ],
+   "pairs": [
+    {
+     "first_box": null,
+     "first_interval": null,
+     "intervals": [],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "reasons_any": [
+    "unresolved_contact",
+    "incomplete"
+   ],
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     2.988
+    ]
+   ],
+   "what": "pure sliding touch, no rib: must not FAIL; discloses sub-resolution contact",
+   "why": "pure sliding touch: no interference exists; contact within resolution over the stretch: never FAIL, never PASS; sub-resolution contact disclosed as unresolved"
+  },
+  "slide_touch_r2": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "contact": {
+    "max_width_mm": 1e-05,
+    "pairs_at_contact": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "s_contact_mm": 0.988,
+    "station_window_mm": [
+     0.9879995,
+     0.9880099999999999
+    ],
+    "why": "first pose of true contact (edge/face approach at rate 1); the contact event's lower end must not be after it, its witness station within resolution of it"
+   },
+   "decision": "UNDECIDED",
+   "earliest": null,
+   "exit": 3,
+   "fail_line_mm": -0.005,
+   "first": null,
+   "never": [
+    "PASS",
+    "FAIL"
+   ],
+   "pairs": [
+    {
+     "first_box": null,
+     "first_interval": null,
+     "intervals": [],
+     "pair": [
+      "a",
+      "b"
+     ],
+     "s_contact": 0.988
+    }
+   ],
+   "pass_line_mm": 0.00701,
+   "reasons_any": [
+    "unresolved_contact",
+    "incomplete"
+   ],
+   "stroke_mm": [
+    0.0,
+    6.0
+   ],
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     2.988
+    ]
+   ],
+   "what": "pure sliding touch, rotated about two axes and shifted",
+   "why": "pure sliding touch: no interference exists; contact within resolution over the stretch: never FAIL, never PASS; sub-resolution contact disclosed as unresolved"
+  },
+  "tinygap_F05": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 5e-08,
+   "measured_at_most_mm": 4e-07,
+   "pass_line_mm": 0.50601,
+   "true_common_volume_mm3": 0.0,
+   "true_distance_mm": 5e-08,
+   "type": "static",
+   "what": "5e-8 gap, F 0.5",
+   "why": "definitely below the FAIL line (beyond the stated uncertainty)"
+  },
+  "touch0": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": -0.005,
+   "floor_mm": 0.001,
+   "gap_mm": 0.0,
+   "pass_line_mm": 0.00701,
+   "reasons_any": [
+    "interpenetration_unresolved",
+    "contact_within_resolution"
+   ],
+   "true_common_volume_mm3": -0.0,
+   "true_distance_mm": 0.0,
+   "type": "static",
+   "what": "exact face touch, F 0.001",
+   "why": "touch with a non-positive FAIL line: no interference exists, contact is within resolution; neither FAIL nor PASS"
+  },
+  "touch_F05": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": 0.494,
+   "floor_mm": 0.5,
+   "gap_mm": 0.0,
+   "pass_line_mm": 0.50601,
+   "true_common_volume_mm3": -0.0,
+   "true_distance_mm": 0.0,
+   "type": "static",
+   "what": "exact face touch, F 0.5",
+   "why": "touch: distance 0 (within resolution) is definitely below the positive FAIL line"
+  }
+ },
+ "keys": {
+  "dist_res_mm": 2e-07,
+  "dist_unc_mm": 1e-08,
+  "entry_res_mm": 1e-05,
+  "guard_mm": 0.001,
+  "pen_res_mm": 1e-06,
+  "u_mm": 1e-05,
+  "volume_cutoff_mm3": 1e-09
+ },
+ "schema": "motioncheck.analytic16-answers/1"
+}

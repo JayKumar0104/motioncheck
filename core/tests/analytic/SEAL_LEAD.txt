@@ -1,0 +1,7 @@
+7fc41209e0c315d17dc5ec433544cb2cd4b22a0b5e96ba57bf1f9da00e487729  adjudications.json
+8f452272d2a15621459671d47eff9de297b313e2b97778d0e89334a4e024bcf9  ADJUDICATIONS.md
+sealed 2026-12-20T23:00:23Z by the Phase 15 lead (D-L14 added after review rc2; previous seal 2026-12-20T20:34:52Z with D-L11, L1, L2); derived from the sealed answers only
+
+The names of reviewers were taken out of the texts of these files for the public tree; every number is unchanged. SHA-256 of the files as they were sealed:
+  adjudications.json: 1052311b524f0ae2534f5600f8f7dab60f1abafc35d0fbf9c1ef04a80de0be9f
+  ADJUDICATIONS.md: 0097bae89ab9e41a71c90bf43f4edec3091370c6a3b959bda280ebea5c107143

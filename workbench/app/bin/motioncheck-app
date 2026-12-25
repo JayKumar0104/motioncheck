@@ -1,0 +1,68 @@
+#!/bin/sh
+# MotionCheck Workbench: the local interactive application on 127.0.0.1.
+#   bin/motioncheck-app [--port 8765] [--no-open]
+#   bin/motioncheck-app --python /path/to/python     remember the interpreter once (stored in the app home), then run
+#   bin/motioncheck-app --unix-socket /path/new.sock  hosts that deny binding 127.0.0.1: the API on a Unix socket
+#   bin/motioncheck-app --stdio                       hosts that deny every bind: the API over stdin/stdout (framed)
+#                                                     (harnesses, app/tools/host_check.py; no browser). Without a
+#                                                     qualified result channel the app runs viewer-only (docs/WORKBENCH.md)
+# Interpreter, in this order: MOTIONCHECK_PYTHON; the remembered one (<app home>/python). There is no fallback: without
+# one it stops with exit 3 and says what to do. It needs CPython 3.13 with build123d 0.13.0 and OCP 8.0.1.1
+# (docs/INSTALL.md section 1). App home: MOTIONCHECK_APP_HOME, default ~/.motioncheck-app.
+set -eu
+here="$(cd "$(dirname "$0")/.." && pwd)"
+app_home="${MOTIONCHECK_APP_HOME:-$HOME/.motioncheck-app}"
+if [ "${1:-}" = "--python" ]; then
+  if [ -z "${2:-}" ] || [ ! -x "$2" ] || [ -d "$2" ]; then
+    echo "motioncheck-app: --python needs an executable interpreter path (got: ${2:-nothing})" >&2
+    exit 2
+  fi
+  chosen="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"     # remember an absolute path (relative to here)
+  mkdir -p "$app_home"
+  printf '%s\n' "$chosen" > "$app_home/python"
+  echo "motioncheck-app: remembered $chosen (in $app_home/python)" >&2   # stderr: stdout may carry --stdio frames
+  shift 2
+fi
+py="${MOTIONCHECK_PYTHON:-}"
+if [ -z "$py" ] && [ -f "$app_home/python" ]; then
+  py="$(head -n 1 "$app_home/python")"
+fi
+# No machine-specific fallback interpreter. The chosen interpreter is exported below, so the server
+# and every child (checker, DFMA, modules) run on the identical executable, shown in every job's details.
+if [ -z "$py" ]; then
+  echo "motioncheck-app: no Python chosen yet. Run once:  \"$here/bin/motioncheck-app\" --python /path/to/venv/bin/python" >&2
+  echo "  (CPython 3.13 with build123d 0.13.0 and OCP 8.0.1.1; docs/INSTALL.md section 1)" >&2
+  exit 3
+fi
+if [ ! -x "$py" ]; then
+  echo "motioncheck-app needs a Python with build123d (tested 0.13.0) and OCP (tested 8.0.1.1, Python 3.13)." >&2
+  echo "Not usable: $py" >&2
+  echo "Install one (docs/INSTALL.md section 1), then run once:  bin/motioncheck-app --python ~/mc-venv/bin/python" >&2
+  exit 3
+fi
+if ! "$py" -I -c "import importlib.util as u, sys; sys.exit(0 if u.find_spec('build123d') and u.find_spec('OCP') else 1)" > /dev/null 2>&1; then
+  echo "motioncheck-app: $py cannot import build123d and OCP (docs/INSTALL.md section 1)." >&2
+  exit 3
+fi
+if [ ! -f "$here/workbench/web/dist/index.html" ]; then
+  echo "motioncheck-app: the web app is not built (workbench/web/dist is missing). This copy is incomplete:" >&2
+  echo "  unzip the Workbench again, or rebuild it (docs/WORKBENCH.md, Development)." >&2
+  exit 3
+fi
+export PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR="${TMPDIR:-/tmp}/motioncheck-mpl" XDG_CACHE_HOME="${TMPDIR:-/tmp}/motioncheck-cache"
+export PYTHONPATH="$here"      # the server does not look at it (-I below); a program it starts in the place of the checker does
+export MOTIONCHECK_PYTHON="$py"
+# Modules (AutoScan, ECAD, Printability): pinned sources beside this tree, configured explicitly
+if [ -z "${MC_MODULES_ROOT:-}" ] && [ -d "$here/../modules/baseline" ]; then
+  export MC_MODULES_ROOT="$(cd "$here/../modules/baseline" && pwd)"
+fi
+if [ -z "${MC_MODULES_PIN:-}" ] && [ -f "$here/../MODULES_PIN.sha256" ]; then
+  export MC_MODULES_PIN="$(cd "$here/.." && pwd)/MODULES_PIN.sha256"
+fi
+echo "motioncheck-app: interpreter $py" >&2
+# Phase 17: started like its children (workbench/server/channel.py): nothing from the caller's Python environment or the user's
+# own site-packages, and no cached bytecode from this folder: a file in __pycache__ says of itself which source it was made from
+exec "$py" -I -B -X pycache_prefix=/dev/null/no-bytecode \
+  -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from workbench.server.channel import server_main; sys.exit(server_main())' \
+  "$here" "$@"

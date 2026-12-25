@@ -1,0 +1,42 @@
+# MotionCheck designer example (examples/designer/README.md): inspect a FAIL, change the CAD, check it again.
+# Every value is a declared test value. Expected outcomes, derived from the geometry (make_designer.py) before any
+# run: expected.json.
+#
+# - lower_module: the module is lowered 27 mm straight down through the bridge opening into its bay, against a
+#   declared 0.3 mm floor. Revision A: the cable clip sticks 0.5 mm into the module's path, so the module hits it in
+#   the middle of the stroke (both ends are clear). Expected FAIL. Revision B (designer_revB.step): the clip trimmed,
+#   0.5 mm from the module. Expected PASS; the comparison with revision A records a fix, and does not verify it.
+#
+#   bin/motioncheck project check designer.toml --out revA.json
+#   bin/motioncheck project check designer.toml --input a=designer_revB.step --baseline revA.json --out revB.json
+[project]
+name = "MotionCheck designer example: module into its bay"
+units = "mm"
+
+[inputs]
+a = "designer_revA.step"
+
+[parts]
+housing    = { input = "a", select = "housing" }
+cable_clip = { input = "a", select = "cable_clip" }
+module     = { input = "a", select = "module" }
+
+[[state]]
+id = "assembled"
+present = "*"
+
+[[procedure]]
+id = "fit_module"
+basis = "designer example: lower the module straight down through the bridge opening into its bay"
+
+[[procedure.operation]]
+id = "lower_module"
+state = "assembled"
+kind = "move"
+moving = "module"
+direction = [0, 0, -1]
+from_mm = -27.0
+to_mm = 0.0
+min_clearance_mm = 0.3
+obstacles = "*"
+basis = "declared test values: start 27 mm above the drawn (installed) pose, 2 mm above the bridge; floor 0.300 mm"

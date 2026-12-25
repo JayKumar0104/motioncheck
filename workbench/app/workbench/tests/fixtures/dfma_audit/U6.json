@@ -1,0 +1,129 @@
+{
+ "audit_criterion": "hollow screw OD3 ID1 length 8. central through bore is not the external shank. wrong shank identity cannot justify an axis datum",
+ "audit_expected": "NOPASS",
+ "exit": 0,
+ "id": "U6",
+ "result": {
+  "advisories": [],
+  "cad": {
+   "axes": {
+    "J": {
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "from": "modelled screw screw",
+     "head_radius_mm": 2.75,
+     "length_on_axis_mm": 10.000000199999999,
+     "point_xyz": [
+      0.0,
+      0.0,
+      -2.0
+     ],
+     "screw_solid": "screw",
+     "shank_radius_mm": 0.5
+    }
+   },
+   "files": [
+    {
+     "path": "<temporary>/piece.step",
+     "sha256": "fbc7a08bd9e0e1b4b363fd332ee664c56be7f439a3cacb994707c858f3df441b"
+    }
+   ],
+   "issues": [],
+   "load_check": {
+    "leaves_not_matching_occt_placement": 0,
+    "method": "leaf placement = product of ancestor locations; one-to-one bbox+volume match with an OCCT explorer pass",
+    "named_leaves": 2,
+    "ok": true,
+    "solids_in_step": 2
+   },
+   "method": "coaxial faces classified from exact surface definitions (cylinder/cone/plane/torus) within probe radius; values carry the face tolerance as their range",
+   "profile": {}
+  },
+  "cad_checks": [
+   {
+    "band_mm": "0.005",
+    "basis": "",
+    "closest": {
+     "distance_mm": 3.0,
+     "overlap_mm3": 0.0,
+     "point_on_solid_xyz": [
+      4.0,
+      -0.0,
+      -3.0
+     ],
+     "point_on_tool_xyz": [
+      1.0,
+      -0.0,
+      -3.0
+     ],
+     "s_on_axis_mm": -1.0,
+     "segment": "shaft",
+     "solid": "block"
+    },
+    "common_volume_mm3": 0.0,
+    "id": "access:tool",
+    "joint": "J",
+    "kind": "tool_access",
+    "limiting": {
+     "check": "access:tool",
+     "limiting_term": "shaft vs block",
+     "verdict": "PASS",
+     "worst_margin_mm": "3"
+    },
+    "method": "exact B-rep distance (BRepExtrema) from envelope cylinders to every non-excluded solid; common volume decides interference; not sampled",
+    "reasons": [],
+    "requirement": {
+     "limit_mm": "0",
+     "relation": ">=",
+     "source": {
+      "kind": "user_requirement",
+      "ref": "independent synthetic specification"
+     }
+    },
+    "segments": [
+     {
+      "diameter_mm": "2",
+      "s_from_mm": -11.0,
+      "s_to_mm": -1.0,
+      "segment": "shaft"
+     }
+    ],
+    "verdict": "PASS",
+    "worst_margin_mm": "3"
+   }
+  ],
+  "captive_nuts": [],
+  "command": "check",
+  "hardware": {
+   "nuts": [],
+   "screws": []
+  },
+  "input": {
+   "path": "<temporary>/U6.toml",
+   "sha256": "a2701fdda47162b32d37cffcd1e72fc438c3e3e6af7a373af88bff24dba7c6da"
+  },
+  "joints": [],
+  "project": {
+   "name": "project"
+  },
+  "reasons": [],
+  "schema": "mcdfma.result/1",
+  "seconds": 1.566,
+  "shared_variables": [],
+  "summary": [
+   {
+    "id": "access:tool",
+    "kind": "tool_access",
+    "limiting": "access:tool",
+    "limiting_margin_mm": "3",
+    "verdict": "PASS"
+   }
+  ],
+  "tool": "mcdfma",
+  "verdict": "PASS",
+  "version": "0.1.0"
+ }
+}

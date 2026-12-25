@@ -1,0 +1,26 @@
+loading 1 input(s): a = quickstart.step
+[demo/lift_lid] lift_off in state assembled
+    lift_off: seat lid_on_pads: 2 pair(s), allowance granted; 1 moving / 1 base solid(s), 1 other obstacle(s)
+    lift_off: seated pose: common volume 0 mm^3
+    lift_off: separation: [6, 0, 0] moving, [26, 0, 0] base faces (separated side, split, other) about the seat plane 10.000000
+    lift_off: solids split at the seat plane: @1:lid 1408.0/0.0 mm^3 ok, @1:base 0.0/6960.0 mm^3 ok
+    lift_off: seated pose: 10 touching face pair(s) {'patch_boundary': 8, 'seat': 2}; nearest other pair 2.0000 mm
+    lift_off: clear segment lid vs base: PASS, lowest 0.5000 mm at t = 0.5000 (10 poses, 0.013s)
+    lift_off: others: 1 solid pair(s) proven clear by their bounding boxes
+    lift_off: PASS in 0.06s
+[demo/insert_card] move in state assembled
+    card vs base: FAIL, lowest 0.1000 mm at stroke 10.0000 (39 poses, 0.058s)
+MotionCheck quick example: lid and card: FAIL (nominal n/a, tolerance none applied)
+  MotionCheck quick example: lid and card: FAIL (nominal n/a)
+parts not pinned: run `motioncheck project pin PROJECT.toml` to detect moved or renamed parts in later revisions
+  MotionCheck quick example: lid and card: FAIL (nominal n/a)
+  procedure demo: FAIL
+  part identities are not pinned: run `motioncheck project pin` once, so a re-export that renames or reorders parts is flagged
+input a (@1): /opt/motioncheck/app/examples/quickstart/quickstart.step sha256 d16b86ae7d53457d
+procedure demo: FAIL
+  assumed: every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation
+  first blocked: insert_card (move, state assembled), pair @1:card / @1:base, first violation at s = -5.16602 mm, smallest margin of this pair at the measured positions -0.1000 mm (between them it can be smaller)
+    lift_lid (lift_off, state assembled): PASS
+    insert_card (move, state assembled): FAIL
+  lift_lid checked against: base and card
+  insert_card checked against: base and lid

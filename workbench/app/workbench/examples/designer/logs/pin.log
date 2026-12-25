@@ -1,0 +1,5 @@
+  housing        matched   not_pinned    housing
+  cable_clip     matched   not_pinned    cable_clip
+  module         matched   not_pinned    module
+
+pinned 3 part(s) and 1 binding(s) to /opt/motioncheck/app/workbench/examples/designer/designer.lock.json (1 procedure operation(s))

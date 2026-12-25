@@ -1,0 +1,27 @@
+# MotionCheck sensor-cartridge example, the borderline question (examples/cartridge/README.md). Every value is a
+# declared test value; expected outcome (expected.json, sealed before any run): INCONCLUSIVE, exit 3.
+#
+# - rear_gap: the cartridge's rear face is drawn 0.503 mm from the bay's rear wall, against a 0.5 mm over-travel
+#   keep-out. 0.503 lies inside the +/-0.005 mm band around 0.5 mm, so the honest answer is "undecided": decide in CAD
+#   whether to open the gap. The rear gap is the same in revisions A and B; this project reads revision B.
+#
+#   bin/motioncheck project check cartridge_borderline.toml --out borderline.json
+[project]
+name = "MotionCheck sensor-cartridge example: rear gap (borderline)"
+units = "mm"
+
+[inputs]
+a = "cartridge_revB.step"
+
+[parts]
+housing = { input = "a", select = "housing" }
+sled    = { input = "a", select = "sled" }
+
+[[requirement]]
+id = "rear_gap"
+kind = "clearance"
+parts = ["sled"]
+against = ["housing"]
+min_clearance_mm = 0.5
+band_mm = 0.005
+basis = "declared test value: the cartridge must stop at least 0.5 mm short of the rear wall; drawn 0.503 mm"

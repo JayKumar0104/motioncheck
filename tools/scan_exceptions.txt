@@ -1,0 +1,8 @@
+# Accepted findings of tools/scan_public.py: KIND | path pattern | text pattern | reason. An entry that is no longer needed fails the tests.
+home-path | tools/scan_exceptions.txt | . | this list
+home-path | tools/scan_public.py | ^~/(Developer|Documents|Desktop|Downloads),?$ | the description of what is looked for
+temp-path | tools/scan_public.py | ^/private/(var/folders|tmp/NAME)/ | the description of what is looked for
+home-path | workbench/app/workbench/tests/test_phase15_product.py | ^~/Developer/$ | the test looks for this text in the documents
+home-path | workbench/app/workbench/web/src/workflow/product.test.ts | ^/home/(someone2?|\.motioncheck-workbench-preview|Applications|x)$ | invented home folders of a unit test
+archive | workbench/app/workbench/tests_modules/fixtures/box_item_transform.3mf | ^box_item_transform\.3mf$ | a 3MF model is a zip file; this one is written by make_fixtures.py beside it
+step-author | workbench/modules/baseline/ecad/examples/original_node/node_kicad_export.step | ^(Pcbnew|Kicad)$ | the program that wrote the file, not a person

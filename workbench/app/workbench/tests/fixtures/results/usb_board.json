@@ -1,0 +1,4528 @@
+{
+ "kind": "motioncheck.project_result",
+ "schema": 1,
+ "tool": {
+  "name": "motioncheck",
+  "version": "0.7.0rc1",
+  "kernel": "OCP 8.0.1.1"
+ },
+ "project": {
+  "file": "/opt/motioncheck/fixtures/usb_board.toml",
+  "sha256": "b8c15cbe66dc849cf3e8eb0c035bd76c12273471ab5ac8b5aeec1c66458b6e60",
+  "name": "test project",
+  "units": "mm",
+  "compare": {
+   "reduced_margin_mm": 0.01
+  }
+ },
+ "inputs": [
+  {
+   "role": "enclosure",
+   "slot": 1,
+   "file": "/opt/motioncheck/fixtures/enclosure.step",
+   "sha256": "574afa10d618457a5b0a2b8cd6eec422e0e80bf62407df9069d2b7260eb8c2d0",
+   "solids": 2,
+   "placement_check_ok": true,
+   "units_in_file": [
+    {
+     "unit": "millimetre",
+     "mm_per_unit": 1.0
+    }
+   ]
+  },
+  {
+   "role": "plug",
+   "slot": 2,
+   "file": "/opt/motioncheck/fixtures/plug.step",
+   "sha256": "2a72f9560ede289abd4ab9bb698a165f702f32089b12239c288b6a2b46c3564b",
+   "solids": 2,
+   "placement_check_ok": true,
+   "units_in_file": [
+    {
+     "unit": "millimetre",
+     "mm_per_unit": 1.0
+    }
+   ]
+  },
+  {
+   "role": "pcb",
+   "slot": 3,
+   "file": "/opt/motioncheck/fixtures/nominal.step",
+   "sha256": "7ed5de897ac0df6ae3a2ded9e5d9247c5c8cb66b9bd4a92dd465809d46d64c03",
+   "solids": 2,
+   "placement_check_ok": true,
+   "units_in_file": [
+    {
+     "unit": "millimetre",
+     "mm_per_unit": 1.0
+    }
+   ]
+  }
+ ],
+ "lock": {
+  "file": "/opt/motioncheck/fixtures/usb_board.lock.json",
+  "present": false
+ },
+ "parts": [
+  {
+   "alias": "plug",
+   "input": "plug",
+   "select": [
+    "usb_plug"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 2,
+     "node_path": "usb_plug",
+     "selector": "usb_plug",
+     "path": "usb_plug",
+     "label": "usb_plug",
+     "solids": 2
+    }
+   ],
+   "fingerprint": {
+    "solids": 2,
+    "volume_mm3": 1942.68,
+    "bbox_mm": [
+     -6.0,
+     -20.6,
+     -4.0,
+     6.0,
+     5.0,
+     4.0
+    ],
+    "extents_mm": [
+     12.0,
+     25.6,
+     8.0
+    ],
+    "centroid_mm": [
+     0.0,
+     -10.4506,
+     0.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/fixtures/usb_board.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "boot",
+   "input": "plug",
+   "select": [
+    "usb_plug/boot"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 2,
+     "node_path": "usb_plug/boot",
+     "selector": "usb_plug/boot",
+     "path": "usb_plug/boot",
+     "label": "boot",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 1920.0,
+    "bbox_mm": [
+     -6.0,
+     -20.6,
+     -4.0,
+     6.0,
+     -0.6,
+     4.0
+    ],
+    "extents_mm": [
+     12.0,
+     20.0,
+     8.0
+    ],
+    "centroid_mm": [
+     0.0,
+     -10.6,
+     0.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/fixtures/usb_board.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "receptacle",
+   "input": "enclosure",
+   "select": [
+    "usb_receptacle"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "usb_receptacle",
+     "selector": "usb_receptacle",
+     "path": "usb_receptacle",
+     "label": "usb_receptacle",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 78.45,
+    "bbox_mm": [
+     -4.0,
+     0.0,
+     -1.4,
+     4.0,
+     6.0,
+     1.4
+    ],
+    "extents_mm": [
+     8.0,
+     6.0,
+     2.8
+    ],
+    "centroid_mm": [
+     0.0,
+     3.4178,
+     0.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/fixtures/usb_board.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "wall",
+   "input": "enclosure",
+   "select": [
+    "enclosure_wall"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "enclosure_wall",
+     "selector": "enclosure_wall",
+     "path": "enclosure_wall",
+     "label": "enclosure_wall",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 1366.0,
+    "bbox_mm": [
+     -20.0,
+     -3.0,
+     -10.0,
+     20.0,
+     -1.0,
+     10.0
+    ],
+    "extents_mm": [
+     40.0,
+     2.0,
+     20.0
+    ],
+    "centroid_mm": [
+     0.0,
+     -2.0,
+     0.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/fixtures/usb_board.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "board",
+   "input": "pcb",
+   "select": [
+    "pcb"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 3,
+     "node_path": "board_assy/pcb",
+     "selector": "board_assy/pcb",
+     "path": "board_assy/pcb",
+     "label": "pcb",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 2194.1239,
+    "bbox_mm": [
+     -25.0,
+     -15.0,
+     7.0,
+     25.0,
+     15.0,
+     8.6
+    ],
+    "extents_mm": [
+     50.0,
+     30.0,
+     1.6
+    ],
+    "centroid_mm": [
+     0.3464,
+     -0.0018,
+     7.8
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/fixtures/usb_board.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "base",
+   "input": "pcb",
+   "select": [
+    "enclosure_base"
+   ],
+   "many": true,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 3,
+     "node_path": "enclosure_base",
+     "selector": "enclosure_base",
+     "path": "enclosure_base",
+     "label": "enclosure_base",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 12126.9469,
+    "bbox_mm": [
+     -35.0,
+     -25.0,
+     0.0,
+     35.0,
+     25.0,
+     12.0
+    ],
+    "extents_mm": [
+     70.0,
+     50.0,
+     12.0
+    ],
+    "centroid_mm": [
+     0.0,
+     0.0,
+     3.433
+    ],
+    "nodes": [
+     {
+      "selector": "enclosure_base",
+      "path": "enclosure_base",
+      "label": "enclosure_base",
+      "solids": 1,
+      "volume_mm3": 12126.9469,
+      "bbox_mm": [
+       -35.0,
+       -25.0,
+       0.0,
+       35.0,
+       25.0,
+       12.0
+      ],
+      "extents_mm": [
+       70.0,
+       50.0,
+       12.0
+      ],
+      "centroid_mm": [
+       0.0,
+       0.0,
+       3.433
+      ]
+     }
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/fixtures/usb_board.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  }
+ ],
+ "requirements": [
+  {
+   "id": "usb",
+   "kind": "usb_mating",
+   "definition": {
+    "requirement": {
+     "basis": "test threshold",
+     "direction": [
+      0,
+      1,
+      0
+     ],
+     "id": "usb",
+     "kind": "usb_mating",
+     "min_clearance_mm": 0.25,
+     "obstacles": [
+      "wall",
+      "receptacle"
+     ],
+     "plug": "plug",
+     "receptacle": "receptacle",
+     "seated_at_mm": 0.0,
+     "start_mm": -30.0
+    },
+    "parts": {
+     "plug": {
+      "input": "plug",
+      "select": [
+       "usb_plug"
+      ],
+      "many": false
+     },
+     "receptacle": {
+      "input": "enclosure",
+      "select": [
+       "usb_receptacle"
+      ],
+      "many": false
+     },
+     "wall": {
+      "input": "enclosure",
+      "select": [
+       "enclosure_wall"
+      ],
+      "many": false
+     }
+    },
+    "tolerances": []
+   },
+   "definition_sha256": "3da1df75ba61c5efa01d46ecae93b63db66908f56b1a55ded5615f6e1c745979",
+   "basis": "test threshold",
+   "parts": {
+    "plug": [
+     "plug"
+    ],
+    "obstacles": [
+     "wall",
+     "receptacle"
+    ],
+    "receptacle": [
+     "receptacle"
+    ]
+   },
+   "verdict": "PASS",
+   "evaluated": true,
+   "reasons": [],
+   "margin": {
+    "margin_mm": 0.05,
+    "margin_proved_mm": 0.05,
+    "item": "@2:usb_plug/shell | @1:usb_receptacle",
+    "label": "shell / usb_receptacle",
+    "requirement_mm": 0.0,
+    "value_mm": 0.05
+   },
+   "items": [
+    {
+     "key": "@2:usb_plug/shell | @1:enclosure_wall",
+     "kind": "pair",
+     "label": "shell / enclosure_wall",
+     "parts": [
+      "@2:usb_plug/shell",
+      "@1:enclosure_wall"
+     ],
+     "status": "PASS",
+     "value_mm": 3.1,
+     "requirement_mm": 0.25,
+     "margin_mm": 2.85,
+     "margin_proved_mm": 0.755,
+     "margin_kind": "evaluated",
+     "where": {
+      "xyz_mm": [
+       -6.5,
+       -3.0,
+       -0.9
+      ],
+      "mover_xyz_mm": [
+       -3.4,
+       -3.0,
+       -0.9
+      ],
+      "plane": "Y = -3.00",
+      "at_stroke_mm": 22.0
+     },
+     "correction": null
+    },
+    {
+     "key": "@2:usb_plug/shell | @1:usb_receptacle",
+     "kind": "mating_pair",
+     "label": "shell / usb_receptacle",
+     "parts": [
+      "@2:usb_plug/shell",
+      "@1:usb_receptacle"
+     ],
+     "status": "PASS",
+     "value_mm": 0.05,
+     "requirement_mm": 0.0,
+     "margin_mm": 0.05,
+     "margin_proved_mm": 0.05,
+     "margin_kind": "evaluated",
+     "where": null,
+     "correction": null,
+     "certificate": "sections"
+    },
+    {
+     "key": "@2:usb_plug/boot | @1:enclosure_wall",
+     "kind": "pair",
+     "label": "boot / enclosure_wall",
+     "parts": [
+      "@2:usb_plug/boot",
+      "@1:enclosure_wall"
+     ],
+     "status": "PASS",
+     "value_mm": 0.5,
+     "requirement_mm": 0.25,
+     "margin_mm": 0.25,
+     "margin_proved_mm": 0.21875,
+     "margin_kind": "evaluated",
+     "where": {
+      "xyz_mm": [
+       6.5,
+       -2.975,
+       -4.0
+      ],
+      "mover_xyz_mm": [
+       6.0,
+       -2.975,
+       -4.0
+      ],
+      "plane": "Y = -2.98",
+      "at_stroke_mm": 27.625
+     },
+     "correction": null
+    },
+    {
+     "key": "@2:usb_plug/boot | @1:usb_receptacle",
+     "kind": "mating_pair",
+     "label": "boot / usb_receptacle",
+     "parts": [
+      "@2:usb_plug/boot",
+      "@1:usb_receptacle"
+     ],
+     "status": "PASS",
+     "value_mm": 0.6,
+     "requirement_mm": 0.0,
+     "margin_mm": 0.6,
+     "margin_proved_mm": 0.6,
+     "margin_kind": "evaluated",
+     "where": null,
+     "correction": null,
+     "certificate": "separated"
+    }
+   ],
+   "summary": {
+    "headline": "usb (usb_mating): PASS",
+    "lines": [
+     "usb (usb_mating): PASS",
+     "limiting: shell / usb_receptacle: margin +0.0500 mm (value 0.0500 mm, requirement 0 mm); proven >= +0.0500 mm",
+     "basis: test threshold"
+    ]
+   },
+   "tolerance": null,
+   "result": {
+    "tool": {
+     "name": "motioncheck",
+     "version": "0.7.0rc1",
+     "kernel": "OCP 8.0.1.1",
+     "python": "3.13.9"
+    },
+    "rule": {
+     "file": "/opt/motioncheck/fixtures/usb_board.toml",
+     "sha256": "b8c15cbe66dc849cf3e8eb0c035bd76c12273471ab5ac8b5aeec1c66458b6e60",
+     "name": "test project: usb"
+    },
+    "assembly": {
+     "file": "/opt/motioncheck/fixtures/enclosure.step + /opt/motioncheck/fixtures/plug.step + /opt/motioncheck/fixtures/nominal.step",
+     "sha256": "574afa10d618457a5b0a2b8cd6eec422e0e80bf62407df9069d2b7260eb8c2d0 + 2a72f9560ede289abd4ab9bb698a165f702f32089b12239c288b6a2b46c3564b + 7ed5de897ac0df6ae3a2ded9e5d9247c5c8cb66b9bd4a92dd465809d46d64c03",
+     "root": "enclosure + plug_file + pcbfit_fixture",
+     "files": [
+      {
+       "file": "/opt/motioncheck/fixtures/enclosure.step",
+       "sha256": "574afa10d618457a5b0a2b8cd6eec422e0e80bf62407df9069d2b7260eb8c2d0",
+       "solids_in_step": 2,
+       "named_leaves": 2,
+       "leaves_not_matching_occt_placement": 0,
+       "ok": true,
+       "non_solid_occurrences": []
+      },
+      {
+       "file": "/opt/motioncheck/fixtures/plug.step",
+       "sha256": "2a72f9560ede289abd4ab9bb698a165f702f32089b12239c288b6a2b46c3564b",
+       "solids_in_step": 2,
+       "named_leaves": 2,
+       "leaves_not_matching_occt_placement": 0,
+       "ok": true,
+       "non_solid_occurrences": []
+      },
+      {
+       "file": "/opt/motioncheck/fixtures/nominal.step",
+       "sha256": "7ed5de897ac0df6ae3a2ded9e5d9247c5c8cb66b9bd4a92dd465809d46d64c03",
+       "solids_in_step": 2,
+       "named_leaves": 2,
+       "leaves_not_matching_occt_placement": 0,
+       "ok": true,
+       "non_solid_occurrences": []
+      }
+     ],
+     "solids": 6,
+     "placement_cross_check": {
+      "ok": true,
+      "files": [
+       {
+        "file": "/opt/motioncheck/fixtures/enclosure.step",
+        "sha256": "574afa10d618457a5b0a2b8cd6eec422e0e80bf62407df9069d2b7260eb8c2d0",
+        "solids_in_step": 2,
+        "named_leaves": 2,
+        "leaves_not_matching_occt_placement": 0,
+        "ok": true,
+        "non_solid_occurrences": []
+       },
+       {
+        "file": "/opt/motioncheck/fixtures/plug.step",
+        "sha256": "2a72f9560ede289abd4ab9bb698a165f702f32089b12239c288b6a2b46c3564b",
+        "solids_in_step": 2,
+        "named_leaves": 2,
+        "leaves_not_matching_occt_placement": 0,
+        "ok": true,
+        "non_solid_occurrences": []
+       },
+       {
+        "file": "/opt/motioncheck/fixtures/nominal.step",
+        "sha256": "7ed5de897ac0df6ae3a2ded9e5d9247c5c8cb66b9bd4a92dd465809d46d64c03",
+        "solids_in_step": 2,
+        "named_leaves": 2,
+        "leaves_not_matching_occt_placement": 0,
+        "ok": true,
+        "non_solid_occurrences": []
+       }
+      ]
+     }
+    },
+    "selection": {
+     "moving": [
+      {
+       "selector": "usb_plug/shell",
+       "path": "usb_plug/shell",
+       "slot": 2,
+       "file": "/opt/motioncheck/fixtures/plug.step",
+       "bbox_mm": [
+        -3.4,
+        -0.6,
+        -0.9,
+        3.4,
+        5.0,
+        0.9
+       ]
+      },
+      {
+       "selector": "usb_plug/boot",
+       "path": "usb_plug/boot",
+       "slot": 2,
+       "file": "/opt/motioncheck/fixtures/plug.step",
+       "bbox_mm": [
+        -6.0,
+        -20.6,
+        -4.0,
+        6.0,
+        -0.6,
+        4.0
+       ]
+      }
+     ],
+     "receptacle": [
+      {
+       "selector": "usb_receptacle",
+       "path": "usb_receptacle",
+       "slot": 1,
+       "file": "/opt/motioncheck/fixtures/enclosure.step",
+       "bbox_mm": [
+        -4.0,
+        -0.0,
+        -1.4,
+        4.0,
+        6.0,
+        1.4
+       ]
+      }
+     ],
+     "stops": [],
+     "obstacles": 2,
+     "excluded": 0,
+     "note": "selectors like plug[2] index occurrences in export order; re-check them after re-exporting"
+    },
+    "motion": {
+     "moving": [
+      "usb_plug/boot",
+      "usb_plug/shell"
+     ],
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "travel_mm": [
+      -30.0,
+      0.0
+     ]
+    },
+    "stroke": {
+     "start_travel_mm": -30.0,
+     "end_travel_mm": 0.0,
+     "length_mm": 30.0,
+     "note": "travel_mm is the offset from the pose drawn in the STEP; stroke_mm = travel_mm - start is the distance from the start of the motion"
+    },
+    "requirement": {
+     "min_clearance_mm": 0.25,
+     "band_mm": 0.005,
+     "basis": "test threshold",
+     "overrides": [],
+     "allowed_contact": []
+    },
+    "verdict": "PASS",
+    "reasons": [],
+    "closest_approach": {
+     "moving": "usb_plug/boot",
+     "obstacle": "enclosure_wall",
+     "requirement_mm": 0.25,
+     "distance_mm": 0.5,
+     "travel_mm": -2.375,
+     "stroke_mm": 27.625,
+     "translation_mm": [
+      -0.0,
+      -2.375,
+      -0.0
+     ],
+     "point_on_moving": [
+      6.0,
+      -2.975,
+      -4.0
+     ],
+     "point_on_obstacle": [
+      6.5,
+      -2.975,
+      -4.0
+     ],
+     "overlap_mm3": null,
+     "certified_lower_bound_mm": 0.46875,
+     "proven_lower_bound_after_band_mm": 0.46375,
+     "attained_over_travel_mm": [
+      -2.375,
+      0.0
+     ],
+     "attained_runs_travel_mm": [
+      [
+       -2.375,
+       0.0
+      ]
+     ],
+     "value_kind": "lowest evaluated distance (exact B-rep at that pose); between poses only the proven lower bound is guaranteed"
+    },
+    "first_violation": null,
+    "contact_intervals": [],
+    "coverage": {
+     "method": "adaptive sampling with a proven bound: the part translates at unit speed, so clearance changes by at most 1 mm per mm of travel; every interval between evaluated poses is either proven to meet the requirement, bracketed as a violation, or reported unproven; a declared stop is certified by axial separation and a measured seat, never by sampling",
+     "poses_evaluated": 211,
+     "pairs_evaluated": 4,
+     "pairs_pruned": 0,
+     "pruned_pairs_lower_bound_mm": null,
+     "unproven_intervals": 0,
+     "distance": "exact B-rep (OCCT BRepExtrema) on faces near the swept path; overlap by B-rep common volume",
+     "declared_delta_mm": 0.005,
+     "not_computed": "penetration depth (interference is reported as common volume, not depth)"
+    },
+    "settings": {
+     "band": 0.005,
+     "accuracy": 0.005,
+     "contact_tol": 0.0001,
+     "overlap_vol_tol": 0.001,
+     "s_resolution": 0.001,
+     "boundary_res": 0.002,
+     "max_evals": 300,
+     "accuracy_budget": 40,
+     "margin": 1.0,
+     "uniform_step": null,
+     "witness_budget": 64,
+     "axial_eps": 1e-06
+    },
+    "pairs": [
+     {
+      "moving": "usb_plug/shell",
+      "obstacle": "enclosure_wall",
+      "status": "PASS",
+      "reason": "proven >= 1.0050 mm over the stroke",
+      "requirement_mm": 0.25,
+      "allowed_contact": null,
+      "reasons": [],
+      "bbox_moving": [
+       -3.4,
+       -0.6,
+       -0.9,
+       3.4,
+       5.0,
+       0.9
+      ],
+      "bbox_obstacle": [
+       -20.0,
+       -3.0,
+       -10.0,
+       20.0,
+       -1.0,
+       10.0
+      ],
+      "dimension": null,
+      "closest": {
+       "distance_mm": 3.1,
+       "travel_mm": -8.0,
+       "stroke_mm": 22.0,
+       "translation_mm": [
+        -0.0,
+        -8.0,
+        -0.0
+       ],
+       "point_on_moving": [
+        -3.4,
+        -3.0,
+        -0.9
+       ],
+       "point_on_obstacle": [
+        -6.5,
+        -3.0,
+        -0.9
+       ],
+       "overlap_mm3": null
+      },
+      "end_of_travel_window": null,
+      "stop_certificate": null,
+      "contact_intervals": [],
+      "certified_lower_bound_mm": 1.005,
+      "violations": [],
+      "allowed_contacts": [],
+      "coverage": {
+       "poses_evaluated": 101,
+       "spacing_mm": [
+        0.25,
+        0.5
+       ],
+       "could_hide_violation_mm": [],
+       "not_proven_above_band_mm": [],
+       "faces_used_moving_obstacle": [
+        "10/10",
+        "2/10"
+       ]
+      },
+      "probes": [],
+      "seconds": 0.239,
+      "profile": [
+       [
+        -30.0,
+        22.217336
+       ],
+       [
+        -29.75,
+        21.969809
+       ],
+       [
+        -29.5,
+        21.722339
+       ],
+       [
+        -29.25,
+        21.474927
+       ],
+       [
+        -29.0,
+        21.227576
+       ],
+       [
+        -28.75,
+        20.980288
+       ],
+       [
+        -28.5,
+        20.733065
+       ],
+       [
+        -28.25,
+        20.48591
+       ],
+       [
+        -28.0,
+        20.238824
+       ],
+       [
+        -27.75,
+        19.991811
+       ],
+       [
+        -27.5,
+        19.744873
+       ],
+       [
+        -27.25,
+        19.498013
+       ],
+       [
+        -27.0,
+        19.251234
+       ],
+       [
+        -26.75,
+        19.004539
+       ],
+       [
+        -26.5,
+        18.757932
+       ],
+       [
+        -26.25,
+        18.511415
+       ],
+       [
+        -26.0,
+        18.264994
+       ],
+       [
+        -25.75,
+        18.018671
+       ],
+       [
+        -25.5,
+        17.772451
+       ],
+       [
+        -25.25,
+        17.526337
+       ],
+       [
+        -25.0,
+        17.280336
+       ],
+       [
+        -24.75,
+        17.03445
+       ],
+       [
+        -24.5,
+        16.788687
+       ],
+       [
+        -24.25,
+        16.54305
+       ],
+       [
+        -24.0,
+        16.297546
+       ],
+       [
+        -23.75,
+        16.052181
+       ],
+       [
+        -23.5,
+        15.80696
+       ],
+       [
+        -23.25,
+        15.561893
+       ],
+       [
+        -23.0,
+        15.316984
+       ],
+       [
+        -22.75,
+        15.072243
+       ],
+       [
+        -22.5,
+        14.827677
+       ],
+       [
+        -22.25,
+        14.583295
+       ],
+       [
+        -22.0,
+        14.339107
+       ],
+       [
+        -21.75,
+        14.095123
+       ],
+       [
+        -21.5,
+        13.851354
+       ],
+       [
+        -21.25,
+        13.60781
+       ],
+       [
+        -21.0,
+        13.364505
+       ],
+       [
+        -20.75,
+        13.121452
+       ],
+       [
+        -20.5,
+        12.878665
+       ],
+       [
+        -20.25,
+        12.636158
+       ],
+       [
+        -20.0,
+        12.39395
+       ],
+       [
+        -19.75,
+        12.152057
+       ],
+       [
+        -19.5,
+        11.9105
+       ],
+       [
+        -19.25,
+        11.669297
+       ],
+       [
+        -19.0,
+        11.428473
+       ],
+       [
+        -18.75,
+        11.188052
+       ],
+       [
+        -18.5,
+        10.948059
+       ],
+       [
+        -18.25,
+        10.708525
+       ],
+       [
+        -18.0,
+        10.469479
+       ],
+       [
+        -17.75,
+        10.230958
+       ],
+       [
+        -17.5,
+        9.992998
+       ],
+       [
+        -17.25,
+        9.755639
+       ],
+       [
+        -17.0,
+        9.518929
+       ],
+       [
+        -16.75,
+        9.282914
+       ],
+       [
+        -16.5,
+        9.047652
+       ],
+       [
+        -16.25,
+        8.8132
+       ],
+       [
+        -16.0,
+        8.579627
+       ],
+       [
+        -15.75,
+        8.347005
+       ],
+       [
+        -15.5,
+        8.115417
+       ],
+       [
+        -15.25,
+        7.884954
+       ],
+       [
+        -15.0,
+        7.655717
+       ],
+       [
+        -14.75,
+        7.427819
+       ],
+       [
+        -14.5,
+        7.201389
+       ],
+       [
+        -14.25,
+        6.976568
+       ],
+       [
+        -14.0,
+        6.753518
+       ],
+       [
+        -13.75,
+        6.532419
+       ],
+       [
+        -13.5,
+        6.313478
+       ],
+       [
+        -13.25,
+        6.096925
+       ],
+       [
+        -13.0,
+        5.883026
+       ],
+       [
+        -12.75,
+        5.672081
+       ],
+       [
+        -12.5,
+        5.46443
+       ],
+       [
+        -12.25,
+        5.260466
+       ],
+       [
+        -12.0,
+        5.060632
+       ],
+       [
+        -11.75,
+        4.865439
+       ],
+       [
+        -11.5,
+        4.675468
+       ],
+       [
+        -11.25,
+        4.491381
+       ],
+       [
+        -11.0,
+        4.313931
+       ],
+       [
+        -10.75,
+        4.143972
+       ],
+       [
+        -10.5,
+        3.982462
+       ],
+       [
+        -10.25,
+        3.83047
+       ],
+       [
+        -10.0,
+        3.689173
+       ],
+       [
+        -9.5,
+        3.443835
+       ],
+       [
+        -9.0,
+        3.257299
+       ],
+       [
+        -8.5,
+        3.140064
+       ],
+       [
+        -8.0,
+        3.1
+       ],
+       [
+        -7.5,
+        3.1
+       ],
+       [
+        -7.0,
+        3.1
+       ],
+       [
+        -6.5,
+        3.1
+       ],
+       [
+        -6.0,
+        3.1
+       ],
+       [
+        -5.5,
+        3.1
+       ],
+       [
+        -5.0,
+        3.1
+       ],
+       [
+        -4.5,
+        3.1
+       ],
+       [
+        -4.0,
+        3.1
+       ],
+       [
+        -3.5,
+        3.1
+       ],
+       [
+        -3.0,
+        3.1
+       ],
+       [
+        -2.5,
+        3.1
+       ],
+       [
+        -2.0,
+        3.1
+       ],
+       [
+        -1.5,
+        3.1
+       ],
+       [
+        -1.0,
+        3.1
+       ],
+       [
+        -0.5,
+        3.1
+       ],
+       [
+        0.0,
+        3.1257
+       ]
+      ]
+     },
+     {
+      "moving": "usb_plug/shell",
+      "obstacle": "usb_receptacle",
+      "status": "PASS",
+      "reason": "no interference over the stroke (sections certificate)",
+      "requirement_mm": 0.0,
+      "allowed_contact": "usb_mating",
+      "reasons": [],
+      "bbox_moving": [
+       -3.4,
+       -0.6,
+       -0.9,
+       3.4,
+       5.0,
+       0.9
+      ],
+      "bbox_obstacle": [
+       -4.0,
+       -0.0,
+       -1.4,
+       4.0,
+       6.0,
+       1.4
+      ],
+      "dimension": null,
+      "mating": {
+       "certificate": "sections",
+       "engagement_mm": 5.0,
+       "lateral_fit_mm": 0.05,
+       "sliding_contact": null,
+       "entry_stroke_mm": 25.0,
+       "first_interference_stroke_mm": null,
+       "max_common_volume_mm3": 0,
+       "non_prismatic_faces": [],
+       "cross_checks": [
+        {
+         "stroke_mm": 30.0,
+         "distance_mm": 0.0,
+         "common_volume_mm3": 0.0,
+         "predicted_max_mm3": 0.0
+        },
+        {
+         "stroke_mm": 26.25,
+         "distance_mm": 0.05,
+         "common_volume_mm3": 0.0,
+         "predicted_max_mm3": 0
+        },
+        {
+         "stroke_mm": 28.75,
+         "distance_mm": 0.05,
+         "common_volume_mm3": 0.0,
+         "predicted_max_mm3": 0
+        }
+       ],
+       "seat_distance_mm": 0.0,
+       "seat_overlap_mm3": 0.0,
+       "slabs": {
+        "plug": 1,
+        "receptacle": 2,
+        "widened": []
+       },
+       "max_overlap_thickness_mm": 0.0
+      },
+      "closest": null,
+      "end_of_travel_window": null,
+      "stop_certificate": null,
+      "contact_intervals": [],
+      "certified_lower_bound_mm": null,
+      "violations": [],
+      "allowed_contacts": [],
+      "coverage": {
+       "poses_evaluated": 3,
+       "spacing_mm": [
+        1.25,
+        2.5
+       ],
+       "could_hide_violation_mm": [],
+       "not_proven_above_band_mm": [],
+       "faces_used_moving_obstacle": [
+        0,
+        0
+       ]
+      },
+      "probes": [],
+      "seconds": 0.048,
+      "profile": [
+       [
+        -3.75,
+        0.05
+       ],
+       [
+        -1.25,
+        0.05
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ]
+     },
+     {
+      "moving": "usb_plug/boot",
+      "obstacle": "enclosure_wall",
+      "status": "PASS",
+      "reason": "proven >= 0.4688 mm over the stroke",
+      "requirement_mm": 0.25,
+      "allowed_contact": null,
+      "reasons": [],
+      "bbox_moving": [
+       -6.0,
+       -20.6,
+       -4.0,
+       6.0,
+       -0.6,
+       4.0
+      ],
+      "bbox_obstacle": [
+       -20.0,
+       -3.0,
+       -10.0,
+       20.0,
+       -1.0,
+       10.0
+      ],
+      "dimension": null,
+      "closest": {
+       "distance_mm": 0.5,
+       "travel_mm": -2.375,
+       "stroke_mm": 27.625,
+       "translation_mm": [
+        -0.0,
+        -2.375,
+        -0.0
+       ],
+       "point_on_moving": [
+        6.0,
+        -2.975,
+        -4.0
+       ],
+       "point_on_obstacle": [
+        6.5,
+        -2.975,
+        -4.0
+       ],
+       "overlap_mm3": null
+      },
+      "end_of_travel_window": null,
+      "stop_certificate": null,
+      "contact_intervals": [],
+      "certified_lower_bound_mm": 0.46875,
+      "violations": [],
+      "allowed_contacts": [],
+      "coverage": {
+       "poses_evaluated": 106,
+       "spacing_mm": [
+        0.03125,
+        0.5
+       ],
+       "could_hide_violation_mm": [],
+       "not_proven_above_band_mm": [],
+       "faces_used_moving_obstacle": [
+        "5/6",
+        "6/10"
+       ]
+      },
+      "probes": [],
+      "seconds": 0.252,
+      "profile": [
+       [
+        -30.0,
+        27.604529
+       ],
+       [
+        -29.5,
+        27.104612
+       ],
+       [
+        -29.0,
+        26.604699
+       ],
+       [
+        -28.5,
+        26.104789
+       ],
+       [
+        -28.0,
+        25.604882
+       ],
+       [
+        -27.5,
+        25.10498
+       ],
+       [
+        -27.0,
+        24.605081
+       ],
+       [
+        -26.5,
+        24.105186
+       ],
+       [
+        -26.0,
+        23.605296
+       ],
+       [
+        -25.5,
+        23.105411
+       ],
+       [
+        -25.0,
+        22.60553
+       ],
+       [
+        -24.5,
+        22.105655
+       ],
+       [
+        -24.0,
+        21.605786
+       ],
+       [
+        -23.5,
+        21.105923
+       ],
+       [
+        -23.0,
+        20.606067
+       ],
+       [
+        -22.5,
+        20.106218
+       ],
+       [
+        -22.0,
+        19.606377
+       ],
+       [
+        -21.5,
+        19.106543
+       ],
+       [
+        -21.0,
+        18.606719
+       ],
+       [
+        -20.5,
+        18.106905
+       ],
+       [
+        -20.0,
+        17.607101
+       ],
+       [
+        -19.5,
+        17.107308
+       ],
+       [
+        -19.0,
+        16.607528
+       ],
+       [
+        -18.5,
+        16.107762
+       ],
+       [
+        -18.0,
+        15.608011
+       ],
+       [
+        -17.5,
+        15.108276
+       ],
+       [
+        -17.0,
+        14.608559
+       ],
+       [
+        -16.5,
+        14.108862
+       ],
+       [
+        -16.0,
+        13.609188
+       ],
+       [
+        -15.5,
+        13.109539
+       ],
+       [
+        -15.0,
+        12.609917
+       ],
+       [
+        -14.5,
+        12.110326
+       ],
+       [
+        -14.0,
+        11.610771
+       ],
+       [
+        -13.5,
+        11.111256
+       ],
+       [
+        -13.0,
+        10.611786
+       ],
+       [
+        -12.5,
+        10.112369
+       ],
+       [
+        -12.0,
+        9.613012
+       ],
+       [
+        -11.5,
+        9.113726
+       ],
+       [
+        -11.0,
+        8.614523
+       ],
+       [
+        -10.5,
+        8.115417
+       ],
+       [
+        -10.0,
+        7.61643
+       ],
+       [
+        -9.5,
+        7.117584
+       ],
+       [
+        -9.0,
+        6.618912
+       ],
+       [
+        -8.5,
+        6.120457
+       ],
+       [
+        -8.0,
+        5.622277
+       ],
+       [
+        -7.5,
+        5.124451
+       ],
+       [
+        -7.0,
+        4.627094
+       ],
+       [
+        -6.5,
+        4.130375
+       ],
+       [
+        -6.0,
+        3.634556
+       ],
+       [
+        -5.5,
+        3.140064
+       ],
+       [
+        -5.0,
+        2.64764
+       ],
+       [
+        -4.5,
+        2.158703
+       ],
+       [
+        -4.0,
+        1.676305
+       ],
+       [
+        -3.5,
+        1.208305
+       ],
+       [
+        -3.0,
+        0.781025
+       ],
+       [
+        -2.75,
+        0.610328
+       ],
+       [
+        -2.625,
+        0.548293
+       ],
+       [
+        -2.5625,
+        0.525744
+       ],
+       [
+        -2.5,
+        0.509902
+       ],
+       [
+        -2.4375,
+        0.501404
+       ],
+       [
+        -2.375,
+        0.5
+       ],
+       [
+        -2.34375,
+        0.5
+       ],
+       [
+        -2.3125,
+        0.5
+       ],
+       [
+        -2.28125,
+        0.5
+       ],
+       [
+        -2.25,
+        0.5
+       ],
+       [
+        -2.21875,
+        0.5
+       ],
+       [
+        -2.1875,
+        0.5
+       ],
+       [
+        -2.15625,
+        0.5
+       ],
+       [
+        -2.125,
+        0.5
+       ],
+       [
+        -2.09375,
+        0.5
+       ],
+       [
+        -2.0625,
+        0.5
+       ],
+       [
+        -2.03125,
+        0.5
+       ],
+       [
+        -2.0,
+        0.5
+       ],
+       [
+        -1.96875,
+        0.5
+       ],
+       [
+        -1.9375,
+        0.5
+       ],
+       [
+        -1.875,
+        0.5
+       ],
+       [
+        -1.8125,
+        0.5
+       ],
+       [
+        -1.75,
+        0.5
+       ],
+       [
+        -1.6875,
+        0.5
+       ],
+       [
+        -1.625,
+        0.5
+       ],
+       [
+        -1.5625,
+        0.5
+       ],
+       [
+        -1.5,
+        0.5
+       ],
+       [
+        -1.4375,
+        0.5
+       ],
+       [
+        -1.375,
+        0.5
+       ],
+       [
+        -1.3125,
+        0.5
+       ],
+       [
+        -1.25,
+        0.5
+       ],
+       [
+        -1.1875,
+        0.5
+       ],
+       [
+        -1.125,
+        0.5
+       ],
+       [
+        -1.0625,
+        0.5
+       ],
+       [
+        -1.0,
+        0.5
+       ],
+       [
+        -0.9375,
+        0.5
+       ],
+       [
+        -0.875,
+        0.5
+       ],
+       [
+        -0.8125,
+        0.5
+       ],
+       [
+        -0.75,
+        0.5
+       ],
+       [
+        -0.6875,
+        0.5
+       ],
+       [
+        -0.625,
+        0.5
+       ],
+       [
+        -0.5625,
+        0.5
+       ],
+       [
+        -0.5,
+        0.5
+       ],
+       [
+        -0.4375,
+        0.5
+       ],
+       [
+        -0.375,
+        0.5
+       ],
+       [
+        -0.3125,
+        0.5
+       ],
+       [
+        -0.25,
+        0.5
+       ],
+       [
+        -0.1875,
+        0.5
+       ],
+       [
+        -0.125,
+        0.5
+       ],
+       [
+        -0.0625,
+        0.5
+       ],
+       [
+        0.0,
+        0.5
+       ]
+      ]
+     },
+     {
+      "moving": "usb_plug/boot",
+      "obstacle": "usb_receptacle",
+      "status": "PASS",
+      "reason": "no interference over the stroke (separated certificate)",
+      "requirement_mm": 0.0,
+      "allowed_contact": "usb_mating",
+      "reasons": [],
+      "bbox_moving": [
+       -6.0,
+       -20.6,
+       -4.0,
+       6.0,
+       -0.6,
+       4.0
+      ],
+      "bbox_obstacle": [
+       -4.0,
+       -0.0,
+       -1.4,
+       4.0,
+       6.0,
+       1.4
+      ],
+      "dimension": null,
+      "mating": {
+       "certificate": "separated",
+       "engagement_mm": 0.0,
+       "lateral_fit_mm": null,
+       "sliding_contact": null,
+       "entry_stroke_mm": null,
+       "first_interference_stroke_mm": null,
+       "max_common_volume_mm3": 0.0,
+       "non_prismatic_faces": [],
+       "cross_checks": [
+        {
+         "stroke_mm": 30.0,
+         "distance_mm": 0.6,
+         "common_volume_mm3": 0.0,
+         "predicted_max_mm3": 0.0
+        }
+       ],
+       "seat_distance_mm": 0.6,
+       "seat_overlap_mm3": 0.0
+      },
+      "closest": null,
+      "end_of_travel_window": null,
+      "stop_certificate": null,
+      "contact_intervals": [],
+      "certified_lower_bound_mm": null,
+      "violations": [],
+      "allowed_contacts": [],
+      "coverage": {
+       "poses_evaluated": 1,
+       "spacing_mm": null,
+       "could_hide_violation_mm": [],
+       "not_proven_above_band_mm": [],
+       "faces_used_moving_obstacle": [
+        0,
+        0
+       ]
+      },
+      "probes": [],
+      "seconds": 0.006,
+      "profile": [
+       [
+        0.0,
+        0.6
+       ]
+      ]
+     }
+    ],
+    "seconds": 0.55,
+    "summary": {
+     "headline": "PASS: limiting pair boot / enclosure_wall",
+     "lines": [
+      "PASS: limiting pair boot / enclosure_wall",
+      "lowest evaluated clearance 0.5000 mm about 27.625 mm into the +Y stroke (STEP offset -2.375 mm); proven >= 0.4637 mm everywhere after the +/-0.005 mm allowance; requirement 0.25 mm",
+      "mating shell -> usb_receptacle: no interference (sections certificate), engagement 5.000 mm, lateral fit 0.050 mm",
+      "mating boot -> usb_receptacle: no interference (separated certificate), engagement 0.000 mm",
+      "seated at STEP offset 0: shell on usb_receptacle touching",
+      "requirement 0.25 mm: test threshold",
+      "stroke checked: 30 mm along +Y, from STEP offset -30 to 0 mm; only this stretch of motion is covered"
+     ],
+     "blocking_or_limiting": {
+      "moving": "usb_plug/boot",
+      "obstacle": "enclosure_wall"
+     },
+     "inspect": {
+      "obstacle": "enclosure_wall",
+      "xyz_mm": [
+       6.5,
+       -2.975,
+       -4.0
+      ],
+      "mover_xyz_mm": [
+       6.0,
+       -2.975,
+       -4.0
+      ],
+      "at_stroke_mm": 27.625,
+      "how": "in CAD, measure or section enclosure_wall near assembly XYZ (6.50, -2.98, -4.00) mm; a section plane Y = -2.98 mm passes through it"
+     },
+     "dimension": null,
+     "next_steps": []
+    },
+    "mode": "usb",
+    "usb": {
+     "receptacle": [
+      "usb_receptacle"
+     ],
+     "seated_at": 0.0,
+     "approach": {
+      "start": -30.0,
+      "outside": true,
+      "inside_boxes_of": []
+     },
+     "seat": {
+      "reached": true,
+      "touching": [
+       [
+        "usb_plug/shell",
+        "usb_receptacle",
+        0.0
+       ]
+      ],
+      "short_by_mm": null
+     }
+    }
+   },
+   "sections": [],
+   "seconds": 0.59,
+   "tolerance_skipped": false,
+   "record": {
+    "schema": 1,
+    "rule": "usb",
+    "frame": {
+     "units": "mm",
+     "inputs": [
+      {
+       "role": "enclosure",
+       "slot": 1,
+       "file": "/opt/motioncheck/fixtures/enclosure.step",
+       "sha256": "574afa10d618457a5b0a2b8cd6eec422e0e80bf62407df9069d2b7260eb8c2d0"
+      },
+      {
+       "role": "plug",
+       "slot": 2,
+       "file": "/opt/motioncheck/fixtures/plug.step",
+       "sha256": "2a72f9560ede289abd4ab9bb698a165f702f32089b12239c288b6a2b46c3564b"
+      },
+      {
+       "role": "pcb",
+       "slot": 3,
+       "file": "/opt/motioncheck/fixtures/nominal.step",
+       "sha256": "7ed5de897ac0df6ae3a2ded9e5d9247c5c8cb66b9bd4a92dd465809d46d64c03"
+      }
+     ],
+     "datums": [],
+     "envelopes": [],
+     "state": null
+    },
+    "occurrences": [
+     {
+      "role": "plug",
+      "selection": "alias",
+      "aliases": [
+       "plug"
+      ],
+      "solids": [
+       "@2:usb_plug/shell",
+       "@2:usb_plug/boot"
+      ],
+      "count": 2,
+      "membership_sha256": "e073c9a4efb517d88c110b4a4e5222ed4aee9f964b2993f11a9f8131e5f7f858"
+     },
+     {
+      "role": "obstacles",
+      "selection": "alias",
+      "aliases": [
+       "wall",
+       "receptacle"
+      ],
+      "solids": [
+       "@1:enclosure_wall",
+       "@1:usb_receptacle"
+      ],
+      "count": 2,
+      "membership_sha256": "1a50e16dd4fe0c9cf46e07c0306d6877c0a6dd3bba773883b33d8d2db02450dd"
+     },
+     {
+      "role": "receptacle",
+      "selection": "alias",
+      "aliases": [
+       "receptacle"
+      ],
+      "solids": [
+       "@1:usb_receptacle"
+      ],
+      "count": 1,
+      "membership_sha256": "75382fca67c6e9d4e6b812a1b3eca0fd97ec274d97ad1636f85cf949df87262a"
+     }
+    ],
+    "dependencies": [
+     {
+      "alias": "plug",
+      "roles": [
+       "plug"
+      ],
+      "via": [
+       "role plug"
+      ],
+      "required": true,
+      "status": "matched",
+      "identity": "not_pinned",
+      "state": "resolved",
+      "usable": true,
+      "irrelevant_because": null,
+      "candidate_rebind": null
+     },
+     {
+      "alias": "wall",
+      "roles": [
+       "obstacles"
+      ],
+      "via": [
+       "role obstacles"
+      ],
+      "required": true,
+      "status": "matched",
+      "identity": "not_pinned",
+      "state": "resolved",
+      "usable": true,
+      "irrelevant_because": null,
+      "candidate_rebind": null
+     },
+     {
+      "alias": "receptacle",
+      "roles": [
+       "obstacles",
+       "receptacle"
+      ],
+      "via": [
+       "role obstacles",
+       "role receptacle"
+      ],
+      "required": true,
+      "status": "matched",
+      "identity": "not_pinned",
+      "state": "resolved",
+      "usable": true,
+      "irrelevant_because": null,
+      "candidate_rebind": null
+     }
+    ],
+    "tolerances": {
+     "declared": [],
+     "applicable": [],
+     "applied": [],
+     "not_applied": [],
+     "out_of_scope": []
+    },
+    "binding": {
+     "pinned": false,
+     "sha256": "9a4dfba1faef8277bd216dde6a49deca4338ca944b951c7d62a8f240fcacecfa",
+     "pinned_sha256": null,
+     "changes": [],
+     "rebinds": [],
+     "accepted": [],
+     "current": {
+      "rule": "usb",
+      "roles": {
+       "plug": [
+        {
+         "key": "@2:usb_plug/shell",
+         "fingerprint": {
+          "solids": 1,
+          "volume_mm3": 22.68,
+          "extents_mm": [
+           6.8,
+           5.6,
+           1.8
+          ],
+          "centroid_mm": [
+           0.0,
+           2.2,
+           0.0
+          ]
+         }
+        },
+        {
+         "key": "@2:usb_plug/boot",
+         "fingerprint": {
+          "solids": 1,
+          "volume_mm3": 1920.0,
+          "extents_mm": [
+           12.0,
+           20.0,
+           8.0
+          ],
+          "centroid_mm": [
+           0.0,
+           -10.6,
+           0.0
+          ]
+         }
+        }
+       ],
+       "obstacles": [
+        {
+         "key": "@1:enclosure_wall",
+         "fingerprint": {
+          "solids": 1,
+          "volume_mm3": 1366.0,
+          "extents_mm": [
+           40.0,
+           2.0,
+           20.0
+          ],
+          "centroid_mm": [
+           0.0,
+           -2.0,
+           0.0
+          ]
+         }
+        },
+        {
+         "key": "@1:usb_receptacle",
+         "fingerprint": {
+          "solids": 1,
+          "volume_mm3": 78.45,
+          "extents_mm": [
+           8.0,
+           6.0,
+           2.8
+          ],
+          "centroid_mm": [
+           0.0,
+           3.4178,
+           0.0
+          ]
+         }
+        }
+       ],
+       "receptacle": [
+        {
+         "key": "@1:usb_receptacle",
+         "fingerprint": {
+          "solids": 1,
+          "volume_mm3": 78.45,
+          "extents_mm": [
+           8.0,
+           6.0,
+           2.8
+          ],
+          "centroid_mm": [
+           0.0,
+           3.4178,
+           0.0
+          ]
+         }
+        }
+       ]
+      },
+      "tolerances": [],
+      "datums": [],
+      "context": null,
+      "rebinds": []
+     }
+    },
+    "proof": {
+     "required": "nominal",
+     "obtained": "nominal_proved",
+     "complete": true
+    },
+    "gate": {
+     "pass_allowed": true,
+     "blocking": [],
+     "verified_failure": null,
+     "unverified_failure": null
+    },
+    "semantic_sha256": "880879c7ded2f8f194cbd9e97649803fb2c9098c13a9e39d1e33c74cfefbdaa3",
+    "binding_sha256": "9a4dfba1faef8277bd216dde6a49deca4338ca944b951c7d62a8f240fcacecfa",
+    "definition_sha256": "3da1df75ba61c5efa01d46ecae93b63db66908f56b1a55ded5615f6e1c745979"
+   },
+   "witnesses": [],
+   "overall": "PASS",
+   "semantic_sha256": "880879c7ded2f8f194cbd9e97649803fb2c9098c13a9e39d1e33c74cfefbdaa3",
+   "binding_sha256": "9a4dfba1faef8277bd216dde6a49deca4338ca944b951c7d62a8f240fcacecfa",
+   "semantic": {
+    "definition": {
+     "kind": "usb_mating",
+     "values": {
+      "direction": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "start_mm": -30.0,
+      "travel_mm": 30.0,
+      "min_clearance_mm": 0.25,
+      "band_mm": 0.005,
+      "seated_at_mm": 0.0
+     },
+     "roles": {
+      "plug": [
+       {
+        "input": "plug",
+        "select": [
+         "usb_plug"
+        ],
+        "many": false
+       }
+      ],
+      "obstacles": [
+       {
+        "input": "enclosure",
+        "select": [
+         "enclosure_wall"
+        ],
+        "many": false
+       },
+       {
+        "input": "enclosure",
+        "select": [
+         "usb_receptacle"
+        ],
+        "many": false
+       }
+      ],
+      "receptacle": [
+       {
+        "input": "enclosure",
+        "select": [
+         "usb_receptacle"
+        ],
+        "many": false
+       }
+      ]
+     },
+     "tolerances": [],
+     "context": null
+    },
+    "tolerance_ids": []
+   }
+  },
+  {
+   "id": "mounts",
+   "kind": "pcb_mounting",
+   "definition": {
+    "requirement": {
+     "board": "board",
+     "expected_holes": 4,
+     "hole_diameter_range_mm": [
+      2.4,
+      6.0
+     ],
+     "id": "mounts",
+     "kind": "pcb_mounting",
+     "max_angle_deg": 0.5,
+     "max_offset_mm": 0.25,
+     "max_seating_gap_mm": 0.1,
+     "min_radial_clearance_mm": 0.05,
+     "mounts": "base",
+     "screw_diameter_mm": 3.0
+    },
+    "parts": {
+     "base": {
+      "input": "pcb",
+      "select": [
+       "enclosure_base"
+      ],
+      "many": true
+     },
+     "board": {
+      "input": "pcb",
+      "select": [
+       "pcb"
+      ],
+      "many": false
+     }
+    },
+    "tolerances": []
+   },
+   "definition_sha256": "8164454a706835da398f5a7b4fec43f5265c6eff58aed2fdfaedd9ad828992e6",
+   "basis": null,
+   "parts": {
+    "board": [
+     "board"
+    ],
+    "mounts": [
+     "base"
+    ]
+   },
+   "verdict": "PASS",
+   "evaluated": true,
+   "reasons": [],
+   "margin": {
+    "margin_mm": 0.05,
+    "margin_proved_mm": 0.05,
+    "item": "hole:hole at (-21.00, -11.00)",
+    "label": "hole at (-21.00, -11.00)",
+    "requirement_mm": 0.05,
+    "value_mm": 0.1
+   },
+   "items": [
+    {
+     "key": "hole:hole at (-21.00, -11.00)",
+     "kind": "hole",
+     "label": "hole at (-21.00, -11.00)",
+     "parts": [
+      "@3:board_assy/pcb",
+      "@3:enclosure_base"
+     ],
+     "status": "PASS",
+     "value_mm": 0.1,
+     "requirement_mm": 0.05,
+     "offset_mm": 0.0,
+     "max_offset_mm": 0.25,
+     "margin_mm": 0.05,
+     "margin_proved_mm": 0.05,
+     "margin_kind": "evaluated",
+     "where": {
+      "xyz_mm": [
+       -21.0,
+       -11.0,
+       7.0
+      ],
+      "mover_xyz_mm": null,
+      "plane": "Z = 7.00",
+      "at_stroke_mm": null,
+      "how": null
+     },
+     "correction": null
+    },
+    {
+     "key": "hole:hole at (-21.00, 11.00)",
+     "kind": "hole",
+     "label": "hole at (-21.00, 11.00)",
+     "parts": [
+      "@3:board_assy/pcb",
+      "@3:enclosure_base"
+     ],
+     "status": "PASS",
+     "value_mm": 0.1,
+     "requirement_mm": 0.05,
+     "offset_mm": 0.0,
+     "max_offset_mm": 0.25,
+     "margin_mm": 0.05,
+     "margin_proved_mm": 0.05,
+     "margin_kind": "evaluated",
+     "where": {
+      "xyz_mm": [
+       -21.0,
+       11.0,
+       7.0
+      ],
+      "mover_xyz_mm": null,
+      "plane": "Z = 7.00",
+      "at_stroke_mm": null,
+      "how": null
+     },
+     "correction": null
+    },
+    {
+     "key": "hole:hole at (21.00, -11.00)",
+     "kind": "hole",
+     "label": "hole at (21.00, -11.00)",
+     "parts": [
+      "@3:board_assy/pcb",
+      "@3:enclosure_base"
+     ],
+     "status": "PASS",
+     "value_mm": 0.1,
+     "requirement_mm": 0.05,
+     "offset_mm": 0.0,
+     "max_offset_mm": 0.25,
+     "margin_mm": 0.05,
+     "margin_proved_mm": 0.05,
+     "margin_kind": "evaluated",
+     "where": {
+      "xyz_mm": [
+       21.0,
+       -11.0,
+       7.0
+      ],
+      "mover_xyz_mm": null,
+      "plane": "Z = 7.00",
+      "at_stroke_mm": null,
+      "how": null
+     },
+     "correction": null
+    },
+    {
+     "key": "hole:hole at (21.00, 11.00)",
+     "kind": "hole",
+     "label": "hole at (21.00, 11.00)",
+     "parts": [
+      "@3:board_assy/pcb",
+      "@3:enclosure_base"
+     ],
+     "status": "PASS",
+     "value_mm": 0.1,
+     "requirement_mm": 0.05,
+     "offset_mm": 0.0,
+     "max_offset_mm": 0.25,
+     "margin_mm": 0.05,
+     "margin_proved_mm": 0.05,
+     "margin_kind": "evaluated",
+     "where": {
+      "xyz_mm": [
+       21.0,
+       11.0,
+       7.0
+      ],
+      "mover_xyz_mm": null,
+      "plane": "Z = 7.00",
+      "at_stroke_mm": null,
+      "how": null
+     },
+     "correction": null
+    }
+   ],
+   "summary": {
+    "headline": "mounts (pcb_mounting): PASS",
+    "lines": [
+     "mounts (pcb_mounting): PASS",
+     "limiting: hole at (-21.00, -11.00): margin +0.0500 mm (value 0.1000 mm, requirement 0.05 mm); proven >= +0.0500 mm"
+    ]
+   },
+   "tolerance": null,
+   "result": {
+    "tool": "holecheck",
+    "version": "0.1",
+    "rule": {
+     "path": "/opt/motioncheck/fixtures/usb_board.toml",
+     "sha256": "b8c15cbe66dc849cf3e8eb0c035bd76c12273471ab5ac8b5aeec1c66458b6e60",
+     "name": "test project: mounts"
+    },
+    "parameters": {
+     "screw_diameter_mm": 3.0,
+     "r_s": 1.5,
+     "hole_diameter_range_mm": [
+      2.4,
+      6.0
+     ],
+     "expected_holes": 4,
+     "search_radius_mm": 1.5,
+     "search_depth_mm": 10.0,
+     "pair_angle_deg": 10.0,
+     "side": null,
+     "min_radial_clearance_mm": 0.05,
+     "max_offset_mm": 0.25,
+     "max_angle_deg": 0.5,
+     "max_seating_gap_mm": 0.1,
+     "band_mm": 0.005,
+     "angle_band_deg": 0.01,
+     "seat_annulus_mm": 1.0
+    },
+    "assembly": {
+     "source": "/opt/motioncheck/fixtures/enclosure.step + /opt/motioncheck/fixtures/plug.step + /opt/motioncheck/fixtures/nominal.step",
+     "sha256": "574afa10d618457a5b0a2b8cd6eec422e0e80bf62407df9069d2b7260eb8c2d0 + 2a72f9560ede289abd4ab9bb698a165f702f32089b12239c288b6a2b46c3564b + 7ed5de897ac0df6ae3a2ded9e5d9247c5c8cb66b9bd4a92dd465809d46d64c03",
+     "load_check": {
+      "ok": true,
+      "files": [
+       {
+        "file": "/opt/motioncheck/fixtures/enclosure.step",
+        "sha256": "574afa10d618457a5b0a2b8cd6eec422e0e80bf62407df9069d2b7260eb8c2d0",
+        "solids_in_step": 2,
+        "named_leaves": 2,
+        "leaves_not_matching_occt_placement": 0,
+        "ok": true,
+        "non_solid_occurrences": []
+       },
+       {
+        "file": "/opt/motioncheck/fixtures/plug.step",
+        "sha256": "2a72f9560ede289abd4ab9bb698a165f702f32089b12239c288b6a2b46c3564b",
+        "solids_in_step": 2,
+        "named_leaves": 2,
+        "leaves_not_matching_occt_placement": 0,
+        "ok": true,
+        "non_solid_occurrences": []
+       },
+       {
+        "file": "/opt/motioncheck/fixtures/nominal.step",
+        "sha256": "7ed5de897ac0df6ae3a2ded9e5d9247c5c8cb66b9bd4a92dd465809d46d64c03",
+        "solids_in_step": 2,
+        "named_leaves": 2,
+        "leaves_not_matching_occt_placement": 0,
+        "ok": true,
+        "non_solid_occurrences": []
+       }
+      ]
+     }
+    },
+    "holes": [
+     {
+      "id": "H1",
+      "board_part": "board_assy/pcb",
+      "shape": "round",
+      "size_mm": 3.2,
+      "opening_centers_xyz": [
+       [
+        -21.0,
+        -11.0,
+        8.6
+       ],
+       [
+        -21.0,
+        -11.0,
+        7.0
+       ]
+      ],
+      "board_hole": {
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "radius": 1.6,
+       "span_end_xyz": [
+        [
+         -21.0,
+         -11.0,
+         7.0
+        ],
+        [
+         -21.0,
+         -11.0,
+         8.6
+        ]
+       ],
+       "thickness_mm": 1.6,
+       "center_seat_xyz": [
+        -21.0,
+        -11.0,
+        7.0
+       ]
+      },
+      "candidates": [
+       {
+        "side": "-axis",
+        "axis_point_xyz": [
+         -21.0,
+         -11.0,
+         2.0
+        ],
+        "offset_at_seat_mm": 0.0,
+        "parts": [
+         "enclosure_base"
+        ]
+       }
+      ],
+      "side": "-axis",
+      "center_seat_xyz": [
+       -21.0,
+       -11.0,
+       7.0
+      ],
+      "partner": {
+       "parts": [
+        "enclosure_base"
+       ],
+       "axis_point_at_seat_xyz": [
+        -21.0,
+        -11.0,
+        7.0
+       ],
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "internal_radii": [
+        1.25
+       ],
+       "pin_radii": [],
+       "other_coaxial_radii": [
+        3.0
+       ],
+       "r_m": 1.25,
+       "r_p": 0.0,
+       "fit": "pilot",
+       "radial_engagement_mm": 0.25,
+       "engagement_depth_mm": 4.0
+      },
+      "angle_deg": 0.0,
+      "offset_mm": 0.0,
+      "offset_seat_mm": 0.0,
+      "offset_vector_seat_xyz": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "offset_far_face_mm": 0.0,
+      "offset_vector_far_xyz": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "clearance_mm": 0.1,
+      "clearance_formula": "c = r_b - max(r_s) - e = 1.6 - 1.5 - 0.0",
+      "float_bound_mm": null,
+      "seating": {
+       "probes": 72,
+       "probes_hit": 72,
+       "probe_radii_mm": [
+        1.62,
+        2.11,
+        2.6
+       ],
+       "gap_mm": 0.0,
+       "gap_lower_bound_mm": 0.0,
+       "overlap_volume_mm3": 0.0,
+       "contact_xyz": [
+        -21.0,
+        -12.62,
+        7.0
+       ]
+      },
+      "tests": {
+       "angle": "clear",
+       "offset": "clear",
+       "clearance": "clear",
+       "seating_gap": "clear",
+       "seating_interference": "clear"
+      },
+      "status": "PASS",
+      "reasons": [],
+      "mount_label": null,
+      "name": "hole at (-21.00, -11.00)",
+      "index": 1,
+      "offset_in_plane": {
+       "axes": [
+        "X",
+        "Y"
+       ],
+       "vector_mm": [
+        0.0,
+        0.0
+       ],
+       "magnitude_mm": 0.0,
+       "offset_max_over_span_mm": 0.0,
+       "limit_mm": 0.25
+      }
+     },
+     {
+      "id": "H2",
+      "board_part": "board_assy/pcb",
+      "shape": "round",
+      "size_mm": 3.2,
+      "opening_centers_xyz": [
+       [
+        -21.0,
+        11.0,
+        8.6
+       ],
+       [
+        -21.0,
+        11.0,
+        7.0
+       ]
+      ],
+      "board_hole": {
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "radius": 1.6,
+       "span_end_xyz": [
+        [
+         -21.0,
+         11.0,
+         7.0
+        ],
+        [
+         -21.0,
+         11.0,
+         8.6
+        ]
+       ],
+       "thickness_mm": 1.6,
+       "center_seat_xyz": [
+        -21.0,
+        11.0,
+        7.0
+       ]
+      },
+      "candidates": [
+       {
+        "side": "-axis",
+        "axis_point_xyz": [
+         -21.0,
+         11.0,
+         2.0
+        ],
+        "offset_at_seat_mm": 0.0,
+        "parts": [
+         "enclosure_base"
+        ]
+       }
+      ],
+      "side": "-axis",
+      "center_seat_xyz": [
+       -21.0,
+       11.0,
+       7.0
+      ],
+      "partner": {
+       "parts": [
+        "enclosure_base"
+       ],
+       "axis_point_at_seat_xyz": [
+        -21.0,
+        11.0,
+        7.0
+       ],
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "internal_radii": [
+        1.25
+       ],
+       "pin_radii": [],
+       "other_coaxial_radii": [
+        3.0
+       ],
+       "r_m": 1.25,
+       "r_p": 0.0,
+       "fit": "pilot",
+       "radial_engagement_mm": 0.25,
+       "engagement_depth_mm": 4.0
+      },
+      "angle_deg": 0.0,
+      "offset_mm": 0.0,
+      "offset_seat_mm": 0.0,
+      "offset_vector_seat_xyz": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "offset_far_face_mm": 0.0,
+      "offset_vector_far_xyz": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "clearance_mm": 0.1,
+      "clearance_formula": "c = r_b - max(r_s) - e = 1.6 - 1.5 - 0.0",
+      "float_bound_mm": null,
+      "seating": {
+       "probes": 72,
+       "probes_hit": 72,
+       "probe_radii_mm": [
+        1.62,
+        2.11,
+        2.6
+       ],
+       "gap_mm": 0.0,
+       "gap_lower_bound_mm": 0.0,
+       "overlap_volume_mm3": 0.0,
+       "contact_xyz": [
+        -21.0,
+        9.38,
+        7.0
+       ]
+      },
+      "tests": {
+       "angle": "clear",
+       "offset": "clear",
+       "clearance": "clear",
+       "seating_gap": "clear",
+       "seating_interference": "clear"
+      },
+      "status": "PASS",
+      "reasons": [],
+      "mount_label": null,
+      "name": "hole at (-21.00, 11.00)",
+      "index": 2,
+      "offset_in_plane": {
+       "axes": [
+        "X",
+        "Y"
+       ],
+       "vector_mm": [
+        0.0,
+        0.0
+       ],
+       "magnitude_mm": 0.0,
+       "offset_max_over_span_mm": 0.0,
+       "limit_mm": 0.25
+      }
+     },
+     {
+      "id": "H3",
+      "board_part": "board_assy/pcb",
+      "shape": "round",
+      "size_mm": 3.2,
+      "opening_centers_xyz": [
+       [
+        21.0,
+        -11.0,
+        8.6
+       ],
+       [
+        21.0,
+        -11.0,
+        7.0
+       ]
+      ],
+      "board_hole": {
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "radius": 1.6,
+       "span_end_xyz": [
+        [
+         21.0,
+         -11.0,
+         7.0
+        ],
+        [
+         21.0,
+         -11.0,
+         8.6
+        ]
+       ],
+       "thickness_mm": 1.6,
+       "center_seat_xyz": [
+        21.0,
+        -11.0,
+        7.0
+       ]
+      },
+      "candidates": [
+       {
+        "side": "-axis",
+        "axis_point_xyz": [
+         21.0,
+         -11.0,
+         2.0
+        ],
+        "offset_at_seat_mm": 0.0,
+        "parts": [
+         "enclosure_base"
+        ]
+       }
+      ],
+      "side": "-axis",
+      "center_seat_xyz": [
+       21.0,
+       -11.0,
+       7.0
+      ],
+      "partner": {
+       "parts": [
+        "enclosure_base"
+       ],
+       "axis_point_at_seat_xyz": [
+        21.0,
+        -11.0,
+        7.0
+       ],
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "internal_radii": [
+        1.25
+       ],
+       "pin_radii": [],
+       "other_coaxial_radii": [
+        3.0
+       ],
+       "r_m": 1.25,
+       "r_p": 0.0,
+       "fit": "pilot",
+       "radial_engagement_mm": 0.25,
+       "engagement_depth_mm": 4.0
+      },
+      "angle_deg": 0.0,
+      "offset_mm": 0.0,
+      "offset_seat_mm": 0.0,
+      "offset_vector_seat_xyz": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "offset_far_face_mm": 0.0,
+      "offset_vector_far_xyz": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "clearance_mm": 0.1,
+      "clearance_formula": "c = r_b - max(r_s) - e = 1.6 - 1.5 - 0.0",
+      "float_bound_mm": null,
+      "seating": {
+       "probes": 72,
+       "probes_hit": 72,
+       "probe_radii_mm": [
+        1.62,
+        2.11,
+        2.6
+       ],
+       "gap_mm": 0.0,
+       "gap_lower_bound_mm": 0.0,
+       "overlap_volume_mm3": 0.0,
+       "contact_xyz": [
+        21.0,
+        -12.62,
+        7.0
+       ]
+      },
+      "tests": {
+       "angle": "clear",
+       "offset": "clear",
+       "clearance": "clear",
+       "seating_gap": "clear",
+       "seating_interference": "clear"
+      },
+      "status": "PASS",
+      "reasons": [],
+      "mount_label": null,
+      "name": "hole at (21.00, -11.00)",
+      "index": 3,
+      "offset_in_plane": {
+       "axes": [
+        "X",
+        "Y"
+       ],
+       "vector_mm": [
+        0.0,
+        0.0
+       ],
+       "magnitude_mm": 0.0,
+       "offset_max_over_span_mm": 0.0,
+       "limit_mm": 0.25
+      }
+     },
+     {
+      "id": "H4",
+      "board_part": "board_assy/pcb",
+      "shape": "round",
+      "size_mm": 3.2,
+      "opening_centers_xyz": [
+       [
+        21.0,
+        11.0,
+        8.6
+       ],
+       [
+        21.0,
+        11.0,
+        7.0
+       ]
+      ],
+      "board_hole": {
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "radius": 1.6,
+       "span_end_xyz": [
+        [
+         21.0,
+         11.0,
+         7.0
+        ],
+        [
+         21.0,
+         11.0,
+         8.6
+        ]
+       ],
+       "thickness_mm": 1.6,
+       "center_seat_xyz": [
+        21.0,
+        11.0,
+        7.0
+       ]
+      },
+      "candidates": [
+       {
+        "side": "-axis",
+        "axis_point_xyz": [
+         21.0,
+         11.0,
+         2.0
+        ],
+        "offset_at_seat_mm": 0.0,
+        "parts": [
+         "enclosure_base"
+        ]
+       }
+      ],
+      "side": "-axis",
+      "center_seat_xyz": [
+       21.0,
+       11.0,
+       7.0
+      ],
+      "partner": {
+       "parts": [
+        "enclosure_base"
+       ],
+       "axis_point_at_seat_xyz": [
+        21.0,
+        11.0,
+        7.0
+       ],
+       "axis": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "internal_radii": [
+        1.25
+       ],
+       "pin_radii": [],
+       "other_coaxial_radii": [
+        3.0
+       ],
+       "r_m": 1.25,
+       "r_p": 0.0,
+       "fit": "pilot",
+       "radial_engagement_mm": 0.25,
+       "engagement_depth_mm": 4.0
+      },
+      "angle_deg": 0.0,
+      "offset_mm": 0.0,
+      "offset_seat_mm": 0.0,
+      "offset_vector_seat_xyz": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "offset_far_face_mm": 0.0,
+      "offset_vector_far_xyz": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "clearance_mm": 0.1,
+      "clearance_formula": "c = r_b - max(r_s) - e = 1.6 - 1.5 - 0.0",
+      "float_bound_mm": null,
+      "seating": {
+       "probes": 72,
+       "probes_hit": 72,
+       "probe_radii_mm": [
+        1.62,
+        2.11,
+        2.6
+       ],
+       "gap_mm": 0.0,
+       "gap_lower_bound_mm": 0.0,
+       "overlap_volume_mm3": 0.0,
+       "contact_xyz": [
+        21.0,
+        9.38,
+        7.0
+       ]
+      },
+      "tests": {
+       "angle": "clear",
+       "offset": "clear",
+       "clearance": "clear",
+       "seating_gap": "clear",
+       "seating_interference": "clear"
+      },
+      "status": "PASS",
+      "reasons": [],
+      "mount_label": null,
+      "name": "hole at (21.00, 11.00)",
+      "index": 4,
+      "offset_in_plane": {
+       "axes": [
+        "X",
+        "Y"
+       ],
+       "vector_mm": [
+        0.0,
+        0.0
+       ],
+       "magnitude_mm": 0.0,
+       "offset_max_over_span_mm": 0.0,
+       "limit_mm": 0.25
+      }
+     }
+    ],
+    "ignored_openings": [
+     {
+      "board_part": "board_assy/pcb",
+      "shape": "non_round",
+      "size_mm": 8.0,
+      "center_xyz": [
+       -5.0,
+       0.0,
+       8.6
+      ]
+     },
+     {
+      "board_part": "board_assy/pcb",
+      "shape": "round",
+      "size_mm": 0.8,
+      "center_xyz": [
+       10.0,
+       5.0,
+       8.6
+      ]
+     }
+    ],
+    "unpaired_mating_axes": [],
+    "board_parts": [
+     "board_assy/pcb"
+    ],
+    "mating_parts": [
+     "enclosure_base"
+    ],
+    "verdict": "PASS",
+    "reasons": [],
+    "seconds": 0.31,
+    "summary": {
+     "headline": "PASS: all 4 mounting hole(s) aligned with their mounts",
+     "lines": [
+      "PASS: all 4 mounting hole(s) aligned with their mounts",
+      "limiting: hole at (-21.00, -11.00) clearance 0.10 mm (minimum 0.05 mm); largest offset 0.00 mm (limit 0.25 mm)",
+      "hole at (-21.00, -11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)",
+      "hole at (-21.00, 11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)",
+      "hole at (21.00, -11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)",
+      "hole at (21.00, 11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)"
+     ],
+     "inspect": {
+      "xyz_mm": [
+       -21.0,
+       -11.0,
+       7.0
+      ],
+      "how": "in CAD, the tightest hole is hole at (-21.00, -11.00), axis at (-21.00, -11.00, 7.00) mm"
+     },
+     "dimension": null,
+     "next_steps": [],
+     "counts": "4 candidate hole(s): {'PASS': 4, 'FAIL': 0, 'INCONCLUSIVE': 0}",
+     "hole_lines": [
+      "hole at (-21.00, -11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)",
+      "hole at (-21.00, 11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)",
+      "hole at (21.00, -11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)",
+      "hole at (21.00, 11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)"
+     ]
+    }
+   },
+   "sections": [
+    {
+     "id": "mounts/nominal_limiting",
+     "role": "nominal_limiting",
+     "item": "hole:hole at (-21.00, -11.00)",
+     "plane": {
+      "label": "Z = 7.00",
+      "origin_mm": [
+       -21.0,
+       -11.0,
+       7.0
+      ],
+      "normal": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "u_axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "v_axis": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     "pose": {
+      "stroke_mm": null,
+      "travel_mm": null,
+      "scenario": null
+     },
+     "mover": {
+      "part": "@3:enclosure_base",
+      "parts": [
+       "@3:enclosure_base"
+      ],
+      "loops": [
+       [
+        [
+         -18.0,
+         -11.0
+        ],
+        [
+         -18.0388,
+         -10.5188
+        ],
+        [
+         -18.1544,
+         -10.05
+        ],
+        [
+         -18.3436,
+         -9.6058
+        ],
+        [
+         -18.6017,
+         -9.1978
+        ],
+        [
+         -18.9218,
+         -8.8364
+        ],
+        [
+         -19.2958,
+         -8.531
+        ],
+        [
+         -19.7139,
+         -8.2896
+        ],
+        [
+         -20.1653,
+         -8.1184
+        ],
+        [
+         -20.6384,
+         -8.0219
+        ],
+        [
+         -21.1208,
+         -8.0024
+        ],
+        [
+         -21.6001,
+         -8.0606
+        ],
+        [
+         -22.0638,
+         -8.195
+        ],
+        [
+         -22.5,
+         -8.4019
+        ],
+        [
+         -22.8973,
+         -8.6762
+        ],
+        [
+         -23.2455,
+         -9.0106
+        ],
+        [
+         -23.5356,
+         -9.3966
+        ],
+        [
+         -23.7599,
+         -9.8241
+        ],
+        [
+         -23.9128,
+         -10.2821
+        ],
+        [
+         -23.9903,
+         -10.7586
+        ],
+        [
+         -23.9903,
+         -11.2414
+        ],
+        [
+         -23.9128,
+         -11.7179
+        ],
+        [
+         -23.7599,
+         -12.1759
+        ],
+        [
+         -23.5356,
+         -12.6034
+        ],
+        [
+         -23.2455,
+         -12.9894
+        ],
+        [
+         -22.8973,
+         -13.3238
+        ],
+        [
+         -22.5,
+         -13.5981
+        ],
+        [
+         -22.0638,
+         -13.805
+        ],
+        [
+         -21.6001,
+         -13.9394
+        ],
+        [
+         -21.1208,
+         -13.9976
+        ],
+        [
+         -20.6384,
+         -13.9781
+        ],
+        [
+         -20.1653,
+         -13.8816
+        ],
+        [
+         -19.7139,
+         -13.7104
+        ],
+        [
+         -19.2958,
+         -13.469
+        ],
+        [
+         -18.9218,
+         -13.1636
+        ],
+        [
+         -18.6017,
+         -12.8022
+        ],
+        [
+         -18.3436,
+         -12.3942
+        ],
+        [
+         -18.1544,
+         -11.95
+        ],
+        [
+         -18.0388,
+         -11.4812
+        ]
+       ],
+       [
+        [
+         -19.75,
+         -11.0
+        ],
+        [
+         -19.7893,
+         -10.6891
+        ],
+        [
+         -19.9046,
+         -10.3978
+        ],
+        [
+         -20.0888,
+         -10.1443
+        ],
+        [
+         -20.3302,
+         -9.9446
+        ],
+        [
+         -20.6137,
+         -9.8112
+        ],
+        [
+         -20.9215,
+         -9.7525
+        ],
+        [
+         -21.2342,
+         -9.7721
+        ],
+        [
+         -21.5322,
+         -9.869
+        ],
+        [
+         -21.7968,
+         -10.0369
+        ],
+        [
+         -22.0113,
+         -10.2653
+        ],
+        [
+         -22.1622,
+         -10.5398
+        ],
+        [
+         -22.2401,
+         -10.8433
+        ],
+        [
+         -22.2401,
+         -11.1567
+        ],
+        [
+         -22.1622,
+         -11.4602
+        ],
+        [
+         -22.0113,
+         -11.7347
+        ],
+        [
+         -21.7968,
+         -11.9631
+        ],
+        [
+         -21.5322,
+         -12.131
+        ],
+        [
+         -21.2342,
+         -12.2279
+        ],
+        [
+         -20.9215,
+         -12.2475
+        ],
+        [
+         -20.6137,
+         -12.1888
+        ],
+        [
+         -20.3302,
+         -12.0554
+        ],
+        [
+         -20.0888,
+         -11.8557
+        ],
+        [
+         -19.9046,
+         -11.6022
+        ],
+        [
+         -19.7893,
+         -11.3109
+        ]
+       ]
+      ],
+      "cut_offset_mm": -0.05
+     },
+     "obstacle": {
+      "part": "@3:board_assy/pcb",
+      "loops": [
+       [
+        [
+         -25.0,
+         -15.0
+        ],
+        [
+         -11.0,
+         -15.0
+        ],
+        [
+         -11.0,
+         -4.0
+        ],
+        [
+         -11.0,
+         -1.0
+        ],
+        [
+         -25.0,
+         -1.0
+        ]
+       ],
+       [
+        [
+         -19.4,
+         -11.0
+        ],
+        [
+         -19.4374,
+         -10.656
+        ],
+        [
+         -19.5479,
+         -10.3282
+        ],
+        [
+         -19.7263,
+         -10.0317
+        ],
+        [
+         -19.9642,
+         -9.7805
+        ],
+        [
+         -20.2505,
+         -9.5864
+        ],
+        [
+         -20.572,
+         -9.4583
+        ],
+        [
+         -20.9134,
+         -9.4023
+        ],
+        [
+         -21.2589,
+         -9.4211
+        ],
+        [
+         -21.5922,
+         -9.5136
+        ],
+        [
+         -21.8979,
+         -9.6757
+        ],
+        [
+         -22.1616,
+         -9.8997
+        ],
+        [
+         -22.371,
+         -10.1751
+        ],
+        [
+         -22.5162,
+         -10.4891
+        ],
+        [
+         -22.5906,
+         -10.827
+        ],
+        [
+         -22.5906,
+         -11.173
+        ],
+        [
+         -22.5162,
+         -11.5109
+        ],
+        [
+         -22.371,
+         -11.8249
+        ],
+        [
+         -22.1616,
+         -12.1003
+        ],
+        [
+         -21.8979,
+         -12.3243
+        ],
+        [
+         -21.5922,
+         -12.4864
+        ],
+        [
+         -21.2589,
+         -12.5789
+        ],
+        [
+         -20.9134,
+         -12.5977
+        ],
+        [
+         -20.572,
+         -12.5417
+        ],
+        [
+         -20.2505,
+         -12.4136
+        ],
+        [
+         -19.9642,
+         -12.2195
+        ],
+        [
+         -19.7263,
+         -11.9683
+        ],
+        [
+         -19.5479,
+         -11.6718
+        ],
+        [
+         -19.4374,
+         -11.344
+        ]
+       ]
+      ],
+      "cut_offset_mm": 0.05
+     },
+     "points": {
+      "mover_uv": [
+       -21.0,
+       -11.0
+      ],
+      "obstacle_uv": [
+       -21.0,
+       -11.0
+      ]
+     },
+     "points_xyz_mm": {
+      "mover": [
+       -21.0,
+       -11.0,
+       7.0
+      ],
+      "obstacle": [
+       -21.0,
+       -11.0,
+       7.0
+      ]
+     },
+     "gap_mm": 0.1,
+     "profile_mm": 0.0,
+     "requirement_mm": 0.05,
+     "margin_mm": 0.05,
+     "reported_margin_mm": 0.05,
+     "window_mm": [
+      -31.0,
+      -21.0,
+      -11.0,
+      -1.0
+     ],
+     "notes": [
+      "board cut 0.05 mm inside the board, partner parts cut 0.05 mm on their side of the seat plane (a cut on the seat face itself is degenerate)"
+     ],
+     "cut": null,
+     "pose_detail": {
+      "frame": "assembly frame of input slot 1, mm",
+      "static": true
+     },
+     "seconds": 0.005,
+     "limiting_pose": {
+      "item": "hole:hole at (-21.00, -11.00)",
+      "stroke_mm": null,
+      "scenario": null,
+      "margin_mm": 0.05,
+      "margin_kind": "evaluated",
+      "same_pose": true
+     }
+    }
+   ],
+   "seconds": 0.32,
+   "tolerance_skipped": false,
+   "record": {
+    "schema": 1,
+    "rule": "mounts",
+    "frame": {
+     "units": "mm",
+     "inputs": [
+      {
+       "role": "enclosure",
+       "slot": 1,
+       "file": "/opt/motioncheck/fixtures/enclosure.step",
+       "sha256": "574afa10d618457a5b0a2b8cd6eec422e0e80bf62407df9069d2b7260eb8c2d0"
+      },
+      {
+       "role": "plug",
+       "slot": 2,
+       "file": "/opt/motioncheck/fixtures/plug.step",
+       "sha256": "2a72f9560ede289abd4ab9bb698a165f702f32089b12239c288b6a2b46c3564b"
+      },
+      {
+       "role": "pcb",
+       "slot": 3,
+       "file": "/opt/motioncheck/fixtures/nominal.step",
+       "sha256": "7ed5de897ac0df6ae3a2ded9e5d9247c5c8cb66b9bd4a92dd465809d46d64c03"
+      }
+     ],
+     "datums": [],
+     "envelopes": [],
+     "state": null
+    },
+    "occurrences": [
+     {
+      "role": "board",
+      "selection": "alias",
+      "aliases": [
+       "board"
+      ],
+      "solids": [
+       "@3:board_assy/pcb"
+      ],
+      "count": 1,
+      "membership_sha256": "98f38f28648e95272f2e86e798aa734d44242f7b3ba41e87b931d81cbb106517"
+     },
+     {
+      "role": "mounts",
+      "selection": "alias",
+      "aliases": [
+       "base"
+      ],
+      "solids": [
+       "@3:enclosure_base"
+      ],
+      "count": 1,
+      "membership_sha256": "832ce6dbaf66edbd31918d10c4825c9541f599017fca62d6f20e456971e44309"
+     }
+    ],
+    "dependencies": [
+     {
+      "alias": "board",
+      "roles": [
+       "board"
+      ],
+      "via": [
+       "role board"
+      ],
+      "required": true,
+      "status": "matched",
+      "identity": "not_pinned",
+      "state": "resolved",
+      "usable": true,
+      "irrelevant_because": null,
+      "candidate_rebind": null
+     },
+     {
+      "alias": "base",
+      "roles": [
+       "mounts"
+      ],
+      "via": [
+       "role mounts"
+      ],
+      "required": true,
+      "status": "matched",
+      "identity": "not_pinned",
+      "state": "resolved",
+      "usable": true,
+      "irrelevant_because": null,
+      "candidate_rebind": null
+     }
+    ],
+    "tolerances": {
+     "declared": [],
+     "applicable": [],
+     "applied": [],
+     "not_applied": [],
+     "out_of_scope": []
+    },
+    "binding": {
+     "pinned": false,
+     "sha256": "e0e854ad5dcf54489e11abc50efd7c166f38fe14028aef13b26da9c1643d67c1",
+     "pinned_sha256": null,
+     "changes": [],
+     "rebinds": [],
+     "accepted": [],
+     "current": {
+      "rule": "mounts",
+      "roles": {
+       "board": [
+        {
+         "key": "@3:board_assy/pcb",
+         "fingerprint": {
+          "solids": 1,
+          "volume_mm3": 2194.1239,
+          "extents_mm": [
+           50.0,
+           30.0,
+           1.6
+          ],
+          "centroid_mm": [
+           0.3464,
+           -0.0018,
+           7.8
+          ]
+         }
+        }
+       ],
+       "mounts": [
+        {
+         "key": "@3:enclosure_base",
+         "fingerprint": {
+          "solids": 1,
+          "volume_mm3": 12126.9469,
+          "extents_mm": [
+           70.0,
+           50.0,
+           12.0
+          ],
+          "centroid_mm": [
+           0.0,
+           0.0,
+           3.433
+          ]
+         }
+        }
+       ]
+      },
+      "tolerances": [],
+      "datums": [],
+      "context": null,
+      "rebinds": []
+     }
+    },
+    "proof": {
+     "required": "nominal",
+     "obtained": "nominal_proved",
+     "complete": true
+    },
+    "gate": {
+     "pass_allowed": true,
+     "blocking": [],
+     "verified_failure": null,
+     "unverified_failure": null
+    },
+    "semantic_sha256": "aa67d5468a0e49f00c5ab62a7a9fbd31ca82655235cd7a8fab8b3ee7f53ac38c",
+    "binding_sha256": "e0e854ad5dcf54489e11abc50efd7c166f38fe14028aef13b26da9c1643d67c1",
+    "definition_sha256": "8164454a706835da398f5a7b4fec43f5265c6eff58aed2fdfaedd9ad828992e6"
+   },
+   "witnesses": [],
+   "overall": "PASS",
+   "semantic_sha256": "aa67d5468a0e49f00c5ab62a7a9fbd31ca82655235cd7a8fab8b3ee7f53ac38c",
+   "binding_sha256": "e0e854ad5dcf54489e11abc50efd7c166f38fe14028aef13b26da9c1643d67c1",
+   "semantic": {
+    "definition": {
+     "kind": "pcb_mounting",
+     "values": {
+      "band_mm": 0.005,
+      "hole_diameter_range_mm": [
+       2.4,
+       6.0
+      ],
+      "expected_holes": 4.0,
+      "screw_diameter_mm": 3.0,
+      "min_radial_clearance_mm": 0.05,
+      "max_offset_mm": 0.25,
+      "max_angle_deg": 0.5,
+      "max_seating_gap_mm": 0.1,
+      "angle_band_deg": 0.01,
+      "search_radius_mm": 1.5,
+      "search_depth_mm": 10.0,
+      "pair_angle_deg": 10.0,
+      "seat_annulus_mm": 1.0,
+      "side": null
+     },
+     "roles": {
+      "board": [
+       {
+        "input": "pcb",
+        "select": [
+         "pcb"
+        ],
+        "many": false
+       }
+      ],
+      "mounts": [
+       {
+        "input": "pcb",
+        "select": [
+         "enclosure_base"
+        ],
+        "many": true
+       }
+      ]
+     },
+     "tolerances": [],
+     "context": null
+    },
+    "tolerance_ids": []
+   }
+  },
+  {
+   "id": "rec_wall",
+   "kind": "clearance",
+   "definition": {
+    "requirement": {
+     "against": "wall",
+     "id": "rec_wall",
+     "kind": "clearance",
+     "min_clearance_mm": 0.5,
+     "parts": "receptacle"
+    },
+    "parts": {
+     "receptacle": {
+      "input": "enclosure",
+      "select": [
+       "usb_receptacle"
+      ],
+      "many": false
+     },
+     "wall": {
+      "input": "enclosure",
+      "select": [
+       "enclosure_wall"
+      ],
+      "many": false
+     }
+    },
+    "tolerances": []
+   },
+   "definition_sha256": "7b9fb841123a0c50ca2b722bc45aa159418b77ec846172249d0c534e93885daa",
+   "basis": null,
+   "parts": {
+    "parts": [
+     "receptacle"
+    ],
+    "against": [
+     "wall"
+    ]
+   },
+   "verdict": "PASS",
+   "evaluated": true,
+   "reasons": [],
+   "margin": {
+    "margin_mm": 2.192582,
+    "margin_proved_mm": 2.192582,
+    "item": "@1:usb_receptacle | @1:enclosure_wall",
+    "label": "usb_receptacle / enclosure_wall",
+    "requirement_mm": 0.5,
+    "value_mm": 2.692582
+   },
+   "items": [
+    {
+     "key": "@1:usb_receptacle | @1:enclosure_wall",
+     "kind": "pair",
+     "label": "usb_receptacle / enclosure_wall",
+     "parts": [
+      "@1:usb_receptacle",
+      "@1:enclosure_wall"
+     ],
+     "status": "PASS",
+     "value_mm": 2.692582,
+     "requirement_mm": 0.5,
+     "margin_mm": 2.192582,
+     "margin_proved_mm": 2.192582,
+     "margin_kind": "evaluated",
+     "correction": null,
+     "where": {
+      "xyz_mm": [
+       -6.5,
+       -1.0,
+       -1.4
+      ],
+      "mover_xyz_mm": [
+       -4.0,
+       0.0,
+       -1.4
+      ],
+      "plane": null,
+      "at_stroke_mm": null
+     }
+    }
+   ],
+   "summary": {
+    "headline": "rec_wall (clearance): PASS",
+    "lines": [
+     "rec_wall (clearance): PASS",
+     "limiting: usb_receptacle / enclosure_wall: margin +2.1926 mm (value 2.6926 mm, requirement 0.5 mm); proven >= +2.1926 mm"
+    ]
+   },
+   "tolerance": null,
+   "result": {
+    "kind": "static_clearance",
+    "verdict": "PASS",
+    "requirement": {
+     "min_clearance_mm": 0.5,
+     "band_mm": 0.005,
+     "basis": null
+    },
+    "reasons": [],
+    "closest": {
+     "a": "@1:usb_receptacle",
+     "b": "@1:enclosure_wall",
+     "distance_mm": 2.692582,
+     "point_a": [
+      -4.0,
+      0.0,
+      -1.4
+     ],
+     "point_b": [
+      -6.5,
+      -1.0,
+      -1.4
+     ]
+    },
+    "pairs": [
+     {
+      "a": "@1:usb_receptacle",
+      "b": "@1:enclosure_wall",
+      "status": "PASS",
+      "distance_mm": 2.692582,
+      "requirement_mm": 0.5,
+      "point_a": [
+       -4.0,
+       0.0,
+       -1.4
+      ],
+      "point_b": [
+       -6.5,
+       -1.0,
+       -1.4
+      ],
+      "overlap_mm3": null,
+      "contained": false,
+      "pruned_bound_mm": null,
+      "reasons": []
+     }
+    ],
+    "coverage": {
+     "pairs": 1,
+     "evaluated": 1,
+     "pruned": 0,
+     "method": "exact B-rep distance per solid pair; common volume and containment at contact"
+    }
+   },
+   "sections": [
+    {
+     "id": "rec_wall/nominal_limiting",
+     "role": "nominal_limiting",
+     "item": "@1:usb_receptacle | @1:enclosure_wall",
+     "plane": {
+      "label": "Z = -1.40",
+      "origin_mm": [
+       -6.5,
+       -1.0,
+       -1.4
+      ],
+      "normal": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "u_axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "v_axis": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     "pose": {
+      "stroke_mm": null,
+      "travel_mm": null,
+      "scenario": null
+     },
+     "mover": {
+      "part": "@1:usb_receptacle",
+      "loops": [
+       [
+        [
+         -4.0,
+         0.0
+        ],
+        [
+         -4.0,
+         6.0
+        ],
+        [
+         4.0,
+         6.0
+        ],
+        [
+         4.0,
+         0.0
+        ]
+       ]
+      ]
+     },
+     "obstacle": {
+      "part": "@1:enclosure_wall",
+      "loops": [
+       [
+        [
+         -16.5,
+         -1.0
+        ],
+        [
+         -16.5,
+         -3.0
+        ],
+        [
+         -6.5,
+         -3.0
+        ],
+        [
+         -6.5,
+         -1.0
+        ]
+       ]
+      ]
+     },
+     "points": {
+      "mover_uv": [
+       -4.0,
+       0.0
+      ],
+      "obstacle_uv": [
+       -6.5,
+       -1.0
+      ]
+     },
+     "points_xyz_mm": {
+      "mover": [
+       -4.0,
+       0.0,
+       -1.4
+      ],
+      "obstacle": [
+       -6.5,
+       -1.0,
+       -1.4
+      ]
+     },
+     "gap_mm": 2.692582,
+     "profile_mm": 0.0,
+     "requirement_mm": 0.5,
+     "margin_mm": 2.192582,
+     "reported_margin_mm": 2.192582,
+     "window_mm": [
+      -16.5,
+      -11.0,
+      6.0,
+      10.0
+     ],
+     "cut": null,
+     "pose_detail": {
+      "frame": "assembly frame of input slot 1, mm",
+      "static": true
+     },
+     "seconds": 0.009,
+     "limiting_pose": {
+      "item": "@1:usb_receptacle | @1:enclosure_wall",
+      "stroke_mm": null,
+      "scenario": null,
+      "margin_mm": 2.192582,
+      "margin_kind": "evaluated",
+      "same_pose": true
+     }
+    }
+   ],
+   "seconds": 0.02,
+   "tolerance_skipped": false,
+   "record": {
+    "schema": 1,
+    "rule": "rec_wall",
+    "frame": {
+     "units": "mm",
+     "inputs": [
+      {
+       "role": "enclosure",
+       "slot": 1,
+       "file": "/opt/motioncheck/fixtures/enclosure.step",
+       "sha256": "574afa10d618457a5b0a2b8cd6eec422e0e80bf62407df9069d2b7260eb8c2d0"
+      },
+      {
+       "role": "plug",
+       "slot": 2,
+       "file": "/opt/motioncheck/fixtures/plug.step",
+       "sha256": "2a72f9560ede289abd4ab9bb698a165f702f32089b12239c288b6a2b46c3564b"
+      },
+      {
+       "role": "pcb",
+       "slot": 3,
+       "file": "/opt/motioncheck/fixtures/nominal.step",
+       "sha256": "7ed5de897ac0df6ae3a2ded9e5d9247c5c8cb66b9bd4a92dd465809d46d64c03"
+      }
+     ],
+     "datums": [],
+     "envelopes": [],
+     "state": null
+    },
+    "occurrences": [
+     {
+      "role": "parts",
+      "selection": "alias",
+      "aliases": [
+       "receptacle"
+      ],
+      "solids": [
+       "@1:usb_receptacle"
+      ],
+      "count": 1,
+      "membership_sha256": "75382fca67c6e9d4e6b812a1b3eca0fd97ec274d97ad1636f85cf949df87262a"
+     },
+     {
+      "role": "against",
+      "selection": "alias",
+      "aliases": [
+       "wall"
+      ],
+      "solids": [
+       "@1:enclosure_wall"
+      ],
+      "count": 1,
+      "membership_sha256": "c2f30a772101e80703d782ebd9ea4a0c4f8fa1d0fa2502102bc4395560eecb43"
+     }
+    ],
+    "dependencies": [
+     {
+      "alias": "receptacle",
+      "roles": [
+       "parts"
+      ],
+      "via": [
+       "role parts"
+      ],
+      "required": true,
+      "status": "matched",
+      "identity": "not_pinned",
+      "state": "resolved",
+      "usable": true,
+      "irrelevant_because": null,
+      "candidate_rebind": null
+     },
+     {
+      "alias": "wall",
+      "roles": [
+       "against"
+      ],
+      "via": [
+       "role against"
+      ],
+      "required": true,
+      "status": "matched",
+      "identity": "not_pinned",
+      "state": "resolved",
+      "usable": true,
+      "irrelevant_because": null,
+      "candidate_rebind": null
+     }
+    ],
+    "tolerances": {
+     "declared": [],
+     "applicable": [],
+     "applied": [],
+     "not_applied": [],
+     "out_of_scope": []
+    },
+    "binding": {
+     "pinned": false,
+     "sha256": "5338358df91198be09f76bca330f3ffa2126948752835910acbce42ab8c1b47c",
+     "pinned_sha256": null,
+     "changes": [],
+     "rebinds": [],
+     "accepted": [],
+     "current": {
+      "rule": "rec_wall",
+      "roles": {
+       "parts": [
+        {
+         "key": "@1:usb_receptacle",
+         "fingerprint": {
+          "solids": 1,
+          "volume_mm3": 78.45,
+          "extents_mm": [
+           8.0,
+           6.0,
+           2.8
+          ],
+          "centroid_mm": [
+           0.0,
+           3.4178,
+           0.0
+          ]
+         }
+        }
+       ],
+       "against": [
+        {
+         "key": "@1:enclosure_wall",
+         "fingerprint": {
+          "solids": 1,
+          "volume_mm3": 1366.0,
+          "extents_mm": [
+           40.0,
+           2.0,
+           20.0
+          ],
+          "centroid_mm": [
+           0.0,
+           -2.0,
+           0.0
+          ]
+         }
+        }
+       ]
+      },
+      "tolerances": [],
+      "datums": [],
+      "context": null,
+      "rebinds": []
+     }
+    },
+    "proof": {
+     "required": "nominal",
+     "obtained": "nominal_proved",
+     "complete": true
+    },
+    "gate": {
+     "pass_allowed": true,
+     "blocking": [],
+     "verified_failure": null,
+     "unverified_failure": null
+    },
+    "semantic_sha256": "5b9e88f0d2b771563e6227f2b4349c78b4423238feb2f0cf6499960b2dead960",
+    "binding_sha256": "5338358df91198be09f76bca330f3ffa2126948752835910acbce42ab8c1b47c",
+    "definition_sha256": "7b9fb841123a0c50ca2b722bc45aa159418b77ec846172249d0c534e93885daa"
+   },
+   "witnesses": [
+    {
+     "id": "rec_wall/limiting",
+     "kind": "limiting",
+     "rule": "rec_wall",
+     "item": "@1:usb_receptacle | @1:enclosure_wall",
+     "source": "items[limiting].where",
+     "inputs": [
+      {
+       "slot": 1,
+       "file": "/opt/motioncheck/fixtures/enclosure.step",
+       "sha256": "574afa10d618457a5b0a2b8cd6eec422e0e80bf62407df9069d2b7260eb8c2d0",
+       "role": "enclosure"
+      },
+      {
+       "slot": 2,
+       "file": "/opt/motioncheck/fixtures/plug.step",
+       "sha256": "2a72f9560ede289abd4ab9bb698a165f702f32089b12239c288b6a2b46c3564b",
+       "role": "plug"
+      },
+      {
+       "slot": 3,
+       "file": "/opt/motioncheck/fixtures/nominal.step",
+       "sha256": "7ed5de897ac0df6ae3a2ded9e5d9247c5c8cb66b9bd4a92dd465809d46d64c03",
+       "role": "pcb"
+      }
+     ],
+     "mover": {
+      "solids": [
+       "@1:usb_receptacle"
+      ],
+      "envelope": null,
+      "key": "@1:usb_receptacle"
+     },
+     "obstacle": {
+      "solids": [
+       "@1:enclosure_wall"
+      ]
+     },
+     "pose": {
+      "frame": "assembly frame of input slot 1, mm",
+      "direction": null,
+      "start_mm": null,
+      "stroke_mm": null,
+      "travel_mm": null,
+      "mover_translation_mm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "solid_offsets_mm": {},
+      "rotations": [],
+      "scenario": null
+     },
+     "profile_mm": {
+      "@1:usb_receptacle": 0.0,
+      "@1:enclosure_wall": 0.0
+     },
+     "expected": {
+      "distance_mm": 2.692582404,
+      "overlap_mm3": 0.0,
+      "requirement_mm": 0.5,
+      "profile_total_mm": 0.0,
+      "margin_mm": 2.192582404,
+      "band_mm": 0.005,
+      "definite_violation": false
+     },
+     "points": {
+      "mover_xyz_mm": [
+       -4.0,
+       0.0,
+       -1.4
+      ],
+      "obstacle_xyz_mm": [
+       -6.5,
+       -1.0,
+       -1.4
+      ]
+     },
+     "reported": {
+      "margin_mm": 2.192582,
+      "value_mm": 2.692582,
+      "stroke_mm": null,
+      "margin_kind": "evaluated",
+      "difference_mm": 0.0
+     },
+     "replay": "motioncheck replay RESULT.json --witness rec_wall/limiting"
+    }
+   ],
+   "overall": "PASS",
+   "semantic_sha256": "5b9e88f0d2b771563e6227f2b4349c78b4423238feb2f0cf6499960b2dead960",
+   "binding_sha256": "5338358df91198be09f76bca330f3ffa2126948752835910acbce42ab8c1b47c",
+   "semantic": {
+    "definition": {
+     "kind": "clearance",
+     "values": {
+      "min_clearance_mm": 0.5,
+      "band_mm": 0.005
+     },
+     "roles": {
+      "parts": [
+       {
+        "input": "enclosure",
+        "select": [
+         "usb_receptacle"
+        ],
+        "many": false
+       }
+      ],
+      "against": [
+       {
+        "input": "enclosure",
+        "select": [
+         "enclosure_wall"
+        ],
+        "many": false
+       }
+      ]
+     },
+     "tolerances": [],
+     "context": null
+    },
+    "tolerance_ids": []
+   }
+  }
+ ],
+ "reasons": [],
+ "comparison": null,
+ "options": {
+  "tolerance": true
+ },
+ "design_revision": null,
+ "verdict": {
+  "nominal": "PASS",
+  "tolerance": null,
+  "overall": "PASS"
+ },
+ "summary": {
+  "headline": "test project: PASS (nominal PASS)",
+  "lines": [
+   "test project: PASS (nominal PASS)",
+   "usb (usb_mating): PASS",
+   "  limiting: shell / usb_receptacle: margin +0.0500 mm (value 0.0500 mm, requirement 0 mm); proven >= +0.0500 mm",
+   "  basis: test threshold",
+   "mounts (pcb_mounting): PASS",
+   "  limiting: hole at (-21.00, -11.00): margin +0.0500 mm (value 0.1000 mm, requirement 0.05 mm); proven >= +0.0500 mm",
+   "rec_wall (clearance): PASS",
+   "  limiting: usb_receptacle / enclosure_wall: margin +2.1926 mm (value 2.6926 mm, requirement 0.5 mm); proven >= +2.1926 mm",
+   "part identities are not pinned: run `motioncheck project pin` once, so a re-export that renames or reorders parts is flagged"
+  ]
+ },
+ "seconds": 0.99
+}

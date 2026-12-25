@@ -1,0 +1,20 @@
+#!/bin/sh
+# motioncheck-core launcher (experimental). The interpreter is explicit: MCCORE_PYTHON must name the qualified
+# CPython 3.13 with build123d 0.13.0 and cadquery-ocp-novtk 8.0.1.1.0. There is no fallback interpreter.
+set -eu
+here="$(cd "$(dirname "$0")/.." && pwd)"
+py="${MCCORE_PYTHON:-}"
+if [ -z "$py" ] || [ ! -x "$py" ]; then
+  echo "mccore: set MCCORE_PYTHON to the qualified interpreter (see README: Install). Refused: no interpreter." >&2
+  exit 5
+fi
+# An older Python does not even know the options below, and would end with a usage error of its own.
+if [ "$("$py" -I -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null)" != 3.13 ]; then
+  echo "mccore: unqualified runtime: $py is $("$py" -V 2>&1 | head -1); CPython 3.13 with the pinned packages is needed (see README: Install). Refused." >&2
+  exit 5
+fi
+src="$here"      # Phase 15 (QA F1): always the verified code beside this launcher; a planted src/ folder is an extra file
+export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
+# -X pycache_prefix: bytecode is looked up under an inert prefix, never in the release folder, so a stale or planted
+# __pycache__ file can never run in place of the verified source (-B: nothing is written either).
+exec "$py" -B -P -I -X pycache_prefix=/dev/null/mccore-no-bytecode -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from mccore.cli import main; sys.exit(main(sys.argv[1:]))' "$src" "$@"

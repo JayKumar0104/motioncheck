@@ -1,0 +1,59 @@
+{
+ "fixture": "fusion_component_renamed.step",
+ "synthetic": true,
+ "source": "tests/fixtures/export/fusion_enclosure.step",
+ "source_sha256": "e489c0a3c50c68448a5d53b7ae0c8328f162e7e183e10d8b05931c270e346e1c",
+ "variant_sha256": "0b79b7933a83f7231b8804cf3f7e1ab1ee600fd26413f31d1e2fa11500820f48",
+ "intended_change": "Fusion-like: sub-assembly component Component3 renamed Electronics",
+ "observed": {
+  "identical": 4,
+  "path_changed": [
+   [
+    "Component3/PCB",
+    "Electronics/PCB"
+   ],
+   [
+    "Component3/Standoff[1]",
+    "Electronics/Standoff[1]"
+   ],
+   [
+    "Component3/Standoff[2]",
+    "Electronics/Standoff[2]"
+   ],
+   [
+    "Component3/USB_Receptacle",
+    "Electronics/USB_Receptacle"
+   ]
+  ],
+  "translated": [],
+  "changed": [],
+  "removed": [],
+  "added": [],
+  "solids": [
+   8,
+   8
+  ]
+ },
+ "expected": {
+  "path_changed": [
+   [
+    "Component3/PCB",
+    "Electronics/PCB"
+   ],
+   [
+    "Component3/Standoff[1]",
+    "Electronics/Standoff[1]"
+   ],
+   [
+    "Component3/Standoff[2]",
+    "Electronics/Standoff[2]"
+   ],
+   [
+    "Component3/USB_Receptacle",
+    "Electronics/USB_Receptacle"
+   ]
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

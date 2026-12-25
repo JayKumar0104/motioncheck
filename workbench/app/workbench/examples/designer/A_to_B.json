@@ -1,0 +1,511 @@
+{
+ "kind": "motioncheck.comparison",
+ "schema": 1,
+ "before": {
+  "file": "revA.json",
+  "project": "MotionCheck designer example: module into its bay",
+  "project_file": "/opt/motioncheck/app/workbench/examples/designer/designer.toml",
+  "project_sha256": "03280ada2d9dc112423e8562315fc2099be36b70515bc6beca2a026911b3152d",
+  "inputs": [
+   {
+    "role": "a",
+    "slot": 1,
+    "file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+    "sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a"
+   }
+  ],
+  "verdict": {
+   "nominal": null,
+   "tolerance": null,
+   "overall": "FAIL",
+   "procedures": "FAIL"
+  }
+ },
+ "after": {
+  "file": "revB.json",
+  "project": "MotionCheck designer example: module into its bay",
+  "project_file": "/opt/motioncheck/app/workbench/examples/designer/designer.toml",
+  "project_sha256": "03280ada2d9dc112423e8562315fc2099be36b70515bc6beca2a026911b3152d",
+  "inputs": [
+   {
+    "role": "a",
+    "slot": 1,
+    "file": "/opt/motioncheck/app/workbench/examples/designer/designer_revB.step",
+    "sha256": "3dbb3ee3580fbc5b983ef94624aa0be827ec70e35f9bc2f39f03d8dc06ebb38f"
+   }
+  ],
+  "verdict": {
+   "nominal": null,
+   "tolerance": null,
+   "overall": "PASS",
+   "procedures": "PASS"
+  }
+ },
+ "settings": {
+  "reduced_margin_mm": 0.01,
+  "reduced_margin_source": "project [compare] reduced_margin_mm",
+  "hole_match_mm": 1.0
+ },
+ "verdict": {
+  "overall": {
+   "before": "FAIL",
+   "after": "PASS",
+   "change": "fail_before_pass_after"
+  }
+ },
+ "same_project": true,
+ "same_requirements": true,
+ "inputs": [
+  {
+   "role": "a",
+   "before_file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+   "after_file": "/opt/motioncheck/app/workbench/examples/designer/designer_revB.step",
+   "before_sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a",
+   "after_sha256": "3dbb3ee3580fbc5b983ef94624aa0be827ec70e35f9bc2f39f03d8dc06ebb38f",
+   "change": "changed"
+  }
+ ],
+ "requirements": [
+  {
+   "id": "fit_module/lower_module",
+   "kind": "insertion",
+   "presence": "both",
+   "coverage": {
+    "before": {
+     "against": [
+      "@1:cable_clip",
+      "@1:housing"
+     ],
+     "left_out": []
+    },
+    "after": {
+     "against": [
+      "@1:cable_clip",
+      "@1:housing"
+     ],
+     "left_out": []
+    }
+   },
+   "definition_changed": false,
+   "like_for_like": true,
+   "nominal": {
+    "before": "FAIL",
+    "after": "PASS",
+    "change": "fail_before_pass_after",
+    "before_state": "present",
+    "after_state": "present",
+    "item": "@1:module | @1:cable_clip",
+    "label": "module / cable_clip",
+    "parts": [
+     "@1:module",
+     "@1:cable_clip"
+    ],
+    "where": {
+     "xyz_mm": [
+      0.0,
+      3.75,
+      27.0
+     ],
+     "plane": "Z = 27.00",
+     "at_stroke_mm": 4.0
+    },
+    "where_from": "before"
+   },
+   "tolerance": {
+    "before": null,
+    "after": null,
+    "change": "unchanged",
+    "before_state": "none",
+    "after_state": "none",
+    "why": "no tolerance verdict on either side"
+   },
+   "margin": {
+    "nominal": {
+     "before": -0.8,
+     "after": 0.2,
+     "delta": 1.0,
+     "item_before": "@1:module | @1:cable_clip",
+     "item_after": "@1:module | @1:cable_clip"
+    },
+    "nominal_proved": {
+     "before": null,
+     "after": 0.075,
+     "delta": null
+    },
+    "tolerance_worst": {
+     "before": null,
+     "after": null,
+     "delta": null
+    },
+    "tolerance_proved": {
+     "before": null,
+     "after": null,
+     "delta": null,
+     "complete_before": null,
+     "complete_after": null
+    }
+   },
+   "items": [
+    {
+     "key": "@1:module | @1:cable_clip",
+     "label": "module / cable_clip",
+     "parts": [
+      "@1:module",
+      "@1:cable_clip"
+     ],
+     "aspect": "nominal",
+     "change": "fail_before_pass_after",
+     "status_change": "fail_before_pass_after",
+     "before": {
+      "status": "FAIL",
+      "margin_mm": -0.8,
+      "margin_proved_mm": null,
+      "margin_kind": "evaluated"
+     },
+     "after": {
+      "status": "PASS",
+      "margin_mm": 0.2,
+      "margin_proved_mm": 0.075,
+      "margin_kind": "evaluated"
+     },
+     "delta_mm": 1.0,
+     "where": {
+      "xyz_mm": [
+       0.0,
+       3.75,
+       27.0
+      ],
+      "plane": "Z = 27.00",
+      "at_stroke_mm": 4.0
+     },
+     "where_from": "before",
+     "correction": null,
+     "appeared": false,
+     "disappeared": false,
+     "notes": [],
+     "matched_by": "key"
+    },
+    {
+     "key": "@1:module | @1:housing",
+     "label": "module / housing",
+     "parts": [
+      "@1:module",
+      "@1:housing"
+     ],
+     "aspect": "nominal",
+     "change": "unchanged",
+     "status_change": "unchanged",
+     "before": {
+      "status": "PASS",
+      "margin_mm": 0.7,
+      "margin_proved_mm": 0.575,
+      "margin_kind": "evaluated"
+     },
+     "after": {
+      "status": "PASS",
+      "margin_mm": 0.7,
+      "margin_proved_mm": 0.575,
+      "margin_kind": "evaluated"
+     },
+     "delta_mm": 0.0,
+     "where": {
+      "xyz_mm": [
+       -11.0,
+       -5.0,
+       28.0
+      ],
+      "mover_xyz_mm": [
+       -11.0,
+       -4.0,
+       28.0
+      ],
+      "plane": "Z = 28.00",
+      "at_stroke_mm": 2.0
+     },
+     "where_from": "after",
+     "correction": null,
+     "appeared": false,
+     "disappeared": false,
+     "notes": [],
+     "matched_by": "key"
+    }
+   ],
+   "notes": [],
+   "operation": {
+    "procedure": "fit_module",
+    "operation": "lower_module",
+    "kind": "move",
+    "state": "assembled",
+    "required": true,
+    "effective_required": true,
+    "required_by": [],
+    "before": {
+     "required": true,
+     "effective_required": true,
+     "required_by": []
+    }
+   },
+   "matched_by": "id",
+   "semantic_changed": false,
+   "definition_changes": [],
+   "binding_changes": [
+    {
+     "kind": "changed",
+     "role": "obstacles",
+     "key": "@1:cable_clip",
+     "centroid_delta_mm": [
+      0.0,
+      0.5,
+      0.0
+     ],
+     "same_shape": false
+    }
+   ],
+   "overall": {
+    "before": "FAIL",
+    "after": "PASS",
+    "change": "fail_before_pass_after"
+   },
+   "transition": {
+    "before": "FAIL",
+    "after": "PASS",
+    "status": "fail_to_pass",
+    "counted": true,
+    "not_established": [
+     {
+      "code": "proof",
+      "text": "that the PASS has a proof (a comparison does not look at that)"
+     },
+     {
+      "code": "cause",
+      "text": "that a change of the design is the reason"
+     }
+    ],
+    "text": "recorded as FAIL before and as PASS after. Not established: that the PASS has a proof (a comparison does not look at that); that a change of the design is the reason"
+   }
+  }
+ ],
+ "parts": [
+  {
+   "alias": "housing",
+   "change": "unchanged",
+   "same_geometry": null,
+   "before": {
+    "status": "matched",
+    "identity": "unchanged",
+    "input": "a",
+    "select": [
+     "housing"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "after": {
+    "status": "matched",
+    "identity": "unchanged",
+    "input": "a",
+    "select": [
+     "housing"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "moved_mm": null,
+   "deltas": [
+    {
+     "path": null,
+     "volume_delta_mm3": 0.0,
+     "extent_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centroid_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "same_shape": true,
+     "same_place": true
+    }
+   ],
+   "used_by": [],
+   "notes": []
+  },
+  {
+   "alias": "cable_clip",
+   "change": "changed",
+   "same_geometry": false,
+   "before": {
+    "status": "matched",
+    "identity": "unchanged",
+    "input": "a",
+    "select": [
+     "cable_clip"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "after": {
+    "status": "matched",
+    "identity": "changed",
+    "input": "a",
+    "select": [
+     "cable_clip"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": {
+     "path": "cable_clip",
+     "pinned_path": "cable_clip",
+     "solids_before": 1,
+     "solids_after": 1,
+     "centroid_delta_mm": [
+      0.0,
+      0.5,
+      0.0
+     ],
+     "distance_mm": 0.5,
+     "extents_delta_mm": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "volume_before_mm3": 18.0,
+     "volume_after_mm3": 6.0,
+     "volume_delta_mm3": -12.0,
+     "volume_delta_pct": -66.667
+    },
+    "candidates": [],
+    "message": "'cable_clip' in input 'a' (designer_revB.step) changed shape since the pin: volume 18.000 -> 6.000 mm^3 (-66.67%), extents changed by (+0.000, -1.000, +0.000) mm, centroid moved by (+0.000, +0.500, +0.000) mm. Requirements are evaluated on the new shape."
+   },
+   "moved_mm": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "deltas": [
+    {
+     "path": null,
+     "volume_delta_mm3": -12.0,
+     "extent_delta_mm": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "centroid_delta_mm": [
+      0.0,
+      0.5,
+      0.0
+     ],
+     "same_shape": false,
+     "same_place": false
+    }
+   ],
+   "used_by": [],
+   "notes": [
+    "cable_clip changed shape: volume -12.000 mm\u00b3, extents Y -1.000 mm, centroid moved (0.00, 0.50, 0.00) mm"
+   ]
+  },
+  {
+   "alias": "module",
+   "change": "unchanged",
+   "same_geometry": null,
+   "before": {
+    "status": "matched",
+    "identity": "unchanged",
+    "input": "a",
+    "select": [
+     "module"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "after": {
+    "status": "matched",
+    "identity": "unchanged",
+    "input": "a",
+    "select": [
+     "module"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "moved_mm": null,
+   "deltas": [
+    {
+     "path": null,
+     "volume_delta_mm3": 0.0,
+     "extent_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centroid_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "same_shape": true,
+     "same_place": true
+    }
+   ],
+   "used_by": [],
+   "notes": []
+  }
+ ],
+ "procedures": [
+  {
+   "id": "fit_module",
+   "kind": "procedure",
+   "presence": "both",
+   "before": "FAIL",
+   "after": "PASS",
+   "change": "fail_before_pass_after"
+  }
+ ],
+ "summary": {
+  "headline": "0 new failure(s), 1 FAIL before and PASS after, 0 reduced margin(s); overall FAIL -> PASS",
+  "new_failures": 0,
+  "fail_before_pass_after_count": 1,
+  "reduced_margins": 0,
+  "new_failure_rows": [],
+  "counts": {
+   "fail_before_pass_after": 1,
+   "unchanged": 1
+  },
+  "lines": [
+   "FAIL BEFORE, PASS AFTER fit_module/lower_module (nominal): FAIL -> PASS; margin -0.8000 -> +0.2000 mm (+1.0000); module / cable_clip",
+   "NOT ESTABLISHED fit_module/lower_module: that the PASS has a proof (a comparison does not look at that); that a change of the design is the reason",
+   "part cable_clip: changed; cable_clip changed shape: volume -12.000 mm\u00b3, extents Y -1.000 mm, centroid moved (0.00, 0.50, 0.00) mm"
+  ],
+  "not_compared": [],
+  "verified_fixes": 0,
+  "verified_fix_rows": [],
+  "fail_to_pass": [
+   "fit_module/lower_module"
+  ],
+  "unverified_resolutions": [
+   {
+    "id": "fit_module/lower_module",
+    "status": "fail_to_pass",
+    "why": "recorded as FAIL before and as PASS after. Not established: that the PASS has a proof (a comparison does not look at that); that a change of the design is the reason"
+   }
+  ]
+ }
+}

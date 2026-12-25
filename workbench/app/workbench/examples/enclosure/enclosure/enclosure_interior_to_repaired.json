@@ -1,0 +1,836 @@
+{
+ "kind": "motioncheck.comparison",
+ "schema": 1,
+ "before": {
+  "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_interior.json",
+  "project": "A hinged enclosure door and the earth screw behind it (synthetic)",
+  "project_file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure.toml",
+  "project_sha256": "390f37b13c739e7be76435f7b5983c9d326bc19117032b1a63afd6b2bd6929cf",
+  "inputs": [
+   {
+    "role": "a",
+    "slot": 1,
+    "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_interior.step",
+    "sha256": "0f5cecd265517a5176d0b7ba627d785afc10382151b7cb4bc1edae4c6931fe6f"
+   }
+  ],
+  "verdict": {
+   "nominal": null,
+   "tolerance": null,
+   "overall": "FAIL",
+   "procedures": "FAIL"
+  }
+ },
+ "after": {
+  "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_repaired.json",
+  "project": "A hinged enclosure door and the earth screw behind it (synthetic)",
+  "project_file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure.toml",
+  "project_sha256": "390f37b13c739e7be76435f7b5983c9d326bc19117032b1a63afd6b2bd6929cf",
+  "inputs": [
+   {
+    "role": "a",
+    "slot": 1,
+    "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_repaired.step",
+    "sha256": "be34490ff41b81f87517635a21137bdbae2ba4f96ebd42ee100ccb862e767002"
+   }
+  ],
+  "verdict": {
+   "nominal": null,
+   "tolerance": null,
+   "overall": "INCONCLUSIVE",
+   "procedures": "INCONCLUSIVE",
+   "checker_verdict": "PASS",
+   "checker_procedures": "PASS"
+  }
+ },
+ "settings": {
+  "reduced_margin_mm": 0.01,
+  "reduced_margin_source": "project [compare] reduced_margin_mm",
+  "hole_match_mm": 1.0
+ },
+ "verdict": {
+  "overall": {
+   "before": "FAIL",
+   "after": "INCONCLUSIVE",
+   "change": "failure_now_inconclusive"
+  }
+ },
+ "same_project": true,
+ "same_requirements": true,
+ "inputs": [
+  {
+   "role": "a",
+   "before_file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_interior.step",
+   "after_file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_repaired.step",
+   "before_sha256": "0f5cecd265517a5176d0b7ba627d785afc10382151b7cb4bc1edae4c6931fe6f",
+   "after_sha256": "be34490ff41b81f87517635a21137bdbae2ba4f96ebd42ee100ccb862e767002",
+   "change": "changed"
+  }
+ ],
+ "requirements": [
+  {
+   "id": "earth_screw_service/swing_door",
+   "kind": "swing",
+   "presence": "both",
+   "coverage": {
+    "before": {
+     "against": [
+      "@1:enclosure",
+      "@1:hinge_pin",
+      "@1:standoff",
+      "@1:screw"
+     ],
+     "left_out": []
+    },
+    "after": {
+     "against": [
+      "@1:enclosure",
+      "@1:hinge_pin",
+      "@1:standoff",
+      "@1:screw"
+     ],
+     "left_out": []
+    }
+   },
+   "definition_changed": false,
+   "like_for_like": true,
+   "nominal": {
+    "before": "FAIL",
+    "after": "INCONCLUSIVE",
+    "change": "failure_now_inconclusive",
+    "before_state": "present",
+    "after_state": "present",
+    "item": "@1:door | @1:enclosure",
+    "label": "door / enclosure (hinge door_hinge)",
+    "parts": [
+     "@1:door",
+     "@1:enclosure"
+    ],
+    "where": {
+     "xyz_mm": [
+      109.0802,
+      0.0,
+      0.0
+     ],
+     "mover_xyz_mm": [
+      109.0802,
+      -0.4,
+      0.0
+     ],
+     "at_deg": 0.0
+    },
+    "where_from": "after"
+   },
+   "tolerance": {
+    "before": null,
+    "after": null,
+    "change": "unchanged",
+    "before_state": "none",
+    "after_state": "none",
+    "why": "no tolerance verdict on either side"
+   },
+   "margin": {
+    "nominal": {
+     "before": -0.2,
+     "after": 0.2,
+     "delta": 0.4,
+     "item_before": "@1:door | @1:enclosure",
+     "item_after": "@1:door | @1:enclosure"
+    },
+    "nominal_proved": {
+     "before": null,
+     "after": null,
+     "delta": null
+    },
+    "tolerance_worst": {
+     "before": null,
+     "after": null,
+     "delta": null
+    },
+    "tolerance_proved": {
+     "before": null,
+     "after": null,
+     "delta": null,
+     "complete_before": null,
+     "complete_after": null
+    }
+   },
+   "items": [
+    {
+     "key": "swing:others_by_bound",
+     "label": "2 other solid pair(s), left out by the checker",
+     "parts": [
+      "swing:others_by_bound"
+     ],
+     "aspect": "nominal",
+     "change": "unchanged",
+     "status_change": "unchanged",
+     "before": {
+      "status": "INCONCLUSIVE",
+      "margin_mm": null,
+      "margin_proved_mm": null,
+      "margin_kind": "at_least"
+     },
+     "after": {
+      "status": "INCONCLUSIVE",
+      "margin_mm": null,
+      "margin_proved_mm": null,
+      "margin_kind": "at_least"
+     },
+     "delta_mm": null,
+     "where": null,
+     "where_from": null,
+     "correction": null,
+     "appeared": false,
+     "disappeared": false,
+     "notes": [
+      "margin not available before and after: cannot say whether it changed"
+     ],
+     "matched_by": "key"
+    },
+    {
+     "key": "@1:door | @1:enclosure",
+     "label": "door / enclosure (hinge door_hinge)",
+     "parts": [
+      "@1:door",
+      "@1:enclosure"
+     ],
+     "aspect": "nominal",
+     "change": "failure_now_inconclusive",
+     "status_change": "failure_now_inconclusive",
+     "before": {
+      "status": "FAIL",
+      "margin_mm": -0.2,
+      "margin_proved_mm": null,
+      "margin_kind": "at_most"
+     },
+     "after": {
+      "status": "INCONCLUSIVE",
+      "margin_mm": 0.2,
+      "margin_proved_mm": null,
+      "margin_kind": "evaluated"
+     },
+     "delta_mm": 0.4,
+     "where": {
+      "xyz_mm": [
+       109.0802,
+       0.0,
+       0.0
+      ],
+      "mover_xyz_mm": [
+       109.0802,
+       -0.4,
+       0.0
+      ],
+      "at_deg": 0.0
+     },
+     "where_from": "after",
+     "correction": null,
+     "appeared": false,
+     "disappeared": false,
+     "notes": [
+      "before margin is an upper bound (failure without a measured dimension)"
+     ],
+     "matched_by": "key"
+    }
+   ],
+   "notes": [],
+   "operation": {
+    "procedure": "earth_screw_service",
+    "operation": "swing_door",
+    "kind": "swing",
+    "state": "closed",
+    "required": true,
+    "effective_required": true,
+    "required_by": [
+     "reach_earth_screw"
+    ],
+    "before": {
+     "required": true,
+     "effective_required": true,
+     "required_by": [
+      "reach_earth_screw"
+     ]
+    }
+   },
+   "matched_by": "id",
+   "semantic_changed": false,
+   "definition_changes": [],
+   "binding_changes": [
+    {
+     "kind": "changed",
+     "role": "base",
+     "key": "@1:enclosure",
+     "centroid_delta_mm": [
+      0.0228,
+      0.004,
+      0.0
+     ],
+     "same_shape": false
+    }
+   ],
+   "overall": {
+    "before": "FAIL",
+    "after": "INCONCLUSIVE",
+    "change": "failure_now_inconclusive"
+   }
+  },
+  {
+   "id": "earth_screw_service/reach_earth_screw",
+   "kind": "insertion",
+   "presence": "both",
+   "coverage": {
+    "before": {
+     "against": [
+      "@1:enclosure",
+      "@1:screw",
+      "@1:hinge_pin",
+      "@1:door",
+      "@1:standoff"
+     ],
+     "left_out": []
+    },
+    "after": {
+     "against": [
+      "@1:enclosure",
+      "@1:screw",
+      "@1:hinge_pin",
+      "@1:door",
+      "@1:standoff"
+     ],
+     "left_out": []
+    }
+   },
+   "definition_changed": false,
+   "like_for_like": true,
+   "nominal": {
+    "before": "INCONCLUSIVE",
+    "after": "INCONCLUSIVE",
+    "change": "unchanged",
+    "before_state": "present",
+    "after_state": "present"
+   },
+   "tolerance": {
+    "before": null,
+    "after": null,
+    "change": "unchanged",
+    "before_state": "none",
+    "after_state": "none",
+    "why": "no tolerance verdict on either side"
+   },
+   "margin": {
+    "nominal": {
+     "before": 0.3,
+     "after": 0.3,
+     "delta": 0.0,
+     "item_before": "@env:driver | @1:screw",
+     "item_after": "@env:driver | @1:screw"
+    },
+    "nominal_proved": {
+     "before": null,
+     "after": null,
+     "delta": null
+    },
+    "tolerance_worst": {
+     "before": null,
+     "after": null,
+     "delta": null
+    },
+    "tolerance_proved": {
+     "before": null,
+     "after": null,
+     "delta": null,
+     "complete_before": null,
+     "complete_after": null
+    }
+   },
+   "items": [
+    {
+     "key": "@env:driver | @1:enclosure",
+     "label": "driver / enclosure",
+     "parts": [
+      "@env:driver",
+      "@1:enclosure"
+     ],
+     "aspect": "nominal",
+     "change": "unchanged",
+     "status_change": "unchanged",
+     "before": {
+      "status": "INCONCLUSIVE",
+      "margin_mm": 13.8,
+      "margin_proved_mm": null,
+      "margin_kind": "evaluated"
+     },
+     "after": {
+      "status": "INCONCLUSIVE",
+      "margin_mm": 13.8,
+      "margin_proved_mm": null,
+      "margin_kind": "evaluated"
+     },
+     "delta_mm": 0.0,
+     "where": {
+      "xyz_mm": [
+       117.0,
+       0.0,
+       50.0
+      ],
+      "mover_xyz_mm": [
+       103.0,
+       0.0,
+       50.0
+      ],
+      "plane": "Y = 0.00",
+      "at_stroke_mm": 17.664062
+     },
+     "where_from": "after",
+     "correction": null,
+     "appeared": false,
+     "disappeared": false,
+     "notes": [],
+     "matched_by": "key"
+    },
+    {
+     "key": "@env:driver | @1:screw",
+     "label": "driver / screw",
+     "parts": [
+      "@env:driver",
+      "@1:screw"
+     ],
+     "aspect": "nominal",
+     "change": "unchanged",
+     "status_change": "unchanged",
+     "before": {
+      "status": "INCONCLUSIVE",
+      "margin_mm": 0.3,
+      "margin_proved_mm": null,
+      "margin_kind": "evaluated"
+     },
+     "after": {
+      "status": "INCONCLUSIVE",
+      "margin_mm": 0.3,
+      "margin_proved_mm": null,
+      "margin_kind": "evaluated"
+     },
+     "delta_mm": 0.0,
+     "where": {
+      "xyz_mm": [
+       102.75,
+       42.6,
+       50.0
+      ],
+      "mover_xyz_mm": [
+       102.75,
+       42.1,
+       50.0
+      ],
+      "plane": "Y = 42.60",
+      "at_stroke_mm": 59.5
+     },
+     "where_from": "after",
+     "correction": null,
+     "appeared": false,
+     "disappeared": false,
+     "notes": [],
+     "matched_by": "key"
+    }
+   ],
+   "notes": [],
+   "operation": {
+    "procedure": "earth_screw_service",
+    "operation": "reach_earth_screw",
+    "kind": "tool_approach",
+    "state": "door_open",
+    "required": true,
+    "effective_required": true,
+    "required_by": [],
+    "before": {
+     "required": true,
+     "effective_required": true,
+     "required_by": []
+    }
+   },
+   "matched_by": "id",
+   "semantic_changed": false,
+   "definition_changes": [],
+   "binding_changes": [
+    {
+     "kind": "changed",
+     "role": "obstacles",
+     "key": "@1:enclosure",
+     "centroid_delta_mm": [
+      0.0228,
+      0.004,
+      0.0
+     ],
+     "same_shape": false
+    }
+   ],
+   "overall": {
+    "before": "INCONCLUSIVE",
+    "after": "INCONCLUSIVE",
+    "change": "unchanged"
+   }
+  }
+ ],
+ "parts": [
+  {
+   "alias": "enclosure",
+   "change": "changed",
+   "same_geometry": false,
+   "before": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "enclosure"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "after": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "enclosure"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "moved_mm": [
+    0.0228,
+    0.004,
+    0.0
+   ],
+   "deltas": [
+    {
+     "path": null,
+     "volume_delta_mm3": 0.0,
+     "extent_delta_mm": [
+      4.6933,
+      -1.7928,
+      0.0
+     ],
+     "centroid_delta_mm": [
+      0.0228,
+      0.004,
+      0.0
+     ],
+     "same_shape": false,
+     "same_place": false
+    }
+   ],
+   "used_by": [],
+   "notes": [
+    "enclosure changed shape: volume +0.000 mm\u00b3, extents X +4.693, Y -1.793 mm, centroid moved (0.02, 0.00, 0.00) mm"
+   ]
+  },
+  {
+   "alias": "hinge_pin",
+   "change": "unchanged",
+   "same_geometry": null,
+   "before": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "hinge_pin"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "after": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "hinge_pin"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "moved_mm": null,
+   "deltas": [
+    {
+     "path": null,
+     "volume_delta_mm3": 0.0,
+     "extent_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centroid_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "same_shape": true,
+     "same_place": true
+    }
+   ],
+   "used_by": [],
+   "notes": []
+  },
+  {
+   "alias": "door",
+   "change": "unchanged",
+   "same_geometry": null,
+   "before": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "door"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "after": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "door"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "moved_mm": null,
+   "deltas": [
+    {
+     "path": null,
+     "volume_delta_mm3": 0.0,
+     "extent_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centroid_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "same_shape": true,
+     "same_place": true
+    }
+   ],
+   "used_by": [],
+   "notes": []
+  },
+  {
+   "alias": "standoff",
+   "change": "unchanged",
+   "same_geometry": null,
+   "before": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "standoff"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "after": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "standoff"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "moved_mm": null,
+   "deltas": [
+    {
+     "path": null,
+     "volume_delta_mm3": 0.0,
+     "extent_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centroid_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "same_shape": true,
+     "same_place": true
+    }
+   ],
+   "used_by": [],
+   "notes": []
+  },
+  {
+   "alias": "screw",
+   "change": "unchanged",
+   "same_geometry": null,
+   "before": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "screw"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "after": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "screw"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "moved_mm": null,
+   "deltas": [
+    {
+     "path": null,
+     "volume_delta_mm3": 0.0,
+     "extent_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centroid_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "same_shape": true,
+     "same_place": true
+    }
+   ],
+   "used_by": [],
+   "notes": []
+  }
+ ],
+ "procedures": [
+  {
+   "id": "earth_screw_service",
+   "kind": "procedure",
+   "presence": "both",
+   "before": "FAIL",
+   "after": "INCONCLUSIVE",
+   "change": "failure_now_inconclusive"
+  }
+ ],
+ "summary": {
+  "headline": "0 new failure(s), 0 FAIL before and PASS after, 0 reduced margin(s); overall FAIL -> INCONCLUSIVE",
+  "new_failures": 0,
+  "fail_before_pass_after_count": 0,
+  "reduced_margins": 0,
+  "new_failure_rows": [],
+  "counts": {
+   "failure_now_inconclusive": 1,
+   "unchanged": 3
+  },
+  "lines": [
+   "FAILURE NOW INCONCLUSIVE earth_screw_service/swing_door (nominal): FAIL -> INCONCLUSIVE; margin -0.2000 -> +0.2000 mm (+0.4000); door / enclosure (hinge door_hinge); where: XYZ (109.08, 0.00, 0.00) mm; mover point (109.08, -0.40, 0.00) mm; at 0.000 deg",
+   "part enclosure: changed; enclosure changed shape: volume +0.000 mm\u00b3, extents X +4.693, Y -1.793 mm, centroid moved (0.02, 0.00, 0.00) mm"
+  ],
+  "not_compared": [
+   "earth_screw_service/swing_door (nominal) swing:others_by_bound: margin not available before and after: cannot say whether it changed"
+  ],
+  "verified_fixes": 0,
+  "verified_fix_rows": [],
+  "fail_to_pass": [],
+  "unverified_resolutions": []
+ },
+ "not_proven": {
+  "before": {
+   "why": "between curved parts the geometry kernel searches for the closest place and can miss it, and its box around a tilted ring can be too small. What these checks say was measured and is not proven: parts that collide can look clear. For a proof run them in the Workbench, which repeats them with a search of its own, or use motioncheck-core",
+   "checks": [
+    {
+     "id": "earth_screw_service/swing_door",
+     "verdict": "FAIL",
+     "parts": [
+      "door",
+      "enclosure",
+      "hinge_pin",
+      "screw",
+      "standoff"
+     ]
+    },
+    {
+     "id": "earth_screw_service/reach_earth_screw",
+     "verdict": "INCONCLUSIVE",
+     "checker_verdict": "PASS",
+     "parts": [
+      "door",
+      "driver",
+      "enclosure",
+      "hinge_pin",
+      "screw",
+      "standoff"
+     ]
+    }
+   ]
+  },
+  "after": {
+   "why": "between curved parts the geometry kernel searches for the closest place and can miss it, and its box around a tilted ring can be too small. What these checks say was measured and is not proven: parts that collide can look clear. For a proof run them in the Workbench, which repeats them with a search of its own, or use motioncheck-core",
+   "checks": [
+    {
+     "id": "earth_screw_service/swing_door",
+     "verdict": "INCONCLUSIVE",
+     "checker_verdict": "PASS",
+     "parts": [
+      "door",
+      "enclosure",
+      "hinge_pin",
+      "screw",
+      "standoff"
+     ]
+    },
+    {
+     "id": "earth_screw_service/reach_earth_screw",
+     "verdict": "INCONCLUSIVE",
+     "checker_verdict": "PASS",
+     "parts": [
+      "door",
+      "driver",
+      "enclosure",
+      "hinge_pin",
+      "screw",
+      "standoff"
+     ]
+    }
+   ]
+  }
+ }
+}

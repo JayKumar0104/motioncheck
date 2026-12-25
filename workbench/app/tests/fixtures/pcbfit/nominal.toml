@@ -1,0 +1,25 @@
+[check]
+name = "fixture_nominal"
+assembly = "nominal.step"
+
+[board]
+parts = ["pcb"]
+hole_diameter_range = [2.4, 6.0]
+expected_holes = 4
+
+[mating]
+parts = ["enclosure_base"]
+search_radius = 1.5
+search_depth = 10.0
+
+[screw]
+diameter = 3.0
+
+[limits]
+min_radial_clearance = 0.05
+max_offset = 0.25
+max_angle_deg = 0.5
+max_seating_gap = 0.1
+band = 0.005
+angle_band_deg = 0.01
+seat_annulus = 1.0

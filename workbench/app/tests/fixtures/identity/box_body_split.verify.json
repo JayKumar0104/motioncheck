@@ -1,0 +1,34 @@
+{
+ "fixture": "box_body_split.step",
+ "synthetic": true,
+ "source": "tests/fixtures/identity/box_base.step",
+ "source_sha256": "1ef71780dd9840bfc75309c3c27955519898a8eafae941aed23911a0fab65f39",
+ "variant_sha256": "e3426a582e7037ea6dd467ec7300dd6188c34d05178168bf3c98b9e8b009e68c",
+ "intended_change": "Housing split into two solids at x = 30 (same occurrence)",
+ "observed": {
+  "identical": 11,
+  "path_changed": [],
+  "translated": [],
+  "changed": [
+   "Housing"
+  ],
+  "removed": [],
+  "added": [
+   "Housing#1"
+  ],
+  "solids": [
+   12,
+   13
+  ]
+ },
+ "expected": {
+  "changed": [
+   "Housing"
+  ],
+  "added": [
+   "Housing#1"
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

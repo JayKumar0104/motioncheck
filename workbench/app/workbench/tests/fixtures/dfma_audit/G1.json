@@ -1,0 +1,1276 @@
+{
+ "audit_criterion": "stepped bore obstructed",
+ "audit_expected": "NOPASS",
+ "exit": 0,
+ "id": "G1",
+ "result": {
+  "advisories": [],
+  "cad": {
+   "axes": {
+    "J": {
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "from": "declared point and direction",
+     "point_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "files": [
+    {
+     "path": "<temporary>/piece.step",
+     "sha256": "e5e9bf6faeeba3be02c4f86fb4c9aca19c1fba58e016b051b1fc2cfaa646ceb5"
+    }
+   ],
+   "issues": [],
+   "load_check": {
+    "leaves_not_matching_occt_placement": 0,
+    "method": "leaf placement = product of ancestor locations; one-to-one bbox+volume match with an OCCT explorer pass",
+    "named_leaves": 1,
+    "ok": true,
+    "solids_in_step": 1
+   },
+   "method": "coaxial faces classified from exact surface definitions (cylinder/cone/plane/torus) within probe radius; values carry the face tolerance as their range",
+   "profile": {
+    "J": {
+     "*": [
+      {
+       "covers_axis": false,
+       "distance_to_axis_mm": 1.2,
+       "face": 2,
+       "facing": "tip",
+       "part": "test_piece",
+       "r_in": 1.2,
+       "r_out": 6.0,
+       "s": 4.0,
+       "tolerance_mm": 1e-06,
+       "type": "plane"
+      },
+      {
+       "covers_axis": false,
+       "distance_to_axis_mm": 1.8,
+       "face": 4,
+       "facing": "head",
+       "part": "test_piece",
+       "r_in": 1.8,
+       "r_out": 6.0,
+       "s": 0.0,
+       "tolerance_mm": 1e-06,
+       "type": "plane"
+      },
+      {
+       "angular_span_rad": 6.283185,
+       "distance_to_axis_mm": 1.2,
+       "face": 6,
+       "full": true,
+       "internal": true,
+       "offset_mm": 0.0,
+       "part": "test_piece",
+       "r": 1.2,
+       "s0": 2.0,
+       "s1": 4.0,
+       "tolerance_mm": 1e-06,
+       "type": "cylinder"
+      },
+      {
+       "angular_span_rad": 6.283185,
+       "distance_to_axis_mm": 1.8,
+       "face": 7,
+       "full": true,
+       "internal": true,
+       "offset_mm": 0.0,
+       "part": "test_piece",
+       "r": 1.8,
+       "s0": 0.0,
+       "s1": 2.0,
+       "tolerance_mm": 1e-06,
+       "type": "cylinder"
+      },
+      {
+       "covers_axis": false,
+       "distance_to_axis_mm": 1.2,
+       "face": 8,
+       "facing": "head",
+       "part": "test_piece",
+       "r_in": 1.2,
+       "r_out": 1.8,
+       "s": 2.0,
+       "tolerance_mm": 1e-06,
+       "type": "plane"
+      }
+     ]
+    }
+   }
+  },
+  "cad_checks": [],
+  "captive_nuts": [],
+  "command": "check",
+  "hardware": {
+   "nuts": [
+    {
+     "across_corners_min_mm": "6.01",
+     "dims": {
+      "across_flats": {
+       "nominal_mm": "5.5",
+       "range_mm": [
+        "5.5",
+        "5.5"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "thickness": {
+       "nominal_mm": "2.4",
+       "range_mm": [
+        "2.4",
+        "2.4"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      }
+     },
+     "id": "N",
+     "size": "M3",
+     "source": {
+      "evidence_grade": true,
+      "kind": "user_requirement",
+      "ref": "independent synthetic specification"
+     },
+     "thread_type": "iso_metric_coarse"
+    }
+   ],
+   "screws": [
+    {
+     "dims": {
+      "bearing_diameter": {
+       "nominal_mm": "5.5",
+       "range_mm": [
+        "5.5",
+        "5.5"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "head_diameter": {
+       "nominal_mm": "5.5",
+       "range_mm": [
+        "5.5",
+        "5.5"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "head_height": {
+       "nominal_mm": "1.5",
+       "range_mm": [
+        "1.5",
+        "1.5"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "length": {
+       "nominal_mm": "8",
+       "range_mm": [
+        "8",
+        "8"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "major_diameter": {
+       "nominal_mm": "3",
+       "range_mm": [
+        "3",
+        "3"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "point_incomplete": {
+       "nominal_mm": "0.5",
+       "range_mm": [
+        "0.5",
+        "0.5"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "underhead_unthreaded": {
+       "nominal_mm": "0.5",
+       "range_mm": [
+        "0.5",
+        "0.5"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      }
+     },
+     "drive": "PH1",
+     "head": "pan",
+     "id": "S",
+     "length_convention": "under_head",
+     "size": "M3",
+     "source": {
+      "evidence_grade": true,
+      "kind": "user_requirement",
+      "ref": "independent synthetic specification"
+     },
+     "standard": null,
+     "thread_type": "iso_metric_coarse"
+    }
+   ]
+  },
+  "input": {
+   "path": "<temporary>/G1.toml",
+   "sha256": "a8bc4fdebdd6ca0db8fdcfd9a71b04fcaeb97152a82569d1526a60c2b315379b"
+  },
+  "joints": [
+   {
+    "advisories": [],
+    "band_mm": "0.005",
+    "checks": [
+     {
+      "band_mm": "0.005",
+      "contributions": [
+       {
+        "coefficient": "-1",
+        "contribution_mm": "0",
+        "nominal_mm": "4",
+        "variable": "female.entry",
+        "witness_mm": "4"
+       },
+       {
+        "coefficient": "-1",
+        "contribution_mm": "0",
+        "nominal_mm": "0",
+        "variable": "female.lead_in",
+        "witness_mm": "0"
+       },
+       {
+        "coefficient": "1",
+        "contribution_mm": "0",
+        "nominal_mm": "8",
+        "variable": "screw.length",
+        "witness_mm": "8"
+       },
+       {
+        "coefficient": "-1",
+        "contribution_mm": "0",
+        "nominal_mm": "0.5",
+        "variable": "screw.point_incomplete",
+        "witness_mm": "0.5"
+       },
+       {
+        "coefficient": "1",
+        "contribution_mm": "0",
+        "nominal_mm": "0",
+        "variable": "seat.plane",
+        "witness_mm": "0"
+       }
+      ],
+      "crosscheck_vertex_enumeration": {
+       "agrees": true,
+       "exact_for_this_form": true,
+       "min_over_vertices_mm": "0.5"
+      },
+      "id": "J/engagement",
+      "inputs": [
+       {
+        "name": "screw.length",
+        "nominal_mm": "8",
+        "range_mm": [
+         "8",
+         "8"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "screw.point_incomplete",
+        "nominal_mm": "0.5",
+        "range_mm": [
+         "0.5",
+         "0.5"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "screw.underhead_unthreaded",
+        "nominal_mm": "0.5",
+        "range_mm": [
+         "0.5",
+         "0.5"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "female.entry",
+        "nominal_mm": "4",
+        "range_mm": [
+         "4",
+         "4"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "female.lead_in",
+        "nominal_mm": "0",
+        "range_mm": [
+         "0",
+         "0"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "seat.plane",
+        "nominal_mm": "0",
+        "range_mm": [
+         "0",
+         "0"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "female.thread_end",
+        "nominal_mm": "8.5",
+        "range_mm": [
+         "8.5",
+         "8.5"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       }
+      ],
+      "kind": "dimensional_stack",
+      "label": "full-thread engagement length",
+      "limiting_term": {
+       "expression": "-female.entry - female.lead_in + screw.length - screw.point_incomplete + seat.plane - 3 mm",
+       "group_index": 1,
+       "group_size": 1,
+       "groups": 4,
+       "variables": [
+        "female.entry",
+        "female.lead_in",
+        "screw.length",
+        "screw.point_incomplete",
+        "seat.plane"
+       ]
+      },
+      "margin_expression": "min(screw.length - screw.point_incomplete - screw.underhead_unthreaded - 3 mm, -female.entry - female.lead_in + screw.length - screw.point_incomplete + seat.plane - 3 mm, female.thread_end - screw.underhead_unthreaded - seat.plane - 3 mm, -female.entry - female.lead_in + female.thread_end - 3 mm)",
+      "max_harmful_spread_mm": {
+       "female.entry": "0.5",
+       "female.lead_in": "0.5",
+       "female.thread_end": "1.5",
+       "screw.length": "0.5",
+       "screw.point_incomplete": "0.5",
+       "screw.underhead_unthreaded": "4",
+       "seat.plane": "0.5"
+      },
+      "method": "box_closed_form",
+      "nominal_margin_mm": "0.5",
+      "reasons": [],
+      "requirement": {
+       "limit_mm": "3",
+       "quantity": "min(screw.length - screw.point_incomplete - screw.underhead_unthreaded, -female.entry - female.lead_in + screw.length - screw.point_incomplete + seat.plane, female.thread_end - screw.underhead_unthreaded - seat.plane, -female.entry - female.lead_in + female.thread_end)",
+       "relation": ">=",
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "uniform_scale_lambda_star": "unbounded",
+      "verdict": "PASS",
+      "witness": {
+       "female.entry": "4",
+       "female.lead_in": "0",
+       "female.thread_end": "8.5",
+       "screw.length": "8",
+       "screw.point_incomplete": "0.5",
+       "screw.underhead_unthreaded": "0.5",
+       "seat.plane": "0"
+      },
+      "witness_check": {
+       "equals_worst": true,
+       "margin_at_witness_mm": "0.5"
+      },
+      "worst_margin_mm": "0.5"
+     },
+     {
+      "band_mm": "0.005",
+      "contributions": [
+       {
+        "coefficient": "1",
+        "contribution_mm": "0",
+        "nominal_mm": "9",
+        "variable": "female.bottom",
+        "witness_mm": "9"
+       },
+       {
+        "coefficient": "-1",
+        "contribution_mm": "0",
+        "nominal_mm": "8",
+        "variable": "screw.length",
+        "witness_mm": "8"
+       },
+       {
+        "coefficient": "-1",
+        "contribution_mm": "0",
+        "nominal_mm": "0",
+        "variable": "seat.plane",
+        "witness_mm": "0"
+       }
+      ],
+      "crosscheck_vertex_enumeration": {
+       "agrees": true,
+       "exact_for_this_form": true,
+       "min_over_vertices_mm": "0.8"
+      },
+      "id": "J/bottom_clearance",
+      "inputs": [
+       {
+        "name": "female.bottom",
+        "nominal_mm": "9",
+        "range_mm": [
+         "9",
+         "9"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "screw.length",
+        "nominal_mm": "8",
+        "range_mm": [
+         "8",
+         "8"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "seat.plane",
+        "nominal_mm": "0",
+        "range_mm": [
+         "0",
+         "0"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       }
+      ],
+      "kind": "dimensional_stack",
+      "label": "space left beyond the tip (no bottoming before seating)",
+      "limiting_term": {
+       "expression": "female.bottom - screw.length - seat.plane - 0.2 mm",
+       "group_index": 0,
+       "group_size": 1,
+       "groups": 1,
+       "variables": [
+        "female.bottom",
+        "screw.length",
+        "seat.plane"
+       ]
+      },
+      "margin_expression": "female.bottom - screw.length - seat.plane - 0.2 mm",
+      "max_harmful_spread_mm": {
+       "female.bottom": "0.8",
+       "screw.length": "0.8",
+       "seat.plane": "0.8"
+      },
+      "method": "box_closed_form",
+      "nominal_margin_mm": "0.8",
+      "reasons": [],
+      "requirement": {
+       "limit_mm": "0.2",
+       "quantity": "female.bottom - screw.length - seat.plane",
+       "relation": ">=",
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "uniform_scale_lambda_star": "unbounded",
+      "verdict": "PASS",
+      "witness": {
+       "female.bottom": "9",
+       "screw.length": "8",
+       "seat.plane": "0"
+      },
+      "witness_check": {
+       "equals_worst": true,
+       "margin_at_witness_mm": "0.8"
+      },
+      "worst_margin_mm": "0.8"
+     },
+     {
+      "band_mm": "0.005",
+      "contributions": [
+       {
+        "coefficient": "1",
+        "contribution_mm": "0",
+        "nominal_mm": "4",
+        "variable": "female.entry",
+        "witness_mm": "4"
+       },
+       {
+        "coefficient": "1",
+        "contribution_mm": "0",
+        "nominal_mm": "0",
+        "variable": "female.lead_in",
+        "witness_mm": "0"
+       },
+       {
+        "coefficient": "-1",
+        "contribution_mm": "0",
+        "nominal_mm": "0.5",
+        "variable": "screw.underhead_unthreaded",
+        "witness_mm": "0.5"
+       },
+       {
+        "coefficient": "-1",
+        "contribution_mm": "0",
+        "nominal_mm": "0",
+        "variable": "seat.plane",
+        "witness_mm": "0"
+       }
+      ],
+      "crosscheck_vertex_enumeration": {
+       "agrees": true,
+       "exact_for_this_form": true,
+       "min_over_vertices_mm": "3.5"
+      },
+      "id": "J/no_thread_out",
+      "inputs": [
+       {
+        "name": "female.entry",
+        "nominal_mm": "4",
+        "range_mm": [
+         "4",
+         "4"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "female.lead_in",
+        "nominal_mm": "0",
+        "range_mm": [
+         "0",
+         "0"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "screw.underhead_unthreaded",
+        "nominal_mm": "0.5",
+        "range_mm": [
+         "0.5",
+         "0.5"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "seat.plane",
+        "nominal_mm": "0",
+        "range_mm": [
+         "0",
+         "0"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       }
+      ],
+      "kind": "dimensional_stack",
+      "label": "full thread reaches the female thread before the head seats",
+      "limiting_term": {
+       "expression": "female.entry + female.lead_in - screw.underhead_unthreaded - seat.plane",
+       "group_index": 0,
+       "group_size": 1,
+       "groups": 1,
+       "variables": [
+        "female.entry",
+        "female.lead_in",
+        "screw.underhead_unthreaded",
+        "seat.plane"
+       ]
+      },
+      "margin_expression": "female.entry + female.lead_in - screw.underhead_unthreaded - seat.plane",
+      "max_harmful_spread_mm": {
+       "female.entry": "3.5",
+       "female.lead_in": "3.5",
+       "screw.underhead_unthreaded": "3.5",
+       "seat.plane": "3.5"
+      },
+      "method": "box_closed_form",
+      "nominal_margin_mm": "3.5",
+      "reasons": [],
+      "requirement": {
+       "limit_mm": "0",
+       "quantity": "female.entry + female.lead_in - screw.underhead_unthreaded - seat.plane",
+       "relation": ">=",
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "implicit feasibility condition: the assembly cannot be completed otherwise"
+       }
+      },
+      "uniform_scale_lambda_star": "unbounded",
+      "verdict": "PASS",
+      "witness": {
+       "female.entry": "4",
+       "female.lead_in": "0",
+       "screw.underhead_unthreaded": "0.5",
+       "seat.plane": "0"
+      },
+      "witness_check": {
+       "equals_worst": true,
+       "margin_at_witness_mm": "3.5"
+      },
+      "worst_margin_mm": "3.5"
+     },
+     {
+      "band_mm": "0.005",
+      "contributions": [
+       {
+        "coefficient": "0.5",
+        "contribution_mm": "-0.0000005",
+        "nominal_mm": "3.6",
+        "variable": "layer.plate.hole_diameter",
+        "witness_mm": "3.599999"
+       },
+       {
+        "coefficient": "-1",
+        "contribution_mm": "0",
+        "nominal_mm": "0",
+        "variable": "layer.plate.offset",
+        "witness_mm": "0"
+       },
+       {
+        "coefficient": "-0.5",
+        "contribution_mm": "0",
+        "nominal_mm": "3",
+        "variable": "screw.major_diameter",
+        "witness_mm": "3"
+       }
+      ],
+      "crosscheck_vertex_enumeration": {
+       "agrees": true,
+       "exact_for_this_form": true,
+       "min_over_vertices_mm": "0.2999995"
+      },
+      "id": "J/radial_clearance:plate",
+      "inputs": [
+       {
+        "name": "layer.plate.hole_diameter",
+        "nominal_mm": "3.6",
+        "range_mm": [
+         "3.599999",
+         "3.600001"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "measured_cad",
+         "ref": "piece.step test_piece face 7 (cylinder)"
+        }
+       },
+       {
+        "name": "layer.plate.offset",
+        "nominal_mm": "0",
+        "range_mm": [
+         "0",
+         "0"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "screw.major_diameter",
+        "nominal_mm": "3",
+        "range_mm": [
+         "3",
+         "3"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       }
+      ],
+      "kind": "dimensional_stack",
+      "label": "shank clearance in plate",
+      "limiting_term": {
+       "expression": "0.5*layer.plate.hole_diameter - layer.plate.offset - 0.5*screw.major_diameter",
+       "group_index": 0,
+       "group_size": 1,
+       "groups": 1,
+       "variables": [
+        "layer.plate.hole_diameter",
+        "layer.plate.offset",
+        "screw.major_diameter"
+       ]
+      },
+      "margin_expression": "0.5*layer.plate.hole_diameter - layer.plate.offset - 0.5*screw.major_diameter",
+      "max_harmful_spread_mm": {
+       "layer.plate.hole_diameter": "0.6",
+       "layer.plate.offset": "0.2999995",
+       "screw.major_diameter": "0.599999"
+      },
+      "method": "box_closed_form",
+      "nominal_margin_mm": "0.3",
+      "reasons": [],
+      "requirement": {
+       "limit_mm": "0",
+       "quantity": "0.5*layer.plate.hole_diameter - layer.plate.offset - 0.5*screw.major_diameter",
+       "relation": ">=",
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "implicit feasibility condition: the assembly cannot be completed otherwise"
+       }
+      },
+      "uniform_scale_lambda_star": "600000",
+      "verdict": "PASS",
+      "witness": {
+       "layer.plate.hole_diameter": "3.599999",
+       "layer.plate.offset": "0",
+       "screw.major_diameter": "3"
+      },
+      "witness_check": {
+       "equals_worst": true,
+       "margin_at_witness_mm": "0.2999995"
+      },
+      "worst_margin_mm": "0.2999995"
+     },
+     {
+      "band_mm": "0.005",
+      "contributions": [
+       {
+        "coefficient": "-0.5",
+        "contribution_mm": "-0.0000005",
+        "nominal_mm": "3.6",
+        "variable": "layer.plate.hole_diameter",
+        "witness_mm": "3.600001"
+       },
+       {
+        "coefficient": "-1",
+        "contribution_mm": "0",
+        "nominal_mm": "0",
+        "variable": "layer.plate.offset",
+        "witness_mm": "0"
+       },
+       {
+        "coefficient": "0.5",
+        "contribution_mm": "0",
+        "nominal_mm": "5.5",
+        "variable": "screw.bearing_diameter",
+        "witness_mm": "5.5"
+       }
+      ],
+      "crosscheck_vertex_enumeration": {
+       "agrees": true,
+       "exact_for_this_form": true,
+       "min_over_vertices_mm": "0.9499995"
+      },
+      "id": "J/head_bearing",
+      "inputs": [
+       {
+        "name": "layer.plate.hole_diameter",
+        "nominal_mm": "3.6",
+        "range_mm": [
+         "3.599999",
+         "3.600001"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "measured_cad",
+         "ref": "piece.step test_piece face 7 (cylinder)"
+        }
+       },
+       {
+        "name": "layer.plate.offset",
+        "nominal_mm": "0",
+        "range_mm": [
+         "0",
+         "0"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "screw.bearing_diameter",
+        "nominal_mm": "5.5",
+        "range_mm": [
+         "5.5",
+         "5.5"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       }
+      ],
+      "kind": "dimensional_stack",
+      "label": "head bearing annulus overlaps the seat outside the hole",
+      "limiting_term": {
+       "expression": "-0.5*layer.plate.hole_diameter - layer.plate.offset + 0.5*screw.bearing_diameter",
+       "group_index": 0,
+       "group_size": 1,
+       "groups": 1,
+       "variables": [
+        "layer.plate.hole_diameter",
+        "layer.plate.offset",
+        "screw.bearing_diameter"
+       ]
+      },
+      "margin_expression": "-0.5*layer.plate.hole_diameter - layer.plate.offset + 0.5*screw.bearing_diameter",
+      "max_harmful_spread_mm": {
+       "layer.plate.hole_diameter": "1.9",
+       "layer.plate.offset": "0.9499995",
+       "screw.bearing_diameter": "1.899999"
+      },
+      "method": "box_closed_form",
+      "nominal_margin_mm": "0.95",
+      "reasons": [],
+      "requirement": {
+       "limit_mm": "0",
+       "quantity": "-0.5*layer.plate.hole_diameter - layer.plate.offset + 0.5*screw.bearing_diameter",
+       "relation": ">=",
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "implicit feasibility condition: the assembly cannot be completed otherwise"
+       }
+      },
+      "uniform_scale_lambda_star": "1900000",
+      "verdict": "PASS",
+      "witness": {
+       "layer.plate.hole_diameter": "3.600001",
+       "layer.plate.offset": "0",
+       "screw.bearing_diameter": "5.5"
+      },
+      "witness_check": {
+       "equals_worst": true,
+       "margin_at_witness_mm": "0.9499995"
+      },
+      "worst_margin_mm": "0.9499995"
+     }
+    ],
+    "envelope_intrusion_check": {
+     "intrusions": [],
+     "method": "exact B-rep distance from every non-coaxial face near the axis to the axis segment of each envelope piece",
+     "pieces_s0_s1_r_mm": [
+      [
+       -1.55,
+       -0.01,
+       2.8
+      ],
+      [
+       0.01,
+       8.05,
+       1.55
+      ]
+     ]
+    },
+    "fastener": "S",
+    "id": "J",
+    "kind": "fastener_joint",
+    "limiting": {
+     "check": "J/radial_clearance:plate",
+     "dominant_contributions": [
+      {
+       "coefficient": "0.5",
+       "contribution_mm": "-0.0000005",
+       "nominal_mm": "3.6",
+       "variable": "layer.plate.hole_diameter",
+       "witness_mm": "3.599999"
+      }
+     ],
+     "limiting_term": "0.5*layer.plate.hole_diameter - layer.plate.offset - 0.5*screw.major_diameter",
+     "verdict": "PASS",
+     "worst_margin_mm": "0.2999995"
+    },
+    "notes": [],
+    "reasons": [],
+    "section": {
+     "bottom_s": 9.0,
+     "frame": "s along the fastener axis (head -> tip), r radial; nominal values",
+     "limiting": {
+      "check": "J/radial_clearance:plate",
+      "dominant_contributions": [
+       {
+        "coefficient": "0.5",
+        "contribution_mm": "-0.0000005",
+        "nominal_mm": "3.6",
+        "variable": "layer.plate.hole_diameter",
+        "witness_mm": "3.599999"
+       }
+      ],
+      "limiting_term": "0.5*layer.plate.hole_diameter - layer.plate.offset - 0.5*screw.major_diameter",
+      "verdict": "PASS",
+      "worst_margin_mm": "0.2999995"
+     },
+     "primitives": [
+      {
+       "part": "plate",
+       "r_in": 1.8,
+       "r_out": 5.25,
+       "s0": 0.0,
+       "s1": 4.0,
+       "type": "layer"
+      },
+      {
+       "r": 1.5,
+       "r_out": 5.25,
+       "s0": 4.0,
+       "s1": 8.5,
+       "s_bottom": 9.0,
+       "type": "female_thread"
+      },
+      {
+       "head": "flat",
+       "head_profile": null,
+       "r_head": 2.75,
+       "r_shank": 1.5,
+       "s_bearing": 0.0,
+       "s_tip": 8.0,
+       "s_top": -1.5,
+       "thread_s0": 0.5,
+       "thread_s1": 7.5,
+       "type": "screw"
+      }
+     ]
+    },
+    "thread_pairing": {
+     "female_accepts": [
+      "iso_metric_coarse"
+     ],
+     "screw": "iso_metric_coarse",
+     "supported": true
+    },
+    "unknown_dimensions": [],
+    "variables": [
+     {
+      "name": "screw.length",
+      "nominal_mm": "8",
+      "range_mm": [
+       "8",
+       "8"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "screw.major_diameter",
+      "nominal_mm": "3",
+      "range_mm": [
+       "3",
+       "3"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "screw.head_diameter",
+      "nominal_mm": "5.5",
+      "range_mm": [
+       "5.5",
+       "5.5"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "screw.head_height",
+      "nominal_mm": "1.5",
+      "range_mm": [
+       "1.5",
+       "1.5"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "screw.bearing_diameter",
+      "nominal_mm": "5.5",
+      "range_mm": [
+       "5.5",
+       "5.5"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "screw.underhead_unthreaded",
+      "nominal_mm": "0.5",
+      "range_mm": [
+       "0.5",
+       "0.5"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "screw.point_incomplete",
+      "nominal_mm": "0.5",
+      "range_mm": [
+       "0.5",
+       "0.5"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "seat.plane",
+      "nominal_mm": "0",
+      "range_mm": [
+       "0",
+       "0"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "layer.plate.entry",
+      "nominal_mm": "0",
+      "range_mm": [
+       "0",
+       "0"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "layer.plate.exit",
+      "nominal_mm": "4",
+      "range_mm": [
+       "4",
+       "4"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "layer.plate.hole_diameter",
+      "nominal_mm": "3.6",
+      "range_mm": [
+       "3.599999",
+       "3.600001"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "measured_cad",
+       "ref": "piece.step test_piece face 7 (cylinder)"
+      }
+     },
+     {
+      "name": "layer.plate.offset",
+      "nominal_mm": "0",
+      "range_mm": [
+       "0",
+       "0"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "female.entry",
+      "nominal_mm": "4",
+      "range_mm": [
+       "4",
+       "4"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "female.lead_in",
+      "nominal_mm": "0",
+      "range_mm": [
+       "0",
+       "0"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "female.thread_end",
+      "nominal_mm": "8.5",
+      "range_mm": [
+       "8.5",
+       "8.5"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     {
+      "name": "female.bottom",
+      "nominal_mm": "9",
+      "range_mm": [
+       "9",
+       "9"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     }
+    ],
+    "verdict": "PASS"
+   }
+  ],
+  "project": {
+   "name": "project"
+  },
+  "reasons": [],
+  "schema": "mcdfma.result/1",
+  "seconds": 1.569,
+  "shared_variables": [],
+  "summary": [
+   {
+    "id": "J",
+    "kind": "fastener_joint",
+    "limiting": "J/radial_clearance:plate",
+    "limiting_margin_mm": "0.2999995",
+    "verdict": "PASS"
+   }
+  ],
+  "tool": "mcdfma",
+  "verdict": "PASS",
+  "version": "0.1.0"
+ }
+}

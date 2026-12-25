@@ -1,0 +1,70 @@
+# MotionCheck tolerance stack (restricted calculation). Written by the Workbench.
+# Every length is text with its unit. Edit in the Workbench or by hand; the calculator reads it strictly.
+schema = "motioncheck.stack/1"
+
+[stack]
+id = "cover_rib_to_c1_lowprofile"
+title = "Cover rib to C1, worst case (low-profile C1)"
+band = "0.005 mm"
+variables = "independent"
+note = "What-if: the same chain with a low-profile C1 whose case height is limited to 14.3 mm."
+
+[requirement]
+kind = "min"
+limit = "0.3 mm"
+source = { kind = "requirement", ref = "Field logger spec section 4.2: at least 0.3 mm air under the cover at worst case (vibration)", revision = "spec rev A" }
+
+[dimensions.wall]
+title = "Housing wall height (cover seat)"
+nominal = "30.00 mm"
+lower = "29.90 mm"
+upper = "30.10 mm"
+source = { kind = "drawing", ref = "housing drawing: wall top 30.00 +/-0.10 (FDM print tolerance)", revision = "housing rev B" }
+
+[dimensions.rib]
+title = "Cover rib depth below the seat"
+nominal = "5.20 mm"
+lower = "5.10 mm"
+upper = "5.30 mm"
+source = { kind = "drawing", ref = "cover drawing: rib bottom 5.20 +/-0.10 below the cover seat face", revision = "cover rev B" }
+
+[dimensions.boss]
+title = "Boss height (PCB seat)"
+nominal = "8.00 mm"
+lower = "7.90 mm"
+upper = "8.10 mm"
+source = { kind = "drawing", ref = "housing drawing: boss top 8.00 +/-0.10 above the floor datum", revision = "housing rev B" }
+
+[dimensions.pcb]
+title = "PCB thickness"
+nominal = "1.60 mm"
+lower = "1.44 mm"
+upper = "1.76 mm"
+source = { kind = "datasheet", ref = "PCB fabricator capabilities: finished thickness 1.6 mm +/-10 %", revision = "capabilities page 2026" }
+
+[dimensions.c1]
+title = "C1 height above the board"
+nominal = "14.0 mm"
+lower = "13.5 mm"
+upper = "14.3 mm"
+source = { kind = "datasheet", ref = "alternative C1 datasheet (low-profile series): case height L 14.0 +0.3/-0.5", revision = "datasheet rev 1" }
+
+[[term]]
+dimension = "wall"
+coefficient = "+1"
+
+[[term]]
+dimension = "rib"
+coefficient = "-1"
+
+[[term]]
+dimension = "boss"
+coefficient = "-1"
+
+[[term]]
+dimension = "pcb"
+coefficient = "-1"
+
+[[term]]
+dimension = "c1"
+coefficient = "-1"

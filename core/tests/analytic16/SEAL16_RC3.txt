@@ -1,0 +1,11 @@
+9b0f8e9bd5fa3f58b6709c0a0a00751720964424e2a8d92ba38802d4fc8e36ec  cases16_rc3.py
+8efbf6211d2a5759dedbe9d035a1301c78bc3eab5648332ed9a4113913f9f576  derive16_rc3.py
+0c60f4fe511caec2918d59ad6c62b3bbe32385154c050b53e6a783638b4423cc  make_analytic16_rc3.py
+3269d591abdc3cd6d141de6acd8f0d173147b57f067c669f3f9b864230bdfefc  answers16_rc3.json
+bed721176c16d0eefd897e4ae834a6a1d67ae2f191b7adcaf5a562bd4a2ee5f0  ANSWERS16_RC3.md
+
+The names of reviewers were taken out of the texts of these files for the public tree; every number is unchanged. SHA-256 of the files as they were sealed:
+  cases16_rc3.py: 39c64f13d19a61dd92fcd13c11751076910afb8c4d134960551fee746bdfb492
+  derive16_rc3.py: d4b05c09debe6ab5e0a256ebf8063df56aff7cbfa9f3a7bc516ab525c09fc77a
+  answers16_rc3.json: 3b4ddbb871106f2b7a8de74a91890b731423a766265717d6a47758a6c5e51f1c
+  ANSWERS16_RC3.md: 71b21ea2ad80cddd342d9af88f4fe954dc15a8a73aae48ddbd35229a30be91cb

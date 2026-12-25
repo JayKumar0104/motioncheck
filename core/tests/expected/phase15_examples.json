@@ -1,0 +1,18 @@
+{
+ "schema": "motioncheck.core.expected/2",
+ "written_by": "Phase 15 lead, from examples/quickstart/make_quickstart.py dimensions (hand derivation), to resolve Phase 14 erratum E1 without changing the sealed Phase 14 rows",
+ "derivation": "card X -8..8, Y 13.1..14.9, Z 3..12; lid X -22..22, Y -8..8, Z 10..12: the X and Z ranges overlap, so the gap is along Y only: 13.1 - 8 = 5.1 mm (face to face). Both solids are axis-aligned boxes, so their bounding boxes are the solids: a bounding-box separation bound equals the true distance (5.1). Rails Y 12..13 and 15..16 against the card Y 13.1..14.9: 0.1 mm each (face to face). insert_card lowers the card from 15 mm above: first below floor - band (0.195) when the card bottom is within 0.16741 of the rail tops (s > -5.16741, sqrt(0.1^2 + h^2) < 0.195); the lowest approach is 0.1 between the rails. lift_lid_clear starts 0.5 above the pads: lowest 0.5 at the start (pads), card 5.1 away in Y. Floor 0.2, band 0.005, guard 0.001, u 1e-5: PASS needs a bound >= 0.20601, FAIL needs a measurement < 0.194.",
+ "quickstart": {
+  "card_to_lid": {"decision": "PASS", "analytic_distance_mm": 5.1, "certified_bound_mm": [5.1, 1e-6],
+                  "bound_basis_contains": "bounding-box", "measured": "none"},
+  "card_to_rails": {"decision": "FAIL", "analytic_distance_mm": 0.1, "measured_mm": [0.1, 1e-6],
+                    "measured_basis_contains": "CAD pose"},
+  "insert_card": {"decision": "FAIL", "measured_mm": [0.1, 1e-6], "measured_basis_contains": "a sample, not a bound",
+                  "first_event_s_mm": [-5.16741, 0.003], "first_event_has_no_distance": true,
+                  "limiting_distance_mm": [0.1, 1e-6]},
+  "lift_lid_clear": {"decision": "PASS", "lower_bound_min_mm": 0.20601, "bound_basis_contains": "certified"}
+ },
+ "phase14_errata": {
+  "E1": "quickstart/card_to_lid 'measured 5.1 +/- 1e-06': the engine decides this pair on a certified bounding-box bound (5.1, equal to the analytic distance) and takes no measurement; the sealed row asked for a measurement. The precise rows above replace it for Phase 15; the sealed row is still evaluated and reported in the historical score."
+ }
+}

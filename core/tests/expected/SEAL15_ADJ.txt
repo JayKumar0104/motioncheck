@@ -1,0 +1,5 @@
+ac741934f0564f5e3f3f4c44f4703465c2260bc99c0b07b0e9fa12ad2fa81ed2  phase15_adjudications.json
+sealed 2026-12-20T23:01:00Z by the Phase 15 lead after review rc2 (definitions D-L14 and X-15); the sealed rows in phase15_examples.json (SEAL15.txt) are unchanged
+
+The names of reviewers were taken out of the texts of these files for the public tree; every number is unchanged. SHA-256 of the files as they were sealed:
+  phase15_adjudications.json: 43c79dd4291247f76b67b3beb0bdefbdd4fad98984ec50784019296127f510f6

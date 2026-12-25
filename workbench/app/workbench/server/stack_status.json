@@ -1,0 +1,12 @@
+{
+  "schema": "motioncheck.stack-authority/1",
+  "capability": "stack.affine",
+  "rc5_release_code": 1,
+  "authority": "DISABLED_PENDING_REVIEW",
+  "reviewer": null,
+  "reviewed_at": null,
+  "calculator_source_sha256": null,
+  "basis": "An independent review of the method approved restricted calculations for stack.affine. Verification authority stays disabled until this implementation is independently reviewed, too. Only an exact \"ENABLED\" with a reviewer, a review date and this calculator's source hash lifts it (fail closed).",
+  "never": ["project verdict or roll-up", "verified fix", "purchasing or hardware substitution", "manufacturing approval", "export or procedure authorization", "DFMA engineering verdict"],
+  "note": "Calculator outcomes are shown as calculations, in a neutral style, never as PASS/FAIL."
+}

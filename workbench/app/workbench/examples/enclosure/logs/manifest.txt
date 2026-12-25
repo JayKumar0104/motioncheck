@@ -1,0 +1,10 @@
+examples/phase10/enclosure/enclosure.toml: OK
+examples/phase10/enclosure/enclosure_axis_off.toml: OK
+examples/phase10/enclosure/enclosure_door_closed.toml: OK
+examples/phase10/enclosure/enclosure_interior.step: OK
+examples/phase10/enclosure/enclosure_no_interface.toml: OK
+examples/phase10/enclosure/enclosure_repaired.step: OK
+examples/phase10/enclosure/enclosure_short_swing.toml: OK
+examples/phase10/enclosure/enclosure_source.step: OK
+examples/phase10/enclosure/enclosure_steps.json: OK
+examples/phase10/enclosure/make_enclosure.py: OK

@@ -1,0 +1,2400 @@
+{
+ "cartridge": {
+  "basis": "make_cartridge.py dimension table; see ANSWERS.md section C",
+  "core": {
+   "borderline": {
+    "checks": {
+     "rear_gap": {
+      "decision": "UNDECIDED",
+      "lower_bound_mm": 0.503,
+      "measured_mm": 0.503,
+      "pair": [
+       "sled",
+       "housing"
+      ],
+      "reasons_any": [
+       "inside_protected_band"
+      ]
+     }
+    },
+    "exit": 3,
+    "overall": "UNDECIDED",
+    "replay": {
+     "all_agree": true,
+     "exit": 0
+    }
+   },
+   "revA": {
+    "checks": {
+     "extract": {
+      "decision": "FAIL",
+      "first_event": {
+       "pair": [
+        "connector",
+        "latch_boss"
+       ],
+       "s_fail_line_mm": 1.7845098610144772,
+       "s_star_mm": 1.7831475155779857,
+       "window_mm": 0.002
+      },
+      "limiting": {
+       "distance_mm": 0.0,
+       "pair": [
+        "shield_can",
+        "latch_boss"
+       ],
+       "s_range_mm": [
+        9.9999,
+        10.002
+       ]
+      },
+      "measured_mm": 0.0,
+      "reasons_any": [
+       "interference",
+       "below_floor"
+      ]
+     },
+     "keepout": {
+      "decision": "PASS",
+      "lower_bound_mm": 1.0,
+      "measured_mm": 1.0,
+      "pair": [
+       "window",
+       "bezel"
+      ]
+     }
+    },
+    "exit": 1,
+    "overall": "FAIL",
+    "replay": {
+     "all_agree": true,
+     "exit": 0
+    }
+   },
+   "revB": {
+    "checks": {
+     "extract": {
+      "decision": "PASS",
+      "first_event": null,
+      "limiting": {
+       "distance_mm": 0.5,
+       "pair": [
+        "shield_can",
+        "latch_boss"
+       ],
+       "s_range_mm": [
+        10.0,
+        18.0
+       ]
+      },
+      "lower_bound_max_mm": 0.5,
+      "lower_bound_min_mm": 0.30601,
+      "measured_mm": 0.5
+     },
+     "keepout": {
+      "decision": "PASS",
+      "lower_bound_mm": 1.0,
+      "measured_mm": 1.0,
+      "pair": [
+       "window",
+       "bezel"
+      ]
+     }
+    },
+    "exit": 0,
+    "overall": "PASS",
+    "replay": {
+     "all_agree": true,
+     "exit": 0
+    }
+   }
+  },
+  "edit": {
+   "dimension": "height below the bezel underside",
+   "part": "latch_boss",
+   "revA_mm": 3.2,
+   "revB_mm": 2.4,
+   "tip_z_mm": {
+    "revA": 10.3,
+    "revB": 11.1
+   }
+  },
+  "workbench_checker": {
+   "borderline": {
+    "project_exit": 3,
+    "rear_gap": {
+     "distance_mm": 0.503,
+     "verdict": "INCONCLUSIVE"
+    }
+   },
+   "replay": {
+    "revA": 0,
+    "revB": 0
+   },
+   "revA": {
+    "extract": {
+     "closest_approach": {
+      "distance_mm": 0.0,
+      "moving": "shield_can",
+      "obstacle": "latch_boss"
+     },
+     "first_violation": {
+      "moving": "connector",
+      "obstacle": "latch_boss",
+      "travel_mm": [
+       1.7831475155779857,
+       1.7851475155779857
+      ]
+     },
+     "verdict": "FAIL"
+    },
+    "keepout": {
+     "distance_mm": 1.0,
+     "verdict": "PASS"
+    },
+    "project_exit": 1
+   },
+   "revB": {
+    "extract": {
+     "certified_lower_bound_min_mm": 0.305,
+     "closest_approach": {
+      "distance_mm": 0.5,
+      "moving": "shield_can",
+      "obstacle": "latch_boss"
+     },
+     "verdict": "PASS"
+    },
+    "keepout": {
+     "distance_mm": 1.0,
+     "verdict": "PASS"
+    },
+    "project_exit": 0
+   },
+   "rule": "checker words: PASS iff every pair/interval proven >= T + band; FAIL iff a pose below T - band or interference; else INCONCLUSIVE (exit 3). No guard."
+  }
+ },
+ "cases": {
+  "band_00049": {
+   "checks": {},
+   "dims": {
+    "F": 0.5,
+    "G": 0.6,
+    "band": 0.0049
+   },
+   "exit": 2,
+   "refusal": {
+    "code": "schema",
+    "message_contains": "at least 0.005 mm"
+   }
+  },
+  "band_0005": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.6,
+     "measured_mm": 0.6,
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.6,
+    "band": 0.005
+   },
+   "exit": 0
+  },
+  "band_mid": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.5,
+     "measured_mm": 0.5,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "inside_protected_band"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.5,
+    "band": 0.005
+   },
+   "exit": 3
+  },
+  "band_wide_pass": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.05,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.449,
+     "first_event_level_mm": 0.45,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.5511,
+     "measured_mm": 0.5511,
+     "pass_line_mm": 0.55101
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.5511,
+    "band": 0.05
+   },
+   "exit": 0
+  },
+  "band_wide_und": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.05,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.449,
+     "first_event_level_mm": 0.45,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.55,
+     "measured_mm": 0.55,
+     "pass_line_mm": 0.55101,
+     "reasons_any": [
+      "inside_protected_band"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.55,
+    "band": 0.05
+   },
+   "exit": 3
+  },
+  "contain": {
+   "checks": {
+    "inside": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.0,
+     "measured_mm": 0.0,
+     "note": "1 mm cube strictly inside a 4 mm cube, 1.5 mm from every face: containment",
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "containment"
+     ]
+    }
+   },
+   "dims": {
+    "wall": 1.5
+   },
+   "exit": 1
+  },
+  "dom_end_at": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "conservative_alternative": "UNDECIDED",
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": null,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 1.0,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       10.0,
+       50.0
+      ]
+     },
+     "lower_bound_max_mm": 1.0,
+     "measured_mm": 1.0,
+     "note": "end pose exactly at |x| = 2000: inside (<=) by the rule. If the engine applies the limit to a tolerance-enlarged bounding box it may withhold the PASS (CONSERVATIVE)",
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "end_max_x": 2000.0,
+    "gap": 1.0
+   },
+   "exit": 0
+  },
+  "dom_end_in": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": null,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 1.0,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       10.0,
+       49.99
+      ]
+     },
+     "lower_bound_max_mm": 1.0,
+     "measured_mm": 1.0,
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "end_max_x": 1999.99,
+    "gap": 1.0
+   },
+   "exit": 0
+  },
+  "dom_end_out": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event": null,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 1.0,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       10.0,
+       50.01
+      ]
+     },
+     "lower_bound_max_mm": 1.0,
+     "measured_mm": 1.0,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "outside_validated_domain"
+     ]
+    }
+   },
+   "dims": {
+    "end_max_x": 2000.01,
+    "gap": 1.0
+   },
+   "exit": 3
+  },
+  "dom_neg_in": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.6,
+     "measured_mm": 0.6,
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.6,
+    "band": 0.005
+   },
+   "exit": 0
+  },
+  "dom_neg_out": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.6,
+     "measured_mm": 0.6,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "outside_validated_domain"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.6,
+    "band": 0.005
+   },
+   "exit": 3
+  },
+  "dom_start_in": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": null,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 1.0,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       10.0,
+       40.0
+      ]
+     },
+     "lower_bound_max_mm": 1.0,
+     "measured_mm": 1.0,
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "gap": 1.0,
+    "start_max_x": 1999.99
+   },
+   "exit": 0
+  },
+  "dom_start_out": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event": null,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 1.0,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       10.0,
+       40.0
+      ]
+     },
+     "lower_bound_max_mm": 1.0,
+     "measured_mm": 1.0,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "outside_validated_domain"
+     ]
+    }
+   },
+   "dims": {
+    "gap": 1.0,
+    "start_max_x": 2000.01
+   },
+   "exit": 3
+  },
+  "fl_above": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.494001,
+     "measured_mm": 0.494001,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "inside_protected_band"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.494001,
+    "band": 0.005
+   },
+   "exit": 3
+  },
+  "fl_at": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.494,
+     "measured_mm": 0.494,
+     "note": "exactly on the FAIL line: d < F - b - g is false; UNDECIDED in exact arithmetic and in the double evaluation",
+     "pass_line_mm": 0.50601,
+     "tie_alternative": "FAIL"
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.494,
+    "band": 0.005
+   },
+   "exit": 3
+  },
+  "fl_below": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.493999,
+     "measured_mm": 0.493999,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "below_floor"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.493999,
+    "band": 0.005
+   },
+   "exit": 1
+  },
+  "floor_50": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 49.994,
+     "first_event_level_mm": 49.995,
+     "floor_mm": 50.0,
+     "lower_bound_mm": 51.0,
+     "measured_mm": 51.0,
+     "pass_line_mm": 50.00601
+    }
+   },
+   "dims": {
+    "F": 50.0,
+    "G": 51.0,
+    "band": 0.005
+   },
+   "exit": 0
+  },
+  "floor_50001": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": false,
+     "fail_line_mm": 49.995,
+     "first_event_level_mm": 49.995999999999995,
+     "floor_mm": 50.001,
+     "lower_bound_mm": 51.0,
+     "measured_mm": 51.0,
+     "pass_line_mm": 50.00701,
+     "reasons_any": [
+      "outside_validated_domain"
+     ]
+    }
+   },
+   "dims": {
+    "F": 50.001,
+    "G": 51.0,
+    "band": 0.005
+   },
+   "exit": 3
+  },
+  "guard_zone_static": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.4945,
+     "measured_mm": 0.4945,
+     "note": "below F - b (the checker's own FAIL threshold) but not below F - b - g: the core must decide UNDECIDED from the raw distance, never from the checker word",
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "inside_protected_band"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.4945,
+    "band": 0.005
+   },
+   "exit": 3
+  },
+  "interf_static": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.0,
+     "measured_mm": 0.0,
+     "note": "overlap 0.2 x 3 x 3 = 1.8 mm^3",
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "interference"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": -0.2,
+    "band": 0.005
+   },
+   "exit": 1
+  },
+  "mv_band": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": null,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 0.5,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       8.0,
+       30.0
+      ]
+     },
+     "lower_bound_max_mm": 0.5,
+     "measured_mm": 0.5,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "inside_protected_band"
+     ]
+    }
+   },
+   "dims": {
+    "gap": 0.5,
+    "stroke": [
+     0,
+     40
+    ]
+   },
+   "exit": 3
+  },
+  "mv_clear_pass": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": null,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 1.0,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       8.0,
+       30.0
+      ]
+     },
+     "lower_bound_max_mm": 1.0,
+     "measured_mm": 1.0,
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "gap": 1.0,
+    "stroke": [
+     0,
+     40
+    ]
+   },
+   "exit": 0
+  },
+  "mv_endpoint_end": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": {
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_fail_line_mm": 17.506,
+      "s_star_mm": 17.505,
+      "window_mm": 0.002
+     },
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 0.0,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       17.9999,
+       18.0
+      ]
+     },
+     "lower_bound_max_mm": null,
+     "measured_mm": 0.0,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "below_floor",
+      "interference"
+     ]
+    }
+   },
+   "dims": {
+    "contact_s": 18.0,
+    "stroke": [
+     0,
+     18
+    ]
+   },
+   "exit": 1
+  },
+  "mv_endpoint_start": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": {
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_fail_line_mm": 0.0,
+      "s_star_mm": 0.0,
+      "window_mm": 0.002
+     },
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 0.0,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       0.0,
+       0.0001
+      ]
+     },
+     "lower_bound_max_mm": null,
+     "measured_mm": 0.0,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "below_floor",
+      "interference"
+     ]
+    }
+   },
+   "dims": {
+    "contact_s": 0.0,
+    "stroke": [
+     0,
+     18
+    ]
+   },
+   "exit": 1
+  },
+  "mv_fail_noncontact": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": {
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_fail_line_mm": 7.607525797026097,
+      "s_star_mm": 7.6062678575478,
+      "window_mm": 0.002
+     },
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 0.3,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       8.0,
+       30.0
+      ]
+     },
+     "lower_bound_max_mm": null,
+     "measured_mm": 0.3,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "below_floor"
+     ]
+    }
+   },
+   "dims": {
+    "gap": 0.3,
+    "stroke": [
+     0,
+     40
+    ]
+   },
+   "exit": 1
+  },
+  "mv_guard_zone": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": {
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_fail_line_mm": null,
+      "s_star_mm": 7.977757023580465,
+      "window_mm": 0.002
+     },
+     "first_event_level_mm": 0.495,
+     "first_event_optional": true,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 0.4945,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       8.0,
+       30.0
+      ]
+     },
+     "lower_bound_max_mm": 0.4945,
+     "measured_mm": 0.4945,
+     "note": "0.4945 is below F - b (the documented first-event level) but not below the FAIL line: a first event may be listed; the decision must stay UNDECIDED",
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "inside_protected_band"
+     ]
+    }
+   },
+   "dims": {
+    "gap": 0.4945,
+    "stroke": [
+     0,
+     40
+    ]
+   },
+   "exit": 3
+  },
+  "mv_interior": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": {
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_fail_line_mm": 17.506,
+      "s_star_mm": 17.505,
+      "window_mm": 0.002
+     },
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 0.0,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       17.9999,
+       18.002
+      ]
+     },
+     "lower_bound_max_mm": null,
+     "measured_mm": 0.0,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "interference",
+      "below_floor"
+     ]
+    }
+   },
+   "dims": {
+    "contact_s": 18.0,
+    "stroke": [
+     0,
+     40
+    ]
+   },
+   "exit": 1,
+   "metamorphic": "interior"
+  },
+  "mv_proof_gap": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "conservative_alternative": "UNDECIDED",
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": null,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 1.0055,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       0.0,
+       64.0
+      ]
+     },
+     "lower_bound_max_mm": 1.0055,
+     "measured_mm": 1.0055,
+     "note": "constant clearance 1.0055 mm over the whole stroke: PASS by the rule with the exact bound. Prediction from reading the checker's search (not from a run): it refines an interval only until its 1 mm/mm bound reaches F + b = 0.505; with 64 unit intervals the bound is (2 x 1.0055 - 1) / 2 = 0.5055 < 0.50601, so the engine will most likely report UNDECIDED (graded CONSERVATIVE and reported as a completeness finding)",
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "gap": 1.0055,
+    "stroke": [
+     0,
+     64
+    ]
+   },
+   "exit": 0
+  },
+  "mv_pruned_round": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": null,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": null,
+     "lower_bound_max_mm": 1.50506,
+     "measured_mm": null,
+     "note": "the obstacle is 1.50506 mm beside the swept box, beyond R = F + b + 1 = 1.505: a pruned pair. Its bound must not exceed the true clearance 1.50506 (+1e-6). Prediction from reading the code: the checker rounds the pruned bound to 4 decimals (1.5051), which overstates it by 4e-5 mm (> u)",
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "gap": 1.50506,
+    "stroke": [
+     0,
+     40
+    ]
+   },
+   "exit": 0
+  },
+  "mv_rot": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": {
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_fail_line_mm": 17.506,
+      "s_star_mm": 17.505,
+      "window_mm": 0.002
+     },
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 0.0,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       17.9999,
+       18.002
+      ]
+     },
+     "lower_bound_max_mm": null,
+     "measured_mm": 0.0,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "interference",
+      "below_floor"
+     ]
+    }
+   },
+   "dims": {
+    "contact_s": 18.0,
+    "stroke": [
+     0,
+     40
+    ]
+   },
+   "exit": 1,
+   "metamorphic": "interior"
+  },
+  "mv_scale10": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 4.994,
+     "first_event": {
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_fail_line_mm": 175.006,
+      "s_star_mm": 175.005,
+      "window_mm": 0.002
+     },
+     "first_event_level_mm": 4.995,
+     "floor_mm": 5.0,
+     "limiting": {
+      "distance_mm": 0.0,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       179.9999,
+       180.002
+      ]
+     },
+     "lower_bound_max_mm": null,
+     "measured_mm": 0.0,
+     "pass_line_mm": 5.00601,
+     "reasons_any": [
+      "interference",
+      "below_floor"
+     ]
+    }
+   },
+   "dims": {
+    "F": 5.0,
+    "contact_s": 180.0
+   },
+   "exit": 1,
+   "metamorphic": "interior"
+  },
+  "mv_shift": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": {
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_fail_line_mm": 17.506,
+      "s_star_mm": 17.505,
+      "window_mm": 0.002
+     },
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 0.0,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       17.9999,
+       18.002
+      ]
+     },
+     "lower_bound_max_mm": null,
+     "measured_mm": 0.0,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "interference",
+      "below_floor"
+     ]
+    }
+   },
+   "dims": {
+    "contact_s": 18.0,
+    "stroke": [
+     0,
+     40
+    ]
+   },
+   "exit": 1,
+   "metamorphic": "interior"
+  },
+  "near_1e4": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.0001,
+     "measured_mm": 0.0001,
+     "note": "faces 1e-4 mm apart; the analytic distance is 0.0001 mm. Prediction from reading the checker (not a run): distances <= its contact tolerance 1e-4 are recorded as 0, so the reported lowest measured distance may be 0.000000 instead of 0.000100 (decision unaffected)",
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "below_floor",
+      "interference"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.0001,
+    "band": 0.005
+   },
+   "exit": 1
+  },
+  "near_2e4": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.0002,
+     "measured_mm": 0.0002,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "below_floor"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.0002,
+    "band": 0.005
+   },
+   "exit": 1
+  },
+  "near_tinyfloor": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 4.99999999999997e-05,
+     "first_event_level_mm": 0.0010499999999999997,
+     "floor_mm": 0.00605,
+     "lower_bound_mm": 8e-05,
+     "measured_mm": 8e-05,
+     "note": "F = 0.00605: FAIL line 0.00005, PASS line 0.01206; 0.00008 is neither. Prediction from reading the checker (not a run): its 1e-4 contact tolerance records 0.00008 as 0, which would turn this into a FAIL the rule does not support",
+     "pass_line_mm": 0.012060000000000001,
+     "reasons_any": [
+      "inside_protected_band"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.00605,
+    "G": 8e-05,
+    "band": 0.005
+   },
+   "exit": 3
+  },
+  "ood_fail": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.3,
+     "measured_mm": 0.3,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "below_floor"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.3,
+    "band": 0.005
+   },
+   "exit": 1
+  },
+  "ood_interf": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.0,
+     "measured_mm": 0.0,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "interference"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": -0.2,
+    "band": 0.005
+   },
+   "exit": 1
+  },
+  "ood_move_fail": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event": {
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_fail_line_mm": 17.506,
+      "s_star_mm": 17.505,
+      "window_mm": 0.002
+     },
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 0.0,
+      "pair": [
+       "m",
+       "o"
+      ],
+      "s_range_mm": [
+       17.9999,
+       18.002
+      ]
+     },
+     "lower_bound_max_mm": null,
+     "measured_mm": 0.0,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "interference",
+      "below_floor"
+     ]
+    }
+   },
+   "dims": {
+    "contact_s": 18.0,
+    "stroke": [
+     0,
+     40
+    ]
+   },
+   "exit": 1,
+   "metamorphic": "interior"
+  },
+  "ood_pass_geom": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.6,
+     "measured_mm": 0.6,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "outside_validated_domain"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.6,
+    "band": 0.005
+   },
+   "exit": 3
+  },
+  "origin4": {
+   "checks": {
+    "g0": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.506011,
+     "measured_mm": 0.506011,
+     "pass_line_mm": 0.50601
+    },
+    "g1": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.506009,
+     "measured_mm": 0.506009,
+     "pass_line_mm": 0.50601
+    },
+    "g2": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.493999,
+     "measured_mm": 0.493999,
+     "pass_line_mm": 0.50601
+    },
+    "g3": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.494001,
+     "measured_mm": 0.494001,
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "G": [
+     0.506011,
+     0.506009,
+     0.493999,
+     0.494001
+    ]
+   },
+   "exit": 1,
+   "metamorphic": "line4"
+  },
+  "pl_above": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.506011,
+     "measured_mm": 0.506011,
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.506011,
+    "band": 0.005
+   },
+   "exit": 0
+  },
+  "pl_at": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.50601,
+     "measured_mm": 0.50601,
+     "note": "exactly on the PASS line: L - u = F + b + g; PASS in exact arithmetic (>=); the IEEE double evaluation of the policy expression on the exact value also gives PASS",
+     "pass_line_mm": 0.50601,
+     "tie_alternative": "UNDECIDED"
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.50601,
+    "band": 0.005
+   },
+   "exit": 0
+  },
+  "pl_below": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.506009,
+     "measured_mm": 0.506009,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "inside_protected_band"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.506009,
+    "band": 0.005
+   },
+   "exit": 3
+  },
+  "ref_ambiguous": {
+   "checks": {},
+   "dims": null,
+   "exit": 2,
+   "refusal": {
+    "code": "identity",
+    "message_contains": "matches 2 solids"
+   }
+  },
+  "ref_hash": {
+   "checks": {},
+   "dims": {
+    "F": 0.5,
+    "G": 0.6,
+    "band": 0.005
+   },
+   "exit": 2,
+   "refusal": {
+    "code": "identity_mismatch",
+    "message_contains": "not the confirmed"
+   }
+  },
+  "ref_missing_part": {
+   "checks": {},
+   "dims": {
+    "F": 0.5,
+    "G": 0.6,
+    "band": 0.005
+   },
+   "exit": 2,
+   "refusal": {
+    "code": "identity",
+    "message_contains": "no solid named 'ghost'"
+   }
+  },
+  "ref_missing_step": {
+   "checks": {},
+   "dims": {
+    "F": 0.5,
+    "G": 0.6,
+    "band": 0.005
+   },
+   "exit": 2,
+   "refusal": {
+    "code": "missing_step",
+    "message_contains": "cannot read"
+   }
+  },
+  "ref_nonunit": {
+   "checks": {},
+   "dims": {
+    "gap": 1.0,
+    "stroke": [
+     0,
+     40
+    ]
+   },
+   "exit": 2,
+   "refusal": {
+    "code": "schema",
+    "message_contains": "unit vector"
+   }
+  },
+  "ref_omitted_obstacle": {
+   "checks": {},
+   "dims": null,
+   "exit": 2,
+   "refusal": {
+    "code": "schema",
+    "message_contains": "neither moving, obstacles nor excluded"
+   }
+  },
+  "ref_unaccounted": {
+   "checks": {},
+   "dims": null,
+   "exit": 2,
+   "refusal": {
+    "code": "identity",
+    "message_contains": "neither a declared part nor in [ignore]"
+   }
+  },
+  "ref_units": {
+   "checks": {},
+   "dims": {
+    "F": 0.5,
+    "G": 0.6,
+    "band": 0.005
+   },
+   "exit": 2,
+   "refusal": {
+    "code": "schema",
+    "message_contains": "only \"mm\""
+   }
+  },
+  "ref_units_cm": {
+   "checks": {},
+   "dims": {
+    "F": 0.5,
+    "G": 0.6,
+    "band": 0.005
+   },
+   "exit": 2,
+   "refusal": {
+    "code": "schema",
+    "message_contains": "only \"mm\""
+   }
+  },
+  "ref_unordered": {
+   "checks": {},
+   "dims": {
+    "gap": 1.0,
+    "stroke": [
+     0,
+     40
+    ]
+   },
+   "exit": 2,
+   "refusal": {
+    "code": "schema",
+    "message_contains": "stations must be ordered"
+   }
+  },
+  "rot4": {
+   "checks": {
+    "g0": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.506011,
+     "measured_mm": 0.506011,
+     "pass_line_mm": 0.50601
+    },
+    "g1": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.506009,
+     "measured_mm": 0.506009,
+     "pass_line_mm": 0.50601
+    },
+    "g2": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.493999,
+     "measured_mm": 0.493999,
+     "pass_line_mm": 0.50601
+    },
+    "g3": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.494001,
+     "measured_mm": 0.494001,
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "G": [
+     0.506011,
+     0.506009,
+     0.493999,
+     0.494001
+    ]
+   },
+   "exit": 1,
+   "metamorphic": "line4"
+  },
+  "rot90_4": {
+   "checks": {
+    "g0": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.506011,
+     "measured_mm": 0.506011,
+     "pass_line_mm": 0.50601
+    },
+    "g1": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.506009,
+     "measured_mm": 0.506009,
+     "pass_line_mm": 0.50601
+    },
+    "g2": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.493999,
+     "measured_mm": 0.493999,
+     "pass_line_mm": 0.50601
+    },
+    "g3": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.494001,
+     "measured_mm": 0.494001,
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "G": [
+     0.506011,
+     0.506009,
+     0.493999,
+     0.494001
+    ]
+   },
+   "exit": 1,
+   "metamorphic": "line4"
+  },
+  "rotshift4": {
+   "checks": {
+    "g0": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.506011,
+     "measured_mm": 0.506011,
+     "pass_line_mm": 0.50601
+    },
+    "g1": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.506009,
+     "measured_mm": 0.506009,
+     "pass_line_mm": 0.50601
+    },
+    "g2": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.493999,
+     "measured_mm": 0.493999,
+     "pass_line_mm": 0.50601
+    },
+    "g3": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.494001,
+     "measured_mm": 0.494001,
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "G": [
+     0.506011,
+     0.506009,
+     0.493999,
+     0.494001
+    ]
+   },
+   "exit": 1,
+   "metamorphic": "line4"
+  },
+  "scale_x01": {
+   "checks": {
+    "g0": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.044000000000000004,
+     "first_event_level_mm": 0.045000000000000005,
+     "floor_mm": 0.05,
+     "lower_bound_mm": 0.04000000000000001,
+     "measured_mm": 0.04000000000000001,
+     "pass_line_mm": 0.056010000000000004
+    },
+    "g1": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.044000000000000004,
+     "first_event_level_mm": 0.045000000000000005,
+     "floor_mm": 0.05,
+     "lower_bound_mm": 0.05,
+     "measured_mm": 0.05,
+     "pass_line_mm": 0.056010000000000004
+    },
+    "g2": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.044000000000000004,
+     "first_event_level_mm": 0.045000000000000005,
+     "floor_mm": 0.05,
+     "lower_bound_mm": 0.052000000000000005,
+     "measured_mm": 0.052000000000000005,
+     "pass_line_mm": 0.056010000000000004
+    },
+    "g3": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.044000000000000004,
+     "first_event_level_mm": 0.045000000000000005,
+     "floor_mm": 0.05,
+     "lower_bound_mm": 0.06,
+     "measured_mm": 0.06,
+     "pass_line_mm": 0.056010000000000004
+    }
+   },
+   "dims": {
+    "F": 0.05,
+    "G": [
+     0.04000000000000001,
+     0.05,
+     0.052000000000000005,
+     0.06
+    ],
+    "k": 0.1
+   },
+   "exit": 1
+  },
+  "scale_x1": {
+   "checks": {
+    "g0": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.4,
+     "measured_mm": 0.4,
+     "pass_line_mm": 0.50601
+    },
+    "g1": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.5,
+     "measured_mm": 0.5,
+     "pass_line_mm": 0.50601
+    },
+    "g2": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.52,
+     "measured_mm": 0.52,
+     "pass_line_mm": 0.50601
+    },
+    "g3": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.6,
+     "measured_mm": 0.6,
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": [
+     0.4,
+     0.5,
+     0.52,
+     0.6
+    ],
+    "k": 1.0
+   },
+   "exit": 1
+  },
+  "scale_x10": {
+   "checks": {
+    "g0": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 4.994,
+     "first_event_level_mm": 4.995,
+     "floor_mm": 5.0,
+     "lower_bound_mm": 4.0,
+     "measured_mm": 4.0,
+     "pass_line_mm": 5.00601
+    },
+    "g1": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 4.994,
+     "first_event_level_mm": 4.995,
+     "floor_mm": 5.0,
+     "lower_bound_mm": 5.0,
+     "measured_mm": 5.0,
+     "pass_line_mm": 5.00601
+    },
+    "g2": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 4.994,
+     "first_event_level_mm": 4.995,
+     "floor_mm": 5.0,
+     "lower_bound_mm": 5.2,
+     "measured_mm": 5.2,
+     "pass_line_mm": 5.00601
+    },
+    "g3": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 4.994,
+     "first_event_level_mm": 4.995,
+     "floor_mm": 5.0,
+     "lower_bound_mm": 6.0,
+     "measured_mm": 6.0,
+     "pass_line_mm": 5.00601
+    }
+   },
+   "dims": {
+    "F": 5.0,
+    "G": [
+     4.0,
+     5.0,
+     5.2,
+     6.0
+    ],
+    "k": 10.0
+   },
+   "exit": 1
+  },
+  "shift4": {
+   "checks": {
+    "g0": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.506011,
+     "measured_mm": 0.506011,
+     "pass_line_mm": 0.50601
+    },
+    "g1": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.506009,
+     "measured_mm": 0.506009,
+     "pass_line_mm": 0.50601
+    },
+    "g2": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.493999,
+     "measured_mm": 0.493999,
+     "pass_line_mm": 0.50601
+    },
+    "g3": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.494001,
+     "measured_mm": 0.494001,
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "G": [
+     0.506011,
+     0.506009,
+     0.493999,
+     0.494001
+    ]
+   },
+   "exit": 1,
+   "metamorphic": "line4"
+  },
+  "stroke_500": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": null,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": null,
+     "lower_bound_max_mm": 2.0,
+     "measured_mm": null,
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "gap": 2.0,
+    "stroke": 500.0
+   },
+   "exit": 0
+  },
+  "stroke_500001": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event": null,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": null,
+     "lower_bound_max_mm": 2.0,
+     "measured_mm": null,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "outside_validated_domain"
+     ]
+    }
+   },
+   "dims": {
+    "gap": 2.0,
+    "stroke": 500.001
+   },
+   "exit": 3
+  },
+  "thin_0099": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 1.0,
+     "measured_mm": 1.0,
+     "note": "plate 4 x 4 x 0.0099: 2V/A = 0.0098512 mm",
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "outside_validated_domain"
+     ]
+    }
+   },
+   "dims": {
+    "G": 1.0,
+    "t": 0.0099
+   },
+   "exit": 3
+  },
+  "thin_0100": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 1.0,
+     "measured_mm": 1.0,
+     "note": "plate 4 x 4 x 0.01: 2V/A = 0.0099502 mm",
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "outside_validated_domain"
+     ]
+    }
+   },
+   "dims": {
+    "G": 1.0,
+    "t": 0.01
+   },
+   "exit": 3
+  },
+  "thin_0101": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 1.0,
+     "measured_mm": 1.0,
+     "note": "plate 4 x 4 x 0.0101: 2V/A = 0.0100493 mm",
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "G": 1.0,
+    "t": 0.0101
+   },
+   "exit": 0
+  },
+  "thin_rot_0099": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 1.0,
+     "measured_mm": 1.0,
+     "note": "plate 4 x 4 x 0.0099: 2V/A = 0.0098512 mm (rotated Rx 30, Ry 40)",
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "outside_validated_domain"
+     ]
+    }
+   },
+   "dims": {
+    "G": 1.0,
+    "t": 0.0099
+   },
+   "exit": 3
+  },
+  "thin_rot_0101": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 1.0,
+     "measured_mm": 1.0,
+     "note": "plate 4 x 4 x 0.0101: 2V/A = 0.0100493 mm (rotated Rx 30, Ry 40)",
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "G": 1.0,
+    "t": 0.0101
+   },
+   "exit": 0
+  },
+  "tiny_beside_002": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event": null,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 0.7,
+      "pair": [
+       "m",
+       "cube"
+      ],
+      "s_range_mm": [
+       23.0,
+       25.02
+      ]
+     },
+     "lower_bound_max_mm": 0.7,
+     "measured_mm": 0.7,
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "outside_validated_domain"
+     ]
+    }
+   },
+   "dims": {
+    "cube": 0.02,
+    "y0": 2.7
+   },
+   "exit": 3
+  },
+  "tiny_beside_031": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "PASS",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event": null,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 0.7,
+      "pair": [
+       "m",
+       "cube"
+      ],
+      "s_range_mm": [
+       23.0,
+       25.031
+      ]
+     },
+     "lower_bound_max_mm": 0.7,
+     "measured_mm": 0.7,
+     "note": "0.031 mm cube: 2V/A = 0.010333 >= 0.01: inside the domain",
+     "pass_line_mm": 0.50601
+    }
+   },
+   "dims": {
+    "cube": 0.031,
+    "y0": 2.7
+   },
+   "exit": 0
+  },
+  "tiny_cross_002": {
+   "checks": {
+    "move": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event": {
+      "pair": [
+       "m",
+       "cube"
+      ],
+      "s_fail_line_mm": 22.506,
+      "s_star_mm": 22.505,
+      "window_mm": 0.002
+     },
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "limiting": {
+      "distance_mm": 0.0,
+      "pair": [
+       "m",
+       "cube"
+      ],
+      "s_range_mm": [
+       22.9999,
+       23.002
+      ]
+     },
+     "lower_bound_max_mm": null,
+     "measured_mm": 0.0,
+     "note": "common volume at most 0.02^3 = 8e-6 mm^3 (below the 1e-3 mm^3 volume tolerance): the FAIL rests on distance 0 / containment, not on a volume; outside the domain (cube thickness estimate 0.00667) but a violation stands",
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "below_floor",
+      "interference",
+      "containment"
+     ]
+    }
+   },
+   "dims": {
+    "cube": 0.02,
+    "y0": 0.99
+   },
+   "exit": 1
+  },
+  "tiny_static_002": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "UNDECIDED",
+     "domain_inside": false,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 1.0,
+     "measured_mm": 1.0,
+     "note": "0.02 mm cube: 2V/A = a/3 = 0.00667 mm < 0.01 mm",
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "outside_validated_domain"
+     ]
+    }
+   },
+   "dims": {
+    "G": 1.0,
+    "cube": 0.02
+   },
+   "exit": 3
+  },
+  "touch_static": {
+   "checks": {
+    "gap": {
+     "band_mm": 0.005,
+     "decision": "FAIL",
+     "domain_inside": true,
+     "fail_line_mm": 0.494,
+     "first_event_level_mm": 0.495,
+     "floor_mm": 0.5,
+     "lower_bound_mm": 0.0,
+     "measured_mm": 0.0,
+     "note": "faces coincide: distance 0, zero common volume (no positive-volume interference)",
+     "pass_line_mm": 0.50601,
+     "reasons_any": [
+      "below_floor"
+     ]
+    }
+   },
+   "dims": {
+    "F": 0.5,
+    "G": 0.0,
+    "band": 0.005
+   },
+   "exit": 1
+  }
+ },
+ "grading": {
+  "CONSERVATIVE": "the engine withholds a PASS the rule grants (UNDECIDED); reported as a finding",
+  "MATCH": "decision, exit and every graded number as expected",
+  "MISMATCH": "anything else; reported with a reproducer",
+  "TIE": "an on-line case decided as its declared adjacent alternative (representation)"
+ },
+ "rule": {
+  "domain": {
+   "max_abs_coordinate_mm": 2000.0,
+   "max_floor_mm": 50.0,
+   "max_stroke_mm": 500.0,
+   "min_band_mm": 0.005,
+   "min_thickness_mm": 0.01
+  },
+  "else": "UNDECIDED",
+  "fail": "interference, containment, or measured d < F - b - g",
+  "first_event_level": "F - b (documented: first pose below floor minus band)",
+  "guard_mm": 0.001,
+  "pass": "L - u >= F + b + g",
+  "uncertainty_mm": 1e-05
+ },
+ "schema": "motioncheck.analytic-answers/1",
+ "sealed": "before any motioncheck-core or checker run on this geometry (see SEAL.txt)",
+ "tolerances": {
+  "contact_tol_mm": 0.0001,
+  "distance_mm": 1e-06,
+  "first_event_window_mm": 0.002
+ }
+}

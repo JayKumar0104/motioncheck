@@ -1,0 +1,9 @@
+{
+ "basis": "derived from the declared geometry (make_quickstart.py): lid on two pads with nothing above it; card 1.8 mm in a 2.0 mm slot (0.1 mm per side) against a 0.2 mm floor with the default 0.005 mm band. A rail's top edge is sqrt(0.1^2 + h^2) from the card when the card's bottom is h above the rail top (Z 8). A verified violation needs distance < 0.2 - 0.005 = 0.195, i.e. h < 0.16741, i.e. s > -5.16741 along the declared path (pose = s * [0,0,-1], s from -15 to 0); from s = -5.17321 (distance 0.2) to there the pair is inside the threshold band. Lowest distance 0.1 (the card between the rails, s >= -5).",
+ "project_exit_code": 1,
+ "operations": {
+  "lift_lid": {"overall": "PASS"},
+  "insert_card": {"overall": "FAIL", "first_failure_s_mm": -5.16741, "first_failure_tol_mm": 0.002, "min_distance_mm": 0.1, "min_distance_tol_mm": 1e-6}
+ },
+ "replay": {"exit_code": 0, "all_agree": true}
+}

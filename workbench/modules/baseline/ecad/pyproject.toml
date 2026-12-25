@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "motioncheck-ecad"
+version = "1.0.0"
+description = "PCB-to-enclosure mechanical verification: KiCad boards against STEP enclosure assemblies, with MotionCheck's verdict rules"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "cadquery-ocp>=7.8"]
+
+[project.optional-dependencies]
+glb = ["trimesh>=4"]
+circuitique = ["PyYAML>=5.4"]
+
+[project.scripts]
+mcecad = "mcecad.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mcecad*"]
+
+[tool.setuptools.package-data]
+"mcecad.interop" = ["schema/*.json"]
+"mcecad.kicad" = ["CIRCUITIQUE_LICENSE.txt"]

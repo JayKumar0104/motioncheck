@@ -1,0 +1,13 @@
+{
+ "schema": "motioncheck.core.expected/1",
+ "basis": "make_quickstart.py: card Y 13.1..14.9, lid Y -8..8 (card_to_lid 5.1 mm); rails 0.1 mm from the card; lowering the card from 15 mm above: a rail top edge is sqrt(0.1^2 + h^2) from the card, below 0.195 when the card bottom is within 0.16741 of the rail tops (s > -5.16741), lowest 0.1 between the rails; the lid lifted from 0.5 mm above its pads: lowest 0.5 at s = 0.5 (pads), card 5.1 away in Y. Floor 0.2, band 0.005, guard 0.001: PASS needs >= 0.206, FAIL needs < 0.194.",
+ "exit": 1,
+ "overall": "FAIL",
+ "checks": {
+  "card_to_lid": {"decision": "PASS", "measured_mm": [5.1, 1e-6]},
+  "card_to_rails": {"decision": "FAIL", "measured_mm": [0.1, 1e-6]},
+  "insert_card": {"decision": "FAIL", "measured_mm": [0.1, 1e-6], "first_event_s_mm": [-5.16741, 0.003]},
+  "lift_lid_clear": {"decision": "PASS", "lower_bound_min_mm": 0.206}
+ },
+ "replay": {"exit": 0, "all_agree": true}
+}

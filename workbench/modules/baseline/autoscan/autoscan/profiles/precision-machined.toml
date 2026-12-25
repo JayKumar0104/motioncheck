@@ -1,0 +1,24 @@
+[profile]
+name = "precision-machined"
+title = "Precision machined parts"
+description = "Machined metal parts with a controlled process (about ISO 2768-f). Assumption, not a requirement."
+
+[values]
+static_clearance_mm = 0.10
+near_band_mm = 0.02
+alignment_tol_mm = 0.005
+tool_margin_mm = 0.25
+tool_length_mm = 40.0
+corridor_length_mm = 40.0
+mouth_zone_mm = 1.0
+near_miss_mm = 1.0
+
+[basis]
+static_clearance_mm = "assumption: 0.1 mm covers fine-class machining variation on small parts"
+near_band_mm = "assumption: faces within 0.02 mm of touching are an intended contact modelled imprecisely"
+alignment_tol_mm = "assumption: coaxial features modelled within 0.005 mm"
+tool_margin_mm = "assumption: head diameter plus 0.25 mm per side for a tool"
+tool_length_mm = "assumption: a 40 mm straight tool approach"
+corridor_length_mm = "assumption: openings checked 40 mm outward"
+mouth_zone_mm = "assumption: material within 1 mm of a mouth closes it"
+near_miss_mm = "assumption: a direction blocked by 1 mm or less is worth a look"

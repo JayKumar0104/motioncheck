@@ -1,0 +1,9167 @@
+{
+ "schema": "motioncheck.analytic17/1",
+ "source": "exact fractions from cases17.py; no engine",
+ "constants": {
+  "guard": "0.001",
+  "u": "0.00001",
+  "distance_uncertainty": "1e-8 (2e-7 below 1e-6)",
+  "resolution": "2e-7",
+  "volume_cutoff": "1e-9"
+ },
+ "sheets": {
+  "ends": {
+   "fu_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fu_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.9999995",
+      "0.9999995"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fd_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "1.0000004"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1.0000004",
+       "1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fd_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "1.0000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "1.0000003",
+      "1.0000003"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1.0000004",
+       "1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bd_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bd_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.0000004",
+      "0.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bu_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "1"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.0000004",
+       "-0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bu_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.0000004",
+      "-0.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.0000004",
+       "-0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfo_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.5000004"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.5000004",
+       "-0.5000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfo_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.5000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.5000005",
+      "-0.5000005"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.5000004",
+       "-0.5000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfi_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.4999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.4999996",
+       "-0.4999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfi_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.4999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.4999997",
+      "-0.4999997"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.4999996",
+       "-0.4999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbo_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-0.9999996",
+     "0"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.9999996",
+       "-0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbo_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-0.9999996",
+     "0"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.9999996",
+      "-0.9999996"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.9999996",
+       "-0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbi_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.0000004",
+     "0"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-1.0000004",
+       "-1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbi_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.0000004",
+     "0"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-1.0000004",
+      "-1.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-1.0000004",
+       "-1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fu_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fu_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.9999995",
+      "0.9999995"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fd_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "1.0000004"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1.0000004",
+       "1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fd_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "1.0000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "1.0000003",
+      "1.0000003"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1.0000004",
+       "1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bd_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bd_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.0000004",
+      "0.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bu_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "1"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.0000004",
+       "-0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bu_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.0000004",
+      "-0.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.0000004",
+       "-0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfo_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.5000004"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.5000004",
+       "-0.5000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfo_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.5000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.5000005",
+      "-0.5000005"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.5000004",
+       "-0.5000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfi_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.4999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.4999996",
+       "-0.4999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfi_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.4999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.4999997",
+      "-0.4999997"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.4999996",
+       "-0.4999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbo_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-0.9999996",
+     "0"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.9999996",
+       "-0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbo_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-0.9999996",
+     "0"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.9999996",
+      "-0.9999996"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.9999996",
+       "-0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbi_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.0000004",
+     "0"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-1.0000004",
+       "-1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbi_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.0000004",
+     "0"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-1.0000004",
+      "-1.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-1.0000004",
+       "-1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "dg_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "dg_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.9999995",
+      "0.9999995"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   }
+  },
+  "ends_rz": {
+   "fu_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fu_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.9999995",
+      "0.9999995"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fd_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "1.0000004"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1.0000004",
+       "1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fd_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "1.0000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "1.0000003",
+      "1.0000003"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1.0000004",
+       "1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bd_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bd_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.0000004",
+      "0.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bu_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "1"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.0000004",
+       "-0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bu_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.0000004",
+      "-0.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.0000004",
+       "-0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfo_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.5000004"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.5000004",
+       "-0.5000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfo_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.5000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.5000005",
+      "-0.5000005"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.5000004",
+       "-0.5000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfi_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.4999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.4999996",
+       "-0.4999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfi_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.4999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.4999997",
+      "-0.4999997"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.4999996",
+       "-0.4999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbo_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-0.9999996",
+     "0"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.9999996",
+       "-0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbo_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-0.9999996",
+     "0"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.9999996",
+      "-0.9999996"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.9999996",
+       "-0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbi_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.0000004",
+     "0"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-1.0000004",
+       "-1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbi_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.0000004",
+     "0"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-1.0000004",
+      "-1.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-1.0000004",
+       "-1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fu_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fu_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.9999995",
+      "0.9999995"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fd_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "1.0000004"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1.0000004",
+       "1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fd_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "1.0000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "1.0000003",
+      "1.0000003"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1.0000004",
+       "1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bd_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bd_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.0000004",
+      "0.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bu_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "1"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.0000004",
+       "-0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bu_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.0000004",
+      "-0.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.0000004",
+       "-0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfo_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.5000004"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.5000004",
+       "-0.5000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfo_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.5000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.5000005",
+      "-0.5000005"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.5000004",
+       "-0.5000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfi_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.4999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.4999996",
+       "-0.4999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfi_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.4999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.4999997",
+      "-0.4999997"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.4999996",
+       "-0.4999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbo_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-0.9999996",
+     "0"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.9999996",
+       "-0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbo_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-0.9999996",
+     "0"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.9999996",
+      "-0.9999996"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.9999996",
+       "-0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbi_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.0000004",
+     "0"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-1.0000004",
+       "-1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbi_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.0000004",
+     "0"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-1.0000004",
+      "-1.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-1.0000004",
+       "-1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "dg_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "dg_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.9999995",
+      "0.9999995"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   }
+  },
+  "ends_r3": {
+   "fu_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fu_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.9999995",
+      "0.9999995"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fd_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "1.0000004"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1.0000004",
+       "1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fd_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "1.0000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "1.0000003",
+      "1.0000003"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1.0000004",
+       "1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bd_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bd_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.0000004",
+      "0.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bu_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "1"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.0000004",
+       "-0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bu_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.0000004",
+      "-0.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.0000004",
+       "-0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfo_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.5000004"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.5000004",
+       "-0.5000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfo_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.5000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.5000005",
+      "-0.5000005"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.5000004",
+       "-0.5000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfi_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.4999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.4999996",
+       "-0.4999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfi_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.4999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.4999997",
+      "-0.4999997"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.4999996",
+       "-0.4999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbo_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-0.9999996",
+     "0"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.9999996",
+       "-0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbo_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-0.9999996",
+     "0"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.9999996",
+      "-0.9999996"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.9999996",
+       "-0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbi_p_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.0000004",
+     "0"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-1.0000004",
+       "-1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbi_p_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.0000004",
+     "0"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-1.0000004",
+      "-1.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-1.0000004",
+       "-1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fu_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fu_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.9999995",
+      "0.9999995"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fd_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "1.0000004"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1.0000004",
+       "1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "fd_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "1.0000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "1.0000003",
+      "1.0000003"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1.0000004",
+       "1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bd_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bd_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.0000004",
+      "0.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bu_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "1"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.0000004",
+       "-0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "bu_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.0000004",
+      "-0.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.0000004",
+       "-0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfo_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.5000004"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.5000004",
+       "-0.5000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfo_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.5000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.5000005",
+      "-0.5000005"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.5000004",
+       "-0.5000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfi_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.4999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.4999996",
+       "-0.4999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mfi_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.5",
+     "-0.4999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.4999997",
+      "-0.4999997"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.4999996",
+       "-0.4999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbo_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-0.9999996",
+     "0"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.9999996",
+       "-0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbo_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-0.9999996",
+     "0"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-0.9999996",
+      "-0.9999996"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-0.9999996",
+       "-0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbi_n_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-1.0000004",
+     "0"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-1.0000004",
+       "-1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mbi_n_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-1.0000004",
+     "0"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "-1.0000004",
+      "-1.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "-1.0000004",
+       "-1.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "dg_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "dg_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.9999995",
+      "0.9999995"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   }
+  },
+  "spans": {
+   "sp7_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940001",
+     "0.4940001"
+    ],
+    "stroke": [
+     "0.3",
+     "0.3000001"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.3000001",
+       "0.3000001"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "sp7_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.49399995",
+     "0.49399995"
+    ],
+    "stroke": [
+     "0.3",
+     "0.3000001"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.30000005",
+      "0.30000005"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.3000001",
+       "0.3000001"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "sp8_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4",
+     "0.4"
+    ],
+    "stroke": [
+     "0.1234567",
+     "0.12345674"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.1234567",
+      "0.1234567"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.12345674",
+       "0.12345674"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "sp8_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940001",
+     "0.4940001"
+    ],
+    "stroke": [
+     "0.1234567",
+     "0.12345674"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.12345674",
+       "0.12345674"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "sp9_p": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1",
+     "1"
+    ],
+    "stroke": [
+     "0.25",
+     "0.250000001"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.250000001",
+       "0.250000001"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "sp9_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.3",
+     "0.3"
+    ],
+    "stroke": [
+     "0.25",
+     "0.250000001"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.25",
+      "0.25"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.250000001",
+       "0.250000001"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "sp12_p": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1",
+     "1"
+    ],
+    "stroke": [
+     "7",
+     "7.000000000001"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "7.000000000001",
+       "7.000000000001"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "sp_out_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940001",
+     "0.4940001"
+    ],
+    "stroke": [
+     "0.00000042",
+     "0.00000044"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.00000042",
+       "0.00000042"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "sp_out_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.3",
+     "0.3"
+    ],
+    "stroke": [
+     "0.00000042",
+     "0.00000044"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.00000042",
+      "0.00000042"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.00000042",
+       "0.00000042"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "near_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0.99999951",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "near_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0.99999951",
+     "0.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.99999951",
+      "0.99999951"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "nz_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "123.4567894",
+     "125.4567896"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "125.4567896",
+       "125.4567896"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "nz_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "123.4567894",
+     "125.4567896"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "125.4567895",
+      "125.4567895"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "125.4567896",
+       "125.4567896"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "early_off": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.20000001",
+     "0.20000001"
+    ],
+    "stroke": [
+     "0.00000003",
+     "0.10000003"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.00000003",
+      "0.00000003"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.10000003",
+       "0.10000003"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "stop1": {
+    "type": "move",
+    "fail_line": "0.0000003",
+    "need": "0.0120103",
+    "min_distance": [
+     "0.0000004",
+     "0.0000004"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.0120103",
+    "above_search_distance": false
+   },
+   "touch_end": {
+    "type": "move",
+    "fail_line": "-0.002",
+    "need": "0.01001",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "present",
+    "contact_not_before": [
+     "0.9999992",
+     "0.9999992"
+    ],
+    "contact_low_end_at_most": [
+     "0.999999358",
+     "0.999999358"
+    ],
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.01001",
+    "above_search_distance": false
+   },
+   "touch_start": {
+    "type": "move",
+    "fail_line": "-0.002",
+    "need": "0.01001",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "present",
+    "contact_not_before": [
+     "0.0000004",
+     "0.0000004"
+    ],
+    "contact_low_end_at_most": [
+     "0.0000004",
+     "0.0000004"
+    ],
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.01001",
+    "above_search_distance": false
+   },
+   "ov_end": {
+    "type": "move",
+    "fail_line": "-0.002",
+    "need": "0.01001",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "1.0000504"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": null,
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "1.000000001",
+      "1.000000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "0.9999996",
+     "0.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "0.999999758",
+     "0.999999758"
+    ],
+    "first": "volume",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "1",
+       "1.0000504"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.01001",
+    "above_search_distance": false
+   },
+   "ov_start": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0.0000004",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.0000004",
+      "0.0000004"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.0000004",
+      "0.0000004"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "0.0000004",
+     "0.0000004"
+    ],
+    "contact_low_end_at_most": [
+     "0.0000004",
+     "0.0000004"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "0.0000004",
+       "0.2000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "ov_neg": {
+    "type": "move",
+    "fail_line": "-0.004",
+    "need": "0.00801",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "2.3"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": null,
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "2.000000001",
+      "2.000000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "1.9999996",
+     "1.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "1.999999758",
+     "1.999999758"
+    ],
+    "first": "volume",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "2",
+       "2.3"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.00801",
+    "above_search_distance": false
+   },
+   "neg_line": {
+    "type": "move",
+    "fail_line": "-0.002",
+    "need": "0.01001",
+    "min_distance": [
+     "0.003",
+     "0.003"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.01001",
+    "above_search_distance": false
+   },
+   "tf_pass": {
+    "type": "move",
+    "fail_line": "-0.005999999",
+    "need": "0.006010001",
+    "min_distance": [
+     "0.0070004",
+     "0.0070004"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.006010001",
+    "above_search_distance": false
+   },
+   "tf_band": {
+    "type": "move",
+    "fail_line": "-0.005999999",
+    "need": "0.006010001",
+    "min_distance": [
+     "0.006",
+     "0.006"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.006010001",
+    "above_search_distance": false
+   },
+   "pass_end": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.5060114",
+     "0.5060114"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "pass_start": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.5060114",
+     "0.5060114"
+    ],
+    "stroke": [
+     "0.0000004",
+     "3"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.0000004",
+       "0.0000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "big_f": {
+    "type": "move",
+    "fail_line": "49.799",
+    "need": "50.20101",
+    "min_distance": [
+     "49.7989",
+     "49.7989"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.9998996",
+      "0.9998996"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "51.20101",
+    "above_search_distance": false
+   },
+   "big_c": {
+    "type": "move",
+    "fail_line": "49.799",
+    "need": "50.20101",
+    "min_distance": [
+     "49.7992",
+     "49.7992"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "51.20101",
+    "above_search_distance": false
+   },
+   "ulp_lo_p": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1",
+     "1"
+    ],
+    "stroke": [
+     "0.2",
+     "0.9"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9",
+       "0.9"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "ulp_lo_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0.2",
+     "0.9"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.8999999",
+      "0.8999999"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9",
+       "0.9"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "ulp_hi_p": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1",
+     "1"
+    ],
+    "stroke": [
+     "0.3",
+     "0.9"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9",
+       "0.9"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "ulp_hi_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0.3",
+     "0.9"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9",
+       "0.9"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "long_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "-250.3333337",
+     "249.6666663"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "249.6666663",
+       "249.6666663"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "long_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "-250.3333337",
+     "249.6666663"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "249.6666662",
+      "249.6666662"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "249.6666663",
+       "249.6666663"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "step_mv": {
+    "type": "move",
+    "fail_line": "0.0000011",
+    "need": "0.0120111",
+    "min_distance": [
+     "0.00000099",
+     "0.00000099"
+    ],
+    "stroke": [
+     "0",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.99999989",
+      "0.99999989"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1",
+       "1"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.0120111",
+    "above_search_distance": false
+   },
+   "step_mv1": {
+    "type": "move",
+    "fail_line": "0.0000011",
+    "need": "0.0120111",
+    "min_distance": [
+     "0.00000099",
+     "0.00000099"
+    ],
+    "stroke": [
+     "0",
+     "1"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL",
+     "UNDECIDED"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.99999989",
+      "0.99999989"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "1",
+       "1"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.0120111",
+    "above_search_distance": false
+   }
+  },
+  "inside": {
+   "hit": {
+    "type": "move",
+    "fail_line": "0.094",
+    "need": "0.10601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "100"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "37.039",
+      "37.039"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "37.133000001",
+      "37.133000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "37.1329996",
+     "37.1329996"
+    ],
+    "contact_low_end_at_most": [
+     "37.132999758",
+     "37.132999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "37.133",
+       "37.213"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.10601",
+    "above_search_distance": false
+   },
+   "hit_n": {
+    "type": "move",
+    "fail_line": "0.094",
+    "need": "0.10601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "99.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "37.039",
+      "37.039"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "37.133000001",
+      "37.133000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "37.1329996",
+     "37.1329996"
+    ],
+    "contact_low_end_at_most": [
+     "37.132999758",
+     "37.132999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "37.133",
+       "37.213"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.10601",
+    "above_search_distance": false
+   },
+   "lat_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.35",
+     "0.35"
+    ],
+    "stroke": [
+     "0",
+     "100.0000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "61.414379862887985198360109811709",
+      "61.41437986288798519836010981171"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "61.763",
+       "61.843"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "lat_graze": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939",
+     "0.4939"
+    ],
+    "stroke": [
+     "0",
+     "41.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "20.07306068412817059123724914562",
+      "20.073060684128170591237249145621"
+     ],
+     "at_start": false,
+     "established": null
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "20.083",
+       "20.163"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "lat_band": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.5",
+     "0.5"
+    ],
+    "stroke": [
+     "0",
+     "100"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "61.763",
+       "61.843"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "lat_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.6",
+     "0.6"
+    ],
+    "stroke": [
+     "0",
+     "100.0000004"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "61.763",
+       "61.843"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "two": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "80"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "19.879196172754288051372986145392",
+      "19.879196172754288051372986145393"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "c"
+      ]
+     ],
+     "crossing": [
+      "60.460000001",
+      "60.460000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "60.4599996",
+     "60.4599996"
+    ],
+    "contact_low_end_at_most": [
+     "60.459999758",
+     "60.459999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "60.46",
+       "60.54"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "two_neg": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "-3.3333337",
+     "12.0000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "4.763296172754288051372986145392",
+      "4.763296172754288051372986145393"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "c"
+      ]
+     ],
+     "crossing": [
+      "9.460000001",
+      "9.460000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "9.4599996",
+     "9.4599996"
+    ],
+    "contact_low_end_at_most": [
+     "9.459999758",
+     "9.459999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "9.46",
+       "9.54"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "late": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "99.0009996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "99.0009996",
+       "99.0009996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "free": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "2",
+     "2"
+    ],
+    "stroke": [
+     "0",
+     "100"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "37.133",
+       "37.213"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": true
+   }
+  },
+  "inside_r3": {
+   "hit": {
+    "type": "move",
+    "fail_line": "0.094",
+    "need": "0.10601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "100"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "37.039",
+      "37.039"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "37.133000001",
+      "37.133000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "37.1329996",
+     "37.1329996"
+    ],
+    "contact_low_end_at_most": [
+     "37.132999758",
+     "37.132999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "37.133",
+       "37.213"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.10601",
+    "above_search_distance": false
+   },
+   "hit_n": {
+    "type": "move",
+    "fail_line": "0.094",
+    "need": "0.10601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "99.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "37.039",
+      "37.039"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "37.133000001",
+      "37.133000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "37.1329996",
+     "37.1329996"
+    ],
+    "contact_low_end_at_most": [
+     "37.132999758",
+     "37.132999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "37.133",
+       "37.213"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.10601",
+    "above_search_distance": false
+   },
+   "lat_f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.35",
+     "0.35"
+    ],
+    "stroke": [
+     "0",
+     "100.0000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "61.414379862887985198360109811709",
+      "61.41437986288798519836010981171"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "61.763",
+       "61.843"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "lat_graze": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939",
+     "0.4939"
+    ],
+    "stroke": [
+     "0",
+     "41.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "20.07306068412817059123724914562",
+      "20.073060684128170591237249145621"
+     ],
+     "at_start": false,
+     "established": null
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "20.083",
+       "20.163"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "lat_band": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.5",
+     "0.5"
+    ],
+    "stroke": [
+     "0",
+     "100"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "61.763",
+       "61.843"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "lat_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.6",
+     "0.6"
+    ],
+    "stroke": [
+     "0",
+     "100.0000004"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "61.763",
+       "61.843"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "two": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "80"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "19.879196172754288051372986145392",
+      "19.879196172754288051372986145393"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "c"
+      ]
+     ],
+     "crossing": [
+      "60.460000001",
+      "60.460000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "60.4599996",
+     "60.4599996"
+    ],
+    "contact_low_end_at_most": [
+     "60.459999758",
+     "60.459999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "60.46",
+       "60.54"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "two_neg": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "-3.3333337",
+     "12.0000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "4.763296172754288051372986145392",
+      "4.763296172754288051372986145393"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "c"
+      ]
+     ],
+     "crossing": [
+      "9.460000001",
+      "9.460000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "9.4599996",
+     "9.4599996"
+    ],
+    "contact_low_end_at_most": [
+     "9.459999758",
+     "9.459999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "9.46",
+       "9.54"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "late": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "99.0009996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "99.0009996",
+       "99.0009996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "free": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "2",
+     "2"
+    ],
+    "stroke": [
+     "0",
+     "100"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "37.133",
+       "37.213"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": true
+   }
+  },
+  "far": {
+   "far_end": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1.8",
+     "1.8"
+    ],
+    "stroke": [
+     "0",
+     "20"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "20",
+       "20"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": true
+   },
+   "far_mid": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1.8",
+     "1.8"
+    ],
+    "stroke": [
+     "0",
+     "20"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "11",
+       "13"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": true
+   },
+   "far_pruned": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1.8",
+     "1.8"
+    ],
+    "stroke": [
+     "0",
+     "20"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "11",
+       "13"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": true
+   },
+   "far_ctl": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1.2",
+     "1.2"
+    ],
+    "stroke": [
+     "0",
+     "20"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "7",
+       "10"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   }
+  },
+  "groups": {
+   "g9": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "g9f": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4939999",
+     "0.4939999"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0.9999995",
+      "0.9999995"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "tie": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.3",
+     "0.3"
+    ],
+    "stroke": [
+     "0",
+     "2"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "m",
+       "c"
+      ]
+     ],
+     "crossing": [
+      "1.806",
+      "1.806"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "2",
+       "2"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "m",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "tie_c": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.4940002",
+     "0.4940002"
+    ],
+    "stroke": [
+     "0",
+     "0.9999996"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.9999996",
+       "0.9999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "m",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "tie_hit": {
+    "type": "move",
+    "fail_line": "-0.004",
+    "need": "0.00801",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "2.8"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": null,
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "m",
+       "c"
+      ]
+     ],
+     "crossing": [
+      "2.300000001",
+      "2.300000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "2.2999996",
+     "2.2999996"
+    ],
+    "contact_low_end_at_most": [
+     "2.299999758",
+     "2.299999758"
+    ],
+    "first": "volume",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "2.3",
+       "2.8"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "m",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.00801",
+    "above_search_distance": false
+   },
+   "copy3": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.3",
+     "0.3"
+    ],
+    "stroke": [
+     "0",
+     "2"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "m",
+       "c"
+      ]
+     ],
+     "crossing": [
+      "1.806",
+      "1.806"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "2",
+       "2"
+      ]
+     ],
+     "pairs": [
+      [
+       "m",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "copy8": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.3",
+     "0.3"
+    ],
+    "stroke": [
+     "0",
+     "2"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "m",
+       "c"
+      ]
+     ],
+     "crossing": [
+      "1.806",
+      "1.806"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": "threshold",
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "2",
+       "2"
+      ]
+     ],
+     "pairs": [
+      [
+       "m",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "mix": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0.0000004",
+     "4.4999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "m",
+       "c"
+      ]
+     ],
+     "crossing": [
+      "2.606",
+      "2.606"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "m",
+       "c"
+      ]
+     ],
+     "crossing": [
+      "3.100000001",
+      "3.100000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "3.0999996",
+     "3.0999996"
+    ],
+    "contact_low_end_at_most": [
+     "3.099999758",
+     "3.099999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "3.1",
+       "4.4999996"
+      ]
+     ],
+     "pairs": [
+      [
+       "m",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   },
+   "two_ends": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.6",
+     "0.6"
+    ],
+    "stroke": [
+     "0",
+     "2"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "2"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "m",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false
+   }
+  },
+  "static": {
+   "leq": {
+    "type": "static",
+    "fail_line": "0.50000001",
+    "need": "0.51400999",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "leq_bdn": {
+    "type": "static",
+    "fail_line": "0.500000010000000001",
+    "need": "0.514009989999999999",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "leq_bup": {
+    "type": "static",
+    "fail_line": "0.500000009999999999",
+    "need": "0.514009990000000001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "leq_fup": {
+    "type": "static",
+    "fail_line": "0.5000000100000001",
+    "need": "0.5140099900000001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "leq_fdn": {
+    "type": "static",
+    "fail_line": "0.5000000099999999",
+    "need": "0.5140099899999999",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "neq": {
+    "type": "static",
+    "fail_line": "0.48001",
+    "need": "0.5",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "PASS",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "neq_fup": {
+    "type": "static",
+    "fail_line": "0.48001000000000005",
+    "need": "0.50000000000000005",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "neq_fdn": {
+    "type": "static",
+    "fail_line": "0.48000999999999994",
+    "need": "0.49999999999999994",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "PASS",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "neq_bup": {
+    "type": "static",
+    "fail_line": "0.480009999999999999",
+    "need": "0.500000000000000001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "neq_bdn": {
+    "type": "static",
+    "fail_line": "0.480010000000000002",
+    "need": "0.499999999999999998",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "PASS",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "tri0": {
+    "type": "static",
+    "fail_line": "0.50000000999999994",
+    "need": "0.51400999000000006",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "tri1": {
+    "type": "static",
+    "fail_line": "0.50000000999999993",
+    "need": "0.51400999000000007",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "tri2": {
+    "type": "static",
+    "fail_line": "0.50000000999999995",
+    "need": "0.51400999000000005",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "tri3": {
+    "type": "static",
+    "fail_line": "0.500000009",
+    "need": "0.514009991",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "by_reading": true,
+    "exact_reading": "0.5"
+   },
+   "tri4": {
+    "type": "static",
+    "fail_line": "0.500000011",
+    "need": "0.514009989",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": [],
+    "exact_reading": "0.5",
+    "rule": "the decision holds for a reading equal to exact_reading; for another reading within 1e-9 of it the grader applies the same rule to the reading itself (fractions)"
+   },
+   "mm35": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.35",
+       "0.35"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": []
+   },
+   "mm49": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.49",
+       "0.49"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": []
+   },
+   "mm50": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "mm51": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.51",
+       "0.51"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "PASS",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "mm12": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "1.2",
+       "1.2"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "PASS",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "lo5": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.493999995",
+       "0.493999995"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "by_reading": true,
+    "exact_reading": "0.493999995"
+   },
+   "lo40": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.49399996",
+       "0.49399996"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": []
+   },
+   "hi5": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.494000005",
+       "0.494000005"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "step2": {
+    "type": "static",
+    "fail_line": "0.0000011",
+    "need": "0.0120111",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.00000099",
+       "0.00000099"
+      ],
+      "volume": "0"
+     },
+     "a|c": {
+      "distance": [
+       "0.00000105",
+       "0.00000105"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "c"
+     ]
+    ],
+    "interference_pairs": [],
+    "by_reading": true,
+    "exact_reading": "0.00000099"
+   },
+   "step2r": {
+    "type": "static",
+    "fail_line": "0.0000011",
+    "need": "0.0120111",
+    "pairs": {
+     "a|c": {
+      "distance": [
+       "0.00000105",
+       "0.00000105"
+      ],
+      "volume": "0"
+     },
+     "a|b": {
+      "distance": [
+       "0.00000099",
+       "0.00000099"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "c"
+     ]
+    ],
+    "interference_pairs": [],
+    "by_reading": true,
+    "exact_reading": "0.00000099"
+   },
+   "step_b": {
+    "type": "static",
+    "fail_line": "0.0000011",
+    "need": "0.0120111",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.00000099",
+       "0.00000099"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "by_reading": true,
+    "exact_reading": "0.00000099"
+   },
+   "step_c": {
+    "type": "static",
+    "fail_line": "0.0000011",
+    "need": "0.0120111",
+    "pairs": {
+     "a|c": {
+      "distance": [
+       "0.00000105",
+       "0.00000105"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "c"
+     ]
+    ],
+    "interference_pairs": []
+   },
+   "step_all": {
+    "type": "static",
+    "fail_line": "0.0000013",
+    "need": "0.0120113",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.00000099",
+       "0.00000099"
+      ],
+      "volume": "0"
+     },
+     "a|c": {
+      "distance": [
+       "0.00000105",
+       "0.00000105"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": []
+   },
+   "neg0": {
+    "type": "static",
+    "fail_line": "-0.002",
+    "need": "0.01001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "neg5": {
+    "type": "static",
+    "fail_line": "-0.002",
+    "need": "0.01001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.005",
+       "0.005"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "neg20": {
+    "type": "static",
+    "fail_line": "-0.002",
+    "need": "0.01001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.02",
+       "0.02"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "PASS",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "negov": {
+    "type": "static",
+    "fail_line": "-0.002",
+    "need": "0.01001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "0.01"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": null,
+    "interference_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ]
+   },
+   "zero0": {
+    "type": "static",
+    "fail_line": "0",
+    "need": "0.01201",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "zero1": {
+    "type": "static",
+    "fail_line": "0",
+    "need": "0.01201",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.001",
+       "0.001"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "touch": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": []
+   },
+   "ov": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "0.2"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ]
+   },
+   "nest": {
+    "type": "static",
+    "fail_line": "-0.001",
+    "need": "0.01101",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "0.008"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": null,
+    "interference_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ]
+   },
+   "tf100": {
+    "type": "static",
+    "fail_line": "-0.0059999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+    "need": "0.0060100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.00601",
+       "0.00601"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "by_reading": true,
+    "exact_reading": "0.00601"
+   },
+   "tf324": {
+    "type": "static",
+    "fail_line": "-0.005999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999995",
+    "need": "0.006010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.00601",
+       "0.00601"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "by_reading": true,
+    "exact_reading": "0.00601"
+   },
+   "tf9_p": {
+    "type": "static",
+    "fail_line": "-0.005999999",
+    "need": "0.006010001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.0060101",
+       "0.0060101"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "PASS",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "tf9_u": {
+    "type": "static",
+    "fail_line": "-0.005999999",
+    "need": "0.006010001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.00601",
+       "0.00601"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": [],
+    "by_reading": true,
+    "exact_reading": "0.00601"
+   },
+   "tb": {
+    "type": "static",
+    "fail_line": "0.493999999999999999",
+    "need": "0.506010000000000001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.51",
+       "0.51"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "PASS",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "mix4": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.45",
+       "0.45"
+      ],
+      "volume": "0"
+     },
+     "a|c": {
+      "distance": [
+       "4.060788100849390540629112820426",
+       "4.060788100849390540629112820427"
+      ],
+      "volume": "0"
+     },
+     "m|b": {
+      "distance": [
+       "4.025232912515746584918861144915",
+       "4.025232912515746584918861144916"
+      ],
+      "volume": "0"
+     },
+     "m|c": {
+      "distance": [
+       "0.7",
+       "0.7"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": []
+   }
+  },
+  "static_rz": {
+   "mm35": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.35",
+       "0.35"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": []
+   },
+   "mm49": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.49",
+       "0.49"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": []
+   },
+   "mm50": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.5",
+       "0.5"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "mm51": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.51",
+       "0.51"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "PASS",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "mm12": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "1.2",
+       "1.2"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "PASS",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "neg5": {
+    "type": "static",
+    "fail_line": "-0.002",
+    "need": "0.01001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.005",
+       "0.005"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "neg20": {
+    "type": "static",
+    "fail_line": "-0.002",
+    "need": "0.01001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.02",
+       "0.02"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "PASS",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "negov": {
+    "type": "static",
+    "fail_line": "-0.002",
+    "need": "0.01001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "0.01"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": null,
+    "interference_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ]
+   },
+   "zero1": {
+    "type": "static",
+    "fail_line": "0",
+    "need": "0.01201",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.001",
+       "0.001"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "ov": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "0.2"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ]
+   },
+   "nest": {
+    "type": "static",
+    "fail_line": "-0.001",
+    "need": "0.01101",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "0.008"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": null,
+    "interference_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ]
+   },
+   "tb": {
+    "type": "static",
+    "fail_line": "0.493999999999999999",
+    "need": "0.506010000000000001",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.51",
+       "0.51"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "PASS",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "mix4": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.45",
+       "0.45"
+      ],
+      "volume": "0"
+     },
+     "a|c": {
+      "distance": [
+       "4.060788100849390540629112820426",
+       "4.060788100849390540629112820427"
+      ],
+      "volume": "0"
+     },
+     "m|b": {
+      "distance": [
+       "4.025232912515746584918861144915",
+       "4.025232912515746584918861144916"
+      ],
+      "volume": "0"
+     },
+     "m|c": {
+      "distance": [
+       "0.7",
+       "0.7"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": []
+   }
+  }
+ }
+}

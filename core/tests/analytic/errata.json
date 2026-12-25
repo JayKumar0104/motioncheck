@@ -1,0 +1,8 @@
+{
+ "schema": "motioncheck.analytic-errata/1",
+ "note": "Corrections to over-specified expectations in the sealed answers (ERRATA.md gives reason and evidence). Only reason-code rows can be corrected here; decisions, exit codes and numbers are never relaxed by an erratum.",
+ "errata": [
+  {"id": "E1", "case": "contain", "row": "inside: reason in", "accept_any": ["interference"]},
+  {"id": "E2", "case": "mv_band", "row": "move: reason in", "accept_any": ["incomplete", "no_lower_bound"]}
+ ]
+}

@@ -1,0 +1,48 @@
+archived: /opt/motioncheck/app/workbench/examples/enclosure/archive/20261225T063146Z-0411b96a
+A hinged enclosure door and the earth screw behind it (synthetic): FAIL (nominal n/a, tolerance none applied)
+  NOT PROVEN: door, driver, enclosure, hinge_pin and 2 more: curved, or not looked at. Between curved parts the geometry kernel searches for the closest place and can miss it, and its box around a tilted ring can be too small. What these checks say was measured and is not proven: parts that collide can look clear. For a proof run them in the Workbench, which repeats them with a search of its own, or use motioncheck-core. Where the checker alone would have said PASS, the verdict here is INCONCLUSIVE, and the exit code is 3. Checks of flat parts alone are not concerned.
+  design revision enclosure-test-interior
+parts not pinned: run `motioncheck project pin PROJECT.toml` to detect moved or renamed parts in later revisions
+procedure earth_screw_service: FAIL
+  door_open: door posed, checked by swing_door: failed (segment swing_door FAILs)
+  assumed: envelope driver: modeled cylinder 6 x 100 mm (declared value: declared test value: a screwdriver shank, diameter 6.0 (an upper envelope of a #2 Phillips shank), 100 mm behind the tip; the handle is not modelled, so handle access is not claimed)
+  assumed: every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation
+  first blocked: swing_door (swing, state closed), pair @1:door / @1:enclosure, first failure at theta = 17.2057 deg, smallest margin of this pair at the measured positions -0.2000 mm (between them it can be smaller); dependents: reach_earth_screw
+    swing_door (swing, state closed): FAIL
+    reach_earth_screw (tool_approach, state door_open): INCONCLUSIVE (not proven; the checker's own word: PASS) [blocked by swing_door] [prerequisites blocked: door_open/door]
+against baseline: 1 new failure(s), 0 FAIL before and PASS after, 0 reduced margin(s); overall INCONCLUSIVE -> FAIL
+  Recorded verdicts side by side. This comparison verifies no repair.
+  NEW FAILURE earth_screw_service/swing_door (nominal): INCONCLUSIVE -> FAIL; margin +0.2000 -> -0.2000 mm (-0.4000); door / enclosure (hinge door_hinge); where: first too close here, the smallest gap can be elsewhere; XYZ (120.75, -4.98, 25.00) mm; mover point (120.64, -4.82, 25.00) mm; at 17.206 deg
+  part enclosure: changed; enclosure changed shape: volume +255.254 mm³, extents Y +4.157 mm, centroid moved (0.13, -0.10, -0.07) mm
+
+Revision comparison: A hinged enclosure door and the earth screw behind it (synthetic)
+  NOT PROVEN: door, driver, enclosure, hinge_pin and 2 more: curved, or not looked at. Between curved parts the geometry kernel searches for the closest place and can miss it, and its box around a tilted ring can be too small. What these checks say was measured and is not proven: parts that collide can look clear. For a proof run them in the Workbench, which repeats them with a search of its own, or use motioncheck-core. Where the checker alone would have said PASS, the verdict here is INCONCLUSIVE, and the exit code is 3. Checks of flat parts alone are not concerned.
+  before: /opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_source.json: overall INCONCLUSIVE (nominal n/a, tolerance none)
+  after:  (in memory): overall FAIL (nominal n/a, tolerance none)
+  1 new failure(s), 0 FAIL before and PASS after, 0 reduced margin(s); overall INCONCLUSIVE -> FAIL
+  Recorded verdicts side by side. This comparison verifies no repair.
+  reduced margin = same status and margin down by more than 0.01 mm (project [compare] reduced_margin_mm)
+  input a: changed: /opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_source.step -> /opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_interior.step
+
+Worst first:
+  NEW FAILURE earth_screw_service/swing_door (nominal): INCONCLUSIVE -> FAIL; margin +0.2000 -> -0.2000 mm (-0.4000); door / enclosure (hinge door_hinge); where: first too close here, the smallest gap can be elsewhere; XYZ (120.75, -4.98, 25.00) mm; mover point (120.64, -4.82, 25.00) mm; at 17.206 deg
+  part enclosure: changed; enclosure changed shape: volume +255.254 mm³, extents Y +4.157 mm, centroid moved (0.13, -0.10, -0.07) mm
+
+earth_screw_service/swing_door (swing)
+  nominal   INCONCLUSIVE -> FAIL: new failure; margin +0.2000 -> -0.2000 mm (-0.4000)
+      limiting: door / enclosure (hinge door_hinge)
+      where: first too close here, the smallest gap can be elsewhere; XYZ (120.75, -4.98, 25.00) mm; mover point (120.64, -4.82, 25.00) mm; at 17.206 deg
+  tolerance none applies
+    new failure (nominal) door / enclosure (hinge door_hinge): INCONCLUSIVE +0.2000 -> FAIL -0.2000 mm (-0.4000)
+        where: first too close here, the smallest gap can be elsewhere; XYZ (120.75, -4.98, 25.00) mm; mover point (120.64, -4.82, 25.00) mm; at 17.206 deg
+        (after margin is an upper bound (failure without a measured dimension))
+
+Procedures:
+  earth_screw_service: INCONCLUSIVE -> FAIL: new failure
+
+Parts:
+  hinge_pin, door, standoff, screw: same volume, size and centre; whether a feature moved isn't known
+  enclosure: changed: enclosure changed shape: volume +255.254 mm³, extents Y +4.157 mm, centroid moved (0.13, -0.10, -0.07) mm
+
+Could not be compared:
+  earth_screw_service/swing_door (nominal) swing:others_by_bound: margin not available before and after: cannot say whether it changed

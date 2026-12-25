@@ -1,0 +1,136 @@
+{
+ "audit_criterion": "LP coupled to unverified dimension",
+ "audit_expected": "INCONCLUSIVE",
+ "exit": 0,
+ "id": "T3",
+ "result": {
+  "checks": [
+   {
+    "band_mm": "0.001",
+    "contributions": [
+     {
+      "coefficient": "1",
+      "contribution_mm": "0",
+      "nominal_mm": "1",
+      "variable": "x",
+      "witness_mm": "1"
+     }
+    ],
+    "id": "requirement_0",
+    "inputs": [
+     {
+      "name": "x",
+      "nominal_mm": "1",
+      "range_mm": [
+       "0",
+       "2"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     }
+    ],
+    "kind": "dimensional_stack",
+    "label": "requirement_0",
+    "limiting_term": {
+     "expression": "x - 0.8 mm",
+     "group_index": 0,
+     "group_size": 1,
+     "groups": 1,
+     "variables": [
+      "x"
+     ]
+    },
+    "lp_certificate": {
+     "dual_feasible": true,
+     "duality_gap": "0",
+     "objective_offset": "-0.8",
+     "primal_feasible": true,
+     "scipy": {
+      "obj": 1.0,
+      "status": "optimal"
+     },
+     "verified": true
+    },
+    "margin_expression": "x - 0.8 mm",
+    "method": "exact_lp",
+    "nominal_margin_mm": "0.2",
+    "reasons": [],
+    "requirement": {
+     "limit_mm": "0.8",
+     "quantity": "x",
+     "relation": ">=",
+     "source": {
+      "evidence_grade": true,
+      "kind": "user_requirement",
+      "ref": "independent synthetic specification"
+     }
+    },
+    "verdict": "PASS",
+    "witness": {
+     "x": "1"
+    },
+    "witness_check": {
+     "equals_worst": true,
+     "margin_at_witness_mm": "0.2"
+    },
+    "worst_margin_mm": "0.2"
+   }
+  ],
+  "command": "stack",
+  "constraints": [
+   {
+    "expr": "x-y",
+    "max_mm": null,
+    "min_mm": "0",
+    "source": {
+     "evidence_grade": true,
+     "kind": "user_requirement",
+     "ref": "independent synthetic specification"
+    }
+   }
+  ],
+  "derived": {},
+  "input": {
+   "path": "<temporary>/T3.toml",
+   "sha256": "66d5a1a1b0b034e5a902f8ed3c63c3eeee839294d03950919275b920902fe0e6"
+  },
+  "name": "<temporary>/T3.toml",
+  "reasons": [],
+  "schema": "mcdfma.result/1",
+  "seconds": 0.209,
+  "tool": "mcdfma",
+  "variables": [
+   {
+    "name": "x",
+    "nominal_mm": "1",
+    "range_mm": [
+     "0",
+     "2"
+    ],
+    "source": {
+     "evidence_grade": true,
+     "kind": "user_requirement",
+     "ref": "independent synthetic specification"
+    }
+   },
+   {
+    "name": "y",
+    "nominal_mm": "1",
+    "range_mm": [
+     "1",
+     "2"
+    ],
+    "source": {
+     "evidence_grade": false,
+     "kind": "unverified_assumption",
+     "ref": "unknown"
+    }
+   }
+  ],
+  "verdict": "PASS",
+  "version": "0.1.0"
+ }
+}

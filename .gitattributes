@@ -1,0 +1,16 @@
+# Hashes of files are part of this project: no line end is ever converted.
+* -text
+*.md diff=markdown
+*.py diff=python
+*.step -diff linguist-generated
+*.stp -diff linguist-generated
+*.stl -diff linguist-generated
+*.png binary
+*.woff2 binary
+*.3mf binary
+workbench/app/workbench/web/dist/** -diff linguist-generated
+workbench/app/workbench/examples/** linguist-generated
+workbench/modules/baseline/printability/web/lib/** linguist-vendored
+workbench/app/workbench/web/package-lock.json linguist-generated
+*.gif binary
+*.mp4 binary

@@ -1,0 +1,5 @@
+numpy==2.5.5
+scipy==1.18.1
+cadquery-ocp-novtk==8.0.1.1.0
+# Only to regenerate original samples and run fixture tests
+build123d==0.13.0

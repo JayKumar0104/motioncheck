@@ -1,0 +1,11 @@
+[1] designer_revA.step
+    STEP AP214; from build123d (OCCT) (originating_system 'build123d', preprocessor 'Open CASCADE STEP processor 8.0')
+    length unit: millimetre (1.0 mm)
+    3 solid(s); model box [-25.00 -15.00 0.00 25.00 15.00 28.00] mm, largest dimension 50 mm
+
+selectors (copy exactly; round trip = the selector picks exactly that solid):
+  housing  (1)
+  cable_clip  (1)
+  module  (1)
+
+READY to check (0 warning(s)). Next: motioncheck parts designer_revA.step

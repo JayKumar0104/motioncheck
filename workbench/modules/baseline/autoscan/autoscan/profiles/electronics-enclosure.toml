@@ -1,0 +1,24 @@
+[profile]
+name = "electronics-enclosure"
+title = "Electronics enclosure packaging"
+description = "Board-in-housing packaging: components, boards, connectors and housing walls. Assumption, not a requirement."
+
+[values]
+static_clearance_mm = 0.50
+near_band_mm = 0.05
+alignment_tol_mm = 0.05
+tool_margin_mm = 0.50
+tool_length_mm = 60.0
+corridor_length_mm = 60.0
+mouth_zone_mm = 1.0
+near_miss_mm = 2.0
+
+[basis]
+static_clearance_mm = "assumption: 0.5 mm between boards, components and housing walls covers PCB outline and part placement variation"
+near_band_mm = "assumption: faces within 0.05 mm of touching are an intended contact modelled imprecisely"
+alignment_tol_mm = "assumption: PCB hole and boss positions modelled within 0.05 mm"
+tool_margin_mm = "assumption: head diameter plus 0.5 mm per side for a driver among components"
+tool_length_mm = "assumption: a 60 mm driver approach"
+corridor_length_mm = "assumption: openings checked 60 mm outward"
+mouth_zone_mm = "assumption: material within 1 mm of a mouth closes it"
+near_miss_mm = "assumption: a direction blocked by 2 mm or less is worth a look"

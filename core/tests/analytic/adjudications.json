@@ -1,0 +1,53 @@
+{
+ "schema": "motioncheck.analytic-adjudications/1",
+ "author": "Phase 15 lead (numerical adjudication); W3's sealed answers.json, ANSWERS.md, errata.json are not edited",
+ "note": "Each entry changes how one sealed expectation is graded, for a stated product decision or limitation. Cases graded through an entry are labelled ADJUDICATED or LIMITATION, never MATCH.",
+ "definition": [
+  {
+   "id": "D-L11",
+   "what": "first event level of a move",
+   "old": "first pose below floor - band (the checker's band level)",
+   "new": "first pose definitely below the FAIL line: floor - band - guard - u (the band handed to the checker's sweep is band + guard + u + 1e-9, so its refinement proves the core's PASS line)",
+   "rule": "where the sealed first_event gives s_fail_line_mm (hand-derived crossing of the FAIL line, sealed with s_star_mm), the expected station is s_fail + (s_fail - s_star) * (u + 1e-9) / guard (linear between the two sealed crossings, extrapolated by u); where s_fail_line_mm is null the clearance never goes below the FAIL line and a first event must be absent",
+   "u_mm": 1e-05,
+   "guard_mm": 0.001
+  },
+  {
+   "id": "D-L14",
+   "supersedes": "D-L11",
+   "what": "first event level and content of a move (Phase 15 rc3, review rc2 C-D)",
+   "old": "D-L11: first pose below floor - band - guard - u, reported without a distance",
+   "new": "the first station whose exact distance is below the FAIL line floor - band - guard (the line the FAIL decision uses), located by the core's certified tracing; the event carries the exact distance at that station (below the FAIL line)",
+   "rule": "where the sealed first_event gives s_fail_line_mm (the hand-derived crossing of the FAIL line, sealed with s_star_mm), the expected station is s_fail_line_mm itself; where s_fail_line_mm is null a first event must be absent; the row 'first event carries no distance' is graded as 'first event distance is below the FAIL line'"
+  }
+ ],
+ "reason": [
+  {
+   "id": "L1",
+   "case": "mv_guard_zone",
+   "row": "move: reason in",
+   "accept_any": [
+    "measured_inside_band",
+    "incomplete",
+    "no_lower_bound"
+   ],
+   "why": "the sweep now refines to the PASS line, so no in-band certified bound is produced for a clearance (0.4945) that lies between the FAIL line and the PASS line; the reasons say so (measured_inside_band is new in Phase 15)"
+  }
+ ],
+ "limitation": [
+  {
+   "id": "L2",
+   "case": "near_tinyfloor",
+   "rows": [
+    "gap: measured",
+    "gap: lower bound",
+    "gap: reason in"
+   ],
+   "accept_any": [
+    0.0,
+    "below_contact_resolution"
+   ],
+   "why": "the vendored checker records any distance at or below its 1e-4 mm contact tolerance as contact (0.0); 8e-05 cannot be reported. Phase 15 (D-L12, policy.CONTACT_RESOLUTION_MM) makes the decision UNDECIDED as the rule requires, and the record says 'recorded as contact: at most 0.0001 mm'"
+  }
+ ]
+}

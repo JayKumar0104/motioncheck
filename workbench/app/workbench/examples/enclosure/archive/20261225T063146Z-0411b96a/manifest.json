@@ -1,0 +1,105 @@
+{
+ "kind": "motioncheck.run_archive",
+ "schema": 1,
+ "run_id": "20261225T063146Z-0411b96a",
+ "created_utc": "2026-12-25T06:31:46Z",
+ "design_revision": "enclosure-test-interior",
+ "tool": {
+  "name": "motioncheck",
+  "version": "0.7.0rc1",
+  "kernel": "OCP 8.0.1.1",
+  "python": "3.13.9",
+  "source_sha256": "16431719504785b78cfd88cf574985d644bf059affcdb430eb344f164feab3ef",
+  "source_files": 53
+ },
+ "project": {
+  "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure.toml",
+  "sha256": "390f37b13c739e7be76435f7b5983c9d326bc19117032b1a63afd6b2bd6929cf",
+  "archived_as": "project.toml"
+ },
+ "lock": null,
+ "inputs": [
+  {
+   "role": "a",
+   "slot": 1,
+   "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_interior.step",
+   "sha256": "0f5cecd265517a5176d0b7ba627d785afc10382151b7cb4bc1edae4c6931fe6f",
+   "bytes": 153816
+  }
+ ],
+ "result": {
+  "file": "result.json",
+  "sha256": "311229008ce7fbb3c3e07e313a256c5adfa4f9b10ad1f794fe5dea1486de53cd"
+ },
+ "rules": [
+  {
+   "id": "earth_screw_service/swing_door",
+   "kind": "swing",
+   "definition_sha256": "9e9e5c2441eeb64af95ab050138639842abacc1cc7f90ecb3a1597a718a9917d",
+   "semantic_sha256": "e2ff0c80c6c08a43cc989f4e6d992ec3575593b07855bb149286b9f57ad7ce58",
+   "binding_sha256": "22a3ab1d6776c87903c5461fd2a238f196b2832d56518acb00d707f5dd408dab",
+   "overall": "FAIL",
+   "proof": {
+    "required": "nominal",
+    "obtained": "none",
+    "complete": false
+   }
+  },
+  {
+   "id": "earth_screw_service/reach_earth_screw",
+   "kind": "tool_approach",
+   "definition_sha256": "156cf96e70ce92a6b78e5e77ce5d7fea71297b94ccc791be80fa402223303c86",
+   "semantic_sha256": "2441edacbf00919f3d51c89398c5344e970947d4ab59d28dfe0fc67d3876c6d5",
+   "binding_sha256": "77e4c90a71fc897a9336e2164bfa1493d82330818697d67813597bbedfa338f3",
+   "overall": "INCONCLUSIVE",
+   "proof": {
+    "required": "nominal",
+    "obtained": "none",
+    "complete": false,
+    "checker_obtained": "nominal_proved",
+    "checker_complete": true
+   }
+  }
+ ],
+ "procedures": [
+  {
+   "id": "earth_screw_service",
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict": {
+  "nominal": null,
+  "tolerance": null,
+  "overall": "FAIL",
+  "procedures": "FAIL"
+ },
+ "not_proven": {
+  "why": "between curved parts the geometry kernel searches for the closest place and can miss it, and its box around a tilted ring can be too small. What these checks say was measured and is not proven: parts that collide can look clear. For a proof run them in the Workbench, which repeats them with a search of its own, or use motioncheck-core",
+  "checks": [
+   {
+    "id": "earth_screw_service/swing_door",
+    "verdict": "FAIL",
+    "parts": [
+     "door",
+     "enclosure",
+     "hinge_pin",
+     "screw",
+     "standoff"
+    ]
+   },
+   {
+    "id": "earth_screw_service/reach_earth_screw",
+    "verdict": "INCONCLUSIVE",
+    "checker_verdict": "PASS",
+    "parts": [
+     "door",
+     "driver",
+     "enclosure",
+     "hinge_pin",
+     "screw",
+     "standoff"
+    ]
+   }
+  ]
+ }
+}

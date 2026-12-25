@@ -1,0 +1,14 @@
+Phase 16 rc2 addendum to the analytic suite (motion). Sealed in lanes/motion/SEAL_rc2_20261221.txt at 2026-12-21T07:35:08Z,
+before any run of the rc2 implementation; these copies are byte-identical (checked by run_analytic16_rc2.py).
+run_analytic16_rc2.py was written after the seal: it applies the sealed keys and contains no expectation.
+ca43244005fca94981dfe7d274fb6982a45869bf26bb705124b88b871d1cf92e   cases16_rc2.py
+12c567f30b0e736bee232bfae6cada15004c050efdf40f5e80157144ae705633   derive16_rc2.py
+5c2634c981845722e7cd8ab3b1663aac4151e60a7986914133ca6f88d0d44fbf   make_analytic16_rc2.py
+5def5208988eef082ca9c2c22aec3377e7edd5dbb69623e147d5049e1c24fd68   answers16_rc2.json
+c1715d5cbe8f8f50ff910d30bd5f69cdcd27f10af8585ac0cf41e3b939ae1e73   ANSWERS16_RC2.md
+
+The names of reviewers were taken out of the texts of these files for the public tree; every number is unchanged. SHA-256 of the files as they were sealed:
+  cases16_rc2.py: 76e62c0a3f537d02af6302782acdca6122e08d81df593a5a980be8a9b696d506
+  derive16_rc2.py: 672e72e1ff36d5b5cd8c9ceaa1b9b6c4e24b988d793d0f0ef5cb876b6c947197
+  answers16_rc2.json: ee8bd8ccf59948e2e06619635cff83b6e7d58ac8d7a9b80b78c3eb73c17a048a
+  ANSWERS16_RC2.md: c37accb6c40b75c5073158e782d546f32717279d9db1cd5fdc7e6ddcc9b9bbdc

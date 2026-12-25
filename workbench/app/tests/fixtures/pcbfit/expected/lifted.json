@@ -1,0 +1,19 @@
+{
+ "case": "lifted",
+ "rule": "fixtures/lifted.toml",
+ "verdict": "FAIL",
+ "reasons": [],
+ "comparison_tolerance": {"distance_mm": 0.002, "location_mm": 0.01, "angle_deg": 0.01},
+ "derivation": [
+  "board_assy placed at z = 7.3: board bottom z = 7.3, boss tops z = 7.0. Seating gap 0.3 at every probe on a boss top; exact B-rep lower bound also 0.3.",
+  "g_lower = 0.3 > max_gap + delta = 0.105: violation on all four holes.",
+  "Axes unchanged: e = 0, c = 0.1, theta = 0 (clear). Pilot near end is 0.3 mm below the seating plane, inside search_depth: all paired."
+ ],
+ "holes": [
+  {"center_seat_xyz": [21.0, 11.0, 7.3], "status": "FAIL", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.3, "tests": {"seating_gap": "violation"}},
+  {"center_seat_xyz": [-21.0, 11.0, 7.3], "status": "FAIL", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.3, "tests": {"seating_gap": "violation"}},
+  {"center_seat_xyz": [-21.0, -11.0, 7.3], "status": "FAIL", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.3, "tests": {"seating_gap": "violation"}},
+  {"center_seat_xyz": [21.0, -11.0, 7.3], "status": "FAIL", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.3, "tests": {"seating_gap": "violation"}}
+ ],
+ "unacceptable": {"PASS": "false PASS: board floats 0.3 mm above its bosses"}
+}

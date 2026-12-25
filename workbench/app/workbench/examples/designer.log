@@ -1,0 +1,57 @@
+motioncheck 0.7.0rc1 (OCP 8.0.1.1, Python 3.13.9)
+== 1. is the export usable? (doctor)
+READY to check (0 warning(s)). Next: motioncheck parts designer_revA.step
+== 2. check revision A (expected: FAIL, the module hits the cable clip mid-stroke)
+procedure fit_module: FAIL
+  assumed: every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation
+  first blocked: lower_module (move, state assembled), pair @1:module / @1:cable_clip, first violation at s = -25.2949 mm, smallest margin of this pair at the measured positions -0.8000 mm (between them it can be smaller)
+    lower_module (move, state assembled): FAIL
+== 3. what the result says (revA.json: procedures[0].operations[0].requirement.result.summary.lines)
+  FAIL: module / cable_clip
+  first clearance violation about 1.705 mm into the -Z stroke (boundary between 1.705 and 1.705 mm), against the 0.3 mm requirement
+  first contact near 2.000 mm into the stroke (between 2.000 and 2.000 mm)
+  sampled overlap up to 6.00 mm^3 between 2.002 and 13.998 mm (volumes at evaluated poses, not a depth)
+  change: cable_clip reaches 0.500 mm into the path of module in Y (its face at Y = 3.500 mm, the plug's edge at Y = 4.000 mm; measured on the 3D overlap at stroke 4.000 mm, near XYZ (0.00, 3.75, 27.00)): move that cable_clip face by at least 0.800 mm toward +Y (0.500 mm overlap + 0.3 mm requirement), or make module smaller in Y
+  in CAD, measure or section cable_clip near assembly XYZ (-3.00, 3.50, 28.00) mm; a section plane Z = 28.00 mm passes through it
+   that change reaches the minimum alone; what a PASS takes (the same sentence is on the page):
+  The face of cable_clip has to give way by at least 0.837 mm toward +Y for a PASS: 0.500 mm into the path, 0.300 mm required, 0.037 mm so that it can be proven between the measured positions. This is enough if the face is flat and at right angles to Y, and no other face of cable_clip is too close to module as well. Or module is made smaller there by the same 0.837 mm
+== 4. page: /opt/motioncheck/app/workbench/examples/designer/revA.html
+== 5. replay the witnesses from the STEP file
+agree          fit_module/lower_module/first_violation: distance 0.294922 mm (expected 0.294922), volume 0.000000 mm3, margin -0.005078 mm
+agree          fit_module/lower_module/interference: distance 0.000000 mm (expected 0.000000), volume 0.005859 mm3, margin -0.300000 mm
+agree          fit_module/lower_module/limiting: distance 0.000000 mm (expected 0.000000), volume 0.000000 mm3, margin -0.300000 mm
+3 witness(es): 3 agree, 0 disagree, 0 cannot be replayed
+== 6. check revision B (the clip trimmed) against revision A
+part cable_clip: matched, identity changed: 'cable_clip' in input 'a' (designer_revB.step) changed shape since the pin: volume 18.000 -> 6.000 mm^3 (-66.67%), extents changed by (+0.000, -1.000, +0.000) mm, centroid moved by (+0.000, +0.500, +0.000) mm. Requirements are evaluated on the new shape.
+procedure fit_module: PASS
+    lower_module (move, state assembled): PASS
+against baseline: 0 new failure(s), 1 FAIL before and PASS after, 0 reduced margin(s); overall FAIL -> PASS
+== 7. compare A -> B
+  0 new failure(s), 1 FAIL before and PASS after, 0 reduced margin(s); overall FAIL -> PASS
+  Recorded verdicts side by side. This comparison verifies no repair.
+  recorded as FAIL before and as PASS after. Not established:
+    - that the PASS has a proof (a comparison does not look at that)
+    - that a change of the design is the reason
+1 witness(es): 1 agree, 0 disagree, 0 cannot be replayed
+== pages: /opt/motioncheck/app/workbench/examples/designer/revB.html, /opt/motioncheck/app/workbench/examples/designer/A_to_B.html
+== 8. compare with expected.json
+  ok    input designer_revA.step sha256 89665059fd44a2d6   [89665059fd44a2d6]
+  ok    input designer_revB.step sha256 3dbb3ee3580fbc5b   [3dbb3ee3580fbc5b]
+  ok    rev A: project exit 1   [1]
+  ok    rev A: lower_module FAIL   [FAIL]
+  ok    rev A: blocked by cable_clip   [cable_clip]
+  ok    rev A: first violation at s = -25.295 +/- 0.002   [-25.294922]
+  ok    rev A: lowest distance 0.0 (contact and overlap)   [0.0]
+  ok    rev A: margin -0.8   [-0.8]
+  ok    rev A: change: move the cable_clip face 0.8 mm toward +Y (0.5 mm overlap)   [{'part': 'cable_clip', 'axis': 'Y', 'direction': '+Y', 'overlap_mm': 0.5, 'change_mm': 0.8}]
+  ok    rev A: module / housing lowest 1.0 (PASS)   [('PASS', 1.0)]
+  ok    rev B: project exit 0   [0]
+  ok    rev B: lower_module PASS   [PASS]
+  ok    rev B: lowest distance 0.5 (module / cable_clip)   [('cable_clip', 0.5)]
+  ok    rev B: margin +0.2   [0.2]
+  ok    rev B: every position proved >= 0.305 (floor + band)   [0.375]
+  ok    compare: exit 0   [0]
+  ok    compare: FAIL before and PASS after (fit_module/lower_module), 0 new failures, no repair credited   [(0, ['fit_module/lower_module'], 0)]
+  ok    replay revA: every witness re-measured and agrees   [{'witnesses': 3, 'agree': 3, 'disagree': 0, 'not_replayable': 0}]
+  ok    replay revB: every witness re-measured and agrees   [{'witnesses': 1, 'agree': 1, 'disagree': 0, 'not_replayable': 0}]
+designer example: as expected

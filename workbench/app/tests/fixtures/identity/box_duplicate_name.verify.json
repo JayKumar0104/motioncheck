@@ -1,0 +1,29 @@
+{
+ "fixture": "box_duplicate_name.step",
+ "synthetic": true,
+ "source": "tests/fixtures/identity/box_base.step",
+ "source_sha256": "1ef71780dd9840bfc75309c3c27955519898a8eafae941aed23911a0fab65f39",
+ "variant_sha256": "05127205bf115d1ea5602977d75f35155bd86d7006f8b8bd2bf086493cc769b0",
+ "intended_change": "a second part named PCB added inside a new assembly Daughter",
+ "observed": {
+  "identical": 12,
+  "path_changed": [],
+  "translated": [],
+  "changed": [],
+  "removed": [],
+  "added": [
+   "Daughter/PCB"
+  ],
+  "solids": [
+   12,
+   13
+  ]
+ },
+ "expected": {
+  "added": [
+   "Daughter/PCB"
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

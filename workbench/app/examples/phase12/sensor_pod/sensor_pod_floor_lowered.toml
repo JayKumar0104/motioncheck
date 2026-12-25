@@ -1,0 +1,42 @@
+# MotionCheck project created by the Workbench. Runs unchanged with:
+#   bin/motioncheck project check sensor_pod.toml   (authored graphically in the Workbench)
+# Every length is in mm. Requirements are added from the Workbench or by hand.
+[project]
+name = "Sensor pod, CONTROL: connector floor lowered to 0.1 (a changed requirement)"
+units = "mm"
+
+[inputs]
+a = "sensor_pod_revA.step"
+
+[parts]
+connector = { input = "a", select = "connector" }
+lid = { input = "a", select = "lid" }
+battery = { input = "a", select = "battery" }
+
+[[requirement]]
+id = "connector_to_lid"
+kind = "clearance"
+parts = ["connector"]
+against = ["lid"]
+min_clearance_mm = 0.1
+basis = "declared test value: 0.5 mm air gap between the lid rib and the tall connector"
+
+[[state]]
+id = "assembled"
+present = "*"
+basis = "every part at its CAD pose (created by the Workbench)"
+
+[[procedure]]
+id = "checks"
+basis = "checks authored in the Workbench"
+
+[[procedure.operation]]
+id = "remove_battery"
+state = "assembled"
+kind = "move"
+moving = "battery"
+direction = [-1.0, 0.0, 0.0]
+from_mm = 0.0
+to_mm = 50.0
+min_clearance_mm = 0.3
+basis = "declared test values: the cartridge is withdrawn 50 mm along -X through the end-wall port, floor 0.3 mm"

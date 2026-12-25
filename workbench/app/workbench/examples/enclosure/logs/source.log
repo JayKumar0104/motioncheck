@@ -1,0 +1,11 @@
+archived: /opt/motioncheck/app/workbench/examples/enclosure/archive/20261225T063132Z-fcd79e70
+A hinged enclosure door and the earth screw behind it (synthetic): INCONCLUSIVE (not proven; the checker's own word: PASS; nominal n/a, tolerance none applied)
+  NOT PROVEN: door, driver, enclosure, hinge_pin and 2 more: curved, or not looked at. Between curved parts the geometry kernel searches for the closest place and can miss it, and its box around a tilted ring can be too small. What these checks say was measured and is not proven: parts that collide can look clear. For a proof run them in the Workbench, which repeats them with a search of its own, or use motioncheck-core. Where the checker alone would have said PASS, the verdict here is INCONCLUSIVE, and the exit code is 3. Checks of flat parts alone are not concerned.
+  design revision enclosure-source
+parts not pinned: run `motioncheck project pin PROJECT.toml` to detect moved or renamed parts in later revisions
+procedure earth_screw_service: INCONCLUSIVE (not proven; the checker's own word: PASS)
+  door_open: door posed, checked by swing_door: granted (installed pose (0 deg) to the posed angle 105 deg about hinge door_hinge)
+  assumed: envelope driver: modeled cylinder 6 x 100 mm (declared value: declared test value: a screwdriver shank, diameter 6.0 (an upper envelope of a #2 Phillips shank), 100 mm behind the tip; the handle is not modelled, so handle access is not claimed)
+  assumed: every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation
+    swing_door (swing, state closed): INCONCLUSIVE (not proven; the checker's own word: PASS)
+    reach_earth_screw (tool_approach, state door_open): INCONCLUSIVE (not proven; the checker's own word: PASS)

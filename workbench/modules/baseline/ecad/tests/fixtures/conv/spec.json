@@ -1,0 +1,17 @@
+{"thickness": 1.6, "title": "convention test", "rev": "T1",
+ "outline": {"rect": [0, 0, 80, 60], "radius": 3},
+ "cutouts": [{"rect": [60, 40, 72, 46], "radius": 1}, {"circle": [70, 10, 2.5]}],
+ "footprints": [
+  {"lib": "Resistor_SMD", "name": "R_0805_2012Metric", "ref": "R1", "x": 20, "y": 20, "rot": 30},
+  {"lib": "Resistor_SMD", "name": "R_0805_2012Metric", "ref": "R2", "x": 30, "y": 20, "rot": 30, "side": "bottom"},
+  {"lib": "Capacitor_THT", "name": "CP_Radial_D8.0mm_P3.50mm", "ref": "C1", "x": 40, "y": 25, "rot": 90,
+   "models": [{"offset": [1, 2, 0.5], "rotate": [0, 0, 45]}]},
+  {"lib": "Capacitor_THT", "name": "CP_Radial_D8.0mm_P3.50mm", "ref": "C2", "x": 55, "y": 25, "rot": -60, "side": "bottom",
+   "models": [{"offset": [1, 2, 0.5], "rotate": [10, 20, 30]}]},
+  {"lib": "Package_SO", "name": "SOIC-8_3.9x4.9mm_P1.27mm", "ref": "U1", "x": 40, "y": 45, "rot": 180, "side": "bottom"},
+  {"lib": "Connector_USB", "name": "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal", "ref": "J1", "x": 4, "y": 30, "rot": -90},
+  {"lib": "Resistor_SMD", "name": "R_1206_3216Metric", "ref": "R3", "x": 20, "y": 45, "rot": 0,
+   "models": [{"rotate": [90, 0, 0], "offset": [0.5, -0.3, 0.2]}]},
+  {"lib": "MountingHole", "name": "MountingHole_3.2mm_M3", "ref": "H1", "x": 5, "y": 5},
+  {"lib": "MountingHole", "name": "MountingHole_3.2mm_M3", "ref": "H2", "x": 75, "y": 55}
+ ]}

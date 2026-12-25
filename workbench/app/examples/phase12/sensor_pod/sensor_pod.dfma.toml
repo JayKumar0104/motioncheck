@@ -1,0 +1,59 @@
+[project]
+name = "sensor_pod fasteners"
+
+[cad]
+inputs = ["sensor_pod_revA.step"]
+
+[cad.joints.screw_1_joint]
+axis = { screw = "screw_1" }
+probe_radius_mm = 4.25
+envelope_radius_mm = 2.25
+s_span_mm = [-3, 12.7]
+
+[cad.joints.screw_1_joint.features]
+seat = { part = "pcb", type = "plane", facing = "head", near_mm = [55.0, 15.0, 10.6] }
+l1_top = { part = "pcb", type = "plane", facing = "head", near_mm = [55.0, 15.0, 10.6] }
+l1_bottom = { part = "pcb", type = "plane", facing = "tip", near_mm = [55.0, 15.0, 9.0] }
+l1_hole = { part = "pcb", type = "cylinder", internal = true, near_mm = [55.0, 15.0, 9.8] }
+pilot = { part = "housing", type = "cylinder", internal = true, near_mm = [55.0, 15.0, 6.5] }
+female_entry = { part = "housing", type = "plane", facing = "head", near_mm = [55.0, 15.0, 9.0] }
+pilot_bottom = { part = "housing", type = "plane", facing = "head", near_mm = [55.0, 15.0, 4.0] }
+
+[hardware.screws.M2p5x8_pan]
+size = "M2.5"
+thread_type = "thread_forming_plastic"
+head = "pan"
+length_convention = "under_head"
+length = { nominal_mm = 8.0, plus_mm = 0.2, minus_mm = 0.2, source = { kind = "user_requirement", ref = "declared test value: length 8 +/- 0.2 for this example; replace with the supplier tolerance" } }
+major_diameter = { nominal_mm = 2.5, range_mm = [2.4, 2.5], source = { kind = "user_requirement", ref = "declared test value: sensor pod example screw M2.5x8 pan, thread-forming" } }
+head_diameter = { nominal_mm = 4.5, plus_mm = 0.0, minus_mm = 0.0, source = { kind = "user_requirement", ref = "declared test value: sensor pod example screw M2.5x8 pan, thread-forming" } }
+head_height = { nominal_mm = 1.7, plus_mm = 0.0, minus_mm = 0.0, source = { kind = "user_requirement", ref = "declared test value: sensor pod example screw M2.5x8 pan, thread-forming" } }
+source = { kind = "user_requirement", ref = "declared test value: sensor pod example screw M2.5x8 pan, thread-forming" }
+
+[joints.screw_1_joint]
+fastener = "M2p5x8_pan"
+
+[joints.screw_1_joint.head_seat]
+kind = "flat"
+plane = "cad:seat.s"
+surface = "cad:seat.s"
+
+[[joints.screw_1_joint.layers]]
+part = "pcb"
+entry = "cad:l1_top.s"
+exit = "cad:l1_bottom.s"
+hole_diameter = "cad:l1_hole.diameter"
+offset = "cad:l1_hole.offset"
+
+[joints.screw_1_joint.female]
+kind = "pilot_thread_forming"
+part = "housing"
+entry = "cad:female_entry.s"
+diameter = "cad:pilot.diameter"
+bottom = "cad:pilot_bottom.s"
+lead_in = "0 mm"
+
+[joints.screw_1_joint.requirements]
+min_overlap_mm = 3.0
+min_bottom_clearance_mm = 0.3
+source = { kind = "user_requirement", ref = "declared test values: tip at least 0.3 mm above the pilot bottom, 3 mm of screw in the boss" }

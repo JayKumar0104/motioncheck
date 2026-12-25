@@ -1,0 +1,41 @@
+MotionCheck designer example: module into its bay: PASS (nominal n/a, tolerance none applied)
+part cable_clip: matched, identity changed: 'cable_clip' in input 'a' (designer_revB.step) changed shape since the pin: volume 18.000 -> 6.000 mm^3 (-66.67%), extents changed by (+0.000, -1.000, +0.000) mm, centroid moved by (+0.000, +0.500, +0.000) mm. Requirements are evaluated on the new shape.
+procedure fit_module: PASS
+  assumed: every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation
+    lower_module (move, state assembled): PASS
+against baseline: 0 new failure(s), 1 FAIL before and PASS after, 0 reduced margin(s); overall FAIL -> PASS
+  Recorded verdicts side by side. This comparison verifies no repair.
+  FAIL BEFORE, PASS AFTER fit_module/lower_module (nominal): FAIL -> PASS; margin -0.8000 -> +0.2000 mm (+1.0000); module / cable_clip
+  NOT ESTABLISHED fit_module/lower_module: that the PASS has a proof (a comparison does not look at that); that a change of the design is the reason
+  part cable_clip: changed; cable_clip changed shape: volume -12.000 mm³, extents Y -1.000 mm, centroid moved (0.00, 0.50, 0.00) mm
+
+Revision comparison: MotionCheck designer example: module into its bay
+  before: /opt/motioncheck/app/workbench/examples/designer/revA.json: overall FAIL (nominal n/a, tolerance none)
+  after:  (in memory): overall PASS (nominal n/a, tolerance none)
+  0 new failure(s), 1 FAIL before and PASS after, 0 reduced margin(s); overall FAIL -> PASS
+  Recorded verdicts side by side. This comparison verifies no repair.
+  reduced margin = same status and margin down by more than 0.01 mm (project [compare] reduced_margin_mm)
+  input a: changed: /opt/motioncheck/app/workbench/examples/designer/designer_revA.step -> /opt/motioncheck/app/workbench/examples/designer/designer_revB.step
+
+Worst first:
+  FAIL BEFORE, PASS AFTER fit_module/lower_module (nominal): FAIL -> PASS; margin -0.8000 -> +0.2000 mm (+1.0000); module / cable_clip
+  NOT ESTABLISHED fit_module/lower_module: that the PASS has a proof (a comparison does not look at that); that a change of the design is the reason
+  part cable_clip: changed; cable_clip changed shape: volume -12.000 mm³, extents Y -1.000 mm, centroid moved (0.00, 0.50, 0.00) mm
+
+fit_module/lower_module (insertion)
+  recorded as FAIL before and as PASS after. Not established:
+    - that the PASS has a proof (a comparison does not look at that)
+    - that a change of the design is the reason
+  nominal   FAIL -> PASS: FAIL before, PASS after; margin -0.8000 -> +0.2000 mm (+1.0000)
+      was limited by: module / cable_clip
+      was at: XYZ (0.00, 3.75, 27.00) mm; section plane Z = 27.00; 4.000 mm into the stroke
+  tolerance none applies
+    FAIL before, PASS after (nominal) module / cable_clip: FAIL -0.8000 -> PASS +0.2000 mm (+1.0000)
+        was at: XYZ (0.00, 3.75, 27.00) mm; section plane Z = 27.00; 4.000 mm into the stroke
+
+Procedures:
+  fit_module: FAIL -> PASS: FAIL before, PASS after
+
+Parts:
+  housing, module: same volume, size and centre; whether a feature moved isn't known
+  cable_clip: changed: cable_clip changed shape: volume -12.000 mm³, extents Y -1.000 mm, centroid moved (0.00, 0.50, 0.00) mm

@@ -1,0 +1,26 @@
+# AutoScan profile: geometry-only. No engineering threshold at all: only geometric facts (interference,
+# contact, near-coincident surfaces at a tight band, blocking) are reported; closest approaches are info.
+[profile]
+name = "geometry-only"
+title = "Geometry only (no clearance threshold)"
+description = "Reports interference, contacts, near-coincident faces, blocked openings and directions; imposes no clearance value."
+
+[values]
+static_clearance_mm = 0.0
+near_band_mm = 0.01
+alignment_tol_mm = 0.01
+tool_margin_mm = 0.25
+tool_length_mm = 40.0
+corridor_length_mm = 40.0
+mouth_zone_mm = 1.0
+near_miss_mm = 2.0
+
+[basis]
+static_clearance_mm = "no clearance threshold: closest approaches are listed as information only"
+near_band_mm = "tight band: only faces within 0.01 mm of touching are called near-coincident"
+alignment_tol_mm = "hole axes meant to be coaxial are normally modelled coaxial within 0.01 mm"
+tool_margin_mm = "a driver or wrench needs at least the head diameter plus 0.25 mm per side"
+tool_length_mm = "a 40 mm straight tool approach above a fastener head"
+corridor_length_mm = "an opening is checked 40 mm outward along its axis"
+mouth_zone_mm = "material within 1 mm of an opening's mouth effectively closes it"
+near_miss_mm = "a direction blocked only by an intrusion of 2 mm or less"

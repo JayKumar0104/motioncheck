@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motioncheck.local/schemas/mcecad.ecad_interchange/1",
+  "title": "mcecad.ecad_interchange (schema 1)",
+  "description": "ECAD <-> MCAD interchange between Circuitique (or any ECAD tool) and motioncheck-ecad. Neither tool imports the other; the board file's SHA-256 decides whether two documents are about the same design.",
+  "type": "object",
+  "required": ["kind", "schema", "design", "frame"],
+  "properties": {
+    "kind": {"const": "mcecad.ecad_interchange"},
+    "schema": {"const": 1},
+    "producer": {"type": "object", "properties": {"tool": {"type": "string"}, "version": {"type": "string"}}},
+    "created_utc": {"type": "string"},
+    "design": {
+      "type": "object",
+      "required": ["files"],
+      "properties": {
+        "design_revision": {"type": ["string", "null"]},
+        "files": {
+          "type": "array", "minItems": 1,
+          "items": {"type": "object", "required": ["sha256", "role"],
+                    "properties": {"path": {"type": ["string", "null"]}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                                   "bytes": {"type": ["integer", "null"]},
+                                   "role": {"enum": ["board", "netlist", "schematic", "spec", "requirements", "project"]}}}
+        },
+        "board_identity": {"type": "object"},
+        "fingerprint_categories": {"type": "object"}
+      }
+    },
+    "frame": {"type": "object", "required": ["name"], "properties": {"name": {"const": "kicad_board_v1"}, "units": {"const": "mm"}}},
+    "board": {"type": "object"},
+    "components": {
+      "type": "array",
+      "items": {"type": "object", "required": ["ref"],
+                "properties": {"ref": {"type": "string"}, "footprint": {"type": "string"}, "side": {"enum": ["top", "bottom"]},
+                               "position_mm": {"type": "array"}, "rotation_deg": {"type": "number"},
+                               "mechanical_role": {"enum": ["external_connector", "connector", "user_control", "mounting", "generic"]},
+                               "mechanical_role_basis": {"type": "string"}}}
+    },
+    "requirements": {
+      "type": "array",
+      "items": {"type": "object", "required": ["kind", "source"],
+                "properties": {"kind": {"enum": ["external_access", "not_populated", "body_outline", "keepout", "max_height", "mounting", "faces"]},
+                               "ref": {"type": "string"}, "source": {"type": "string"}}}
+    },
+    "findings": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "check", "verdict"],
+                "properties": {"verdict": {"enum": ["PASS", "FAIL", "INCONCLUSIVE"]}, "refs": {"type": "array"},
+                               "holes": {"type": "array"}, "kicad_xy": {"type": ["array", "null"]}, "reasons": {"type": "array"},
+                               "evidence": {"type": ["string", "null"]}, "missing": {"type": "array"}}}
+    }
+  }
+}

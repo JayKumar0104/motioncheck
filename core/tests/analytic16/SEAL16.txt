@@ -1,0 +1,14 @@
+Phase 16 analytic suite (motion). Sealed in lanes/motion/SEAL.txt at 2026-12-21T05:03:07Z, before any run of the Phase 16
+implementation; these copies are byte-identical (checked by run_analytic16.py). run_analytic16.py and budget16.py were
+written after the seal: they apply the sealed acceptance keys of answers16.json and contain no expectation.
+a61e95f1b13030810bf69e9e807df6598921b05245342b1a30183bd868c631ef   cases16.py
+c6b62270c6896b341b49569d8dd71feb933d0daafcf915bdfdaf448602f8b906   derive16.py
+21c918820ef3e3b53e1d780ce1ef927047d0155f103bc03e0302adbf14f175ff   make_analytic16.py
+08e212057a99c2ce978f4852a61ab82d51f5a2ec69ef78fc6a1487aa4f05bd7d   answers16.json
+964219a3064e280927c15a0cbef0bc96dd921eda876fc3cdf4457994da2c9956   ANSWERS16.md
+
+The names of reviewers were taken out of the texts of these files for the public tree; every number is unchanged. SHA-256 of the files as they were sealed:
+  cases16.py: a6c67f09b3ee69ff38d86ca69710b11129db74baeb050070e80d646eb322088d
+  derive16.py: 748351e99972d215fe2341ebda08a35e85cd7892de3db9889bc047105fb9e4ee
+  answers16.json: aeb921e846d8d436cbe07ae026ca7979ce112039beb33a7533014893a19559e3
+  ANSWERS16.md: 44de1cb66a8bb8fc01f90cde112ecb4e8a28d7ece14366a5b58fc25d0e3b4efa

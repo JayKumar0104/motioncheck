@@ -1,0 +1,124 @@
+{
+ "kind": "motioncheck.replay",
+ "schema": 1,
+ "created_utc": "2026-12-25T06:33:14Z",
+ "tolerances": {
+  "distance_mm": 1e-05,
+  "volume_mm3": 1e-06,
+  "volume_relative": 0.0001,
+  "margin_mm": 1e-05
+ },
+ "witnesses": [
+  {
+   "id": "earth_screw_service/swing_door/start_volume",
+   "kind": "start_volume",
+   "family": "swing",
+   "rule": "earth_screw_service/swing_door",
+   "item": "@1:door | @1:enclosure",
+   "tolerances": {
+    "distance_mm": 1e-06,
+    "volume_mm3": 0.001,
+    "volume_relative": 0.01
+   },
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0,
+    "claim": "no_penetration",
+    "holds": true
+   },
+   "replayed": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0,
+    "claim": "no_penetration",
+    "holds": true
+   },
+   "differences": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     126.5,
+     -2.0,
+     70.0
+    ],
+    "obstacle_xyz_mm": [
+     126.5,
+     -2.0,
+     70.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_source.step",
+     "sha256": "ddb6d60b9a18db12659f291a4ab9e93da8bba2c8c859fe0234c845b4c7996ffa",
+     "ok": true
+    }
+   ],
+   "path": "procedures[earth_screw_service].operations[swing_door].requirement.witnesses[0]"
+  },
+  {
+   "id": "earth_screw_service/swing_door/interface_contact_door_knuckle_on_pin",
+   "kind": "interface_contact",
+   "family": "swing",
+   "rule": "earth_screw_service/swing_door",
+   "item": "@1:door | @1:enclosure",
+   "tolerances": {
+    "distance_mm": 1e-06,
+    "volume_mm3": 0.001,
+    "volume_relative": 0.01
+   },
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.0,
+    "claim": "contact",
+    "holds": true,
+    "contact_area_mm2": 376.991118
+   },
+   "replayed": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": null,
+    "claim": "contact",
+    "holds": true
+   },
+   "differences": {
+    "distance_mm": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     126.5,
+     -2.0,
+     70.0
+    ],
+    "obstacle_xyz_mm": [
+     126.5,
+     -2.0,
+     70.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_source.step",
+     "sha256": "ddb6d60b9a18db12659f291a4ab9e93da8bba2c8c859fe0234c845b4c7996ffa",
+     "ok": true
+    }
+   ],
+   "path": "procedures[earth_screw_service].operations[swing_door].requirement.witnesses[1]"
+  }
+ ],
+ "summary": {
+  "witnesses": 2,
+  "agree": 2,
+  "disagree": 0,
+  "not_replayable": 0,
+  "note": null
+ },
+ "exit": 0,
+ "result": {
+  "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_axis_off.json",
+  "sha256": "3aa8dfda65de6d4b9d3994484bc11990e61abb3a3e9b300b1aa9b6f860a70932"
+ }
+}

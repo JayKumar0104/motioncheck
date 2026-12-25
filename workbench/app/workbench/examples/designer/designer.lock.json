@@ -1,0 +1,196 @@
+{
+ "schema": 2,
+ "pinned_at": "2026-12-25T06:31:05Z",
+ "inputs": {
+  "a": {
+   "file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+   "sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a"
+  }
+ },
+ "parts": {
+  "housing": {
+   "input": "a",
+   "select": [
+    "housing"
+   ],
+   "many": false,
+   "nodes": [
+    {
+     "selector": "housing",
+     "path": "housing",
+     "label": "housing",
+     "solids": 1,
+     "volume_mm3": 11280.0,
+     "bbox_mm": [
+      -25.0,
+      -15.0,
+      0.0,
+      25.0,
+      15.0,
+      28.0
+     ],
+     "extents_mm": [
+      50.0,
+      30.0,
+      28.0
+     ],
+     "centroid_mm": [
+      0.0,
+      0.0,
+      13.4468
+     ]
+    }
+   ]
+  },
+  "cable_clip": {
+   "input": "a",
+   "select": [
+    "cable_clip"
+   ],
+   "many": false,
+   "nodes": [
+    {
+     "selector": "cable_clip",
+     "path": "cable_clip",
+     "label": "cable_clip",
+     "solids": 1,
+     "volume_mm3": 18.0,
+     "bbox_mm": [
+      -3.0,
+      3.5,
+      26.0,
+      3.0,
+      5.0,
+      28.0
+     ],
+     "extents_mm": [
+      6.0,
+      1.5,
+      2.0
+     ],
+     "centroid_mm": [
+      0.0,
+      4.25,
+      27.0
+     ]
+    }
+   ]
+  },
+  "module": {
+   "input": "a",
+   "select": [
+    "module"
+   ],
+   "many": false,
+   "nodes": [
+    {
+     "selector": "module",
+     "path": "module",
+     "label": "module",
+     "solids": 1,
+     "volume_mm3": 1760.0,
+     "bbox_mm": [
+      -11.0,
+      -4.0,
+      3.0,
+      11.0,
+      4.0,
+      13.0
+     ],
+     "extents_mm": [
+      22.0,
+      8.0,
+      10.0
+     ],
+     "centroid_mm": [
+      0.0,
+      0.0,
+      8.0
+     ]
+    }
+   ]
+  }
+ },
+ "rebinds": [],
+ "bindings": {
+  "fit_module/lower_module": {
+   "rule": "fit_module/lower_module",
+   "roles": {
+    "moving": [
+     {
+      "key": "@1:module",
+      "fingerprint": {
+       "solids": 1,
+       "volume_mm3": 1760.0,
+       "extents_mm": [
+        22.0,
+        8.0,
+        10.0
+       ],
+       "centroid_mm": [
+        0.0,
+        0.0,
+        8.0
+       ]
+      }
+     }
+    ],
+    "obstacles": [
+     {
+      "key": "@1:housing",
+      "fingerprint": {
+       "solids": 1,
+       "volume_mm3": 11280.0,
+       "extents_mm": [
+        50.0,
+        30.0,
+        28.0
+       ],
+       "centroid_mm": [
+        0.0,
+        0.0,
+        13.4468
+       ]
+      }
+     },
+     {
+      "key": "@1:cable_clip",
+      "fingerprint": {
+       "solids": 1,
+       "volume_mm3": 18.0,
+       "extents_mm": [
+        6.0,
+        1.5,
+        2.0
+       ],
+       "centroid_mm": [
+        0.0,
+        4.25,
+        27.0
+       ]
+      }
+     }
+    ]
+   },
+   "tolerances": [],
+   "datums": [],
+   "context": {
+    "datums": [],
+    "state": {
+     "id": "assembled",
+     "present": [
+      "@1:housing",
+      "@1:cable_clip",
+      "@1:module"
+     ],
+     "removed": {},
+     "added": {}
+    },
+    "envelope": null
+   },
+   "rebinds": [],
+   "semantic_sha256": "b7d3cf2ce6e266320123a30216287b03b64f1ed848d347351c42b7ce6a359498",
+   "sha256": "1f2a348ce6a4823553c00625eba5dbdc427f8ed2aa660bf6c2dd5a87ba317cd6"
+  }
+ }
+}

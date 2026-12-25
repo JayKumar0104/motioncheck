@@ -1,0 +1,551 @@
+{
+ "audit_criterion": "round at bearing zone",
+ "audit_expected": "NOPASS",
+ "exit": 0,
+ "id": "G8",
+ "result": {
+  "advisories": [
+   {
+    "id": "K/anti_rotation_scope",
+    "kind": "advisory",
+    "message": "geometric anti-rotation only; torque capacity, wall cracking and creep of a printed pocket are not inferred",
+    "severity": "info"
+   }
+  ],
+  "cad": {
+   "axes": {},
+   "files": [
+    {
+     "path": "<temporary>/piece.step",
+     "sha256": "5637ed5ed31eb006adec07527bc3a990a0ee7f7713c31583ee0fa7fecd6c5991"
+    }
+   ],
+   "issues": [],
+   "load_check": {
+    "leaves_not_matching_occt_placement": 0,
+    "method": "leaf placement = product of ancestor locations; one-to-one bbox+volume match with an OCCT explorer pass",
+    "named_leaves": 1,
+    "ok": true,
+    "solids_in_step": 1
+   },
+   "method": "coaxial faces classified from exact surface definitions (cylinder/cone/plane/torus) within probe radius; values carry the face tolerance as their range",
+   "profile": {}
+  },
+  "cad_checks": [],
+  "captive_nuts": [
+   {
+    "advisories": [
+     {
+      "id": "K/anti_rotation_scope",
+      "kind": "advisory",
+      "message": "geometric anti-rotation only; torque capacity, wall cracking and creep of a printed pocket are not inferred",
+      "severity": "info"
+     }
+    ],
+    "cad": {
+     "host": "test_piece",
+     "method": "largest nut (sharp s_max hexagon x m_max) swept exactly: slide = convex hull of start and end hexagons, extruded; exact B-rep distance and common volume; prisms stop 0.01 mm short of the designed floor/roof contact faces (lateral fit only); the declared pocket is confirmed when a hexagon 0.02 smaller clears and one 0.02 larger interferes"
+    },
+    "checks": [
+     {
+      "band_mm": "0.001",
+      "contributions": [
+       {
+        "coefficient": "-0.5",
+        "contribution_mm": "0",
+        "nominal_mm": "5.5",
+        "variable": "nut.af",
+        "witness_mm": "5.5"
+       },
+       {
+        "coefficient": "0.5",
+        "contribution_mm": "0",
+        "nominal_mm": "5.85",
+        "variable": "pocket.af",
+        "witness_mm": "5.85"
+       },
+       {
+        "coefficient": "-1",
+        "contribution_mm": "0",
+        "nominal_mm": "0",
+        "variable": "pocket.offset",
+        "witness_mm": "0"
+       }
+      ],
+      "crosscheck_vertex_enumeration": {
+       "agrees": true,
+       "exact_for_this_form": true,
+       "min_over_vertices_mm": "0.175"
+      },
+      "id": "K/pocket_fit",
+      "inputs": [
+       {
+        "name": "nut.af",
+        "nominal_mm": "5.5",
+        "range_mm": [
+         "5.5",
+         "5.5"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "pocket.af",
+        "nominal_mm": "5.85",
+        "range_mm": [
+         "5.85",
+         "5.85"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "pocket.offset",
+        "nominal_mm": "0",
+        "range_mm": [
+         "0",
+         "0"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       }
+      ],
+      "kind": "captive_nut",
+      "label": "largest nut fits its final pocket (flats aligned)",
+      "limiting_term": {
+       "expression": "-0.5*nut.af + 0.5*pocket.af - pocket.offset",
+       "group_index": 0,
+       "group_size": 1,
+       "groups": 1,
+       "variables": [
+        "nut.af",
+        "pocket.af",
+        "pocket.offset"
+       ]
+      },
+      "margin_expression": "-0.5*nut.af + 0.5*pocket.af - pocket.offset",
+      "max_harmful_spread_mm": {
+       "nut.af": "0.35",
+       "pocket.af": "0.35",
+       "pocket.offset": "0.175"
+      },
+      "method": "box_closed_form",
+      "nominal_margin_mm": "0.175",
+      "reasons": [],
+      "requirement": {
+       "limit_mm": "0",
+       "quantity": "-0.5*nut.af + 0.5*pocket.af - pocket.offset",
+       "relation": ">=",
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "uniform_scale_lambda_star": "unbounded",
+      "verdict": "PASS",
+      "witness": {
+       "nut.af": "5.5",
+       "pocket.af": "5.85",
+       "pocket.offset": "0"
+      },
+      "witness_check": {
+       "equals_worst": true,
+       "margin_at_witness_mm": "0.175"
+      },
+      "worst_margin_mm": "0.175"
+     },
+     {
+      "band_mm": "0.001",
+      "contributions": [
+       {
+        "coefficient": "-1",
+        "contribution_mm": "0",
+        "nominal_mm": "2.4",
+        "variable": "nut.m",
+        "witness_mm": "2.4"
+       },
+       {
+        "coefficient": "-1",
+        "contribution_mm": "0",
+        "nominal_mm": "0",
+        "variable": "pocket.floor",
+        "witness_mm": "0"
+       },
+       {
+        "coefficient": "1",
+        "contribution_mm": "0",
+        "nominal_mm": "3.85",
+        "variable": "pocket.roof",
+        "witness_mm": "3.85"
+       }
+      ],
+      "crosscheck_vertex_enumeration": {
+       "agrees": true,
+       "exact_for_this_form": true,
+       "min_over_vertices_mm": "1.45"
+      },
+      "id": "K/axial_room",
+      "inputs": [
+       {
+        "name": "nut.m",
+        "nominal_mm": "2.4",
+        "range_mm": [
+         "2.4",
+         "2.4"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "pocket.floor",
+        "nominal_mm": "0",
+        "range_mm": [
+         "0",
+         "0"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       },
+       {
+        "name": "pocket.roof",
+        "nominal_mm": "3.85",
+        "range_mm": [
+         "3.85",
+         "3.85"
+        ],
+        "source": {
+         "evidence_grade": true,
+         "kind": "user_requirement",
+         "ref": "independent synthetic specification"
+        }
+       }
+      ],
+      "kind": "captive_nut",
+      "label": "cavity height holds the nut",
+      "limiting_term": {
+       "expression": "-nut.m - pocket.floor + pocket.roof",
+       "group_index": 0,
+       "group_size": 1,
+       "groups": 1,
+       "variables": [
+        "nut.m",
+        "pocket.floor",
+        "pocket.roof"
+       ]
+      },
+      "margin_expression": "-nut.m - pocket.floor + pocket.roof",
+      "max_harmful_spread_mm": {
+       "nut.m": "1.45",
+       "pocket.floor": "1.45",
+       "pocket.roof": "1.45"
+      },
+      "method": "box_closed_form",
+      "nominal_margin_mm": "1.45",
+      "reasons": [],
+      "requirement": {
+       "limit_mm": "0",
+       "quantity": "-nut.m - pocket.floor + pocket.roof",
+       "relation": ">=",
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "uniform_scale_lambda_star": "unbounded",
+      "verdict": "PASS",
+      "witness": {
+       "nut.m": "2.4",
+       "pocket.floor": "0",
+       "pocket.roof": "3.85"
+      },
+      "witness_check": {
+       "equals_worst": true,
+       "margin_at_witness_mm": "1.45"
+      },
+      "worst_margin_mm": "1.45"
+     },
+     {
+      "angle_band_deg": 0.01,
+      "boundary": "regular hexagonal pocket united with the loading-slot strip (exact clipped segments and reflex vertices)",
+      "id": "K/rotation",
+      "kind": "captive_nut",
+      "limit_deg": 20,
+      "method": "closed-form corner/wall contact angle about the fixed screw axis; bound model contained in every compliant nut; largest model = sharp s_max hexagon",
+      "reasons": [],
+      "rotation_bound_deg": "16.749611",
+      "rotation_largest_nut_deg": "7.092743",
+      "verdict": "PASS",
+      "zones": {
+       "pocket_only": {
+        "bound_minus": 16.749611,
+        "bound_plus": 16.749611,
+        "largest_minus": 7.092743,
+        "largest_plus": 7.092743,
+        "start_ok": 1
+       }
+      }
+     },
+     {
+      "id": "K/anti_rotation",
+      "kind": "captive_nut",
+      "note": "geometric: the nut cannot spin with the screw; no torque capacity is implied",
+      "reasons": [],
+      "rotation_bound_deg": "16.749611",
+      "verdict": "PASS"
+     },
+     {
+      "closest_on_host_xyz": [
+       2.75,
+       1.58771,
+       0.0
+      ],
+      "common_volume_mm3": 0.0,
+      "distance_mm": 0.01,
+      "id": "K/cad:rest_pose",
+      "kind": "captive_nut_cad",
+      "reasons": [],
+      "verdict": "PASS"
+     },
+     {
+      "closest_on_host_xyz": [
+       2.75,
+       1.58771,
+       3.85
+      ],
+      "common_volume_mm3": 0.0,
+      "distance_mm": 0.01,
+      "id": "K/cad:bearing_pose",
+      "kind": "captive_nut_cad",
+      "reasons": [],
+      "verdict": "PASS"
+     },
+     {
+      "closest_on_host_xyz": [
+       0.005,
+       3.37461,
+       0.05
+      ],
+      "common_volume_mm3": 0.0,
+      "distance_mm": 0.01,
+      "id": "K/cad:pocket_declared_fits",
+      "kind": "captive_nut_cad",
+      "reasons": [],
+      "verdict": "PASS"
+     },
+     {
+      "closest_on_host_xyz": [
+       2.935,
+       1.69452,
+       0.05
+      ],
+      "common_volume_mm3": 0.060899,
+      "distance_mm": 0.0,
+      "id": "K/cad:pocket_not_larger",
+      "kind": "captive_nut_cad",
+      "reasons": [],
+      "verdict": "PASS"
+     }
+    ],
+    "id": "K",
+    "kind": "captive_nut",
+    "limiting": {
+     "check": "K/pocket_fit",
+     "verdict": "PASS",
+     "worst_margin_mm": "0.175"
+    },
+    "nut": "N",
+    "nut_models": {
+     "largest": "sharp hexagon s_max 5.5 (corners 3.175426)",
+     "rotation_bound": "hull of disc s_min 5.5 and corners e_min 6.01"
+    },
+    "reasons": [],
+    "verdict": "PASS"
+   }
+  ],
+  "command": "check",
+  "hardware": {
+   "nuts": [
+    {
+     "across_corners_min_mm": "6.01",
+     "dims": {
+      "across_flats": {
+       "nominal_mm": "5.5",
+       "range_mm": [
+        "5.5",
+        "5.5"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "thickness": {
+       "nominal_mm": "2.4",
+       "range_mm": [
+        "2.4",
+        "2.4"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      }
+     },
+     "id": "N",
+     "size": "M3",
+     "source": {
+      "evidence_grade": true,
+      "kind": "user_requirement",
+      "ref": "independent synthetic specification"
+     },
+     "thread_type": "iso_metric_coarse"
+    }
+   ],
+   "screws": [
+    {
+     "dims": {
+      "bearing_diameter": {
+       "nominal_mm": "5.5",
+       "range_mm": [
+        "5.5",
+        "5.5"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "head_diameter": {
+       "nominal_mm": "5.5",
+       "range_mm": [
+        "5.5",
+        "5.5"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "head_height": {
+       "nominal_mm": "1.5",
+       "range_mm": [
+        "1.5",
+        "1.5"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "length": {
+       "nominal_mm": "8",
+       "range_mm": [
+        "8",
+        "8"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "major_diameter": {
+       "nominal_mm": "3",
+       "range_mm": [
+        "3",
+        "3"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "point_incomplete": {
+       "nominal_mm": "0.5",
+       "range_mm": [
+        "0.5",
+        "0.5"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      },
+      "underhead_unthreaded": {
+       "nominal_mm": "0.5",
+       "range_mm": [
+        "0.5",
+        "0.5"
+       ],
+       "source": {
+        "evidence_grade": true,
+        "kind": "user_requirement",
+        "ref": "independent synthetic specification"
+       }
+      }
+     },
+     "drive": "PH1",
+     "head": "pan",
+     "id": "S",
+     "length_convention": "under_head",
+     "size": "M3",
+     "source": {
+      "evidence_grade": true,
+      "kind": "user_requirement",
+      "ref": "independent synthetic specification"
+     },
+     "standard": null,
+     "thread_type": "iso_metric_coarse"
+    }
+   ]
+  },
+  "input": {
+   "path": "<temporary>/G8.toml",
+   "sha256": "41ac32fb9651040fbdbcec911230f5a61a80400824c28e1cc27ff58352eefa13"
+  },
+  "joints": [],
+  "project": {
+   "name": "project"
+  },
+  "reasons": [],
+  "schema": "mcdfma.result/1",
+  "seconds": 1.619,
+  "shared_variables": [],
+  "summary": [
+   {
+    "id": "K",
+    "kind": "captive_nut",
+    "limiting": "K/pocket_fit",
+    "limiting_margin_mm": "0.175",
+    "verdict": "PASS"
+   }
+  ],
+  "tool": "mcdfma",
+  "verdict": "PASS",
+  "version": "0.1.0"
+ }
+}

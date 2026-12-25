@@ -1,0 +1,377 @@
+{
+ "kind": "motioncheck.comparison",
+ "schema": 1,
+ "before": {
+  "file": "/opt/motioncheck/case_studies/tray/jam.json",
+  "project": "Phase 9 rule transfer: a tray slid on a two-plane rail (synthetic)",
+  "project_file": "/opt/motioncheck/case_studies/tray/tray.toml",
+  "project_sha256": "a56324de424df1e6d2dc4bfadcaaa6465b23251618ed4d19178a770a7fc3eb5d",
+  "inputs": [
+   {
+    "role": "a",
+    "slot": 1,
+    "file": "/opt/motioncheck/case_studies/tray/tray_jam.step",
+    "sha256": "90902018f7472427d1a2ff847b8633dd3f4ef5406232ff580e04def85b7567e8"
+   }
+  ],
+  "verdict": {
+   "nominal": null,
+   "tolerance": null,
+   "overall": "FAIL",
+   "procedures": "FAIL"
+  }
+ },
+ "after": {
+  "file": "/opt/motioncheck/case_studies/tray/repaired.json",
+  "project": "Phase 9 rule transfer: a tray slid on a two-plane rail (synthetic)",
+  "project_file": "/opt/motioncheck/case_studies/tray/tray.toml",
+  "project_sha256": "a56324de424df1e6d2dc4bfadcaaa6465b23251618ed4d19178a770a7fc3eb5d",
+  "inputs": [
+   {
+    "role": "a",
+    "slot": 1,
+    "file": "/opt/motioncheck/case_studies/tray/tray_repaired.step",
+    "sha256": "d8ee16076db4b9d138585b38c517f1082f6d9596e6aa0e3c9f17dbb5e5e65168"
+   }
+  ],
+  "verdict": {
+   "nominal": null,
+   "tolerance": null,
+   "overall": "PASS",
+   "procedures": "PASS"
+  }
+ },
+ "settings": {
+  "reduced_margin_mm": 0.01,
+  "reduced_margin_source": "project [compare] reduced_margin_mm",
+  "hole_match_mm": 1.0
+ },
+ "verdict": {
+  "overall": {
+   "before": "FAIL",
+   "after": "PASS",
+   "change": "resolved_failure"
+  }
+ },
+ "inputs": [
+  {
+   "role": "a",
+   "before_file": "/opt/motioncheck/case_studies/tray/tray_jam.step",
+   "after_file": "/opt/motioncheck/case_studies/tray/tray_repaired.step",
+   "before_sha256": "90902018f7472427d1a2ff847b8633dd3f4ef5406232ff580e04def85b7567e8",
+   "after_sha256": "d8ee16076db4b9d138585b38c517f1082f6d9596e6aa0e3c9f17dbb5e5e65168",
+   "change": "changed"
+  }
+ ],
+ "requirements": [
+  {
+   "id": "tray_slide/slide_tray",
+   "kind": "slide",
+   "presence": "both",
+   "definition_changed": false,
+   "like_for_like": true,
+   "nominal": {
+    "before": "FAIL",
+    "after": "PASS",
+    "change": "resolved_failure",
+    "before_state": "present",
+    "after_state": "present",
+    "item": "@1:tray | @1:rail",
+    "label": "tray / rail (guide tray_on_rail)",
+    "parts": [
+     "@1:tray",
+     "@1:rail"
+    ],
+    "where": {
+     "xyz_mm": [
+      58.0,
+      10.0,
+      5.0
+     ],
+     "mover_xyz_mm": [
+      57.805176,
+      10.0,
+      5.0
+     ],
+     "at_stroke_mm": 27.805176,
+     "at_t_mm": 27.805176,
+     "kind": "below_minimum"
+    },
+    "where_from": "before"
+   },
+   "tolerance": {
+    "before": null,
+    "after": null,
+    "change": "unchanged",
+    "before_state": "none",
+    "after_state": "none",
+    "why": "no tolerance verdict on either side"
+   },
+   "margin": {
+    "nominal": {
+     "before": -0.2,
+     "after": 0.3,
+     "delta": 0.5,
+     "item_before": "@1:tray | @1:rail",
+     "item_after": "@1:tray | @1:rail"
+    },
+    "nominal_proved": {
+     "before": null,
+     "after": 0.14375,
+     "delta": null
+    },
+    "tolerance_worst": {
+     "before": null,
+     "after": null,
+     "delta": null
+    },
+    "tolerance_proved": {
+     "before": null,
+     "after": null,
+     "delta": null,
+     "complete_before": null,
+     "complete_after": null
+    }
+   },
+   "items": [
+    {
+     "key": "@1:tray | @1:rail",
+     "label": "tray / rail (guide tray_on_rail)",
+     "parts": [
+      "@1:tray",
+      "@1:rail"
+     ],
+     "aspect": "nominal",
+     "change": "resolved_failure",
+     "status_change": "resolved_failure",
+     "before": {
+      "status": "FAIL",
+      "margin_mm": -0.2,
+      "margin_proved_mm": null,
+      "margin_kind": "at_most"
+     },
+     "after": {
+      "status": "PASS",
+      "margin_mm": 0.3,
+      "margin_proved_mm": 0.14375,
+      "margin_kind": "evaluated"
+     },
+     "delta_mm": 0.5,
+     "where": {
+      "xyz_mm": [
+       58.0,
+       10.0,
+       5.0
+      ],
+      "mover_xyz_mm": [
+       57.805176,
+       10.0,
+       5.0
+      ],
+      "at_stroke_mm": 27.805176,
+      "at_t_mm": 27.805176,
+      "kind": "below_minimum"
+     },
+     "where_from": "before",
+     "correction": null,
+     "appeared": false,
+     "disappeared": false,
+     "notes": [
+      "before margin is an upper bound (failure without a measured dimension)"
+     ],
+     "matched_by": "key"
+    }
+   ],
+   "notes": [],
+   "operation": {
+    "procedure": "tray_slide",
+    "operation": "slide_tray",
+    "kind": "slide",
+    "state": "assembled",
+    "required": true,
+    "effective_required": true,
+    "required_by": [],
+    "before": {
+     "required": true,
+     "effective_required": true,
+     "required_by": []
+    }
+   },
+   "matched_by": "id",
+   "semantic_changed": false,
+   "definition_changes": [],
+   "binding_changes": [
+    {
+     "kind": "changed",
+     "role": "base",
+     "key": "@1:rail",
+     "centroid_delta_mm": [
+      0.0126,
+      -0.003,
+      0.0014
+     ],
+     "same_shape": false
+    }
+   ],
+   "overall": {
+    "before": "FAIL",
+    "after": "PASS",
+    "change": "resolved_failure"
+   },
+   "fix": {
+    "status": "verified_fix",
+    "credited": true,
+    "why": "the same requirement (unchanged semantic definition) on a changed input, with a confirmed binding, every applicable tolerance applied and the required proof (nominal_proved)",
+    "after_proof": {
+     "required": "nominal",
+     "obtained": "nominal_proved",
+     "complete": true
+    },
+    "before_overall": "FAIL",
+    "after_overall": "PASS"
+   }
+  }
+ ],
+ "parts": [
+  {
+   "alias": "rail",
+   "change": "changed",
+   "before": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "rail"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "after": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "rail"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "moved_mm": [
+    0.0126,
+    -0.003,
+    0.0014
+   ],
+   "deltas": [
+    {
+     "path": null,
+     "volume_delta_mm3": -60.0,
+     "extent_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centroid_delta_mm": [
+      0.0126,
+      -0.003,
+      0.0014
+     ],
+     "same_shape": false,
+     "same_place": false
+    }
+   ],
+   "used_by": [],
+   "notes": [
+    "rail changed shape: volume -60.000 mm\u00b3, same outer box, centroid moved (0.01, -0.00, 0.00) mm"
+   ]
+  },
+  {
+   "alias": "tray",
+   "change": "unchanged",
+   "before": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "tray"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "after": {
+    "status": "matched",
+    "identity": "not_pinned",
+    "input": "a",
+    "select": [
+     "tray"
+    ],
+    "many": false,
+    "nodes": 1,
+    "changes": null,
+    "candidates": [],
+    "message": null
+   },
+   "moved_mm": null,
+   "deltas": [
+    {
+     "path": null,
+     "volume_delta_mm3": 0.0,
+     "extent_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centroid_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "same_shape": true,
+     "same_place": true
+    }
+   ],
+   "used_by": [],
+   "notes": []
+  }
+ ],
+ "procedures": [
+  {
+   "id": "tray_slide",
+   "kind": "procedure",
+   "presence": "both",
+   "before": "FAIL",
+   "after": "PASS",
+   "change": "resolved_failure"
+  }
+ ],
+ "summary": {
+  "headline": "1 verified fix(es) (tray_slide/slide_tray); 0 new failure(s), 1 resolved failure(s), 0 reduced margin(s); overall FAIL -> PASS",
+  "new_failures": 0,
+  "resolved_failures": 1,
+  "reduced_margins": 0,
+  "new_failure_rows": [],
+  "counts": {
+   "resolved_failure": 1,
+   "unchanged": 1
+  },
+  "lines": [
+   "RESOLVED FAILURE tray_slide/slide_tray (nominal): FAIL -> PASS; margin -0.2000 -> +0.3000 mm (+0.5000); tray / rail (guide tray_on_rail)",
+   "VERIFIED FIX tray_slide/slide_tray: overall FAIL -> PASS on a rerun of the same requirement",
+   "part rail: changed; rail changed shape: volume -60.000 mm\u00b3, same outer box, centroid moved (0.01, -0.00, 0.00) mm"
+  ],
+  "not_compared": [],
+  "verified_fixes": 1,
+  "verified_fix_rows": [
+   "tray_slide/slide_tray"
+  ],
+  "unverified_resolutions": []
+ }
+}

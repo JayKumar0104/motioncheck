@@ -1,0 +1,8 @@
+{
+ "schema": "motioncheck.analytic17-errata/1",
+ "note": "Dated corrections of over-specified keys in the sealed answers (ERRATA17.md). No decision, exit code, distance, event or crossing is changed by an erratum.",
+ "errata": [
+  {"id": "E17-1", "date": "2026-12-21T21:38:48Z", "sheet": "spans", "check": "touch_end", "row": "limiting case at", "station_with_true_distance_at_most": "4e-7"},
+  {"id": "E17-2", "sheet": "swallow_st", "check": "*", "row": "lower bound not above the true minimum", "above_by_at_most": "1e-8", "date": "2026-12-21T23:50:38Z"}
+ ]
+}

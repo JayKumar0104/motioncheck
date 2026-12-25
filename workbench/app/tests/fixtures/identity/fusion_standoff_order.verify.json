@@ -1,0 +1,43 @@
+{
+ "fixture": "fusion_standoff_order.step",
+ "synthetic": true,
+ "source": "tests/fixtures/export/fusion_enclosure.step",
+ "source_sha256": "e489c0a3c50c68448a5d53b7ae0c8328f162e7e183e10d8b05931c270e346e1c",
+ "variant_sha256": "b279b2bce7e7fd036bcf72c1f49fc75abe6886307371f9c7ed5729bcc1b9c35d",
+ "intended_change": "Fusion-like: occurrence Standoff:2 written before Standoff:1 (browser order changed, e.g. after re-inserting a component)",
+ "observed": {
+  "identical": 6,
+  "path_changed": [
+   [
+    "Component3/Standoff[1]",
+    "Component3/Standoff[2]"
+   ],
+   [
+    "Component3/Standoff[2]",
+    "Component3/Standoff[1]"
+   ]
+  ],
+  "translated": [],
+  "changed": [],
+  "removed": [],
+  "added": [],
+  "solids": [
+   8,
+   8
+  ]
+ },
+ "expected": {
+  "path_changed": [
+   [
+    "Component3/Standoff[1]",
+    "Component3/Standoff[2]"
+   ],
+   [
+    "Component3/Standoff[2]",
+    "Component3/Standoff[1]"
+   ]
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

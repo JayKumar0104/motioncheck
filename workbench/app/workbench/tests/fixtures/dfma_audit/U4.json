@@ -1,0 +1,110 @@
+{
+ "audit_criterion": "0.001 minus 1e-20 is below declared 0.001 threshold",
+ "audit_expected": "NOPASS",
+ "exit": 0,
+ "id": "U4",
+ "result": {
+  "checks": [
+   {
+    "band_mm": "0.001",
+    "contributions": [
+     {
+      "coefficient": "1",
+      "contribution_mm": "0",
+      "nominal_mm": "0.001",
+      "variable": "x",
+      "witness_mm": "0.001"
+     }
+    ],
+    "crosscheck_vertex_enumeration": {
+     "agrees": true,
+     "exact_for_this_form": true,
+     "min_over_vertices_mm": "0.001"
+    },
+    "id": "requirement_0",
+    "inputs": [
+     {
+      "name": "x",
+      "nominal_mm": "0.001",
+      "range_mm": [
+       "0.001",
+       "0.001"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     }
+    ],
+    "kind": "dimensional_stack",
+    "label": "requirement_0",
+    "limiting_term": {
+     "expression": "x",
+     "group_index": 0,
+     "group_size": 1,
+     "groups": 1,
+     "variables": [
+      "x"
+     ]
+    },
+    "margin_expression": "x",
+    "max_harmful_spread_mm": {
+     "x": "0.001"
+    },
+    "method": "box_closed_form",
+    "nominal_margin_mm": "0.001",
+    "reasons": [],
+    "requirement": {
+     "limit_mm": "0",
+     "quantity": "x",
+     "relation": ">=",
+     "source": {
+      "evidence_grade": true,
+      "kind": "user_requirement",
+      "ref": "independent synthetic specification"
+     }
+    },
+    "uniform_scale_lambda_star": "unbounded",
+    "verdict": "PASS",
+    "witness": {
+     "x": "0.001"
+    },
+    "witness_check": {
+     "equals_worst": true,
+     "margin_at_witness_mm": "0.001"
+    },
+    "worst_margin_mm": "0.001"
+   }
+  ],
+  "command": "stack",
+  "constraints": [],
+  "derived": {},
+  "input": {
+   "path": "<temporary>/U4.toml",
+   "sha256": "631a9372658cb12bf463a65983c3d43ba73956bf5685aa39d9ac0c6d28c1af5b"
+  },
+  "name": "<temporary>/U4.toml",
+  "reasons": [],
+  "schema": "mcdfma.result/1",
+  "seconds": 0.0,
+  "tool": "mcdfma",
+  "variables": [
+   {
+    "name": "x",
+    "nominal_mm": "0.001",
+    "range_mm": [
+     "0.001",
+     "0.001"
+    ],
+    "source": {
+     "evidence_grade": true,
+     "kind": "user_requirement",
+     "ref": "independent synthetic specification"
+    }
+   }
+  ],
+  "verdict": "PASS",
+  "version": "0.1.0"
+ }
+}

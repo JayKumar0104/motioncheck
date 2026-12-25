@@ -1,0 +1,179 @@
+{
+ "kind": "motioncheck.replay",
+ "schema": 1,
+ "created_utc": "2026-12-25T06:33:03Z",
+ "tolerances": {
+  "distance_mm": 1e-05,
+  "volume_mm3": 1e-06,
+  "volume_relative": 0.0001,
+  "margin_mm": 1e-05
+ },
+ "witnesses": [
+  {
+   "id": "earth_screw_service/swing_door/start_volume",
+   "kind": "start_volume",
+   "family": "swing",
+   "rule": "earth_screw_service/swing_door",
+   "item": "@1:door | @1:enclosure",
+   "tolerances": {
+    "distance_mm": 1e-06,
+    "volume_mm3": 0.001,
+    "volume_relative": 0.01
+   },
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0,
+    "claim": "no_penetration",
+    "holds": true
+   },
+   "replayed": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0,
+    "claim": "no_penetration",
+    "holds": true
+   },
+   "differences": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     126.5,
+     -2.0,
+     70.0
+    ],
+    "obstacle_xyz_mm": [
+     126.5,
+     -2.0,
+     70.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_source.step",
+     "sha256": "ddb6d60b9a18db12659f291a4ab9e93da8bba2c8c859fe0234c845b4c7996ffa",
+     "ok": true
+    }
+   ],
+   "path": "procedures[earth_screw_service].operations[swing_door].requirement.witnesses[0]"
+  },
+  {
+   "id": "earth_screw_service/swing_door/first_failure",
+   "kind": "first_failure",
+   "family": "swing",
+   "rule": "earth_screw_service/swing_door",
+   "item": "@1:door | @1:enclosure",
+   "tolerances": {
+    "distance_mm": 1e-06,
+    "volume_mm3": 0.001,
+    "volume_relative": 0.01
+   },
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0,
+    "requirement_mm": 0.2,
+    "band_mm": 0.005,
+    "claim": "below_floor",
+    "holds": true
+   },
+   "replayed": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0,
+    "claim": "below_floor",
+    "holds": true
+   },
+   "differences": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     126.5,
+     -2.0,
+     70.0
+    ],
+    "obstacle_xyz_mm": [
+     126.5,
+     -2.0,
+     70.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_source.step",
+     "sha256": "ddb6d60b9a18db12659f291a4ab9e93da8bba2c8c859fe0234c845b4c7996ffa",
+     "ok": true
+    }
+   ],
+   "path": "procedures[earth_screw_service].operations[swing_door].requirement.witnesses[1]"
+  },
+  {
+   "id": "earth_screw_service/reach_earth_screw/limiting",
+   "kind": "limiting",
+   "rule": "earth_screw_service/reach_earth_screw",
+   "item": "@env:driver | @1:screw",
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.5,
+    "overlap_mm3": 0.0,
+    "requirement_mm": 0.2,
+    "profile_total_mm": 0.0,
+    "margin_mm": 0.3,
+    "band_mm": 0.005,
+    "definite_violation": false
+   },
+   "replayed": {
+    "distance_mm": 0.5,
+    "overlap_mm3": 0.0,
+    "requirement_mm": 0.2,
+    "profile_total_mm": 0.0,
+    "margin_mm": 0.3,
+    "band_mm": 0.005,
+    "definite_violation": false
+   },
+   "differences": {
+    "distance_mm": 0.0,
+    "margin_mm": 0.0,
+    "overlap_mm3": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     102.75,
+     42.1,
+     50.0
+    ],
+    "obstacle_xyz_mm": [
+     102.75,
+     42.6,
+     50.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_source.step",
+     "sha256": "ddb6d60b9a18db12659f291a4ab9e93da8bba2c8c859fe0234c845b4c7996ffa",
+     "ok": true
+    }
+   ],
+   "envelope_builder": "motioncheck.envelopes.build",
+   "path": "procedures[earth_screw_service].operations[reach_earth_screw].requirement.witnesses[0]"
+  }
+ ],
+ "summary": {
+  "witnesses": 3,
+  "agree": 3,
+  "disagree": 0,
+  "not_replayable": 0,
+  "note": null
+ },
+ "exit": 0,
+ "result": {
+  "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_no_interface.json",
+  "sha256": "b7d2faca6c813230c431b15affd3ebc58b7a9e28b479f6eaac1533d118bb4c80"
+ }
+}

@@ -1,0 +1,305 @@
+{
+ "cases": {
+  "block": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 3.0
+   },
+   "what": "review block: unit cubes, b at x 4; distance 3 - s; F 0.5"
+  },
+  "comb0push": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 0.0
+   },
+   "what": "comb0 pushed +X 0.1 into the other comb (genuine overlap)"
+  },
+  "group_rail": {
+   "entry": {
+    "pair": [
+     "c",
+     "e"
+    ],
+    "s_entry_mm": 1.038
+   },
+   "what": "a moving group: member c meets its rail's rib (1.05) before member a"
+  },
+  "land": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 3.097
+   },
+   "what": "review land: pad sliding on a rail over one raised feature"
+  },
+  "needle0": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 37.083
+   },
+   "what": "review rc3 needle0: head-on entry at 37.083 (cutoff crossing 37.083000001)"
+  },
+  "needle_r3": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 37.083
+   },
+   "what": "needle0 rotated about three axes, at |coordinate| ~ 1111"
+  },
+  "oblique": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 5.727314670361087
+   },
+   "what": "oblique entry: motion at 30 deg to the wall normal (approach rate cos 30)"
+  },
+  "rail0": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.108
+   },
+   "what": "review rc3 rail0: rib x 1.12..1.132 during sliding contact"
+  },
+  "rail1": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.108
+   },
+   "what": "review rc3 rail1: rail0 plus a later protrusion x 3..3.5"
+  },
+  "rail2": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.078
+   },
+   "what": "review rc3 rail2: rib at 1.09 plus the protrusion"
+  },
+  "rail_F05": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.108
+   },
+   "what": "rail0 with a positive FAIL line (F 0.5): distance-threshold, contact and volume events are three different poses"
+  },
+  "rail_d01": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.488
+   },
+   "what": "rib 0.012 wide but only 0.01 deep (shallow interpenetration)"
+  },
+  "rail_negst": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": -4.8919999999999995
+   },
+   "what": "rail0 run with negative stations: from -6 to 0, mover drawn at x = 6"
+  },
+  "rail_nx": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.108
+   },
+   "what": "rail0, motion along -X (assembly turned 180 deg about Z)"
+  },
+  "rail_off": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 3.0762
+   },
+   "what": "arbitrary offsets: rib at 2.7182, mover starting at x = -0.37, assembly shifted"
+  },
+  "rail_py": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.108
+   },
+   "what": "rail0, motion along +Y"
+  },
+  "rail_pz": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.108
+   },
+   "what": "rail0, motion along +Z"
+  },
+  "rail_r2": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.108
+   },
+   "what": "rail0 rotated about X and Y (two axes) and shifted"
+  },
+  "rail_rep3": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.488
+   },
+   "what": "three equal ribs on one solid"
+  },
+  "rail_rep_close": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.188
+   },
+   "what": "two ribs 0.003 apart (closer than the mover is thick)"
+  },
+  "rail_rev": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 2.5
+   },
+   "what": "reverse motion through rail1: the protrusion comes first"
+  },
+  "rail_rz30": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.108
+   },
+   "what": "rail0 rotated 30 deg about Z (one axis)"
+  },
+  "rail_shift": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.108
+   },
+   "what": "rail0 translated to x = 1500, y = -1500, z = 700"
+  },
+  "rail_w01": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.488
+   },
+   "what": "rib 0.01 wide (the minimum legal feature) at 1.5"
+  },
+  "rail_w02": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.488
+   },
+   "what": "rib 0.02 wide at 1.5"
+  },
+  "rail_w05": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 1.488
+   },
+   "what": "rib 0.05 wide at 1.5"
+  },
+  "ribA": {
+   "accept": [
+    "FAIL"
+   ],
+   "cutoff_crossing_mm": 2.108000005,
+   "decision": "FAIL",
+   "earliest_open_interval_mm": [
+    2.108,
+    2.132
+   ],
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 2.108
+   },
+   "first": null,
+   "what": "QA c2_ribA: rail0 with the rib at 2.12 (entry 2.108)"
+  },
+  "skew": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 3.0
+   },
+   "what": "review skew: block with F 0.500000034 (crossing 2.505999966)"
+  },
+  "two": {
+   "entry": {
+    "pair": [
+     "a",
+     "b"
+    ],
+    "s_entry_mm": 3.097
+   },
+   "what": "review two: two raised features"
+  }
+ },
+ "schema": "motioncheck.analytic16-answers/1-rc2b"
+}

@@ -1,0 +1,15 @@
+id	expected	criterion
+G1	NOPASS	stepped bore obstructed
+G2	NOPASS	known lateral offset
+G4	NOPASS	ambiguous parallel cylinders
+G8	NOPASS	round at bearing zone
+L5	NOPASS	missing bottom
+L7	NOPASS	no radial interference
+T3	INCONCLUSIVE	LP coupled to unverified dimension
+U1	NOPASS	20 long plate with bore r=1.51 tilted 0.001 rad through entrance. lateral runout .020 exceeds .010 allowance
+U2	NOPASS	hole interrupted by solid rib reaching x=1.2 through z=1..3
+U3	NOPASS	selection must inherit U2 obstruction
+U4	NOPASS	0.001 minus 1e-20 is below declared 0.001 threshold
+U5	NOPASS	disable CAD on project containing tool collision D2 plus valid declared joint. full project cannot PASS
+U6	NOPASS	hollow screw OD3 ID1 length 8. central through bore is not the external shank. wrong shank identity cannot justify an axis datum
+U7	NOPASS	raw CAD plane probe at radius 0.15 horizontal offset and tilted cone not needed. centered seat has interfering radial rib x=2.2..2.5 at depths .25.. .45 where head extends to radius 2.75

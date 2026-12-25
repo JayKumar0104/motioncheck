@@ -1,0 +1,91 @@
+# Field sensor node, enclosure rev B: the USB opening enlarged from 10.0 x 4.2 to 10.6 x 4.8 mm (corner radius 1.0) after
+# rev A failed its USB access requirement within the declared tolerances. Same board, same requirements, same tolerances.
+[project]
+name = "field_node_enclosure_revB"
+design_revision = "A (board) / enclosure rev B"
+
+[inputs]
+board = "../node.kicad_pcb"
+enclosure = "enclosure_revB.step"
+
+[registration]
+method = "auto"
+mount_side = "bottom"
+
+[states.service]
+absent = ["field_node_enclosure/lid"]
+description = "lid removed for board service"
+
+[components.BZ1]
+envelope = [{kind = "cylinder", base = [3.8, 0, 0], axis = [0, 0, 1], diameter = 12.0, height = 9.5}]
+basis = "declared outer envelope: 12 mm diameter x 9.5 mm buzzer (footprint name Buzzer_12x9.5RM7.6)"
+
+[tolerances]
+board_position_mm = [0.1, 0.1, 0.0]
+enclosure_profile_mm = 0.1
+basis = "M3 screws float 0.1 mm in 3.2 mm holes; 0.1 mm print profile (declared example values)"
+
+[checks.perimeter]
+min_mm = 0.2
+basis = "example requirement"
+
+[checks.components]
+min_mm = 0.2
+basis = "example requirement"
+
+[checks.lid]
+min_mm = 0.3
+parts = ["field_node_enclosure/lid"]
+basis = "example requirement"
+
+[checks.underside]
+min_mm = 1.0
+tht_protrusion_mm = 1.5
+basis = "example requirement; 1.5 mm trimmed lead length declared"
+
+[checks.mounting]
+screw_diameter_mm = 3.0
+min_radial_mm = 0.05
+seat_tolerance_mm = 0.05
+basis = "M3 thread-forming screws (declared)"
+
+[checks.support]
+min_supports = 3
+connectors = ["J1", "J2"]
+
+[checks.screw_access]
+head_diameter_mm = 5.5
+head_height_mm = 2.2
+tool_diameter_mm = 6.0
+tool_length_mm = 40.0
+min_mm = 0.2
+state = "service"
+basis = "M3 pan head; 6 mm driver shank (declared)"
+
+[checks.install]
+board_direction = "+z"
+travel_mm = 25.0
+min_mm = 0.1
+state = "service"
+basis = "lift the populated board straight out with the lid off and the screws removed"
+
+[checks.keepouts]
+regions = [{name = "under the lid rib", polygon = [[42.0, 1.5], [44.0, 1.5], [44.0, 44.5], [42.0, 44.5]], max_height_mm = 7.5, basis = "rib bottom 8.0 mm above the board, 0.5 mm margin"}]
+
+[[connector]]
+ref = "J1"
+kind = "usb_c"
+axis = "-x"
+profile = {kind = "rect", width_mm = 8.94, height_mm = 3.26, center_height_mm = 1.63, basis = "GCT USB4105 receptacle mouth 8.94 x 3.26 mm"}
+min_mm = 0.25
+reach_mm = 12.0
+plug = {kind = "rect", width_mm = 12.35, height_mm = 6.5, length_mm = 25.0, seat_gap_mm = 2.9, travel_mm = 20.0, min_mm = 0.2, basis = "USB-C overmold 12.35 x 6.5 (spec maximum); example cable: overmold face 2.9 mm from the receptacle mouth when mated (declared example)"}
+
+[[connector]]
+ref = "J2"
+kind = "audio_3.5mm"
+axis = "+x"
+profile = {kind = "circle", diameter_mm = 8.0, center_height_mm = 3.05, basis = "socket axis at the centre of the jack's front face (no drawing; declared); 8 mm plug body"}
+min_mm = 0.25
+reach_mm = 12.0
+plug = {kind = "circle", diameter_mm = 8.0, length_mm = 30.0, seat_gap_mm = 0.0, travel_mm = 20.0, min_mm = 0.2, basis = "example 3.5 mm plug: 8 mm overmold seated against the jack face (declared example)"}

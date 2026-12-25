@@ -1,0 +1,23 @@
+{
+ "fixture": "fusion_v8_resave.step",
+ "synthetic": true,
+ "source": "tests/fixtures/export/fusion_enclosure.step",
+ "source_sha256": "e489c0a3c50c68448a5d53b7ae0c8328f162e7e183e10d8b05931c270e346e1c",
+ "variant_sha256": "455c2bb7a73a7507dedf62e145051ec4e8c82884ec88d2e88b2f15a859d3daed",
+ "intended_change": "Fusion-like: design saved again (root product 'Enclosure v7' -> 'Enclosure v8'), nothing else changed",
+ "observed": {
+  "identical": 8,
+  "path_changed": [],
+  "translated": [],
+  "changed": [],
+  "removed": [],
+  "added": [],
+  "solids": [
+   8,
+   8
+  ]
+ },
+ "expected": {},
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

@@ -1,0 +1,225 @@
+{
+ "kind": "motioncheck.replay",
+ "schema": 1,
+ "created_utc": "2026-12-12T08:47:17Z",
+ "tolerances": {
+  "distance_mm": 1e-05,
+  "volume_mm3": 1e-06,
+  "volume_relative": 0.0001,
+  "margin_mm": 1e-05
+ },
+ "witnesses": [
+  {
+   "id": "tray_slide/slide_tray/start_volume",
+   "kind": "start_volume",
+   "family": "slide",
+   "rule": "tray_slide/slide_tray",
+   "item": "@1:tray | @1:rail",
+   "tolerances": {
+    "distance_mm": 1e-06,
+    "volume_mm3": 0.001,
+    "volume_relative": 0.01
+   },
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0,
+    "claim": "no_penetration",
+    "holds": true
+   },
+   "replayed": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0,
+    "claim": "no_penetration",
+    "holds": true
+   },
+   "differences": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     10.0,
+     0.0,
+     15.0
+    ],
+    "obstacle_xyz_mm": [
+     10.0,
+     0.0,
+     15.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/case_studies/tray/tray_jam.step",
+     "sha256": "90902018f7472427d1a2ff847b8633dd3f4ef5406232ff580e04def85b7567e8",
+     "ok": true
+    }
+   ],
+   "path": "procedures[tray_slide].operations[slide_tray].requirement.witnesses[0]"
+  },
+  {
+   "id": "tray_slide/slide_tray/first_failure",
+   "kind": "first_failure",
+   "family": "slide",
+   "rule": "tray_slide/slide_tray",
+   "item": "@1:tray | @1:rail",
+   "tolerances": {
+    "distance_mm": 1e-06,
+    "volume_mm3": 0.001,
+    "volume_relative": 0.01
+   },
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.19482421875,
+    "common_volume_mm3": 0.0,
+    "requirement_mm": 0.2,
+    "band_mm": 0.005,
+    "claim": "below_floor",
+    "holds": true
+   },
+   "replayed": {
+    "distance_mm": 0.19482421875,
+    "common_volume_mm3": 0.0,
+    "claim": "below_floor",
+    "holds": true
+   },
+   "differences": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     57.805176,
+     10.0,
+     5.0
+    ],
+    "obstacle_xyz_mm": [
+     58.0,
+     10.0,
+     5.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/case_studies/tray/tray_jam.step",
+     "sha256": "90902018f7472427d1a2ff847b8633dd3f4ef5406232ff580e04def85b7567e8",
+     "ok": true
+    }
+   ],
+   "path": "procedures[tray_slide].operations[slide_tray].requirement.witnesses[1]"
+  },
+  {
+   "id": "tray_slide/slide_tray/guide_contact_bottom_on_floor",
+   "kind": "guide_contact",
+   "family": "slide",
+   "rule": "tray_slide/slide_tray",
+   "item": "@1:tray | @1:rail",
+   "tolerances": {
+    "distance_mm": 1e-06,
+    "volume_mm3": 0.001,
+    "volume_relative": 0.01
+   },
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.0,
+    "claim": "contact",
+    "holds": true,
+    "contact_area_mm2": 570.0
+   },
+   "replayed": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": null,
+    "claim": "contact",
+    "holds": true
+   },
+   "differences": {
+    "distance_mm": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     10.0,
+     1.0,
+     5.0
+    ],
+    "obstacle_xyz_mm": [
+     10.0,
+     1.0,
+     5.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/case_studies/tray/tray_jam.step",
+     "sha256": "90902018f7472427d1a2ff847b8633dd3f4ef5406232ff580e04def85b7567e8",
+     "ok": true
+    }
+   ],
+   "path": "procedures[tray_slide].operations[slide_tray].requirement.witnesses[2]"
+  },
+  {
+   "id": "tray_slide/slide_tray/guide_contact_side_on_wall",
+   "kind": "guide_contact",
+   "family": "slide",
+   "rule": "tray_slide/slide_tray",
+   "item": "@1:tray | @1:rail",
+   "tolerances": {
+    "distance_mm": 1e-06,
+    "volume_mm3": 0.001,
+    "volume_relative": 0.01
+   },
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.0,
+    "claim": "contact",
+    "holds": true,
+    "contact_area_mm2": 180.0
+   },
+   "replayed": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": null,
+    "claim": "contact",
+    "holds": true
+   },
+   "differences": {
+    "distance_mm": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     10.0,
+     0.0,
+     15.0
+    ],
+    "obstacle_xyz_mm": [
+     10.0,
+     0.0,
+     15.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/case_studies/tray/tray_jam.step",
+     "sha256": "90902018f7472427d1a2ff847b8633dd3f4ef5406232ff580e04def85b7567e8",
+     "ok": true
+    }
+   ],
+   "path": "procedures[tray_slide].operations[slide_tray].requirement.witnesses[3]"
+  }
+ ],
+ "summary": {
+  "witnesses": 4,
+  "agree": 4,
+  "disagree": 0,
+  "not_replayable": 0,
+  "note": null
+ },
+ "exit": 0,
+ "result": {
+  "file": "/opt/motioncheck/case_studies/tray/jam.json",
+  "sha256": "a9d11a9d6a68679d8a7f220af50d09d386188ba9b6fb25a017ce1b6a2f2a58b9"
+ }
+}

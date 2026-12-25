@@ -1,0 +1,66 @@
+/* The movement: one line to play and step it, and the gap plot. */
+.mc-transport { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; }
+.mc-transport .mc-num { margin-left: 8px; }
+.mc-transport__what { margin-left: 8px; color: var(--c-text-muted); min-width: 0; }
+.mc-play { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 28px; border-radius: var(--r-ctl); background: var(--c-surface3); border: 1px solid var(--c-border-strong); color: var(--c-text); flex: none; }
+.mc-play:hover, .mc-play.is-on { border-color: var(--c-accent); }
+
+.mc-gap { display: flex; flex-direction: column; flex: 1; min-height: 0; user-select: none; }
+.mc-gap__top { display: flex; align-items: center; gap: 14px; padding: 0 12px; min-width: 0; min-height: 24px; flex: none; }
+.mc-gap__read { display: flex; flex-wrap: wrap; gap: 1px 16px; min-width: 0; flex: 1 1 auto; font-size: var(--fs-small); max-height: 38px; overflow: hidden; }
+.mc-gap__axis { position: absolute; left: 6px; font-size: var(--fs-small); color: var(--c-text-faint); pointer-events: none; }
+.mc-gap__read div { display: flex; gap: 5px; white-space: nowrap; flex: none; }
+.mc-gap__read .mc-gap__pair { flex: 0 1 auto; min-width: 60px; font-weight: 600; }
+.mc-gap__read dt { color: var(--c-text-faint); }
+.mc-gap__read dd { font-variant-numeric: tabular-nums; }
+.mc-gap__read .is-short dd { color: var(--c-fail-text); font-weight: 600; }
+.mc-gap__note { flex: 0 1 auto; font-size: var(--fs-small); min-width: 80px; }
+.mc-key { position: relative; flex: none; order: 9; }
+.mc-key > summary { list-style: none; cursor: pointer; padding: 1px 9px; font-size: var(--fs-small); border: 1px solid var(--c-border-strong); border-radius: var(--r-ctl); background: var(--c-surface2); }
+.mc-key > summary::-webkit-details-marker { display: none; }
+.mc-key > summary:hover, .mc-key[open] > summary { border-color: var(--c-accent); }
+.mc-key__body { position: fixed; right: calc(var(--right-w, 0px) + 12px); bottom: calc(var(--h-status) + var(--dock-h, 0px) + 6px); z-index: 60; width: 460px; max-width: calc(100vw - 24px); max-height: 60vh; overflow: auto; padding: 13px 15px; background: var(--c-surface2); border: 1px solid var(--c-border-strong); border-radius: var(--r-pop); box-shadow: 0 10px 34px rgb(0 0 0 / 0.5); display: flex; flex-direction: column; gap: 9px; }
+.mc-key__body > p:first-child { font-weight: 600; }
+.mc-key__body ul { display: flex; flex-direction: column; gap: 7px; }
+.mc-key__body li { display: flex; gap: 10px; align-items: baseline; }
+.mc-key__body svg { flex: none; }
+.mc-plot__name { font-size: var(--fs-small); fill: var(--c-text); paint-order: stroke; stroke: var(--c-surface1); stroke-width: 3px; }
+.mc-gap__chart { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); cursor: ew-resize; padding-bottom: 2px; touch-action: none; }
+.mc-gap__plot { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.mc-gap__plot svg, .mc-gap__chart > svg { display: block; }
+/* on its side beside the numbers, so that no name of a place can come to stand on it */
+.mc-gap__axis.is-gap { grid-row: 2; top: 0; bottom: 0; left: 1px; line-height: 13px; text-align: center; writing-mode: vertical-rl; transform: rotate(180deg); }
+.mc-gap__marks { position: relative; font-size: var(--fs-small); }
+.mc-gap__marks button { position: absolute; top: 1px; transform: translateX(-5px); white-space: nowrap; color: var(--c-text); border-radius: 3px; padding: 0 3px 0 0; }
+.mc-gap__marks button.is-left { transform: translateX(calc(-100% + 5px)); direction: rtl; padding: 0 0 0 3px; }
+.mc-gap__marks button:hover { text-decoration: underline; }
+.mc-gap__marks .is-first span { color: var(--c-fail-text); }
+.mc-gap__marks .is-small span { color: var(--c-limiting); }
+.mc-gap__ring { position: absolute; top: 7px; width: 7px; height: 7px; margin-left: -3.5px; border: 1.5px solid var(--c-text-faint); border-radius: 50%; }
+.mc-gap__hover { position: absolute; top: 18px; bottom: 2px; left: 0; width: 1px; background: var(--c-text-faint); pointer-events: none; }
+.mc-gap__probing { position: absolute; right: 18px; top: 24px; display: flex; align-items: center; gap: 8px; width: 240px; padding: 5px 9px; font-size: var(--fs-small); background: var(--c-surface2); border: 1px solid var(--c-border-strong); border-radius: var(--r-ctl); }
+.mc-gap__table { flex: 1; min-height: 0; overflow: auto; padding: 8px 12px 10px; user-select: text; }
+.mc-gap__table .mc-table { width: auto; margin: 6px 0; }
+.mc-gap__table :is(th, td) { padding-right: 28px; }
+.mc-plot__tick { font-size: var(--fs-small); font-variant-numeric: tabular-nums; fill: var(--c-text-faint); }
+.mc-nosamples { display: flex; flex-direction: column; justify-content: center; gap: 8px; height: 100%; padding: 0 16px 0 46px; cursor: default; }
+.mc-playhead { position: absolute; top: 18px; bottom: 4px; left: 0; width: 2px; margin-left: -1px; background: var(--c-accent-strong); pointer-events: none; z-index: 3; will-change: transform; }
+.mc-playhead:focus-visible { outline: 2px solid var(--c-accent-strong); outline-offset: 3px; border-radius: 2px; }
+.mc-playhead__knob { position: absolute; bottom: 14px; left: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--c-accent-strong); box-shadow: 0 0 0 2px var(--c-surface1); }
+.mc-pick { display: flex; flex-direction: column; gap: 8px; width: 270px; padding: 12px; }
+.mc-pick__list { max-height: 220px; overflow: auto; }
+.mc-pick__row { display: flex; align-items: center; gap: 8px; min-height: 26px; cursor: pointer; }
+@media (max-width: 1100px) {
+  .mc-gap__top { gap: 10px; }
+  .mc-gap__read { gap: 4px 11px; }
+}
+/* the movement stands under the view only, so its line of tools can be short of room */
+.mc-dock { container-type: inline-size; }
+@container (max-width: 760px) {
+  .mc-transport .mc-btn__text, .mc-transport__what { display: none; }
+}
+/* a low window (or 200% zoom): the view's tools by symbol; their names are in the tooltips and for screen readers */
+@media (max-height: 560px) {
+  .mc-viewtool .mc-tool { min-width: 34px; height: 34px; }
+  .mc-viewtool .mc-tool > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

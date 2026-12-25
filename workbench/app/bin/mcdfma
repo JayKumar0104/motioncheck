@@ -1,0 +1,33 @@
+#!/bin/sh
+# Runs mcdfma (the DFMA engine) on the checker's interpreter. The engine is quarantined (docs/CAPABILITIES.md) and is NOT part of this
+# distribution: without its snapshot in phase12/dfma_snapshot this launcher says so and stops with 4, never with a verdict.
+# Exit codes (mcdfma's own): 0 PASS, 1 FAIL, 3 INCONCLUSIVE, 2 setup error, 4 internal error.
+set -eu
+here="$(cd "$(dirname "$0")/.." && pwd)"
+# Interpreter: MOTIONCHECK_PYTHON, else the one remembered by the installer or by `bin/motioncheck-app --python PATH`
+# (<app home>/python; app home = MOTIONCHECK_APP_HOME alone when it is set, else ~/.motioncheck-app or the Workbench's own folder).
+py="${MOTIONCHECK_PYTHON:-}"
+if [ -z "$py" ]; then
+  if [ -n "${MOTIONCHECK_APP_HOME:-}" ]; then set_in="$MOTIONCHECK_APP_HOME/python"; else
+    set_in="$HOME/.motioncheck-app/python"; [ -f "$set_in" ] || set_in="$HOME/.motioncheck-workbench-preview/python"; fi
+  [ ! -f "$set_in" ] || py="$(head -n 1 "$set_in")"
+fi
+if [ -z "$py" ]; then
+  echo "mcdfma: no Python chosen. It needs CPython 3.13 with build123d 0.13.0 and OCP 8.0.1.1 (docs/INSTALL.md section 1)." >&2
+  echo "  Set it for this shell:   export MOTIONCHECK_PYTHON=/path/to/venv/bin/python" >&2
+  echo "  or remember it once:     bin/motioncheck-app --python /path/to/venv/bin/python" >&2
+  exit 4
+fi
+if [ ! -x "$py" ]; then
+  echo "mcdfma: the chosen Python is not executable: $py" >&2
+  echo "  Fix MOTIONCHECK_PYTHON, or remember another one: bin/motioncheck-app --python /path/to/venv/bin/python" >&2
+  exit 4
+fi
+if [ ! -d "$here/phase12/dfma_snapshot" ]; then
+  echo "mcdfma: the DFMA engine is not part of this distribution (it is quarantined: docs/CAPABILITIES.md). No check was run." >&2
+  exit 4
+fi
+export PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR="${TMPDIR:-/tmp}/motioncheck-mpl" XDG_CACHE_HOME="${TMPDIR:-/tmp}/motioncheck-cache"
+export PYTHONPATH="$here/phase12/dfma_snapshot${PYTHONPATH:+:$PYTHONPATH}"
+exec "$py" -B -P -m mcdfma "$@"

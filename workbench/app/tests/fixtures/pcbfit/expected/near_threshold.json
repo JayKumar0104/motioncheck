@@ -1,0 +1,21 @@
+{
+ "case": "near_threshold",
+ "rule": "fixtures/near_threshold.toml",
+ "verdict": "INCONCLUSIVE",
+ "reasons": ["near_threshold"],
+ "comparison_tolerance": {"distance_mm": 0.002, "location_mm": 0.01, "angle_deg": 0.01},
+ "derivation": [
+  "Board hole at (21, -11) moved -0.05 mm in y to (21, -11.05); pilot stays at (21, -11). e = 0.05 exactly.",
+  "c = 1.6 - 1.5 - 0.05 = 0.05 = T. T - delta = 0.045 <= c < T + delta = 0.055: indeterminate.",
+  "e = 0.05 <= 0.245: clear. Seating gap 0: clear. No violation anywhere, so INCONCLUSIVE (near_threshold), not PASS or FAIL."
+ ],
+ "holes": [
+  {"center_seat_xyz": [21.0, -11.05, 7.0], "status": "INCONCLUSIVE", "partner_axis_xy": [21.0, -11.0], "fit": "pilot",
+   "offset_mm": 0.05, "clearance_mm": 0.05, "angle_deg": 0.0, "seating_gap_mm": 0.0,
+   "tests": {"offset": "clear", "clearance": "indeterminate", "angle": "clear", "seating_gap": "clear"}},
+  {"center_seat_xyz": [21.0, 11.0, 7.0], "status": "PASS", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.0},
+  {"center_seat_xyz": [-21.0, 11.0, 7.0], "status": "PASS", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.0},
+  {"center_seat_xyz": [-21.0, -11.0, 7.0], "status": "PASS", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.0}
+ ],
+ "unacceptable": {"PASS": "false PASS: c sits exactly on T", "FAIL": "c is not below T - delta"}
+}

@@ -1,0 +1,199 @@
+{
+ "thickness": 1.6,
+ "title": "Field sensor node (original example)",
+ "rev": "A",
+ "date": "2026-12-19",
+ "company": "motioncheck-ecad examples",
+ "outline": {
+  "rect": [
+   0,
+   0,
+   72,
+   46
+  ],
+  "radius": 3
+ },
+ "cutouts": [
+  {
+   "rect": [
+    26,
+    33,
+    40,
+    38
+   ],
+   "radius": 1
+  }
+ ],
+ "footprints": [
+  {
+   "lib": "MountingHole",
+   "name": "MountingHole_3.2mm_M3",
+   "ref": "H1",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "lib": "MountingHole",
+   "name": "MountingHole_3.2mm_M3",
+   "ref": "H2",
+   "x": 68,
+   "y": 4
+  },
+  {
+   "lib": "MountingHole",
+   "name": "MountingHole_3.2mm_M3",
+   "ref": "H3",
+   "x": 4,
+   "y": 42
+  },
+  {
+   "lib": "MountingHole",
+   "name": "MountingHole_3.2mm_M3",
+   "ref": "H4",
+   "x": 60,
+   "y": 42
+  },
+  {
+   "lib": "Connector_USB",
+   "name": "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+   "ref": "J1",
+   "value": "USB-C",
+   "x": 3.1,
+   "y": 23,
+   "rot": -90,
+   "models": "none"
+  },
+  {
+   "lib": "Connector_Audio",
+   "name": "Jack_3.5mm_Ledino_KB3SPRS_Horizontal",
+   "ref": "J2",
+   "value": "3.5mm",
+   "x": 63.4,
+   "y": 24,
+   "rot": 0
+  },
+  {
+   "lib": "Button_Switch_THT",
+   "name": "SW_PUSH_6mm_H5mm",
+   "ref": "SW1",
+   "value": "MODE",
+   "x": 17,
+   "y": 9,
+   "rot": 0
+  },
+  {
+   "lib": "Capacitor_THT",
+   "name": "CP_Radial_D8.0mm_P3.50mm",
+   "ref": "C1",
+   "value": "470u",
+   "x": 36,
+   "y": 13,
+   "rot": 0
+  },
+  {
+   "lib": "Connector_PinHeader_2.54mm",
+   "name": "PinHeader_1x04_P2.54mm_Vertical",
+   "ref": "J3",
+   "value": "UART",
+   "x": 50,
+   "y": 8,
+   "rot": 90
+  },
+  {
+   "lib": "Package_SO",
+   "name": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "ref": "U1",
+   "value": "MCU",
+   "x": 40,
+   "y": 25,
+   "rot": 0
+  },
+  {
+   "lib": "Resistor_SMD",
+   "name": "R_0805_2012Metric",
+   "ref": "R1",
+   "value": "10k",
+   "x": 47,
+   "y": 22,
+   "rot": 90
+  },
+  {
+   "lib": "Resistor_SMD",
+   "name": "R_0805_2012Metric",
+   "ref": "R2",
+   "value": "10k",
+   "x": 50,
+   "y": 22,
+   "rot": 90
+  },
+  {
+   "lib": "Resistor_SMD",
+   "name": "R_0805_2012Metric",
+   "ref": "R3",
+   "value": "1k",
+   "x": 53,
+   "y": 22,
+   "rot": 90
+  },
+  {
+   "lib": "Capacitor_SMD",
+   "name": "C_0603_1608Metric",
+   "ref": "C2",
+   "value": "100n",
+   "x": 34,
+   "y": 25,
+   "rot": 90
+  },
+  {
+   "lib": "Capacitor_SMD",
+   "name": "C_0603_1608Metric",
+   "ref": "C3",
+   "value": "100n",
+   "x": 12,
+   "y": 23,
+   "rot": 0
+  },
+  {
+   "lib": "Package_TO_SOT_SMD",
+   "name": "SOT-23",
+   "ref": "U2",
+   "value": "LDO",
+   "x": 22,
+   "y": 24,
+   "rot": 180,
+   "side": "bottom"
+  },
+  {
+   "lib": "Resistor_SMD",
+   "name": "R_0805_2012Metric",
+   "ref": "R4",
+   "value": "4k7",
+   "x": 30,
+   "y": 18,
+   "rot": 0,
+   "side": "bottom"
+  },
+  {
+   "lib": "Buzzer_Beeper",
+   "name": "Buzzer_12x9.5RM7.6",
+   "ref": "BZ1",
+   "value": "BUZZER",
+   "x": 50,
+   "y": 33,
+   "rot": 0,
+   "models": "none"
+  },
+  {
+   "lib": "TestPoint",
+   "name": "TestPoint_Pad_D1.5mm",
+   "ref": "TP1",
+   "value": "TP",
+   "x": 10,
+   "y": 36,
+   "attrs": {
+    "exclude_from_bom": true,
+    "exclude_from_pos_files": true
+   }
+  }
+ ]
+}

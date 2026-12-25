@@ -1,0 +1,37 @@
+================ intended outcomes
+Hinged enclosure door: swing to the 105 deg service angle, then reach the earth screw (examples/phase10/enclosure)
+  ok    1 source: the checker's word for swing_door, reach_earth_screw and the procedure is PASS; not proven, so each is INCONCLUSIVE: exit 3   [(('INCONCLUSIVE', 'PASS'), ('INCONCLUSIVE', 'PASS'), ('INCONCLUSIVE', 'PASS'), 3)]
+  ok    1 source: axis measured from hinge_pin f1 at (125, -2), +Z; door f9 on pin f1 seated, exact, gap 0, 376.991 mm^2, contact window [0, 105]; one exact cylinder separator r 1.5, door outside; allowance granted   [('measured', 1, 'seated', True, [0.0, 105.0], 1, 'granted')]
+  ok    1 source: limiting 0.400 at 0 deg (the reveal), door / enclosure faces in the admissible sets, criterion floor   [(0.4, 0.0, None, 6, 2)]
+  ok    1 source: start pose overlap 0; no undeclared or penetrating contact; split verified   [(0.0, ['interface', 'patch_boundary'])]
+  ok    1 source: every search within the 1200-angle budget, no search_limit; reverse (closing) PASS; end pose 105 deg   [(68, 'INCONCLUSIVE')]
+  ok    1 source: pose door_open credited by the checker (granted), change posed, {door_hinge, 105}   [('unresolved', 'posed', {'hinge': 'door_hinge', 'angle_deg': 105.0})]
+  ok    1 source: the approach runs in the posed scene (5 solids, the door posed at 105 deg) and parks 0.500 from the screw at s -0.5   [((5, 5, 1), 'screw', 0.5, -0.5)]
+  ok    1 control: the same approach with the door closed FAILs against the door at s in [-46.205, -46.193]; procedure FAIL, first blocked reach_earth_screw, exit 1   [('FAIL', 'door', -46.194504, 'reach_earth_screw', 1)]
+  ok    2 interior: swing_door FAIL below_minimum at an interior angle in [17.0950, 17.2155] deg, exit 1   [('FAIL', 'below_minimum', 17.205734, 1)]
+  ok    2 interior: the start bracket is <= 0.001 deg wide and inside the window   [[17.204955, 17.205734]]
+  ok    2 interior: offending solids door / enclosure (member of frame); door face in {f2, f7}, enclosure face in {f17, f19, f21}   [('enclosure', 2, 17)]
+  ok    2 interior: a replayable pose: the door turned about (125, -2), +Z by the failure angle   [{'point_mm': [125.0, -2.0, 0.0], 'axis': [0.0, 0.0, 1.0], 'angle_deg': 17.205734253, 'solids': ['@1:door'], 'pose': 'swing'}]
+  ok    2 interior: the verified stretch ends in [84.8534, 85.0026] deg (back above the floor before 105); interference in the reasons   [([17.205734, 84.872704], ['below_minimum', 'interference', 'undeclared_contact'])]
+  ok    2 interior: pose credit failed (transition_segment_failed); the approach is blocked by swing_door; procedure FAIL   [('failed', ['swing_door'], 'FAIL')]
+  ok    3 repaired: the checker's word for swing_door, the approach and the procedure is PASS, its pose granted; not proven, so each is INCONCLUSIVE and the pose unresolved: exit 3   [(('INCONCLUSIVE', 'PASS'), 'unresolved', ('INCONCLUSIVE', 'PASS'), 3)]
+  ok    3 repaired: limiting 0.400 at 0 deg, enclosure faces renumbered by the lug   [(0.4, 0.0, None, 6, 2)]
+  ok    3 compare interior -> repaired: earth_screw_service/swing_door FAIL before and, not proven, INCONCLUSIVE after: nothing is counted; procedure FAIL -> INCONCLUSIVE   [{'new_failures': 0, 'fail_before_pass_after_count': 0, 'reduced_margins': 0}]
+  ok    4 shortened swing (to 60 deg): the checker's word for the swing as a motion is PASS (limiting 0.400 at 0 deg; contact window [0, 60])   [('INCONCLUSIVE', [0.0, 60.0])]
+  ok    4 shortened swing: no pose credit (incomplete, transition_destination_unreached: 60 against 105); the approach's prerequisite unresolved; procedure INCONCLUSIVE, exit 3   [('incomplete', ['transition_destination_unreached'], 'unresolved', 'INCONCLUSIVE', 3)]
+  ok    5a interface omitted: FAIL at 0 deg over the whole stroke, below_minimum or interference, door {f8, f9, f11} on hinge_pin f1; exit 1   [('FAIL', 'below_minimum', 0.0, [0.0, 105.0], 'hinge_pin', 8)]
+  ok    5a interface omitted: declared axis, no separators, allowance granted (nothing withheld); pose credit failed; procedure FAIL   [('declared', [], 'granted', 'failed')]
+  ok    5b axis 1 mm off: INCONCLUSIVE hinge_not_coaxial; axis measured from the pin; allowance withheld; exit 3   [('INCONCLUSIVE', ['hinge_not_coaxial'], 'measured', 'withheld')]
+  ok    5b axis 1 mm off: stages (b)-(d) not run, (e) run about the measured axis (2 other solids)   [('not_run', 2)]
+  ok    5b axis 1 mm off: pose credit unresolved; the approach is pose_unresolved and evaluates nothing; procedure INCONCLUSIVE   [('unresolved', ['pose_unresolved'], False, 'INCONCLUSIVE')]
+
+witness replays
+  ok    replay of enclosure_source.json witnesses: all agree   [{'witnesses': 4, 'agree': 4, 'disagree': 0, 'not_replayable': 0}]
+  ok    replay of enclosure_door_closed.json witnesses: all agree   [{'witnesses': 6, 'agree': 6, 'disagree': 0, 'not_replayable': 0}]
+  ok    replay of enclosure_interior.json witnesses: all agree   [{'witnesses': 4, 'agree': 4, 'disagree': 0, 'not_replayable': 0}]
+  ok    replay of enclosure_repaired.json witnesses: all agree   [{'witnesses': 4, 'agree': 4, 'disagree': 0, 'not_replayable': 0}]
+  ok    replay of enclosure_short_swing.json witnesses: all agree   [{'witnesses': 4, 'agree': 4, 'disagree': 0, 'not_replayable': 0}]
+  ok    replay of enclosure_no_interface.json witnesses: all agree   [{'witnesses': 3, 'agree': 3, 'disagree': 0, 'not_replayable': 0}]
+  ok    replay of enclosure_axis_off.json witnesses: all agree   [{'witnesses': 2, 'agree': 2, 'disagree': 0, 'not_replayable': 0}]
+
+intended outcomes: ALL HOLD

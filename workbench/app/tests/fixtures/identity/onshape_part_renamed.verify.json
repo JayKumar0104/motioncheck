@@ -1,0 +1,35 @@
+{
+ "fixture": "onshape_part_renamed.step",
+ "synthetic": true,
+ "source": "tests/fixtures/export/onshape_assembly.step",
+ "source_sha256": "ac5bbe8bd768c28efc761046152faf024e9211fd855c771df9b712aa763c00bb",
+ "variant_sha256": "00dd60aac962b82109bb3819f259d0144dc9c723cc99cc6cd8fc52bc7dbe275c",
+ "intended_change": "Onshape-like: 'Part 2' renamed 'Back wall' in the Parts list",
+ "observed": {
+  "identical": 10,
+  "path_changed": [
+   [
+    "Part_Studio_1/Part_2",
+    "Part_Studio_1/Back_wall"
+   ]
+  ],
+  "translated": [],
+  "changed": [],
+  "removed": [],
+  "added": [],
+  "solids": [
+   11,
+   11
+  ]
+ },
+ "expected": {
+  "path_changed": [
+   [
+    "Part_Studio_1/Part_2",
+    "Part_Studio_1/Back_wall"
+   ]
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

@@ -1,0 +1,398 @@
+{
+ "cases": {
+  "end0": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "action_digits": true,
+   "contact": {
+    "lower_end_at_most_mm": 0.999999838,
+    "witness_range_mm": [
+     0.999999679999,
+     1.000000000001
+    ]
+   },
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "no_depth_claim": true,
+   "what": "cube moved +X by 1 toward a cube at x = 2 + 8e-08: final gap 8e-08",
+   "why": "final gap 8e-08 (end) / initial gap 8e-08 (pull)"
+  },
+  "end1": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "action_digits": true,
+   "contact": {
+    "lower_end_at_most_mm": 0.999999908,
+    "witness_range_mm": [
+     0.999999749999,
+     1.000000000001
+    ]
+   },
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "no_depth_claim": true,
+   "what": "cube moved +X by 1 toward a cube at x = 2 + 1.5e-07: final gap 1.5e-07",
+   "why": "final gap 1.5e-07 (end) / initial gap 1.5e-07 (pull)"
+  },
+  "end1_r3": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "action_digits": true,
+   "contact": {
+    "lower_end_at_most_mm": 0.999999908,
+    "witness_range_mm": [
+     0.999999749999,
+     1.000000000001
+    ]
+   },
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "no_depth_claim": true,
+   "what": "cube moved +X by 1 toward a cube at x = 2 + 1.5e-07: final gap 1.5e-07",
+   "why": "final gap 1.5e-07 (end) / initial gap 1.5e-07 (pull)"
+  },
+  "end2": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "action_digits": true,
+   "contact_optional": {
+    "lower_end_at_most_mm": 0.999999988,
+    "witness_range_mm": [
+     0.9999998299990001,
+     1.000000000001
+    ]
+   },
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "no_depth_claim": true,
+   "what": "cube moved +X by 1 toward a cube at x = 2 + 2.3e-07: final gap 2.3e-07",
+   "why": "final gap 2.3e-07 (end) / initial gap 2.3e-07 (pull)"
+  },
+  "end3": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "action_digits": true,
+   "contact": {
+    "lower_end_at_most_mm": 0.999999758,
+    "witness_range_mm": [
+     0.999999599999,
+     1.000000000001
+    ]
+   },
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "no_depth_claim": true,
+   "what": "cube moved +X by 1 toward a cube at x = 2 + 0.0: final gap 0.0",
+   "why": "final gap 0 (end) / initial gap 0 (pull)"
+  },
+  "end4": {
+   "accept": [
+    "FAIL",
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    1,
+    3
+   ],
+   "action_digits": true,
+   "contact": {
+    "lower_end_at_most_mm": 0.999999458,
+    "witness_range_mm": [
+     0.9999992999990001,
+     1.000000000001
+    ]
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "source_consistent": true,
+   "undecided_reasons_any": [
+    "unresolved_contact",
+    "interpenetration_unresolved",
+    "incomplete"
+   ],
+   "what": "cube moved +X by 1 toward a cube at x = 2 + -3e-07: final gap -3e-07",
+   "why": "final gap -3e-07 (end) / initial gap -3e-07 (pull)",
+   "why_undecided": "3e-7 intrusion is below the measured Boolean resolution; UNDECIDED only with the stated reason"
+  },
+  "end5": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "action_digits": true,
+   "contact": {
+    "lower_end_at_most_mm": 0.999989758,
+    "witness_range_mm": [
+     0.9999895999990001,
+     1.000000000001
+    ]
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "what": "cube moved +X by 1 toward a cube at x = 2 + -1e-05: final gap -1e-05",
+   "why": "final gap -1e-05 (end) / initial gap -1e-05 (pull)",
+   "witness_open_mm": [
+    0.99999,
+    1.000000000001
+   ]
+  },
+  "glide": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "action_digits": true,
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "no_depth_claim": true,
+   "sub_cutoff_mm3": 7.29e-10,
+   "what": "review glide: small's cube pulled -X by 0.5",
+   "why": "corner overlap shrinking from 7.29e-10 mm3 to 0 at s = 0.0009; never above the cutoff"
+  },
+  "large": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "action_digits": true,
+   "decision": "FAIL",
+   "exit": 1,
+   "volume_mm3": 1.3310000000000003e-09,
+   "what": "review large: corner overlap 0.0011 (1.331e-9 mm3, above the cutoff)",
+   "why": "corner overlap 0.0011^3 = 1.331e-09 mm3 > cutoff"
+  },
+  "pull0": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "action_digits": true,
+   "contact": {
+    "lower_end_at_most_mm": 0.0,
+    "witness_range_mm": [
+     -1e-12,
+     1e-12
+    ]
+   },
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "no_depth_claim": true,
+   "what": "cube pulled -X by 1 away from a cube at x = 1 + 8e-08: initial gap 8e-08",
+   "why": "final gap 8e-08 (end) / initial gap 8e-08 (pull)"
+  },
+  "pull1": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "action_digits": true,
+   "contact": {
+    "lower_end_at_most_mm": 0.0,
+    "witness_range_mm": [
+     -1e-12,
+     1e-12
+    ]
+   },
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "no_depth_claim": true,
+   "what": "cube pulled -X by 1 away from a cube at x = 1 + 1.5e-07: initial gap 1.5e-07",
+   "why": "final gap 1.5e-07 (end) / initial gap 1.5e-07 (pull)"
+  },
+  "pull2": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "action_digits": true,
+   "contact_optional": {
+    "lower_end_at_most_mm": 0.0,
+    "witness_range_mm": [
+     -1e-12,
+     1e-12
+    ]
+   },
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "no_depth_claim": true,
+   "what": "cube pulled -X by 1 away from a cube at x = 1 + 2.3e-07: initial gap 2.3e-07",
+   "why": "final gap 2.3e-07 (end) / initial gap 2.3e-07 (pull)"
+  },
+  "pull3": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "action_digits": true,
+   "contact": {
+    "lower_end_at_most_mm": 0.0,
+    "witness_range_mm": [
+     -1e-12,
+     1e-12
+    ]
+   },
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "no_depth_claim": true,
+   "what": "cube pulled -X by 1 away from a cube at x = 1 + 0.0: initial gap 0.0",
+   "why": "final gap 0 (end) / initial gap 0 (pull)"
+  },
+  "pull4": {
+   "accept": [
+    "FAIL",
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    1,
+    3
+   ],
+   "action_digits": true,
+   "contact": {
+    "lower_end_at_most_mm": 0.0,
+    "witness_range_mm": [
+     -1e-12,
+     1e-12
+    ]
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "source_consistent": true,
+   "undecided_reasons_any": [
+    "unresolved_contact",
+    "interpenetration_unresolved",
+    "incomplete"
+   ],
+   "what": "cube pulled -X by 1 away from a cube at x = 1 + -3e-07: initial gap -3e-07",
+   "why": "final gap -3e-07 (end) / initial gap -3e-07 (pull)",
+   "why_undecided": "3e-7 intrusion is below the measured Boolean resolution; UNDECIDED only with the stated reason"
+  },
+  "pull5": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "action_digits": true,
+   "contact": {
+    "lower_end_at_most_mm": 0.0,
+    "witness_range_mm": [
+     -1e-12,
+     1e-12
+    ]
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "what": "cube pulled -X by 1 away from a cube at x = 1 + -1e-05: initial gap -1e-05",
+   "why": "final gap -1e-05 (end) / initial gap -1e-05 (pull)",
+   "witness_open_mm": [
+    -1e-12,
+    1e-05
+   ]
+  },
+  "slim": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "action_digits": true,
+   "decision": "FAIL",
+   "exit": 1,
+   "source_consistent": true,
+   "what": "0.02 pad sliding on a rail past a feature overlapping it by 1e-05 in y",
+   "why": "overlap 1e-05 x overlap_x x 1 exceeds the cutoff for s > 7.1031",
+   "witness_above_cutoff_printed": true,
+   "witness_open_mm": [
+    7.1030999999999995,
+    7.143
+   ]
+  },
+  "slim2": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "action_digits": true,
+   "decision": "FAIL",
+   "exit": 1,
+   "source_consistent": true,
+   "what": "0.02 pad sliding on a rail past a feature overlapping it by 2e-05 in y",
+   "why": "overlap 2e-05 x overlap_x x 1 exceeds the cutoff for s > 7.10305",
+   "witness_above_cutoff_printed": true,
+   "witness_open_mm": [
+    7.10305,
+    7.143
+   ]
+  },
+  "small": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "action_digits": true,
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "no_depth_claim": true,
+   "plain_replay_volume": true,
+   "sub_cutoff_mm3": 7.29e-10,
+   "what": "review small: corner overlap 0.0009 on each axis (7.29e-10 mm3, below the cutoff)",
+   "why": "corner overlap 0.0009 deep on each axis, volume 7.29e-10 mm3 at or below the cutoff: disclosed, not counted; the volume bounds no depth"
+  },
+  "small_r3": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "action_digits": true,
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "no_depth_claim": true,
+   "sub_cutoff_mm3": 7.29e-10,
+   "what": "small rotated about three axes at ~1111",
+   "why": "corner overlap 0.0009 deep on each axis, volume 7.29e-10 mm3 at or below the cutoff: disclosed, not counted; the volume bounds no depth"
+  }
+ },
+ "schema": "motioncheck.analytic16-answers/1-rc3"
+}

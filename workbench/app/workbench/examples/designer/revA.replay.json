@@ -1,0 +1,178 @@
+{
+ "kind": "motioncheck.replay",
+ "schema": 1,
+ "created_utc": "2026-12-25T06:31:13Z",
+ "tolerances": {
+  "distance_mm": 1e-05,
+  "volume_mm3": 1e-06,
+  "volume_relative": 0.0001,
+  "margin_mm": 1e-05
+ },
+ "witnesses": [
+  {
+   "id": "fit_module/lower_module/first_violation",
+   "kind": "first_violation",
+   "rule": "fit_module/lower_module",
+   "item": "@1:module | @1:cable_clip",
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.294922,
+    "overlap_mm3": 0.0,
+    "requirement_mm": 0.3,
+    "profile_total_mm": 0.0,
+    "margin_mm": -0.005078,
+    "band_mm": 0.005,
+    "definite_violation": true
+   },
+   "replayed": {
+    "distance_mm": 0.294922,
+    "overlap_mm3": 0.0,
+    "requirement_mm": 0.3,
+    "profile_total_mm": 0.0,
+    "margin_mm": -0.005078,
+    "band_mm": 0.005,
+    "definite_violation": true
+   },
+   "differences": {
+    "distance_mm": 0.0,
+    "margin_mm": 0.0,
+    "overlap_mm3": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     -3.0,
+     3.5,
+     28.294922
+    ],
+    "obstacle_xyz_mm": [
+     -3.0,
+     3.5,
+     28.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+     "sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a",
+     "ok": true
+    }
+   ],
+   "path": "procedures[fit_module].operations[lower_module].requirement.witnesses[0]"
+  },
+  {
+   "id": "fit_module/lower_module/interference",
+   "kind": "interference",
+   "rule": "fit_module/lower_module",
+   "item": "@1:module | @1:cable_clip",
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.0,
+    "overlap_mm3": 0.005859,
+    "requirement_mm": 0.3,
+    "profile_total_mm": 0.0,
+    "margin_mm": -0.3,
+    "band_mm": 0.005,
+    "definite_violation": true
+   },
+   "replayed": {
+    "distance_mm": 0.0,
+    "overlap_mm3": 0.005859,
+    "requirement_mm": 0.3,
+    "profile_total_mm": 0.0,
+    "margin_mm": -0.3,
+    "band_mm": 0.005,
+    "definite_violation": true
+   },
+   "differences": {
+    "distance_mm": 0.0,
+    "margin_mm": 0.0,
+    "overlap_mm3": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     -3.0,
+     3.5,
+     28.0
+    ],
+    "obstacle_xyz_mm": [
+     -3.0,
+     3.5,
+     28.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+     "sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a",
+     "ok": true
+    }
+   ],
+   "path": "procedures[fit_module].operations[lower_module].requirement.witnesses[1]"
+  },
+  {
+   "id": "fit_module/lower_module/limiting",
+   "kind": "limiting",
+   "rule": "fit_module/lower_module",
+   "item": "@1:module | @1:cable_clip",
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.0,
+    "overlap_mm3": 0.0,
+    "requirement_mm": 0.3,
+    "profile_total_mm": 0.0,
+    "margin_mm": -0.3,
+    "band_mm": 0.005,
+    "definite_violation": true
+   },
+   "replayed": {
+    "distance_mm": 0.0,
+    "overlap_mm3": 0.0,
+    "requirement_mm": 0.3,
+    "profile_total_mm": 0.0,
+    "margin_mm": -0.3,
+    "band_mm": 0.005,
+    "definite_violation": true
+   },
+   "differences": {
+    "distance_mm": 0.0,
+    "margin_mm": 0.0,
+    "overlap_mm3": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     -3.0,
+     3.5,
+     28.0
+    ],
+    "obstacle_xyz_mm": [
+     -3.0,
+     3.5,
+     28.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+     "sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a",
+     "ok": true
+    }
+   ],
+   "path": "procedures[fit_module].operations[lower_module].requirement.witnesses[2]"
+  }
+ ],
+ "summary": {
+  "witnesses": 3,
+  "agree": 3,
+  "disagree": 0,
+  "not_replayable": 0,
+  "note": null
+ },
+ "exit": 0,
+ "result": {
+  "file": "/opt/motioncheck/app/workbench/examples/designer/revA.json",
+  "sha256": "5e578aa2c67ae76958f506f1fe3a3d03da9325a73fa04daa5ba4bf22d90cb6cb"
+ }
+}

@@ -1,0 +1,787 @@
+{
+ "tool": "holecheck",
+ "version": "0.1",
+ "rule": {
+  "path": "/opt/motioncheck/fixtures/shifted.toml",
+  "sha256": "ed822f0c4632d53e5baaa02d5981730ebdab6248e4554cae9377bf172f447eda",
+  "name": "fixture_shifted"
+ },
+ "parameters": {
+  "screw_diameter_mm": 3.0,
+  "r_s": 1.5,
+  "hole_diameter_range_mm": [
+   2.4,
+   6.0
+  ],
+  "expected_holes": 4,
+  "search_radius_mm": 1.5,
+  "search_depth_mm": 10.0,
+  "pair_angle_deg": 10.0,
+  "side": null,
+  "min_radial_clearance_mm": 0.05,
+  "max_offset_mm": 0.25,
+  "max_angle_deg": 0.5,
+  "max_seating_gap_mm": 0.1,
+  "band_mm": 0.005,
+  "angle_band_deg": 0.01,
+  "seat_annulus_mm": 1.0
+ },
+ "assembly": {
+  "source": "/opt/motioncheck/fixtures/shifted.step",
+  "sha256": "2f3a408331119a9f8cde56383fb314b1cb83f57e05a87d137ee446f0c0aaea85",
+  "load_check": {
+   "solids_in_step": 2,
+   "named_leaves": 2,
+   "leaves_not_matching_occt_placement": 0,
+   "ok": true,
+   "non_solid_occurrences": []
+  }
+ },
+ "holes": [
+  {
+   "id": "H1",
+   "board_part": "board_assy/pcb",
+   "shape": "round",
+   "size_mm": 3.2,
+   "opening_centers_xyz": [
+    [
+     -21.0,
+     -11.0,
+     8.6
+    ],
+    [
+     -21.0,
+     -11.0,
+     7.0
+    ]
+   ],
+   "board_hole": {
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "radius": 1.6,
+    "span_end_xyz": [
+     [
+      -21.0,
+      -11.0,
+      7.0
+     ],
+     [
+      -21.0,
+      -11.0,
+      8.6
+     ]
+    ],
+    "thickness_mm": 1.6,
+    "center_seat_xyz": [
+     -21.0,
+     -11.0,
+     7.0
+    ]
+   },
+   "candidates": [
+    {
+     "side": "-axis",
+     "axis_point_xyz": [
+      -21.0,
+      -11.0,
+      2.0
+     ],
+     "offset_at_seat_mm": 0.0,
+     "parts": [
+      "enclosure_base"
+     ]
+    }
+   ],
+   "side": "-axis",
+   "center_seat_xyz": [
+    -21.0,
+    -11.0,
+    7.0
+   ],
+   "partner": {
+    "parts": [
+     "enclosure_base"
+    ],
+    "axis_point_at_seat_xyz": [
+     -21.0,
+     -11.0,
+     7.0
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "internal_radii": [
+     1.25
+    ],
+    "pin_radii": [],
+    "other_coaxial_radii": [
+     3.0
+    ],
+    "r_m": 1.25,
+    "r_p": 0.0,
+    "fit": "pilot",
+    "radial_engagement_mm": 0.25,
+    "engagement_depth_mm": 4.0
+   },
+   "angle_deg": 0.0,
+   "offset_mm": 0.0,
+   "offset_seat_mm": 0.0,
+   "offset_vector_seat_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "offset_far_face_mm": 0.0,
+   "offset_vector_far_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "clearance_mm": 0.1,
+   "clearance_formula": "c = r_b - max(r_s) - e = 1.6 - 1.5 - 0.0",
+   "float_bound_mm": null,
+   "seating": {
+    "probes": 72,
+    "probes_hit": 72,
+    "probe_radii_mm": [
+     1.62,
+     2.11,
+     2.6
+    ],
+    "gap_mm": 0.0,
+    "gap_lower_bound_mm": 0.0,
+    "overlap_volume_mm3": 0.0,
+    "contact_xyz": [
+     -21.0,
+     -12.62,
+     7.0
+    ]
+   },
+   "tests": {
+    "angle": "clear",
+    "offset": "clear",
+    "clearance": "clear",
+    "seating_gap": "clear",
+    "seating_interference": "clear"
+   },
+   "status": "PASS",
+   "reasons": [],
+   "mount_label": null,
+   "name": "hole at (-21.00, -11.00)",
+   "index": 1,
+   "offset_in_plane": {
+    "axes": [
+     "X",
+     "Y"
+    ],
+    "vector_mm": [
+     0.0,
+     0.0
+    ],
+    "magnitude_mm": 0.0,
+    "offset_max_over_span_mm": 0.0,
+    "limit_mm": 0.25
+   }
+  },
+  {
+   "id": "H2",
+   "board_part": "board_assy/pcb",
+   "shape": "round",
+   "size_mm": 3.2,
+   "opening_centers_xyz": [
+    [
+     -21.0,
+     11.0,
+     8.6
+    ],
+    [
+     -21.0,
+     11.0,
+     7.0
+    ]
+   ],
+   "board_hole": {
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "radius": 1.6,
+    "span_end_xyz": [
+     [
+      -21.0,
+      11.0,
+      7.0
+     ],
+     [
+      -21.0,
+      11.0,
+      8.6
+     ]
+    ],
+    "thickness_mm": 1.6,
+    "center_seat_xyz": [
+     -21.0,
+     11.0,
+     7.0
+    ]
+   },
+   "candidates": [
+    {
+     "side": "-axis",
+     "axis_point_xyz": [
+      -21.0,
+      11.0,
+      2.0
+     ],
+     "offset_at_seat_mm": 0.0,
+     "parts": [
+      "enclosure_base"
+     ]
+    }
+   ],
+   "side": "-axis",
+   "center_seat_xyz": [
+    -21.0,
+    11.0,
+    7.0
+   ],
+   "partner": {
+    "parts": [
+     "enclosure_base"
+    ],
+    "axis_point_at_seat_xyz": [
+     -21.0,
+     11.0,
+     7.0
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "internal_radii": [
+     1.25
+    ],
+    "pin_radii": [],
+    "other_coaxial_radii": [
+     3.0
+    ],
+    "r_m": 1.25,
+    "r_p": 0.0,
+    "fit": "pilot",
+    "radial_engagement_mm": 0.25,
+    "engagement_depth_mm": 4.0
+   },
+   "angle_deg": 0.0,
+   "offset_mm": 0.0,
+   "offset_seat_mm": 0.0,
+   "offset_vector_seat_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "offset_far_face_mm": 0.0,
+   "offset_vector_far_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "clearance_mm": 0.1,
+   "clearance_formula": "c = r_b - max(r_s) - e = 1.6 - 1.5 - 0.0",
+   "float_bound_mm": null,
+   "seating": {
+    "probes": 72,
+    "probes_hit": 72,
+    "probe_radii_mm": [
+     1.62,
+     2.11,
+     2.6
+    ],
+    "gap_mm": 0.0,
+    "gap_lower_bound_mm": 0.0,
+    "overlap_volume_mm3": 0.0,
+    "contact_xyz": [
+     -21.0,
+     9.38,
+     7.0
+    ]
+   },
+   "tests": {
+    "angle": "clear",
+    "offset": "clear",
+    "clearance": "clear",
+    "seating_gap": "clear",
+    "seating_interference": "clear"
+   },
+   "status": "PASS",
+   "reasons": [],
+   "mount_label": null,
+   "name": "hole at (-21.00, 11.00)",
+   "index": 2,
+   "offset_in_plane": {
+    "axes": [
+     "X",
+     "Y"
+    ],
+    "vector_mm": [
+     0.0,
+     0.0
+    ],
+    "magnitude_mm": 0.0,
+    "offset_max_over_span_mm": 0.0,
+    "limit_mm": 0.25
+   }
+  },
+  {
+   "id": "H3",
+   "board_part": "board_assy/pcb",
+   "shape": "round",
+   "size_mm": 3.2,
+   "opening_centers_xyz": [
+    [
+     21.0,
+     -11.0,
+     8.6
+    ],
+    [
+     21.0,
+     -11.0,
+     7.0
+    ]
+   ],
+   "board_hole": {
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "radius": 1.6,
+    "span_end_xyz": [
+     [
+      21.0,
+      -11.0,
+      7.0
+     ],
+     [
+      21.0,
+      -11.0,
+      8.6
+     ]
+    ],
+    "thickness_mm": 1.6,
+    "center_seat_xyz": [
+     21.0,
+     -11.0,
+     7.0
+    ]
+   },
+   "candidates": [
+    {
+     "side": "-axis",
+     "axis_point_xyz": [
+      21.0,
+      -11.0,
+      2.0
+     ],
+     "offset_at_seat_mm": 0.0,
+     "parts": [
+      "enclosure_base"
+     ]
+    }
+   ],
+   "side": "-axis",
+   "center_seat_xyz": [
+    21.0,
+    -11.0,
+    7.0
+   ],
+   "partner": {
+    "parts": [
+     "enclosure_base"
+    ],
+    "axis_point_at_seat_xyz": [
+     21.0,
+     -11.0,
+     7.0
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "internal_radii": [
+     1.25
+    ],
+    "pin_radii": [],
+    "other_coaxial_radii": [
+     3.0
+    ],
+    "r_m": 1.25,
+    "r_p": 0.0,
+    "fit": "pilot",
+    "radial_engagement_mm": 0.25,
+    "engagement_depth_mm": 4.0
+   },
+   "angle_deg": 0.0,
+   "offset_mm": 0.0,
+   "offset_seat_mm": 0.0,
+   "offset_vector_seat_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "offset_far_face_mm": 0.0,
+   "offset_vector_far_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "clearance_mm": 0.1,
+   "clearance_formula": "c = r_b - max(r_s) - e = 1.6 - 1.5 - 0.0",
+   "float_bound_mm": null,
+   "seating": {
+    "probes": 72,
+    "probes_hit": 72,
+    "probe_radii_mm": [
+     1.62,
+     2.11,
+     2.6
+    ],
+    "gap_mm": 0.0,
+    "gap_lower_bound_mm": 0.0,
+    "overlap_volume_mm3": 0.0,
+    "contact_xyz": [
+     21.0,
+     -12.62,
+     7.0
+    ]
+   },
+   "tests": {
+    "angle": "clear",
+    "offset": "clear",
+    "clearance": "clear",
+    "seating_gap": "clear",
+    "seating_interference": "clear"
+   },
+   "status": "PASS",
+   "reasons": [],
+   "mount_label": null,
+   "name": "hole at (21.00, -11.00)",
+   "index": 3,
+   "offset_in_plane": {
+    "axes": [
+     "X",
+     "Y"
+    ],
+    "vector_mm": [
+     0.0,
+     0.0
+    ],
+    "magnitude_mm": 0.0,
+    "offset_max_over_span_mm": 0.0,
+    "limit_mm": 0.25
+   }
+  },
+  {
+   "id": "H4",
+   "board_part": "board_assy/pcb",
+   "shape": "round",
+   "size_mm": 3.2,
+   "opening_centers_xyz": [
+    [
+     21.6,
+     11.0,
+     8.6
+    ],
+    [
+     21.6,
+     11.0,
+     7.0
+    ]
+   ],
+   "board_hole": {
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "radius": 1.6,
+    "span_end_xyz": [
+     [
+      21.6,
+      11.0,
+      7.0
+     ],
+     [
+      21.6,
+      11.0,
+      8.6
+     ]
+    ],
+    "thickness_mm": 1.6,
+    "center_seat_xyz": [
+     21.6,
+     11.0,
+     7.0
+    ]
+   },
+   "candidates": [
+    {
+     "side": "-axis",
+     "axis_point_xyz": [
+      21.0,
+      11.0,
+      2.0
+     ],
+     "offset_at_seat_mm": 0.6,
+     "parts": [
+      "enclosure_base"
+     ]
+    }
+   ],
+   "side": "-axis",
+   "center_seat_xyz": [
+    21.6,
+    11.0,
+    7.0
+   ],
+   "partner": {
+    "parts": [
+     "enclosure_base"
+    ],
+    "axis_point_at_seat_xyz": [
+     21.0,
+     11.0,
+     7.0
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "internal_radii": [
+     1.25
+    ],
+    "pin_radii": [],
+    "other_coaxial_radii": [
+     3.0
+    ],
+    "r_m": 1.25,
+    "r_p": 0.0,
+    "fit": "pilot",
+    "radial_engagement_mm": 0.25,
+    "engagement_depth_mm": 4.0
+   },
+   "angle_deg": 0.0,
+   "offset_mm": 0.6,
+   "offset_seat_mm": 0.6,
+   "offset_vector_seat_xyz": [
+    -0.6,
+    0.0,
+    0.0
+   ],
+   "offset_far_face_mm": 0.6,
+   "offset_vector_far_xyz": [
+    -0.6,
+    0.0,
+    0.0
+   ],
+   "clearance_mm": -0.5,
+   "clearance_formula": "c = r_b - max(r_s) - e = 1.6 - 1.5 - 0.6",
+   "float_bound_mm": null,
+   "seating": {
+    "probes": 72,
+    "probes_hit": 72,
+    "probe_radii_mm": [
+     1.62,
+     2.11,
+     2.6
+    ],
+    "gap_mm": 0.0,
+    "gap_lower_bound_mm": 0.0,
+    "overlap_volume_mm3": 0.0,
+    "contact_xyz": [
+     21.6,
+     9.38,
+     7.0
+    ]
+   },
+   "tests": {
+    "angle": "clear",
+    "offset": "violation",
+    "clearance": "violation",
+    "seating_gap": "clear",
+    "seating_interference": "clear"
+   },
+   "status": "FAIL",
+   "reasons": [
+    "offset_violation",
+    "clearance_violation"
+   ],
+   "mount_label": null,
+   "name": "hole at (21.60, 11.00)",
+   "index": 4,
+   "offset_in_plane": {
+    "axes": [
+     "X",
+     "Y"
+    ],
+    "vector_mm": [
+     -0.6,
+     0.0
+    ],
+    "magnitude_mm": 0.6,
+    "offset_max_over_span_mm": 0.6,
+    "limit_mm": 0.25
+   },
+   "advice": {
+    "name": "hole at (21.60, 11.00)",
+    "status": "FAIL",
+    "offset_in_plane": {
+     "axes": [
+      "X",
+      "Y"
+     ],
+     "vector_mm": [
+      -0.6,
+      0.0
+     ],
+     "magnitude_mm": 0.6,
+     "offset_max_over_span_mm": 0.6,
+     "limit_mm": 0.25
+    },
+    "clearance_mm": -0.5,
+    "problems": [
+     "hole at (21.60, 11.00): mount axis is 0.60 mm off the board-hole axis (dx -0.60, dy +0.00 mm in XY); limit 0.25 mm",
+     "hole at (21.60, 11.00): radial clearance -0.50 mm < 0.05 mm (c = r_b - max(r_s) - e = 1.6 - 1.5 - 0.6)"
+    ],
+    "change": "move the mount under the hole at (21.60, 11.00) by +0.60 mm in X, or move the board hole by -0.60 mm in X; offset 0.60 mm > 0.25 mm",
+    "changes": [
+     "move the mount under the hole at (21.60, 11.00) by +0.60 mm in X, or move the board hole by -0.60 mm in X; offset 0.60 mm > 0.25 mm",
+     "the clearance follows from the offset: centred, it is 0.10 mm"
+    ],
+    "inspect": {
+     "xyz_mm": [
+      21.6,
+      11.0,
+      7.0
+     ],
+     "mount_axis_xyz_mm": [
+      21.0,
+      11.0,
+      7.0
+     ],
+     "how": "in CAD, measure in the board plane from the board-hole axis at (21.60, 11.00, 7.00) mm to the mating axis at (21.00, 11.00, 7.00) mm; a section plane Y = 11.00 mm passes through both axes"
+    },
+    "dimension": {
+     "quantity": "offset",
+     "part": "hole at (21.60, 11.00)",
+     "parts": [
+      "enclosure_base"
+     ],
+     "axis": "X",
+     "offset_mm": 0.6,
+     "offset_vector_mm": {
+      "X": -0.6,
+      "Y": 0.0
+     },
+     "limit_mm": 0.25,
+     "change_mm": 0.6,
+     "min_change_mm": 0.355,
+     "direction": "+X",
+     "text": "move the mount under the hole at (21.60, 11.00) by +0.60 mm in X, or move the board hole by -0.60 mm in X; offset 0.60 mm > 0.25 mm"
+    }
+   }
+  }
+ ],
+ "ignored_openings": [
+  {
+   "board_part": "board_assy/pcb",
+   "shape": "non_round",
+   "size_mm": 8.0,
+   "center_xyz": [
+    -5.0,
+    0.0,
+    8.6
+   ]
+  },
+  {
+   "board_part": "board_assy/pcb",
+   "shape": "round",
+   "size_mm": 0.8,
+   "center_xyz": [
+    10.0,
+    5.0,
+    8.6
+   ]
+  }
+ ],
+ "unpaired_mating_axes": [],
+ "board_parts": [
+  "board_assy/pcb"
+ ],
+ "mating_parts": [
+  "enclosure_base"
+ ],
+ "verdict": "FAIL",
+ "reasons": [
+  "H4:clearance_violation",
+  "H4:offset_violation"
+ ],
+ "seconds": 0.4,
+ "summary": {
+  "headline": "FAIL: hole at (21.60, 11.00): mount axis is 0.60 mm off the board-hole axis (dx -0.60, dy +0.00 mm in XY); limit 0.25 mm",
+  "lines": [
+   "FAIL: hole at (21.60, 11.00): mount axis is 0.60 mm off the board-hole axis (dx -0.60, dy +0.00 mm in XY); limit 0.25 mm",
+   "hole at (-21.00, -11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)",
+   "hole at (-21.00, 11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)",
+   "hole at (21.00, -11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)",
+   "hole at (21.60, 11.00): FAIL  offset 0.60 mm (dX -0.60, dY +0.00; limit 0.25)  clearance -0.50 mm (min 0.05)",
+   "hole at (21.60, 11.00): radial clearance -0.50 mm < 0.05 mm (c = r_b - max(r_s) - e = 1.6 - 1.5 - 0.6)"
+  ],
+  "inspect": {
+   "xyz_mm": [
+    21.6,
+    11.0,
+    7.0
+   ],
+   "how": "in CAD, measure in the board plane from the board-hole axis at (21.60, 11.00, 7.00) mm to the mating axis at (21.00, 11.00, 7.00) mm; a section plane Y = 11.00 mm passes through both axes"
+  },
+  "dimension": {
+   "quantity": "offset",
+   "part": "hole at (21.60, 11.00)",
+   "parts": [
+    "enclosure_base"
+   ],
+   "axis": "X",
+   "offset_mm": 0.6,
+   "offset_vector_mm": {
+    "X": -0.6,
+    "Y": 0.0
+   },
+   "limit_mm": 0.25,
+   "change_mm": 0.6,
+   "min_change_mm": 0.355,
+   "direction": "+X",
+   "text": "move the mount under the hole at (21.60, 11.00) by +0.60 mm in X, or move the board hole by -0.60 mm in X; offset 0.60 mm > 0.25 mm"
+  },
+  "next_steps": [
+   "move the mount under the hole at (21.60, 11.00) by +0.60 mm in X, or move the board hole by -0.60 mm in X; offset 0.60 mm > 0.25 mm",
+   "the clearance follows from the offset: centred, it is 0.10 mm",
+   "fix it in CAD, re-export in the same frame and rerun this rule"
+  ],
+  "counts": "4 candidate hole(s): {'PASS': 3, 'FAIL': 1, 'INCONCLUSIVE': 0}; FAIL witness ['H4']",
+  "hole_lines": [
+   "hole at (-21.00, -11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)",
+   "hole at (-21.00, 11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)",
+   "hole at (21.00, -11.00): PASS  offset 0.00 mm (dX +0.00, dY +0.00; limit 0.25)  clearance 0.10 mm (min 0.05)",
+   "hole at (21.60, 11.00): FAIL  offset 0.60 mm (dX -0.60, dY +0.00; limit 0.25)  clearance -0.50 mm (min 0.05)"
+  ]
+ }
+}

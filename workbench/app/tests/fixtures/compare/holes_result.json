@@ -1,0 +1,11 @@
+{
+ "holes": [],
+ "rule": {
+  "file": "pcb_revA.toml",
+  "name": "pcb_revA"
+ },
+ "summary": {
+  "headline": "PASS"
+ },
+ "verdict": "PASS"
+}

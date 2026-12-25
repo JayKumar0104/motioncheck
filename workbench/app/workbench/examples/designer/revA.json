@@ -1,0 +1,3272 @@
+{
+ "kind": "motioncheck.project_result",
+ "schema": 1,
+ "tool": {
+  "name": "motioncheck",
+  "version": "0.7.0rc1",
+  "kernel": "OCP 8.0.1.1"
+ },
+ "project": {
+  "file": "/opt/motioncheck/app/workbench/examples/designer/designer.toml",
+  "sha256": "03280ada2d9dc112423e8562315fc2099be36b70515bc6beca2a026911b3152d",
+  "name": "MotionCheck designer example: module into its bay",
+  "units": "mm",
+  "compare": {
+   "reduced_margin_mm": 0.01
+  }
+ },
+ "inputs": [
+  {
+   "role": "a",
+   "slot": 1,
+   "file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+   "sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a",
+   "solids": 3,
+   "placement_check_ok": true,
+   "units_in_file": [
+    {
+     "unit": "millimetre",
+     "mm_per_unit": 1.0
+    }
+   ]
+  }
+ ],
+ "lock": {
+  "file": "/opt/motioncheck/app/workbench/examples/designer/designer.lock.json",
+  "present": true,
+  "schema": 2,
+  "bindings_pinned": true,
+  "rebinds": []
+ },
+ "parts": [
+  {
+   "alias": "housing",
+   "input": "a",
+   "select": [
+    "housing"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "unchanged",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "housing",
+     "selector": "housing",
+     "path": "housing",
+     "label": "housing",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 11280.0,
+    "bbox_mm": [
+     -25.0,
+     -15.0,
+     0.0,
+     25.0,
+     15.0,
+     28.0
+    ],
+    "extents_mm": [
+     50.0,
+     30.0,
+     28.0
+    ],
+    "centroid_mm": [
+     0.0,
+     0.0,
+     13.4468
+    ]
+   },
+   "pinned": {
+    "input": "a",
+    "select": [
+     "housing"
+    ],
+    "many": false,
+    "nodes": [
+     {
+      "selector": "housing",
+      "path": "housing",
+      "label": "housing",
+      "solids": 1,
+      "volume_mm3": 11280.0,
+      "bbox_mm": [
+       -25.0,
+       -15.0,
+       0.0,
+       25.0,
+       15.0,
+       28.0
+      ],
+      "extents_mm": [
+       50.0,
+       30.0,
+       28.0
+      ],
+      "centroid_mm": [
+       0.0,
+       0.0,
+       13.4468
+      ]
+     }
+    ],
+    "pinned_at": "2026-12-25T06:31:05Z",
+    "input_file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+    "input_sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a"
+   },
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": null,
+   "binding_source": "selector"
+  },
+  {
+   "alias": "cable_clip",
+   "input": "a",
+   "select": [
+    "cable_clip"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "unchanged",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "cable_clip",
+     "selector": "cable_clip",
+     "path": "cable_clip",
+     "label": "cable_clip",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 18.0,
+    "bbox_mm": [
+     -3.0,
+     3.5,
+     26.0,
+     3.0,
+     5.0,
+     28.0
+    ],
+    "extents_mm": [
+     6.0,
+     1.5,
+     2.0
+    ],
+    "centroid_mm": [
+     0.0,
+     4.25,
+     27.0
+    ]
+   },
+   "pinned": {
+    "input": "a",
+    "select": [
+     "cable_clip"
+    ],
+    "many": false,
+    "nodes": [
+     {
+      "selector": "cable_clip",
+      "path": "cable_clip",
+      "label": "cable_clip",
+      "solids": 1,
+      "volume_mm3": 18.0,
+      "bbox_mm": [
+       -3.0,
+       3.5,
+       26.0,
+       3.0,
+       5.0,
+       28.0
+      ],
+      "extents_mm": [
+       6.0,
+       1.5,
+       2.0
+      ],
+      "centroid_mm": [
+       0.0,
+       4.25,
+       27.0
+      ]
+     }
+    ],
+    "pinned_at": "2026-12-25T06:31:05Z",
+    "input_file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+    "input_sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a"
+   },
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": null,
+   "binding_source": "selector"
+  },
+  {
+   "alias": "module",
+   "input": "a",
+   "select": [
+    "module"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "unchanged",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "module",
+     "selector": "module",
+     "path": "module",
+     "label": "module",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 1760.0,
+    "bbox_mm": [
+     -11.0,
+     -4.0,
+     3.0,
+     11.0,
+     4.0,
+     13.0
+    ],
+    "extents_mm": [
+     22.0,
+     8.0,
+     10.0
+    ],
+    "centroid_mm": [
+     0.0,
+     0.0,
+     8.0
+    ]
+   },
+   "pinned": {
+    "input": "a",
+    "select": [
+     "module"
+    ],
+    "many": false,
+    "nodes": [
+     {
+      "selector": "module",
+      "path": "module",
+      "label": "module",
+      "solids": 1,
+      "volume_mm3": 1760.0,
+      "bbox_mm": [
+       -11.0,
+       -4.0,
+       3.0,
+       11.0,
+       4.0,
+       13.0
+      ],
+      "extents_mm": [
+       22.0,
+       8.0,
+       10.0
+      ],
+      "centroid_mm": [
+       0.0,
+       0.0,
+       8.0
+      ]
+     }
+    ],
+    "pinned_at": "2026-12-25T06:31:05Z",
+    "input_file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+    "input_sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a"
+   },
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": null,
+   "binding_source": "selector"
+  }
+ ],
+ "requirements": [],
+ "reasons": [],
+ "comparison": null,
+ "options": {
+  "tolerance": true
+ },
+ "design_revision": null,
+ "procedures": [
+  {
+   "id": "fit_module",
+   "basis": "designer example: lower the module straight down through the bridge opening into its bay",
+   "verdict": "FAIL",
+   "first_blocked": {
+    "operation": "lower_module",
+    "key": "fit_module/lower_module",
+    "kind": "move",
+    "state": "assembled",
+    "required": true,
+    "effective_required": true,
+    "required_by": [],
+    "pair": [
+     "@1:module",
+     "@1:cable_clip"
+    ],
+    "pose": {
+     "stroke_mm": -25.294922,
+     "from_start_mm": 1.705078,
+     "translation_mm": [
+      0.0,
+      0.0,
+      25.294922
+     ],
+     "frame": "assembly frame of input slot 1, mm"
+    },
+    "where": {
+     "xyz_mm": [
+      -3.0,
+      3.5,
+      28.0
+     ],
+     "mover_xyz_mm": [
+      -3.0,
+      3.5,
+      28.2969
+     ],
+     "plane": "Z = 27.00",
+     "at_s_mm": -25.296875,
+     "distance_mm": 0.296875,
+     "note": "last clear pose before this stretch: the two points about to meet",
+     "kind": "below minimum clearance, reaching contact",
+     "bracket_mm": [
+      -25.295,
+      -25.294922
+     ],
+     "interval_mm": [
+      -25.294922,
+      -12.705078
+     ],
+     "interval_note": "positions s (tip or part offset along the direction) where this pair violates the requirement, first stretch",
+     "limiting": {
+      "xyz_mm": [
+       0.0,
+       3.75,
+       27.0
+      ],
+      "mover_xyz_mm": [
+       -3.0,
+       3.5,
+       28.0
+      ],
+      "plane": "Z = 27.00",
+      "at_stroke_mm": 2.0,
+      "at_s_mm": -25.0
+     }
+    },
+    "margin_mm": -0.8,
+    "aspect": "nominal",
+    "source": "first violation",
+    "margin_note": "worst evaluated margin of this pair over the operation (an upper bound on its true minimum), not the margin at `pose`",
+    "reasons": [
+     "below_minimum",
+     "interference"
+    ],
+    "dependents": []
+   },
+   "first_unresolved": null,
+   "informational_failures": [],
+   "transitions": [],
+   "states": [
+    {
+     "id": "assembled",
+     "from": null,
+     "present_solids": 3,
+     "present": "*",
+     "removed": [],
+     "added": [],
+     "after": [],
+     "after_keys": [],
+     "chain": [
+      "assembled"
+     ],
+     "actions": [],
+     "unresolved": []
+    }
+   ],
+   "operations": [
+    {
+     "id": "lower_module",
+     "key": "fit_module/lower_module",
+     "kind": "move",
+     "state": "assembled",
+     "required": true,
+     "effective_required": true,
+     "required_by": [],
+     "basis": "declared test values: start 27 mm above the drawn (installed) pose, 2 mm above the bridge; floor 0.300 mm",
+     "depends_on": [],
+     "blocked_by": [],
+     "prerequisites": [],
+     "prerequisite_status": "met",
+     "blocked_by_transitions": [],
+     "assumed_prerequisites": [],
+     "result_conditional": false,
+     "verdict": "FAIL",
+     "overall": "FAIL",
+     "evaluated": true,
+     "mover": {
+      "kind": "part",
+      "alias": "module",
+      "solids": [
+       "@1:module"
+      ]
+     },
+     "frame": {
+      "axis": null,
+      "target": null,
+      "origin_mm": null,
+      "direction": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "frame": "assembly frame of input slot 1, mm",
+      "origin_note": "s = 0 is the CAD pose"
+     },
+     "path": {
+      "from_mm": -27.0,
+      "to_mm": 0.0,
+      "direction": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     "condition": {
+      "min_clearance_mm": 0.3,
+      "band_mm": 0.005,
+      "stop": null
+     },
+     "datums": [],
+     "claims": [],
+     "claims_conditional_on": [],
+     "not_claimed": [
+      "tip engagement",
+      "hand/handle access",
+      "thread engagement",
+      "force",
+      "deformation"
+     ],
+     "requirement": {
+      "id": "fit_module/lower_module",
+      "kind": "insertion",
+      "definition": {
+       "requirement": {
+        "band_mm": 0.005,
+        "basis": "declared test values: start 27 mm above the drawn (installed) pose, 2 mm above the bridge; floor 0.300 mm",
+        "direction": [
+         0.0,
+         0.0,
+         -1.0
+        ],
+        "id": "fit_module/lower_module",
+        "kind": "insertion",
+        "min_clearance_mm": 0.3,
+        "moving": "module",
+        "obstacles": "*",
+        "start_mm": -27.0,
+        "travel_mm": 27.0
+       },
+       "parts": {
+        "module": {
+         "input": "a",
+         "select": [
+          "module"
+         ],
+         "many": false
+        }
+       },
+       "tolerances": []
+      },
+      "definition_sha256": "e21a9b92591eea5c158dfcc29a33f028ea538e699e599f1d522a84669d72f071",
+      "basis": "declared test values: start 27 mm above the drawn (installed) pose, 2 mm above the bridge; floor 0.300 mm",
+      "parts": {
+       "moving": [
+        "module"
+       ],
+       "obstacles": "*"
+      },
+      "verdict": "FAIL",
+      "evaluated": true,
+      "reasons": [
+       {
+        "moving": "module",
+        "obstacle": "cable_clip",
+        "code": "below_minimum",
+        "status": "FAIL",
+        "message": "clearance below 0.3 mm over 1 travel interval(s)",
+        "interval": [
+         -25.294921875,
+         -12.705078125
+        ]
+       },
+       {
+        "moving": "module",
+        "obstacle": "cable_clip",
+        "code": "interference",
+        "status": "FAIL",
+        "message": "interference over stroke 2.0020..13.9980 mm (sampled common volume up to 6.0000 mm^3)",
+        "interval": [
+         -24.998046875,
+         -13.001953125
+        ]
+       }
+      ],
+      "margin": {
+       "margin_mm": -0.8,
+       "margin_proved_mm": null,
+       "item": "@1:module | @1:cable_clip",
+       "label": "module / cable_clip",
+       "requirement_mm": 0.3,
+       "value_mm": 0.0
+      },
+      "items": [
+       {
+        "key": "@1:module | @1:cable_clip",
+        "kind": "pair",
+        "label": "module / cable_clip",
+        "parts": [
+         "@1:module",
+         "@1:cable_clip"
+        ],
+        "status": "FAIL",
+        "value_mm": 0.0,
+        "requirement_mm": 0.3,
+        "margin_mm": -0.8,
+        "margin_proved_mm": null,
+        "margin_kind": "evaluated",
+        "where": {
+         "xyz_mm": [
+          0.0,
+          3.75,
+          27.0
+         ],
+         "mover_xyz_mm": [
+          -3.0,
+          3.5,
+          28.0
+         ],
+         "plane": "Z = 27.00",
+         "at_stroke_mm": 2.0
+        },
+        "correction": "cable_clip reaches 0.500 mm into the path of module in Y (its face at Y = 3.500 mm, the plug's edge at Y = 4.000 mm; measured on the 3D overlap at stroke 4.000 mm, near XYZ (0.00, 3.75, 27.00)): move that cable_clip face by at least 0.800 mm toward +Y (0.500 mm overlap + 0.3 mm requirement), or make module smaller in Y"
+       },
+       {
+        "key": "@1:module | @1:housing",
+        "kind": "pair",
+        "label": "module / housing",
+        "parts": [
+         "@1:module",
+         "@1:housing"
+        ],
+        "status": "PASS",
+        "value_mm": 1.0,
+        "requirement_mm": 0.3,
+        "margin_mm": 0.7,
+        "margin_proved_mm": 0.575,
+        "margin_kind": "evaluated",
+        "where": {
+         "xyz_mm": [
+          -11.0,
+          -5.0,
+          28.0
+         ],
+         "mover_xyz_mm": [
+          -11.0,
+          -4.0,
+          28.0
+         ],
+         "plane": "Z = 28.00",
+         "at_stroke_mm": 2.0
+        },
+        "correction": null
+       }
+      ],
+      "summary": {
+       "headline": "fit_module/lower_module (insertion): FAIL",
+       "lines": [
+        "fit_module/lower_module (insertion): FAIL",
+        "limiting: module / cable_clip: margin -0.8000 mm (value 0.0000 mm, requirement 0.3 mm)",
+        "basis: declared test values: start 27 mm above the drawn (installed) pose, 2 mm above the bridge; floor 0.300 mm",
+        "change: cable_clip reaches 0.500 mm into the path of module in Y (its face at Y = 3.500 mm, the plug's edge at Y = 4.000 mm; measured on the 3D overlap at stroke 4.000 mm, near XYZ (0.00, 3.75, 27.00)): move that cable_clip face by at least 0.800 mm toward +Y (0.500 mm overlap + 0.3 mm requirement), or make module smaller in Y"
+       ]
+      },
+      "tolerance": null,
+      "result": {
+       "tool": {
+        "name": "motioncheck",
+        "version": "0.7.0rc1",
+        "kernel": "OCP 8.0.1.1",
+        "python": "3.13.9"
+       },
+       "rule": {
+        "file": "/opt/motioncheck/app/workbench/examples/designer/designer.toml",
+        "sha256": "03280ada2d9dc112423e8562315fc2099be36b70515bc6beca2a026911b3152d",
+        "name": "MotionCheck designer example: module into its bay: fit_module/lower_module"
+       },
+       "assembly": {
+        "file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+        "sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a",
+        "root": "designer_revA",
+        "files": null,
+        "solids": 3,
+        "placement_cross_check": {
+         "solids_in_step": 3,
+         "named_leaves": 3,
+         "leaves_not_matching_occt_placement": 0,
+         "ok": true,
+         "non_solid_occurrences": []
+        }
+       },
+       "selection": {
+        "moving": [
+         {
+          "selector": "module",
+          "path": "module",
+          "slot": 1,
+          "file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+          "bbox_mm": [
+           -11.0,
+           -4.0,
+           3.0,
+           11.0,
+           4.0,
+           13.0
+          ]
+         }
+        ],
+        "stops": [],
+        "obstacles": 2,
+        "excluded": 0,
+        "note": "selectors like plug[2] index occurrences in export order; re-check them after re-exporting"
+       },
+       "motion": {
+        "moving": [
+         "module"
+        ],
+        "direction": [
+         0.0,
+         0.0,
+         -1.0
+        ],
+        "travel_mm": [
+         -27.0,
+         0.0
+        ]
+       },
+       "stroke": {
+        "start_travel_mm": -27.0,
+        "end_travel_mm": 0.0,
+        "length_mm": 27.0,
+        "note": "travel_mm is the offset from the pose drawn in the STEP; stroke_mm = travel_mm - start is the distance from the start of the motion"
+       },
+       "requirement": {
+        "min_clearance_mm": 0.3,
+        "band_mm": 0.005,
+        "basis": "declared test values: start 27 mm above the drawn (installed) pose, 2 mm above the bridge; floor 0.300 mm",
+        "overrides": [],
+        "allowed_contact": []
+       },
+       "verdict": "FAIL",
+       "reasons": [
+        {
+         "moving": "module",
+         "obstacle": "cable_clip",
+         "code": "below_minimum",
+         "status": "FAIL",
+         "message": "clearance below 0.3 mm over 1 travel interval(s)",
+         "interval": [
+          -25.294921875,
+          -12.705078125
+         ]
+        },
+        {
+         "moving": "module",
+         "obstacle": "cable_clip",
+         "code": "interference",
+         "status": "FAIL",
+         "message": "interference over stroke 2.0020..13.9980 mm (sampled common volume up to 6.0000 mm^3)",
+         "interval": [
+          -24.998046875,
+          -13.001953125
+         ]
+        }
+       ],
+       "closest_approach": {
+        "moving": "module",
+        "obstacle": "cable_clip",
+        "requirement_mm": 0.3,
+        "distance_mm": 0.0,
+        "travel_mm": -25.0,
+        "stroke_mm": 2.0,
+        "translation_mm": [
+         -0.0,
+         -0.0,
+         25.0
+        ],
+        "point_on_moving": [
+         -3.0,
+         3.5,
+         28.0
+        ],
+        "point_on_obstacle": [
+         -3.0,
+         3.5,
+         28.0
+        ],
+        "overlap_mm3": 0.0,
+        "certified_lower_bound_mm": 0.0,
+        "proven_lower_bound_after_band_mm": 0.0,
+        "attained_over_travel_mm": [
+         -25.0,
+         -13.0
+        ],
+        "attained_runs_travel_mm": [
+         [
+          -25.0,
+          -13.0
+         ]
+        ],
+        "value_kind": "lowest evaluated distance (exact B-rep at that pose); between poses only the proven lower bound is guaranteed"
+       },
+       "first_violation": {
+        "moving": "module",
+        "obstacle": "cable_clip",
+        "kind": "below minimum clearance, reaching contact",
+        "travel_bracket_note": "the boundary lies inside bracket_mm",
+        "travel_mm": -25.294922,
+        "stroke_mm": 1.705078,
+        "bracket_mm": [
+         -25.295,
+         -25.294922
+        ],
+        "translation_mm": [
+         -0.0,
+         -0.0,
+         25.294922
+        ]
+       },
+       "contact_intervals": [
+        {
+         "moving": "module",
+         "obstacle": "cable_clip",
+         "s_from": -25.0,
+         "s_to": -25.0,
+         "min": 0.0,
+         "overlap_max": 0.0,
+         "bracket_from": [
+          -25.0001,
+          -25.0
+         ],
+         "bracket_to": [
+          -25.0,
+          -24.998047
+         ],
+         "kind": "contact (touching; any overlap within the volume tolerance)",
+         "stroke_from_mm": 2.0,
+         "stroke_to_mm": 2.0,
+         "witness": {
+          "distance_mm": 0.001953,
+          "travel_mm": -25.001953,
+          "stroke_mm": 1.998047,
+          "translation_mm": [
+           -0.0,
+           -0.0,
+           25.001953
+          ],
+          "point_on_moving": [
+           -3.0,
+           3.5,
+           28.002
+          ],
+          "point_on_obstacle": [
+           -3.0,
+           3.5,
+           28.0
+          ],
+          "overlap_mm3": null,
+          "note": "last clear pose before this stretch: the two points about to meet"
+         }
+        },
+        {
+         "moving": "module",
+         "obstacle": "cable_clip",
+         "s_from": -24.998047,
+         "s_to": -13.001953,
+         "min": 0.0,
+         "overlap_max": 6.0,
+         "bracket_from": [
+          -25.0,
+          -24.998047
+         ],
+         "bracket_to": [
+          -13.001953,
+          -13.0
+         ],
+         "kind": "interference",
+         "stroke_from_mm": 2.001953,
+         "stroke_to_mm": 13.998047,
+         "witness": {
+          "distance_mm": 0.0,
+          "travel_mm": -25.0,
+          "stroke_mm": 2.0,
+          "translation_mm": [
+           -0.0,
+           -0.0,
+           25.0
+          ],
+          "point_on_moving": [
+           -3.0,
+           3.5,
+           28.0
+          ],
+          "point_on_obstacle": [
+           -3.0,
+           3.5,
+           28.0
+          ],
+          "overlap_mm3": 0.0,
+          "note": "last clear pose before this stretch: the two points about to meet"
+         }
+        },
+        {
+         "moving": "module",
+         "obstacle": "cable_clip",
+         "s_from": -13.0,
+         "s_to": -13.0,
+         "min": 0.0,
+         "overlap_max": 0.0,
+         "bracket_from": [
+          -13.001953,
+          -13.0
+         ],
+         "bracket_to": [
+          -13.0,
+          -12.9999
+         ],
+         "kind": "contact (touching; any overlap within the volume tolerance)",
+         "stroke_from_mm": 14.0,
+         "stroke_to_mm": 14.0,
+         "witness": {
+          "distance_mm": 0.0,
+          "travel_mm": -13.001953,
+          "stroke_mm": 13.998047,
+          "translation_mm": [
+           -0.0,
+           -0.0,
+           13.001953
+          ],
+          "point_on_moving": [
+           -3.0,
+           4.0,
+           26.002
+          ],
+          "point_on_obstacle": [
+           -3.0,
+           4.0,
+           26.002
+          ],
+          "overlap_mm3": 0.005859,
+          "note": "last clear pose before this stretch: the two points about to meet"
+         }
+        }
+       ],
+       "coverage": {
+        "method": "adaptive sampling with a proven bound: the part translates at unit speed, so clearance changes by at most 1 mm per mm of travel; every interval between evaluated poses is either proven to meet the requirement, bracketed as a violation, or reported unproven; a declared stop is certified by axial separation and a measured seat, never by sampling",
+        "poses_evaluated": 196,
+        "pairs_evaluated": 2,
+        "pairs_pruned": 0,
+        "pruned_pairs_lower_bound_mm": null,
+        "unproven_intervals": 0,
+        "distance": "exact B-rep (OCCT BRepExtrema) on faces near the swept path; overlap by B-rep common volume",
+        "declared_delta_mm": 0.005,
+        "not_computed": "penetration depth (interference is reported as common volume, not depth)"
+       },
+       "settings": {
+        "band": 0.005,
+        "accuracy": 0.005,
+        "contact_tol": 0.0001,
+        "overlap_vol_tol": 0.001,
+        "s_resolution": 0.001,
+        "boundary_res": 0.002,
+        "max_evals": 300,
+        "accuracy_budget": 40,
+        "margin": 1.0,
+        "uniform_step": null,
+        "witness_budget": 64,
+        "axial_eps": 1e-06
+       },
+       "pairs": [
+        {
+         "moving": "module",
+         "obstacle": "cable_clip",
+         "status": "FAIL",
+         "reason": "interference over stroke 2.0020..13.9980 mm (sampled common volume up to 6.0000 mm^3); clearance below 0.3 mm over 1 travel interval(s)",
+         "requirement_mm": 0.3,
+         "allowed_contact": null,
+         "reasons": [
+          {
+           "code": "interference",
+           "status": "FAIL",
+           "message": "interference over stroke 2.0020..13.9980 mm (sampled common volume up to 6.0000 mm^3)",
+           "interval": [
+            -24.998046875,
+            -13.001953125
+           ]
+          },
+          {
+           "code": "below_minimum",
+           "status": "FAIL",
+           "message": "clearance below 0.3 mm over 1 travel interval(s)",
+           "interval": [
+            -25.294921875,
+            -12.705078125
+           ]
+          }
+         ],
+         "bbox_moving": [
+          -11.0,
+          -4.0,
+          3.0,
+          11.0,
+          4.0,
+          13.0
+         ],
+         "bbox_obstacle": [
+          -3.0,
+          3.5,
+          26.0,
+          3.0,
+          5.0,
+          28.0
+         ],
+         "dimension": {
+          "kind": "head-on",
+          "part": "cable_clip",
+          "axis": "Y",
+          "overlap_mm": 0.5,
+          "requirement_mm": 0.3,
+          "change_mm": 0.8,
+          "direction": "+Y",
+          "sides": [
+           "+Y"
+          ],
+          "xyz_mm": [
+           0.0,
+           3.75,
+           27.0
+          ],
+          "measured_at_stroke_mm": 4.0,
+          "text": "cable_clip reaches 0.500 mm into the path of module in Y (its face at Y = 3.500 mm, the plug's edge at Y = 4.000 mm; measured on the 3D overlap at stroke 4.000 mm, near XYZ (0.00, 3.75, 27.00)): move that cable_clip face by at least 0.800 mm toward +Y (0.500 mm overlap + 0.3 mm requirement), or make module smaller in Y"
+         },
+         "closest": {
+          "distance_mm": 0.0,
+          "travel_mm": -25.0,
+          "stroke_mm": 2.0,
+          "translation_mm": [
+           -0.0,
+           -0.0,
+           25.0
+          ],
+          "point_on_moving": [
+           -3.0,
+           3.5,
+           28.0
+          ],
+          "point_on_obstacle": [
+           -3.0,
+           3.5,
+           28.0
+          ],
+          "overlap_mm3": 0.0
+         },
+         "end_of_travel_window": null,
+         "stop_certificate": null,
+         "contact_intervals": [
+          {
+           "s_from": -25.0,
+           "s_to": -25.0,
+           "min": 0.0,
+           "overlap_max": 0.0,
+           "bracket_from": [
+            -25.0001,
+            -25.0
+           ],
+           "bracket_to": [
+            -25.0,
+            -24.998047
+           ],
+           "kind": "contact (touching; any overlap within the volume tolerance)",
+           "stroke_from_mm": 2.0,
+           "stroke_to_mm": 2.0,
+           "witness": {
+            "distance_mm": 0.001953,
+            "travel_mm": -25.001953,
+            "stroke_mm": 1.998047,
+            "translation_mm": [
+             -0.0,
+             -0.0,
+             25.001953
+            ],
+            "point_on_moving": [
+             -3.0,
+             3.5,
+             28.002
+            ],
+            "point_on_obstacle": [
+             -3.0,
+             3.5,
+             28.0
+            ],
+            "overlap_mm3": null,
+            "note": "last clear pose before this stretch: the two points about to meet"
+           }
+          },
+          {
+           "s_from": -24.998047,
+           "s_to": -13.001953,
+           "min": 0.0,
+           "overlap_max": 6.0,
+           "bracket_from": [
+            -25.0,
+            -24.998047
+           ],
+           "bracket_to": [
+            -13.001953,
+            -13.0
+           ],
+           "kind": "interference",
+           "stroke_from_mm": 2.001953,
+           "stroke_to_mm": 13.998047,
+           "witness": {
+            "distance_mm": 0.0,
+            "travel_mm": -25.0,
+            "stroke_mm": 2.0,
+            "translation_mm": [
+             -0.0,
+             -0.0,
+             25.0
+            ],
+            "point_on_moving": [
+             -3.0,
+             3.5,
+             28.0
+            ],
+            "point_on_obstacle": [
+             -3.0,
+             3.5,
+             28.0
+            ],
+            "overlap_mm3": 0.0,
+            "note": "last clear pose before this stretch: the two points about to meet"
+           }
+          },
+          {
+           "s_from": -13.0,
+           "s_to": -13.0,
+           "min": 0.0,
+           "overlap_max": 0.0,
+           "bracket_from": [
+            -13.001953,
+            -13.0
+           ],
+           "bracket_to": [
+            -13.0,
+            -12.9999
+           ],
+           "kind": "contact (touching; any overlap within the volume tolerance)",
+           "stroke_from_mm": 14.0,
+           "stroke_to_mm": 14.0,
+           "witness": {
+            "distance_mm": 0.0,
+            "travel_mm": -13.001953,
+            "stroke_mm": 13.998047,
+            "translation_mm": [
+             -0.0,
+             -0.0,
+             13.001953
+            ],
+            "point_on_moving": [
+             -3.0,
+             4.0,
+             26.002
+            ],
+            "point_on_obstacle": [
+             -3.0,
+             4.0,
+             26.002
+            ],
+            "overlap_mm3": 0.005859,
+            "note": "last clear pose before this stretch: the two points about to meet"
+           }
+          }
+         ],
+         "certified_lower_bound_mm": 0.0,
+         "violations": [
+          {
+           "s_from": -25.294922,
+           "s_to": -12.705078,
+           "min": 0.0,
+           "overlap_max": 6.0,
+           "bracket_from": [
+            -25.295,
+            -25.294922
+           ],
+           "bracket_to": [
+            -12.705078,
+            -12.705
+           ],
+           "kind": "below minimum clearance, reaching contact",
+           "stroke_from_mm": 1.705078,
+           "stroke_to_mm": 14.294922,
+           "witness": {
+            "distance_mm": 0.296875,
+            "travel_mm": -25.296875,
+            "stroke_mm": 1.703125,
+            "translation_mm": [
+             -0.0,
+             -0.0,
+             25.296875
+            ],
+            "point_on_moving": [
+             -3.0,
+             3.5,
+             28.2969
+            ],
+            "point_on_obstacle": [
+             -3.0,
+             3.5,
+             28.0
+            ],
+            "overlap_mm3": null,
+            "note": "last clear pose before this stretch: the two points about to meet"
+           }
+          },
+          {
+           "s_from": -24.998047,
+           "s_to": -13.001953,
+           "min": 0.0,
+           "overlap_max": 6.0,
+           "bracket_from": [
+            -25.0,
+            -24.998047
+           ],
+           "bracket_to": [
+            -13.001953,
+            -13.0
+           ],
+           "kind": "interference",
+           "stroke_from_mm": 2.001953,
+           "stroke_to_mm": 13.998047,
+           "witness": {
+            "distance_mm": 0.0,
+            "travel_mm": -25.0,
+            "stroke_mm": 2.0,
+            "translation_mm": [
+             -0.0,
+             -0.0,
+             25.0
+            ],
+            "point_on_moving": [
+             -3.0,
+             3.5,
+             28.0
+            ],
+            "point_on_obstacle": [
+             -3.0,
+             3.5,
+             28.0
+            ],
+            "overlap_mm3": 0.0,
+            "note": "last clear pose before this stretch: the two points about to meet"
+           }
+          }
+         ],
+         "allowed_contacts": [],
+         "coverage": {
+          "poses_evaluated": 101,
+          "spacing_mm": [
+           0.001953,
+           0.5
+          ],
+          "could_hide_violation_mm": [],
+          "not_proven_above_band_mm": [
+           [
+            -25.3125,
+            -25.296875
+           ],
+           [
+            -12.703125,
+            -12.6875
+           ]
+          ],
+          "faces_used_moving_obstacle": [
+           "3/6",
+           "6/6"
+          ]
+         },
+         "probes": [],
+         "seconds": 0.164,
+         "profile": [
+          [
+           -27.0,
+           2.0
+          ],
+          [
+           -26.5,
+           1.5
+          ],
+          [
+           -26.0,
+           1.0
+          ],
+          [
+           -25.5,
+           0.5
+          ],
+          [
+           -25.375,
+           0.375
+          ],
+          [
+           -25.3125,
+           0.3125
+          ],
+          [
+           -25.296875,
+           0.296875
+          ],
+          [
+           -25.294922,
+           0.294922
+          ],
+          [
+           -25.292969,
+           0.292969
+          ],
+          [
+           -25.289062,
+           0.289062
+          ],
+          [
+           -25.28125,
+           0.28125
+          ],
+          [
+           -25.25,
+           0.25
+          ],
+          [
+           -25.125,
+           0.125
+          ],
+          [
+           -25.0625,
+           0.0625
+          ],
+          [
+           -25.03125,
+           0.03125
+          ],
+          [
+           -25.015625,
+           0.015625
+          ],
+          [
+           -25.007812,
+           0.007812
+          ],
+          [
+           -25.003906,
+           0.003906
+          ],
+          [
+           -25.001953,
+           0.001953
+          ],
+          [
+           -25.0,
+           0.0
+          ],
+          [
+           -24.998047,
+           0.0
+          ],
+          [
+           -24.996094,
+           0.0
+          ],
+          [
+           -24.992188,
+           0.0
+          ],
+          [
+           -24.984375,
+           0.0
+          ],
+          [
+           -24.96875,
+           0.0
+          ],
+          [
+           -24.9375,
+           0.0
+          ],
+          [
+           -24.875,
+           0.0
+          ],
+          [
+           -24.75,
+           0.0
+          ],
+          [
+           -24.5,
+           0.0
+          ],
+          [
+           -24.0,
+           0.0
+          ],
+          [
+           -23.5,
+           0.0
+          ],
+          [
+           -23.0,
+           0.0
+          ],
+          [
+           -22.5,
+           0.0
+          ],
+          [
+           -22.0,
+           0.0
+          ],
+          [
+           -21.5,
+           0.0
+          ],
+          [
+           -21.0,
+           0.0
+          ],
+          [
+           -20.5,
+           0.0
+          ],
+          [
+           -20.0,
+           0.0
+          ],
+          [
+           -19.5,
+           0.0
+          ],
+          [
+           -19.0,
+           0.0
+          ],
+          [
+           -18.5,
+           0.0
+          ],
+          [
+           -18.0,
+           0.0
+          ],
+          [
+           -17.5,
+           0.0
+          ],
+          [
+           -17.0,
+           0.0
+          ],
+          [
+           -16.5,
+           0.0
+          ],
+          [
+           -16.0,
+           0.0
+          ],
+          [
+           -15.5,
+           0.0
+          ],
+          [
+           -15.0,
+           0.0
+          ],
+          [
+           -14.5,
+           0.0
+          ],
+          [
+           -14.0,
+           0.0
+          ],
+          [
+           -13.5,
+           0.0
+          ],
+          [
+           -13.25,
+           0.0
+          ],
+          [
+           -13.125,
+           0.0
+          ],
+          [
+           -13.0625,
+           0.0
+          ],
+          [
+           -13.03125,
+           0.0
+          ],
+          [
+           -13.015625,
+           0.0
+          ],
+          [
+           -13.007812,
+           0.0
+          ],
+          [
+           -13.003906,
+           0.0
+          ],
+          [
+           -13.001953,
+           0.0
+          ],
+          [
+           -13.0,
+           0.0
+          ],
+          [
+           -12.998047,
+           0.001953
+          ],
+          [
+           -12.996094,
+           0.003906
+          ],
+          [
+           -12.992188,
+           0.007812
+          ],
+          [
+           -12.984375,
+           0.015625
+          ],
+          [
+           -12.96875,
+           0.03125
+          ],
+          [
+           -12.9375,
+           0.0625
+          ],
+          [
+           -12.875,
+           0.125
+          ],
+          [
+           -12.75,
+           0.25
+          ],
+          [
+           -12.71875,
+           0.28125
+          ],
+          [
+           -12.710938,
+           0.289062
+          ],
+          [
+           -12.707031,
+           0.292969
+          ],
+          [
+           -12.705078,
+           0.294922
+          ],
+          [
+           -12.703125,
+           0.296875
+          ],
+          [
+           -12.6875,
+           0.3125
+          ],
+          [
+           -12.625,
+           0.375
+          ],
+          [
+           -12.5,
+           0.5
+          ],
+          [
+           -12.0,
+           1.0
+          ],
+          [
+           -11.5,
+           1.5
+          ],
+          [
+           -11.0,
+           2.0
+          ],
+          [
+           -10.5,
+           2.5
+          ],
+          [
+           -10.0,
+           3.0
+          ],
+          [
+           -9.5,
+           3.5
+          ],
+          [
+           -9.0,
+           4.0
+          ],
+          [
+           -8.5,
+           4.5
+          ],
+          [
+           -8.0,
+           5.0
+          ],
+          [
+           -7.5,
+           5.5
+          ],
+          [
+           -7.0,
+           6.0
+          ],
+          [
+           -6.5,
+           6.5
+          ],
+          [
+           -6.0,
+           7.0
+          ],
+          [
+           -5.5,
+           7.5
+          ],
+          [
+           -5.0,
+           8.0
+          ],
+          [
+           -4.5,
+           8.5
+          ],
+          [
+           -4.0,
+           9.0
+          ],
+          [
+           -3.5,
+           9.5
+          ],
+          [
+           -3.0,
+           10.0
+          ],
+          [
+           -2.5,
+           10.5
+          ],
+          [
+           -2.0,
+           11.0
+          ],
+          [
+           -1.5,
+           11.5
+          ],
+          [
+           -1.0,
+           12.0
+          ],
+          [
+           -0.5,
+           12.5
+          ],
+          [
+           0.0,
+           13.0
+          ]
+         ]
+        },
+        {
+         "moving": "module",
+         "obstacle": "housing",
+         "status": "PASS",
+         "reason": "proven >= 0.874898 mm over the stroke",
+         "requirement_mm": 0.3,
+         "allowed_contact": null,
+         "reasons": [],
+         "bbox_moving": [
+          -11.0,
+          -4.0,
+          3.0,
+          11.0,
+          4.0,
+          13.0
+         ],
+         "bbox_obstacle": [
+          -25.0,
+          -15.0,
+          -0.0,
+          25.0,
+          15.0,
+          28.0
+         ],
+         "dimension": null,
+         "closest": {
+          "distance_mm": 1.0,
+          "travel_mm": -25.0,
+          "stroke_mm": 2.0,
+          "translation_mm": [
+           -0.0,
+           -0.0,
+           25.0
+          ],
+          "point_on_moving": [
+           -11.0,
+           -4.0,
+           28.0
+          ],
+          "point_on_obstacle": [
+           -11.0,
+           -5.0,
+           28.0
+          ],
+          "overlap_mm3": null
+         },
+         "end_of_travel_window": null,
+         "stop_certificate": null,
+         "contact_intervals": [],
+         "certified_lower_bound_mm": 0.875,
+         "violations": [],
+         "allowed_contacts": [],
+         "coverage": {
+          "poses_evaluated": 95,
+          "spacing_mm": [
+           0.125,
+           0.5
+          ],
+          "could_hide_violation_mm": [],
+          "not_proven_above_band_mm": [],
+          "faces_used_moving_obstacle": [
+           "6/6",
+           "7/14"
+          ]
+         },
+         "probes": [],
+         "seconds": 0.189,
+         "profile": [
+          [
+           -27.0,
+           2.236068
+          ],
+          [
+           -26.5,
+           1.802776
+          ],
+          [
+           -26.0,
+           1.414214
+          ],
+          [
+           -25.5,
+           1.118034
+          ],
+          [
+           -25.25,
+           1.030776
+          ],
+          [
+           -25.0,
+           1.0
+          ],
+          [
+           -24.875,
+           1.0
+          ],
+          [
+           -24.75,
+           1.0
+          ],
+          [
+           -24.625,
+           1.0
+          ],
+          [
+           -24.5,
+           1.0
+          ],
+          [
+           -24.375,
+           1.0
+          ],
+          [
+           -24.25,
+           1.0
+          ],
+          [
+           -24.125,
+           1.0
+          ],
+          [
+           -24.0,
+           1.0
+          ],
+          [
+           -23.875,
+           1.0
+          ],
+          [
+           -23.75,
+           1.0
+          ],
+          [
+           -23.625,
+           1.0
+          ],
+          [
+           -23.5,
+           1.0
+          ],
+          [
+           -23.375,
+           1.0
+          ],
+          [
+           -23.25,
+           1.0
+          ],
+          [
+           -23.125,
+           1.0
+          ],
+          [
+           -23.0,
+           1.0
+          ],
+          [
+           -22.875,
+           1.0
+          ],
+          [
+           -22.75,
+           1.0
+          ],
+          [
+           -22.625,
+           1.0
+          ],
+          [
+           -22.5,
+           1.0
+          ],
+          [
+           -22.375,
+           1.0
+          ],
+          [
+           -22.25,
+           1.0
+          ],
+          [
+           -22.125,
+           1.0
+          ],
+          [
+           -22.0,
+           1.0
+          ],
+          [
+           -21.875,
+           1.0
+          ],
+          [
+           -21.75,
+           1.0
+          ],
+          [
+           -21.625,
+           1.0
+          ],
+          [
+           -21.5,
+           1.0
+          ],
+          [
+           -21.25,
+           1.0
+          ],
+          [
+           -21.0,
+           1.0
+          ],
+          [
+           -20.75,
+           1.0
+          ],
+          [
+           -20.5,
+           1.0
+          ],
+          [
+           -20.25,
+           1.0
+          ],
+          [
+           -20.0,
+           1.0
+          ],
+          [
+           -19.75,
+           1.0
+          ],
+          [
+           -19.5,
+           1.0
+          ],
+          [
+           -19.25,
+           1.0
+          ],
+          [
+           -19.0,
+           1.0
+          ],
+          [
+           -18.75,
+           1.0
+          ],
+          [
+           -18.5,
+           1.0
+          ],
+          [
+           -18.25,
+           1.0
+          ],
+          [
+           -18.0,
+           1.0
+          ],
+          [
+           -17.75,
+           1.0
+          ],
+          [
+           -17.5,
+           1.0
+          ],
+          [
+           -17.25,
+           1.0
+          ],
+          [
+           -17.0,
+           1.0
+          ],
+          [
+           -16.75,
+           1.0
+          ],
+          [
+           -16.5,
+           1.0
+          ],
+          [
+           -16.25,
+           1.0
+          ],
+          [
+           -16.0,
+           1.0
+          ],
+          [
+           -15.75,
+           1.0
+          ],
+          [
+           -15.5,
+           1.0
+          ],
+          [
+           -15.25,
+           1.0
+          ],
+          [
+           -15.0,
+           1.0
+          ],
+          [
+           -14.75,
+           1.0
+          ],
+          [
+           -14.5,
+           1.0
+          ],
+          [
+           -14.25,
+           1.0
+          ],
+          [
+           -14.0,
+           1.0
+          ],
+          [
+           -13.75,
+           1.0
+          ],
+          [
+           -13.5,
+           1.0
+          ],
+          [
+           -13.25,
+           1.0
+          ],
+          [
+           -13.0,
+           1.0
+          ],
+          [
+           -12.75,
+           1.030776
+          ],
+          [
+           -12.5,
+           1.118034
+          ],
+          [
+           -12.0,
+           1.414214
+          ],
+          [
+           -11.5,
+           1.802776
+          ],
+          [
+           -11.0,
+           2.236068
+          ],
+          [
+           -10.5,
+           2.692582
+          ],
+          [
+           -10.0,
+           3.162278
+          ],
+          [
+           -9.5,
+           3.640055
+          ],
+          [
+           -9.0,
+           4.123106
+          ],
+          [
+           -8.5,
+           4.609772
+          ],
+          [
+           -8.0,
+           5.09902
+          ],
+          [
+           -7.5,
+           5.59017
+          ],
+          [
+           -7.0,
+           6.082763
+          ],
+          [
+           -6.5,
+           6.576473
+          ],
+          [
+           -6.0,
+           7.0
+          ],
+          [
+           -5.5,
+           6.5
+          ],
+          [
+           -5.0,
+           6.0
+          ],
+          [
+           -4.5,
+           5.5
+          ],
+          [
+           -4.0,
+           5.0
+          ],
+          [
+           -3.5,
+           4.5
+          ],
+          [
+           -3.0,
+           4.0
+          ],
+          [
+           -2.5,
+           3.5
+          ],
+          [
+           -2.0,
+           3.0
+          ],
+          [
+           -1.5,
+           2.5
+          ],
+          [
+           -1.0,
+           2.0
+          ],
+          [
+           -0.5,
+           1.5
+          ],
+          [
+           0.0,
+           1.0
+          ]
+         ]
+        }
+       ],
+       "seconds": 0.36,
+       "summary": {
+        "headline": "FAIL: module / cable_clip",
+        "lines": [
+         "FAIL: module / cable_clip",
+         "first clearance violation about 1.705 mm into the -Z stroke (boundary between 1.705 and 1.705 mm), against the 0.3 mm requirement",
+         "first contact near 2.000 mm into the stroke (between 2.000 and 2.000 mm)",
+         "sampled overlap up to 6.00 mm^3 between 2.002 and 13.998 mm (volumes at evaluated poses, not a depth)",
+         "change: cable_clip reaches 0.500 mm into the path of module in Y (its face at Y = 3.500 mm, the plug's edge at Y = 4.000 mm; measured on the 3D overlap at stroke 4.000 mm, near XYZ (0.00, 3.75, 27.00)): move that cable_clip face by at least 0.800 mm toward +Y (0.500 mm overlap + 0.3 mm requirement), or make module smaller in Y",
+         "requirement 0.3 mm: declared test values: start 27 mm above the drawn (installed) pose, 2 mm above the bridge; floor 0.300 mm",
+         "stroke checked: 27 mm along -Z, from STEP offset -27 to 0 mm; only this stretch of motion is covered"
+        ],
+        "blocking_or_limiting": {
+         "moving": "module",
+         "obstacle": "cable_clip"
+        },
+        "inspect": {
+         "obstacle": "cable_clip",
+         "xyz_mm": [
+          -3.0,
+          3.5,
+          28.0
+         ],
+         "mover_xyz_mm": [
+          -3.0,
+          3.5,
+          28.002
+         ],
+         "at_stroke_mm": 1.998047,
+         "how": "in CAD, measure or section cable_clip near assembly XYZ (-3.00, 3.50, 28.00) mm; a section plane Z = 28.00 mm passes through it"
+        },
+        "dimension": {
+         "kind": "head-on",
+         "part": "cable_clip",
+         "axis": "Y",
+         "overlap_mm": 0.5,
+         "requirement_mm": 0.3,
+         "change_mm": 0.8,
+         "direction": "+Y",
+         "sides": [
+          "+Y"
+         ],
+         "xyz_mm": [
+          0.0,
+          3.75,
+          27.0
+         ],
+         "measured_at_stroke_mm": 4.0,
+         "text": "cable_clip reaches 0.500 mm into the path of module in Y (its face at Y = 3.500 mm, the plug's edge at Y = 4.000 mm; measured on the 3D overlap at stroke 4.000 mm, near XYZ (0.00, 3.75, 27.00)): move that cable_clip face by at least 0.800 mm toward +Y (0.500 mm overlap + 0.3 mm requirement), or make module smaller in Y"
+        },
+        "next_steps": [
+         "in CAD, move module -25.295 mm along -Z from its drawn pose (STEP offset of the first violation, 1.705 mm into the stroke) and look at cable_clip there; the change line says which face to move and by how much. Re-export in the same frame and rerun this rule"
+        ]
+       },
+       "mode": "general",
+       "start_pose": {
+        "inside_bounding_boxes_of": []
+       }
+      },
+      "sections": [
+       {
+        "id": "fit_module/lower_module/nominal_limiting",
+        "role": "nominal_limiting",
+        "item": "@1:module | @1:cable_clip",
+        "plane": {
+         "label": "Z = 28.00",
+         "origin_mm": [
+          -3.0,
+          3.5,
+          28.0
+         ],
+         "normal": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "u_axis": [
+          1.0,
+          0.0,
+          0.0
+         ],
+         "v_axis": [
+          0.0,
+          1.0,
+          0.0
+         ]
+        },
+        "pose": {
+         "stroke_mm": 2.0,
+         "travel_mm": -25.0,
+         "scenario": null
+        },
+        "mover": {
+         "part": "@1:module",
+         "loops": [
+          [
+           [
+            -11.0,
+            -4.0
+           ],
+           [
+            -11.0,
+            4.0
+           ],
+           [
+            7.0,
+            4.0
+           ],
+           [
+            7.0,
+            -4.0
+           ]
+          ]
+         ]
+        },
+        "obstacle": {
+         "part": "@1:cable_clip",
+         "loops": [
+          [
+           [
+            -3.0,
+            3.5
+           ],
+           [
+            -3.0,
+            5.0
+           ],
+           [
+            3.0,
+            5.0
+           ],
+           [
+            3.0,
+            3.5
+           ]
+          ]
+         ]
+        },
+        "points": {
+         "mover_uv": [
+          -3.0,
+          3.5
+         ],
+         "obstacle_uv": [
+          -3.0,
+          3.5
+         ]
+        },
+        "points_xyz_mm": {
+         "mover": [
+          -3.0,
+          3.5,
+          28.0
+         ],
+         "obstacle": [
+          -3.0,
+          3.5,
+          28.0
+         ]
+        },
+        "gap_mm": 0.0,
+        "profile_mm": 0.0,
+        "requirement_mm": 0.3,
+        "margin_mm": -0.3,
+        "reported_margin_mm": -0.8,
+        "window_mm": [
+         -13.0,
+         -6.5,
+         7.0,
+         13.5
+        ],
+        "cut": "transverse",
+        "pose_detail": {
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "frame": "assembly frame of input slot 1, mm",
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          25.0
+         ]
+        },
+        "gap_vector": {
+         "vector_mm": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "length_mm": 0.0,
+         "along_motion_mm": 0.0,
+         "transverse_mm": 0.0,
+         "axial": true,
+         "criterion": "axial when |along| >= 0.7 x length or transverse <= 0.01 mm"
+        },
+        "notes": [
+         "the gap is axial (along the motion): this cut across the motion cannot show it; see the longitudinal section at the same pose"
+        ],
+        "seconds": 0.003,
+        "limiting_pose": {
+         "item": "@1:module | @1:cable_clip",
+         "stroke_mm": 2.0,
+         "scenario": null,
+         "margin_mm": -0.8,
+         "margin_kind": "evaluated",
+         "same_pose": true
+        }
+       },
+       {
+        "id": "fit_module/lower_module/nominal_limiting/longitudinal",
+        "role": "nominal_limiting",
+        "item": "@1:module | @1:cable_clip",
+        "plane": {
+         "label": "Y = 3.50",
+         "origin_mm": [
+          -3.0,
+          3.5,
+          28.0
+         ],
+         "normal": [
+          0.0,
+          1.0,
+          0.0
+         ],
+         "u_axis": [
+          1.0,
+          0.0,
+          0.0
+         ],
+         "v_axis": [
+          0.0,
+          0.0,
+          1.0
+         ]
+        },
+        "pose": {
+         "stroke_mm": 2.0,
+         "travel_mm": -25.0,
+         "scenario": null
+        },
+        "mover": {
+         "part": "@1:module",
+         "loops": [
+          [
+           [
+            -11.0,
+            28.0
+           ],
+           [
+            7.0,
+            28.0
+           ],
+           [
+            7.0,
+            38.0
+           ],
+           [
+            -11.0,
+            38.0
+           ]
+          ]
+         ]
+        },
+        "obstacle": {
+         "part": "@1:cable_clip",
+         "loops": [
+          [
+           [
+            -3.0,
+            26.0
+           ],
+           [
+            3.0,
+            26.0
+           ],
+           [
+            3.0,
+            28.0
+           ],
+           [
+            -3.0,
+            28.0
+           ]
+          ]
+         ]
+        },
+        "points": {
+         "mover_uv": [
+          -3.0,
+          28.0
+         ],
+         "obstacle_uv": [
+          -3.0,
+          28.0
+         ]
+        },
+        "points_xyz_mm": {
+         "mover": [
+          -3.0,
+          3.5,
+          28.0
+         ],
+         "obstacle": [
+          -3.0,
+          3.5,
+          28.0
+         ]
+        },
+        "gap_mm": 0.0,
+        "profile_mm": 0.0,
+        "requirement_mm": 0.3,
+        "margin_mm": -0.3,
+        "reported_margin_mm": -0.8,
+        "window_mm": [
+         -13.0,
+         18.0,
+         7.0,
+         38.0
+        ],
+        "pose_detail": {
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "frame": "assembly frame of input slot 1, mm",
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          25.0
+         ]
+        },
+        "cut": "longitudinal",
+        "gap_vector": {
+         "vector_mm": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "length_mm": 0.0,
+         "along_motion_mm": 0.0,
+         "transverse_mm": 0.0,
+         "axial": true,
+         "criterion": "axial when |along| >= 0.7 x length or transverse <= 0.01 mm"
+        },
+        "notes": [
+         "longitudinal cut: the plane contains the motion direction and the obstacle's closest point (normal = motion x transverse offset, the offset being numerically zero: the first assembly axis perpendicular to the motion)"
+        ],
+        "seconds": 0.003,
+        "limiting_pose": {
+         "item": "@1:module | @1:cable_clip",
+         "stroke_mm": 2.0,
+         "scenario": null,
+         "margin_mm": -0.8,
+         "margin_kind": "evaluated",
+         "same_pose": true
+        }
+       },
+       {
+        "id": "fit_module/lower_module/nominal_failure",
+        "role": "nominal_failure",
+        "item": "@1:module | @1:cable_clip",
+        "plane": {
+         "label": "Z = 28.00",
+         "origin_mm": [
+          -3.0,
+          3.5,
+          28.0
+         ],
+         "normal": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "u_axis": [
+          1.0,
+          0.0,
+          0.0
+         ],
+         "v_axis": [
+          0.0,
+          1.0,
+          0.0
+         ]
+        },
+        "pose": {
+         "stroke_mm": 1.705078,
+         "travel_mm": -25.294922,
+         "scenario": null
+        },
+        "mover": {
+         "part": "@1:module",
+         "loops": [
+          [
+           [
+            -11.0,
+            -4.0
+           ],
+           [
+            -11.0,
+            4.0
+           ],
+           [
+            7.0,
+            4.0
+           ],
+           [
+            7.0,
+            -4.0
+           ]
+          ]
+         ],
+         "cut_offset_mm": -0.294922
+        },
+        "obstacle": {
+         "part": "@1:cable_clip",
+         "loops": [
+          [
+           [
+            -3.0,
+            3.5
+           ],
+           [
+            -3.0,
+            5.0
+           ],
+           [
+            3.0,
+            5.0
+           ],
+           [
+            3.0,
+            3.5
+           ]
+          ]
+         ]
+        },
+        "points": {
+         "mover_uv": [
+          -3.0,
+          3.5
+         ],
+         "obstacle_uv": [
+          -3.0,
+          3.5
+         ]
+        },
+        "points_xyz_mm": {
+         "mover": [
+          -3.0,
+          3.5,
+          28.2949
+         ],
+         "obstacle": [
+          -3.0,
+          3.5,
+          28.0
+         ]
+        },
+        "gap_mm": 0.294922,
+        "profile_mm": 0.0,
+        "requirement_mm": 0.3,
+        "margin_mm": -0.005078,
+        "reported_margin_mm": -0.8,
+        "window_mm": [
+         -13.0,
+         -6.5,
+         7.0,
+         13.5
+        ],
+        "notes": [
+         "mover: does not reach the section plane; drawn cut through its own closest point, -0.295 mm along the normal",
+         "the gap is axial (along the motion): this cut across the motion cannot show it; see the longitudinal section at the same pose"
+        ],
+        "cut": "transverse",
+        "pose_detail": {
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "frame": "assembly frame of input slot 1, mm",
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          25.294922
+         ]
+        },
+        "gap_vector": {
+         "vector_mm": [
+          0.0,
+          0.0,
+          -0.294922
+         ],
+         "length_mm": 0.294922,
+         "along_motion_mm": 0.294922,
+         "transverse_mm": 0.0,
+         "axial": true,
+         "criterion": "axial when |along| >= 0.7 x length or transverse <= 0.01 mm"
+        },
+        "seconds": 0.002,
+        "limiting_pose": {
+         "item": "@1:module | @1:cable_clip",
+         "stroke_mm": 2.0,
+         "scenario": null,
+         "margin_mm": -0.8,
+         "margin_kind": "evaluated",
+         "same_pose": false
+        }
+       },
+       {
+        "id": "fit_module/lower_module/nominal_failure/longitudinal",
+        "role": "nominal_failure",
+        "item": "@1:module | @1:cable_clip",
+        "plane": {
+         "label": "Y = 3.50",
+         "origin_mm": [
+          -3.0,
+          3.5,
+          28.0
+         ],
+         "normal": [
+          0.0,
+          1.0,
+          0.0
+         ],
+         "u_axis": [
+          1.0,
+          0.0,
+          0.0
+         ],
+         "v_axis": [
+          0.0,
+          0.0,
+          1.0
+         ]
+        },
+        "pose": {
+         "stroke_mm": 1.705078,
+         "travel_mm": -25.294922,
+         "scenario": null
+        },
+        "mover": {
+         "part": "@1:module",
+         "loops": [
+          [
+           [
+            -11.0,
+            28.2949
+           ],
+           [
+            7.0,
+            28.2949
+           ],
+           [
+            7.0,
+            38.2949
+           ],
+           [
+            -11.0,
+            38.2949
+           ]
+          ]
+         ]
+        },
+        "obstacle": {
+         "part": "@1:cable_clip",
+         "loops": [
+          [
+           [
+            -3.0,
+            26.0
+           ],
+           [
+            3.0,
+            26.0
+           ],
+           [
+            3.0,
+            28.0
+           ],
+           [
+            -3.0,
+            28.0
+           ]
+          ]
+         ]
+        },
+        "points": {
+         "mover_uv": [
+          -3.0,
+          28.294922
+         ],
+         "obstacle_uv": [
+          -3.0,
+          28.0
+         ]
+        },
+        "points_xyz_mm": {
+         "mover": [
+          -3.0,
+          3.5,
+          28.2949
+         ],
+         "obstacle": [
+          -3.0,
+          3.5,
+          28.0
+         ]
+        },
+        "gap_mm": 0.294922,
+        "profile_mm": 0.0,
+        "requirement_mm": 0.3,
+        "margin_mm": -0.005078,
+        "reported_margin_mm": -0.8,
+        "window_mm": [
+         -13.0,
+         18.0,
+         7.0,
+         38.2949
+        ],
+        "pose_detail": {
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "frame": "assembly frame of input slot 1, mm",
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          25.294922
+         ]
+        },
+        "cut": "longitudinal",
+        "gap_vector": {
+         "vector_mm": [
+          0.0,
+          0.0,
+          -0.294922
+         ],
+         "length_mm": 0.294922,
+         "along_motion_mm": 0.294922,
+         "transverse_mm": 0.0,
+         "axial": true,
+         "criterion": "axial when |along| >= 0.7 x length or transverse <= 0.01 mm"
+        },
+        "notes": [
+         "longitudinal cut: the plane contains the motion direction and the obstacle's closest point (normal = motion x transverse offset, the offset being numerically zero: the first assembly axis perpendicular to the motion)"
+        ],
+        "seconds": 0.002,
+        "limiting_pose": {
+         "item": "@1:module | @1:cable_clip",
+         "stroke_mm": 2.0,
+         "scenario": null,
+         "margin_mm": -0.8,
+         "margin_kind": "evaluated",
+         "same_pose": false
+        }
+       }
+      ],
+      "seconds": 0.4,
+      "tolerance_skipped": false,
+      "record": {
+       "schema": 1,
+       "rule": "fit_module/lower_module",
+       "frame": {
+        "units": "mm",
+        "inputs": [
+         {
+          "role": "a",
+          "slot": 1,
+          "file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+          "sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a"
+         }
+        ],
+        "datums": [],
+        "envelopes": [],
+        "state": {
+         "id": "assembled",
+         "from": null,
+         "present_solids": 3,
+         "present": "*",
+         "removed": [],
+         "added": [],
+         "after": [],
+         "after_keys": [],
+         "chain": [
+          "assembled"
+         ],
+         "actions": [],
+         "unresolved": []
+        }
+       },
+       "occurrences": [
+        {
+         "role": "moving",
+         "selection": "alias",
+         "aliases": [
+          "module"
+         ],
+         "solids": [
+          "@1:module"
+         ],
+         "count": 1,
+         "membership_sha256": "1e174507f99ce0d92c3511885a36e3e880be370f67e253e982b531096c25d3a1"
+        },
+        {
+         "role": "obstacles",
+         "selection": "*",
+         "aliases": [],
+         "solids": [
+          "@1:housing",
+          "@1:cable_clip"
+         ],
+         "count": 2,
+         "membership_sha256": "19033976e0aba6436b33f1ae37c336950f457ae1c8aa29d83f62f7aba636b615"
+        }
+       ],
+       "dependencies": [
+        {
+         "alias": "module",
+         "roles": [
+          "moving"
+         ],
+         "via": [
+          "role moving"
+         ],
+         "required": true,
+         "status": "matched",
+         "identity": "unchanged",
+         "state": "resolved",
+         "usable": true,
+         "irrelevant_because": null,
+         "candidate_rebind": null
+        }
+       ],
+       "tolerances": {
+        "declared": [],
+        "applicable": [],
+        "applied": [],
+        "not_applied": [],
+        "out_of_scope": []
+       },
+       "binding": {
+        "pinned": true,
+        "sha256": "1f2a348ce6a4823553c00625eba5dbdc427f8ed2aa660bf6c2dd5a87ba317cd6",
+        "pinned_sha256": "1f2a348ce6a4823553c00625eba5dbdc427f8ed2aa660bf6c2dd5a87ba317cd6",
+        "changes": [],
+        "rebinds": [],
+        "accepted": [],
+        "current": {
+         "rule": "fit_module/lower_module",
+         "roles": {
+          "moving": [
+           {
+            "key": "@1:module",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1760.0,
+             "extents_mm": [
+              22.0,
+              8.0,
+              10.0
+             ],
+             "centroid_mm": [
+              0.0,
+              0.0,
+              8.0
+             ]
+            }
+           }
+          ],
+          "obstacles": [
+           {
+            "key": "@1:housing",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 11280.0,
+             "extents_mm": [
+              50.0,
+              30.0,
+              28.0
+             ],
+             "centroid_mm": [
+              0.0,
+              0.0,
+              13.4468
+             ]
+            }
+           },
+           {
+            "key": "@1:cable_clip",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 18.0,
+             "extents_mm": [
+              6.0,
+              1.5,
+              2.0
+             ],
+             "centroid_mm": [
+              0.0,
+              4.25,
+              27.0
+             ]
+            }
+           }
+          ]
+         },
+         "tolerances": [],
+         "datums": [],
+         "context": {
+          "datums": [],
+          "state": {
+           "id": "assembled",
+           "present": [
+            "@1:housing",
+            "@1:cable_clip",
+            "@1:module"
+           ],
+           "removed": {},
+           "added": {}
+          },
+          "envelope": null
+         },
+         "rebinds": []
+        }
+       },
+       "proof": {
+        "required": "nominal",
+        "obtained": "none",
+        "complete": false
+       },
+       "gate": {
+        "pass_allowed": true,
+        "blocking": [],
+        "verified_failure": true,
+        "unverified_failure": null
+       },
+       "semantic_sha256": "b7d3cf2ce6e266320123a30216287b03b64f1ed848d347351c42b7ce6a359498",
+       "binding_sha256": "1f2a348ce6a4823553c00625eba5dbdc427f8ed2aa660bf6c2dd5a87ba317cd6",
+       "definition_sha256": "e21a9b92591eea5c158dfcc29a33f028ea538e699e599f1d522a84669d72f071"
+      },
+      "witnesses": [
+       {
+        "id": "fit_module/lower_module/first_violation",
+        "kind": "first_violation",
+        "rule": "fit_module/lower_module",
+        "item": "@1:module | @1:cable_clip",
+        "source": "result.first_violation",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+          "sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:module"
+         ],
+         "envelope": null,
+         "key": "@1:module"
+        },
+        "obstacle": {
+         "solids": [
+          "@1:cable_clip"
+         ]
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm",
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "start_mm": -27.0,
+         "stroke_mm": 1.705078,
+         "travel_mm": -25.294922,
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          25.294922
+         ],
+         "solid_offsets_mm": {},
+         "rotations": [],
+         "scenario": null
+        },
+        "profile_mm": {
+         "@1:module": 0.0,
+         "@1:cable_clip": 0.0
+        },
+        "expected": {
+         "distance_mm": 0.294922,
+         "overlap_mm3": 0.0,
+         "requirement_mm": 0.3,
+         "profile_total_mm": 0.0,
+         "margin_mm": -0.005078,
+         "band_mm": 0.005,
+         "definite_violation": true
+        },
+        "points": {
+         "mover_xyz_mm": [
+          -3.0,
+          3.5,
+          28.294922
+         ],
+         "obstacle_xyz_mm": [
+          -3.0,
+          3.5,
+          28.0
+         ]
+        },
+        "reported": {
+         "kind": "below minimum clearance, reaching contact",
+         "bracket_travel_mm": [
+          -25.295,
+          -25.294922
+         ],
+         "stroke_mm": 1.705078
+        },
+        "replay": "motioncheck replay RESULT.json --witness fit_module/lower_module/first_violation"
+       },
+       {
+        "id": "fit_module/lower_module/interference",
+        "kind": "interference",
+        "rule": "fit_module/lower_module",
+        "item": "@1:module | @1:cable_clip",
+        "source": "result.pairs[].contact_intervals (first pose of the first interference stretch)",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+          "sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:module"
+         ],
+         "envelope": null,
+         "key": "@1:module"
+        },
+        "obstacle": {
+         "solids": [
+          "@1:cable_clip"
+         ]
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm",
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "start_mm": -27.0,
+         "stroke_mm": 2.001953,
+         "travel_mm": -24.998047,
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          24.998047
+         ],
+         "solid_offsets_mm": {},
+         "rotations": [],
+         "scenario": null
+        },
+        "profile_mm": {
+         "@1:module": 0.0,
+         "@1:cable_clip": 0.0
+        },
+        "expected": {
+         "distance_mm": 0.0,
+         "overlap_mm3": 0.005859,
+         "requirement_mm": 0.3,
+         "profile_total_mm": 0.0,
+         "margin_mm": -0.3,
+         "band_mm": 0.005,
+         "definite_violation": true
+        },
+        "points": {
+         "mover_xyz_mm": [
+          -3.0,
+          3.5,
+          28.0
+         ],
+         "obstacle_xyz_mm": [
+          -3.0,
+          3.5,
+          28.0
+         ]
+        },
+        "reported": {
+         "overlap_max_mm3": 6.0,
+         "interval_stroke_mm": [
+          2.001953,
+          13.998047
+         ]
+        },
+        "replay": "motioncheck replay RESULT.json --witness fit_module/lower_module/interference"
+       },
+       {
+        "id": "fit_module/lower_module/limiting",
+        "kind": "limiting",
+        "rule": "fit_module/lower_module",
+        "item": "@1:module | @1:cable_clip",
+        "source": "items[limiting].where",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/app/workbench/examples/designer/designer_revA.step",
+          "sha256": "89665059fd44a2d6bd72178336b375b9cafa59e467def09ecef273c110cb049a",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:module"
+         ],
+         "envelope": null,
+         "key": "@1:module"
+        },
+        "obstacle": {
+         "solids": [
+          "@1:cable_clip"
+         ]
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm",
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "start_mm": -27.0,
+         "stroke_mm": 2.0,
+         "travel_mm": -25.0,
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          25.0
+         ],
+         "solid_offsets_mm": {},
+         "rotations": [],
+         "scenario": null
+        },
+        "profile_mm": {
+         "@1:module": 0.0,
+         "@1:cable_clip": 0.0
+        },
+        "expected": {
+         "distance_mm": 0.0,
+         "overlap_mm3": 0.0,
+         "requirement_mm": 0.3,
+         "profile_total_mm": 0.0,
+         "margin_mm": -0.3,
+         "band_mm": 0.005,
+         "definite_violation": true
+        },
+        "points": {
+         "mover_xyz_mm": [
+          -3.0,
+          3.5,
+          28.0
+         ],
+         "obstacle_xyz_mm": [
+          -3.0,
+          3.5,
+          28.0
+         ]
+        },
+        "reported": {
+         "margin_mm": -0.8,
+         "value_mm": 0.0,
+         "stroke_mm": 2.0,
+         "margin_kind": "evaluated",
+         "difference_mm": 0.5
+        },
+        "replay": "motioncheck replay RESULT.json --witness fit_module/lower_module/limiting"
+       }
+      ],
+      "overall": "FAIL",
+      "semantic_sha256": "b7d3cf2ce6e266320123a30216287b03b64f1ed848d347351c42b7ce6a359498",
+      "binding_sha256": "1f2a348ce6a4823553c00625eba5dbdc427f8ed2aa660bf6c2dd5a87ba317cd6",
+      "semantic": {
+       "definition": {
+        "kind": "insertion",
+        "values": {
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "start_mm": -27.0,
+         "travel_mm": 27.0,
+         "min_clearance_mm": 0.3,
+         "band_mm": 0.005
+        },
+        "roles": {
+         "moving": [
+          {
+           "input": "a",
+           "select": [
+            "module"
+           ],
+           "many": false
+          }
+         ],
+         "obstacles": "*"
+        },
+        "tolerances": [],
+        "context": {
+         "operation": {
+          "kind": "move",
+          "min_clearance_mm": 0.3,
+          "band_mm": 0.005,
+          "roles": {
+           "moving": [
+            {
+             "input": "a",
+             "select": [
+              "module"
+             ],
+             "many": false
+            }
+           ],
+           "obstacles": "*"
+          },
+          "from_mm": -27.0,
+          "to_mm": 0.0,
+          "direction": [
+           0.0,
+           0.0,
+           -1.0
+          ]
+         },
+         "state": [
+          {
+           "present": "*",
+           "remove": [],
+           "add": [],
+           "after": [],
+           "checked_by": [],
+           "assumed": 0.0
+          }
+         ],
+         "datums": {},
+         "envelopes": {}
+        }
+       },
+       "tolerance_ids": []
+      }
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "kind": "pose",
+     "text": "every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation"
+    }
+   ],
+   "summary": {
+    "headline": "procedure fit_module: FAIL",
+    "lines": [
+     "procedure fit_module: FAIL",
+     "assumed: every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation",
+     "first blocked: lower_module (move, state assembled), pair @1:module / @1:cable_clip, first violation at s = -25.2949 mm, worst margin of this pair -0.8000 mm",
+     "  lower_module (move, state assembled): FAIL"
+    ]
+   }
+  }
+ ],
+ "verdict": {
+  "nominal": null,
+  "tolerance": null,
+  "overall": "FAIL",
+  "procedures": "FAIL"
+ },
+ "summary": {
+  "headline": "MotionCheck designer example: module into its bay: FAIL (nominal n/a)",
+  "lines": [
+   "MotionCheck designer example: module into its bay: FAIL (nominal n/a)",
+   "procedure fit_module: FAIL"
+  ]
+ },
+ "seconds": 0.42
+}

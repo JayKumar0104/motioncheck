@@ -1,0 +1,3939 @@
+{
+ "kind": "motioncheck.project_result",
+ "schema": 1,
+ "tool": {
+  "name": "motioncheck",
+  "version": "0.7.0rc1",
+  "kernel": "OCP 8.0.1.1"
+ },
+ "project": {
+  "file": "/opt/motioncheck/app/examples/quickstart/quickstart.toml",
+  "sha256": "b89635da1bf2508cb796ce29a91a5443f7fcd1314c2ba6e21958f97ee99a957f",
+  "name": "MotionCheck quick example: lid and card",
+  "units": "mm",
+  "compare": {
+   "reduced_margin_mm": 0.01
+  }
+ },
+ "inputs": [
+  {
+   "role": "a",
+   "slot": 1,
+   "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+   "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+   "solids": 3,
+   "placement_check_ok": true,
+   "units_in_file": [
+    {
+     "unit": "millimetre",
+     "mm_per_unit": 1.0
+    }
+   ]
+  }
+ ],
+ "lock": {
+  "file": "/opt/motioncheck/app/examples/quickstart/quickstart.lock.json",
+  "present": false
+ },
+ "parts": [
+  {
+   "alias": "base",
+   "input": "a",
+   "select": [
+    "base"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "base",
+     "selector": "base",
+     "path": "base",
+     "label": "base",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 6960.0,
+    "bbox_mm": [
+     -30.0,
+     -20.0,
+     0.0,
+     30.0,
+     20.0,
+     10.0
+    ],
+    "extents_mm": [
+     60.0,
+     40.0,
+     10.0
+    ],
+    "centroid_mm": [
+     0.0,
+     0.4828,
+     2.5172
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/app/examples/quickstart/quickstart.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "lid",
+   "input": "a",
+   "select": [
+    "lid"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "lid",
+     "selector": "lid",
+     "path": "lid",
+     "label": "lid",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 1408.0,
+    "bbox_mm": [
+     -22.0,
+     -8.0,
+     10.0,
+     22.0,
+     8.0,
+     12.0
+    ],
+    "extents_mm": [
+     44.0,
+     16.0,
+     2.0
+    ],
+    "centroid_mm": [
+     0.0,
+     0.0,
+     11.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/app/examples/quickstart/quickstart.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "card",
+   "input": "a",
+   "select": [
+    "card"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "card",
+     "selector": "card",
+     "path": "card",
+     "label": "card",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 259.2,
+    "bbox_mm": [
+     -8.0,
+     13.1,
+     3.0,
+     8.0,
+     14.9,
+     12.0
+    ],
+    "extents_mm": [
+     16.0,
+     1.8,
+     9.0
+    ],
+    "centroid_mm": [
+     0.0,
+     14.0,
+     7.5
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/app/examples/quickstart/quickstart.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  }
+ ],
+ "requirements": [],
+ "reasons": [],
+ "comparison": null,
+ "options": {
+  "tolerance": true
+ },
+ "design_revision": null,
+ "procedures": [
+  {
+   "id": "demo",
+   "basis": "quick example: lift the lid off its pads; lower the card into its slot",
+   "verdict": "FAIL",
+   "first_blocked": {
+    "operation": "insert_card",
+    "key": "demo/insert_card",
+    "kind": "move",
+    "state": "assembled",
+    "required": true,
+    "effective_required": true,
+    "required_by": [],
+    "pair": [
+     "@1:card",
+     "@1:base"
+    ],
+    "pose": {
+     "stroke_mm": -5.166016,
+     "from_start_mm": 9.833984,
+     "translation_mm": [
+      0.0,
+      0.0,
+      5.166016
+     ],
+     "frame": "assembly frame of input slot 1, mm"
+    },
+    "where": {
+     "xyz_mm": [
+      -8.0,
+      13.0,
+      8.0
+     ],
+     "mover_xyz_mm": [
+      -8.0,
+      13.1,
+      8.168
+     ],
+     "plane": "Z = 8.00",
+     "at_s_mm": -5.167969,
+     "distance_mm": 0.195483,
+     "note": "last clear pose before this stretch: the two points about to meet",
+     "kind": "below minimum clearance",
+     "bracket_mm": [
+      -5.167486,
+      -5.166016
+     ],
+     "interval_mm": [
+      -5.166016,
+      0.0
+     ],
+     "interval_note": "positions s (tip or part offset along the direction) where this pair violates the requirement, first stretch",
+     "limiting": {
+      "xyz_mm": [
+       -8.0,
+       13.0,
+       8.0
+      ],
+      "mover_xyz_mm": [
+       -8.0,
+       13.1,
+       8.0
+      ],
+      "plane": "Z = 8.00",
+      "at_stroke_mm": 10.0,
+      "at_s_mm": -5.0
+     }
+    },
+    "margin_mm": -0.1,
+    "aspect": "nominal",
+    "source": "first violation",
+    "margin_note": "worst evaluated margin of this pair over the operation (an upper bound on its true minimum), not the margin at `pose`",
+    "reasons": [
+     "below_minimum"
+    ],
+    "dependents": []
+   },
+   "first_unresolved": null,
+   "informational_failures": [],
+   "transitions": [],
+   "states": [
+    {
+     "id": "assembled",
+     "from": null,
+     "present_solids": 3,
+     "present": "*",
+     "removed": [],
+     "added": [],
+     "after": [],
+     "after_keys": [],
+     "chain": [
+      "assembled"
+     ],
+     "actions": [],
+     "unresolved": []
+    }
+   ],
+   "operations": [
+    {
+     "id": "lift_lid",
+     "key": "demo/lift_lid",
+     "kind": "lift_off",
+     "state": "assembled",
+     "required": true,
+     "effective_required": true,
+     "required_by": [],
+     "basis": "declared demo values: lift 5 mm, floor 0.200 mm, near-seat interval 0.5 mm with local floor 0.050 mm",
+     "depends_on": [],
+     "blocked_by": [],
+     "prerequisites": [],
+     "prerequisite_status": "met",
+     "blocked_by_transitions": [],
+     "assumed_prerequisites": [],
+     "result_conditional": false,
+     "verdict": "PASS",
+     "overall": "PASS",
+     "evaluated": true,
+     "mover": {
+      "kind": "part",
+      "alias": "lid",
+      "solids": [
+       "@1:lid"
+      ],
+      "seat": "lid_on_pads",
+      "base": "base"
+     },
+     "frame": {
+      "axis": null,
+      "target": null,
+      "origin_mm": null,
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "frame": "assembly frame of input slot 1, mm",
+      "origin_note": "t = 0 is the CAD-seated pose; t is the translation along the seat normal"
+     },
+     "path": {
+      "from_mm": 0.0,
+      "to_mm": 5.0,
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "near_seat_mm": 0.5
+     },
+     "condition": {
+      "min_clearance_mm": 0.2,
+      "band_mm": 0.005,
+      "stop": null,
+      "seat": "lid_on_pads",
+      "near_seat_mm": 0.5,
+      "near_seat_floor_mm": 0.05
+     },
+     "datums": [],
+     "claims": [
+      "lift-off from the declared seat (2 face pairs) along +n = [0, 0, 1] to 5 mm: contact only through the declared faces at t = 0, no penetration for t in [0, 5], near-seat gap \u2265 0.05 mm over [0, 0.5], \u2265 0.2 mm to the base over [0.5, 5] and to every other present solid over [0, 5]",
+      "the reverse motion: lowering from t = 5 mm onto the seat, contact only at t = 0 through the declared faces"
+     ],
+     "claims_conditional_on": [],
+     "not_claimed": [
+      "tip engagement",
+      "hand/handle access",
+      "thread engagement",
+      "force",
+      "deformation",
+      "fit range of printed parts",
+      "screw withdrawal"
+     ],
+     "requirement": {
+      "id": "demo/lift_lid",
+      "kind": "lift_off",
+      "definition": {
+       "requirement": {
+        "band_mm": 0.005,
+        "base": "base",
+        "basis": "declared demo values: lift 5 mm, floor 0.200 mm, near-seat interval 0.5 mm with local floor 0.050 mm",
+        "direction": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "id": "demo/lift_lid",
+        "kind": "lift_off",
+        "min_clearance_mm": 0.2,
+        "moving": "lid",
+        "near_seat_floor_mm": 0.05,
+        "near_seat_mm": 0.5,
+        "obstacles": "*",
+        "seat": "lid_on_pads",
+        "to_mm": 5.0
+       },
+       "parts": {
+        "base": {
+         "input": "a",
+         "select": [
+          "base"
+         ],
+         "many": false
+        },
+        "lid": {
+         "input": "a",
+         "select": [
+          "lid"
+         ],
+         "many": false
+        }
+       },
+       "tolerances": []
+      },
+      "definition_sha256": "846f6a02a4e957462a896312d3aac5a9f927d61a3753b27380b08b66fdf623cc",
+      "basis": "declared demo values: lift 5 mm, floor 0.200 mm, near-seat interval 0.5 mm with local floor 0.050 mm",
+      "parts": {
+       "moving": [
+        "lid"
+       ],
+       "base": [
+        "base"
+       ],
+       "obstacles": "*"
+      },
+      "verdict": "PASS",
+      "evaluated": true,
+      "reasons": [],
+      "margin": {
+       "margin_mm": 0.3,
+       "margin_proved_mm": 0.3,
+       "item": "@1:lid | @1:base",
+       "label": "lid / base (seat lid_on_pads)",
+       "requirement_mm": 0.05,
+       "value_mm": 2.0
+      },
+      "items": [
+       {
+        "key": "lift_off:others_by_bounding_box",
+        "kind": "pruned_obstacles",
+        "label": "1 other solid pair(s), clear by bounding box",
+        "parts": [],
+        "status": "PASS",
+        "value_mm": null,
+        "requirement_mm": 0.2,
+        "margin_mm": null,
+        "margin_proved_mm": 4.9,
+        "margin_kind": "at_least",
+        "where": null,
+        "correction": null,
+        "stage": "others",
+        "solids": [
+         "@1:card"
+        ]
+       },
+       {
+        "key": "@1:lid | @1:base",
+        "kind": "seat_pair",
+        "label": "lid / base (seat lid_on_pads)",
+        "parts": [
+         "@1:lid",
+         "@1:base"
+        ],
+        "status": "PASS",
+        "value_mm": 2.0,
+        "requirement_mm": 0.05,
+        "margin_mm": 0.3,
+        "margin_proved_mm": 0.3,
+        "margin_kind": "evaluated",
+        "where": {
+         "xyz_mm": [
+          -20.0,
+          -6.0,
+          10.0
+         ],
+         "mover_xyz_mm": [
+          -20.0,
+          -6.0,
+          10.5
+         ],
+         "plane": "Z = 10.00",
+         "at_stroke_mm": 0.5,
+         "at_t_mm": 0.5
+        },
+        "correction": null,
+        "stage": "seat",
+        "local_margin_mm": 1.95,
+        "clear_segment_margin_mm": 0.3,
+        "floor_mm": 0.2,
+        "allowance": "granted"
+       }
+      ],
+      "summary": {
+       "headline": "demo/lift_lid (lift_off): PASS",
+       "lines": [
+        "demo/lift_lid (lift_off): PASS",
+        "limiting: lid / base (seat lid_on_pads): margin +0.3000 mm (value 2.0000 mm, requirement 0.05 mm); proven >= +0.299898 mm",
+        "basis: declared demo values: lift 5 mm, floor 0.200 mm, near-seat interval 0.5 mm with local floor 0.050 mm"
+       ]
+      },
+      "tolerance": null,
+      "result": {
+       "kind": "lift_off",
+       "verdict": "PASS",
+       "reasons": [],
+       "seat": {
+        "id": "lid_on_pads",
+        "moving": "lid",
+        "base": "base",
+        "normal": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "plane_offset_mm": 10.0,
+        "pairs": [
+         {
+          "name": "pad_a",
+          "status": "seated",
+          "moving_face": {
+           "alias": "lid",
+           "solid": "@1:lid",
+           "face_index": 5,
+           "surface": "plane",
+           "normal": [
+            0.0,
+            0.0,
+            -1.0
+           ],
+           "plane_offset_mm": 10.0,
+           "area_mm2": 704.0,
+           "bbox_mm": [
+            -22.0,
+            -8.0,
+            10.0,
+            22.0,
+            8.0,
+            10.0
+           ],
+           "distance_from_near_mm": 0.0,
+           "status": "resolved",
+           "message": "measured: plane of @1:lid face 5, 0.000000 mm from moving_near_mm [-15.0, 0.0, 10.0]"
+          },
+          "base_face": {
+           "alias": "base",
+           "solid": "@1:base",
+           "face_index": 23,
+           "surface": "plane",
+           "normal": [
+            0.0,
+            0.0,
+            1.0
+           ],
+           "plane_offset_mm": 10.0,
+           "area_mm2": 120.0,
+           "bbox_mm": [
+            -20.0,
+            -6.0,
+            10.0,
+            -10.0,
+            6.0,
+            10.0
+           ],
+           "distance_from_near_mm": 0.0,
+           "status": "resolved",
+           "message": "measured: plane of @1:base face 23, 0.000000 mm from base_near_mm [-15.0, 0.0, 10.0]"
+          },
+          "offset_mm": 0.0,
+          "contact_area_mm2": 120.0,
+          "distance_mm": 0.0,
+          "message": "seated: @1:lid face 5 on @1:base face 23, overlap 120.0000 mm^2, offset +0.00e+00 mm"
+         },
+         {
+          "name": "pad_b",
+          "status": "seated",
+          "moving_face": {
+           "alias": "lid",
+           "solid": "@1:lid",
+           "face_index": 5,
+           "surface": "plane",
+           "normal": [
+            0.0,
+            0.0,
+            -1.0
+           ],
+           "plane_offset_mm": 10.0,
+           "area_mm2": 704.0,
+           "bbox_mm": [
+            -22.0,
+            -8.0,
+            10.0,
+            22.0,
+            8.0,
+            10.0
+           ],
+           "distance_from_near_mm": 0.0,
+           "status": "resolved",
+           "message": "measured: plane of @1:lid face 5, 0.000000 mm from moving_near_mm [15.0, 0.0, 10.0]"
+          },
+          "base_face": {
+           "alias": "base",
+           "solid": "@1:base",
+           "face_index": 24,
+           "surface": "plane",
+           "normal": [
+            0.0,
+            0.0,
+            1.0
+           ],
+           "plane_offset_mm": 10.0,
+           "area_mm2": 120.0,
+           "bbox_mm": [
+            10.0,
+            -6.0,
+            10.0,
+            20.0,
+            6.0,
+            10.0
+           ],
+           "distance_from_near_mm": 0.0,
+           "status": "resolved",
+           "message": "measured: plane of @1:base face 24, 0.000000 mm from base_near_mm [15.0, 0.0, 10.0]"
+          },
+          "offset_mm": 0.0,
+          "contact_area_mm2": 120.0,
+          "distance_mm": 0.0,
+          "message": "seated: @1:lid face 5 on @1:base face 24, overlap 120.0000 mm^2, offset +0.00e+00 mm"
+         }
+        ],
+        "allowance": "granted",
+        "withheld_because": [],
+        "binding_complete": true
+       },
+       "path": {
+        "direction": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "from_mm": 0.0,
+        "to_mm": 5.0,
+        "near_seat_mm": 0.5,
+        "frame": "assembly frame of input slot 1, mm; t = translation along the seat normal from the CAD-seated pose"
+       },
+       "requirement": {
+        "min_clearance_mm": 0.2,
+        "near_seat_floor_mm": 0.05,
+        "band_mm": 0.005,
+        "basis": "declared demo values: lift 5 mm, floor 0.200 mm, near-seat interval 0.5 mm with local floor 0.050 mm"
+       },
+       "solids": {
+        "moving": [
+         "@1:lid"
+        ],
+        "base": [
+         "@1:base"
+        ],
+        "obstacles": [
+         "@1:card"
+        ]
+       },
+       "seated": {
+        "status": "PASS",
+        "common_volume_mm3": 0.0,
+        "boolean_ok": true,
+        "contacts": [
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 5
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 7
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           -20.0,
+           -6.0,
+           10.0
+          ],
+          "distance_mm": 0.0,
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 5
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 8
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           -20.0,
+           6.0,
+           10.0
+          ],
+          "distance_mm": 0.0,
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 5
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 9
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           -20.0,
+           -6.0,
+           10.0
+          ],
+          "distance_mm": 0.0,
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 5
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 10
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           -10.0,
+           -6.0,
+           10.0
+          ],
+          "distance_mm": 0.0,
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 5
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 11
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           10.0,
+           -6.0,
+           10.0
+          ],
+          "distance_mm": 0.0,
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 5
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 12
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           10.0,
+           6.0,
+           10.0
+          ],
+          "distance_mm": 0.0,
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 5
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 13
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           10.0,
+           -6.0,
+           10.0
+          ],
+          "distance_mm": 0.0,
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 5
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 14
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           20.0,
+           -6.0,
+           10.0
+          ],
+          "distance_mm": 0.0,
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 5
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 23
+          },
+          "class": "seat",
+          "area_mm2": null,
+          "witness_mm": [
+           -20.0,
+           -6.0,
+           10.0
+          ],
+          "distance_mm": 0.0,
+          "separated": true,
+          "pair": "pad_a"
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 5
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 24
+          },
+          "class": "seat",
+          "area_mm2": null,
+          "witness_mm": [
+           10.0,
+           -6.0,
+           10.0
+          ],
+          "distance_mm": 0.0,
+          "separated": true,
+          "pair": "pad_b"
+         }
+        ],
+        "min_local_gap_mm": 2.0,
+        "limiting_local_pair": {
+         "moving_face": {
+          "solid": "@1:lid",
+          "face_index": 1
+         },
+         "base_face": {
+          "solid": "@1:base",
+          "face_index": 7
+         },
+         "distance_mm": 2.0,
+         "moving_xyz_mm": [
+          -22.0,
+          -6.0,
+          10.0
+         ],
+         "base_xyz_mm": [
+          -20.0,
+          -6.0,
+          10.0
+         ],
+         "t_mm": 0.0,
+         "separated": true
+        },
+        "local_gaps": [
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 1
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 7
+          },
+          "distance_mm": 2.0,
+          "moving_xyz_mm": [
+           -22.0,
+           -6.0,
+           10.0
+          ],
+          "base_xyz_mm": [
+           -20.0,
+           -6.0,
+           10.0
+          ],
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 1
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 8
+          },
+          "distance_mm": 2.0,
+          "moving_xyz_mm": [
+           -22.0,
+           6.0,
+           10.0
+          ],
+          "base_xyz_mm": [
+           -20.0,
+           6.0,
+           10.0
+          ],
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 1
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 9
+          },
+          "distance_mm": 2.0,
+          "moving_xyz_mm": [
+           -22.0,
+           -6.0,
+           10.0
+          ],
+          "base_xyz_mm": [
+           -20.0,
+           -6.0,
+           10.0
+          ],
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 1
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 23
+          },
+          "distance_mm": 2.0,
+          "moving_xyz_mm": [
+           -22.0,
+           -6.0,
+           10.0
+          ],
+          "base_xyz_mm": [
+           -20.0,
+           -6.0,
+           10.0
+          ],
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 2
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 12
+          },
+          "distance_mm": 2.0,
+          "moving_xyz_mm": [
+           22.0,
+           6.0,
+           10.0
+          ],
+          "base_xyz_mm": [
+           20.0,
+           6.0,
+           10.0
+          ],
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 2
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 13
+          },
+          "distance_mm": 2.0,
+          "moving_xyz_mm": [
+           22.0,
+           -6.0,
+           10.0
+          ],
+          "base_xyz_mm": [
+           20.0,
+           -6.0,
+           10.0
+          ],
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 2
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 14
+          },
+          "distance_mm": 2.0,
+          "moving_xyz_mm": [
+           22.0,
+           -6.0,
+           10.0
+          ],
+          "base_xyz_mm": [
+           20.0,
+           -6.0,
+           10.0
+          ],
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 2
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 24
+          },
+          "distance_mm": 2.0,
+          "moving_xyz_mm": [
+           22.0,
+           -6.0,
+           10.0
+          ],
+          "base_xyz_mm": [
+           20.0,
+           -6.0,
+           10.0
+          ],
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 3
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 7
+          },
+          "distance_mm": 2.0,
+          "moving_xyz_mm": [
+           -20.0,
+           -8.0,
+           10.0
+          ],
+          "base_xyz_mm": [
+           -20.0,
+           -6.0,
+           10.0
+          ],
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 3
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 9
+          },
+          "distance_mm": 2.0,
+          "moving_xyz_mm": [
+           -20.0,
+           -8.0,
+           10.0
+          ],
+          "base_xyz_mm": [
+           -20.0,
+           -6.0,
+           10.0
+          ],
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 3
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 10
+          },
+          "distance_mm": 2.0,
+          "moving_xyz_mm": [
+           -10.0,
+           -8.0,
+           10.0
+          ],
+          "base_xyz_mm": [
+           -10.0,
+           -6.0,
+           10.0
+          ],
+          "separated": true
+         },
+         {
+          "moving_face": {
+           "solid": "@1:lid",
+           "face_index": 3
+          },
+          "base_face": {
+           "solid": "@1:base",
+           "face_index": 11
+          },
+          "distance_mm": 2.0,
+          "moving_xyz_mm": [
+           10.0,
+           -8.0,
+           10.0
+          ],
+          "base_xyz_mm": [
+           10.0,
+           -6.0,
+           10.0
+          ],
+          "separated": true
+         }
+        ],
+        "penetration": null,
+        "local_radius_mm": 2.0,
+        "local_pairs_measured": 10,
+        "contact_classes": {
+         "patch_boundary": 8,
+         "seat": 2
+        }
+       },
+       "separation": {
+        "plane_offset_mm": 10.0,
+        "eps_mm": 1e-06,
+        "moving_faces": {
+         "above": {
+          "@1:lid": [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         },
+         "split": {},
+         "other": {},
+         "counts": [
+          6,
+          0,
+          0
+         ]
+        },
+        "base_faces": {
+         "below": {
+          "@1:base": [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8,
+           9,
+           10,
+           11,
+           12,
+           13,
+           14,
+           15,
+           16,
+           17,
+           18,
+           19,
+           20,
+           21,
+           22,
+           23,
+           24,
+           25,
+           26
+          ]
+         },
+         "split": {},
+         "other": {},
+         "counts": [
+          26,
+          0,
+          0
+         ]
+        },
+        "claim": "M and B split at the seat plane x.n = 10.000000 mm (verified: piece volumes and support extents): M+ 1408.000 / M- 0.000 mm^3, B+ 0.000 / B- 6960.000 mm^3. Every point of M+ and every point of B- are at least t - 2e-06 mm apart at pose t and their distance never decreases, so M+ against B- is credited for t in [0, 5]; M- against B and M+ against B+ are searched over the near-seat interval",
+        "counts_note": "counts: [whole faces on the separated side, faces split by the seat plane, other faces]",
+        "seat_plane": {
+         "normal": [
+          0.0,
+          0.0,
+          1.0
+         ],
+         "plane_offset_mm": 10.0,
+         "centre_mm": [
+          0.0,
+          0.0,
+          6.0
+         ],
+         "half_size_mm": 83.103
+        },
+        "support_failures": 0,
+        "solids_split": [
+         {
+          "solid": "@1:lid",
+          "role": "moving",
+          "volume_mm3": 1408.0,
+          "above_mm3": 1408.0,
+          "below_mm3": 0.0,
+          "ok": true,
+          "problems": [],
+          "above_min_mm": 10.0
+         },
+         {
+          "solid": "@1:base",
+          "role": "base",
+          "volume_mm3": 6960.0,
+          "above_mm3": 0.0,
+          "below_mm3": 6960.0,
+          "ok": true,
+          "problems": [],
+          "below_max_mm": 10.0
+         }
+        ],
+        "split_ok": true
+       },
+       "near_seat": {
+        "interval_mm": [
+         0.0,
+         0.5
+        ],
+        "floor_mm": 0.05,
+        "status": "PASS",
+        "certified_lower_bound_mm": 2.0,
+        "closest": {
+         "t_mm": 0.0,
+         "distance_mm": 2.0,
+         "moving_xyz_mm": [
+          -22.0,
+          -6.0,
+          10.0
+         ],
+         "base_xyz_mm": [
+          -20.0,
+          -6.0,
+          10.0
+         ],
+         "faces": {
+          "moving": {
+           "solid": "@1:lid",
+           "face_index": 1
+          },
+          "base": {
+           "solid": "@1:base",
+           "face_index": 7
+          }
+         }
+        },
+        "violations": [],
+        "unproved": [],
+        "searches": [
+         {
+          "set": "moving part below the seat plane vs base: lid / base",
+          "status": "PASS",
+          "note": "a piece is empty: no point pair to search"
+         },
+         {
+          "set": "moving part above the seat plane vs base part above it: lid / base",
+          "status": "PASS",
+          "note": "a piece is empty: no point pair to search"
+         }
+        ],
+        "excluded_pairs": []
+       },
+       "clear_segment": {
+        "interval_mm": [
+         0.5,
+         5.0
+        ],
+        "floor_mm": 0.2,
+        "status": "PASS",
+        "certified_lower_bound_mm": 0.5,
+        "closest": {
+         "t_mm": 0.5,
+         "distance_mm": 0.5,
+         "moving_xyz_mm": [
+          -20.0,
+          -6.0,
+          10.5
+         ],
+         "base_xyz_mm": [
+          -20.0,
+          -6.0,
+          10.0
+         ],
+         "faces": {
+          "moving": {
+           "solid": "@1:lid",
+           "face_index": 5
+          },
+          "base": {
+           "solid": "@1:base",
+           "face_index": 7
+          }
+         }
+        },
+        "pairs": [
+         {
+          "pair": [
+           "@1:lid",
+           "@1:base"
+          ],
+          "status": "PASS",
+          "certified_lower_bound_mm": 0.5,
+          "pruned_bound_mm": null,
+          "poses": 10,
+          "seconds": 0.013,
+          "closest": {
+           "t_mm": 0.5,
+           "distance_mm": 0.5,
+           "moving_xyz_mm": [
+            -20.0,
+            -6.0,
+            10.5
+           ],
+           "base_xyz_mm": [
+            -20.0,
+            -6.0,
+            10.0
+           ],
+           "faces": {
+            "moving": {
+             "solid": "@1:lid",
+             "face_index": 5
+            },
+            "base": {
+             "solid": "@1:base",
+             "face_index": 7
+            }
+           }
+          }
+         }
+        ]
+       },
+       "others": [
+        {
+         "obstacle": "@1:card",
+         "moving": "@1:lid",
+         "status": "PASS",
+         "certified_lower_bound_mm": 5.1,
+         "closest": null,
+         "pruned_bound_mm": 5.1,
+         "note": "proven clear by the bounding box of the swept path"
+        }
+       ],
+       "first_failure": null,
+       "first_unproved": null,
+       "limiting": {
+        "pair": [
+         "@1:lid",
+         "@1:base"
+        ],
+        "faces": {
+         "moving": {
+          "solid": "@1:lid",
+          "face_index": 5
+         },
+         "base": {
+          "solid": "@1:base",
+          "face_index": 7
+         }
+        },
+        "criterion": "floor",
+        "proved_bound_mm": 0.5,
+        "worst_observed_mm": 0.5,
+        "at_t_mm": 0.5,
+        "margin_mm": 0.3
+       },
+       "reverse": {
+        "status": "PASS",
+        "claim": "the same poses traversed downward from t = 5 mm onto the seat: the part can be lowered onto the declared seat along -n with contact only at t = 0, through the declared face pairs"
+       },
+       "end_pose": {
+        "t_mm": 5.0,
+        "translation_mm": [
+         0.0,
+         0.0,
+         5.0
+        ]
+       },
+       "witnesses": [
+        "demo/lift_lid/seated_volume",
+        "demo/lift_lid/local_gap",
+        "demo/lift_lid/seat_contact_pad_a",
+        "demo/lift_lid/seat_contact_pad_b",
+        "demo/lift_lid/limiting"
+       ],
+       "claims": [
+        "lift-off from the declared seat (2 face pairs) along +n to 5 mm: contact only through the declared faces at t = 0, no penetration for t in [0, 5], near-seat gap >= 0.05 mm over [0, 0.5], >= 0.2 mm to the base over [0.5, 5] and to every other present solid over [0, 5]"
+       ],
+       "not_claimed": [
+        "fit range of printed parts",
+        "screw withdrawal"
+       ],
+       "coverage": {
+        "poses_evaluated": 10,
+        "searches": 2,
+        "others_evaluated": 0,
+        "others_pruned": 1,
+        "method": "seated pose by Boolean and exact face distances; seat-plane separation by exact support extents; near-seat, clear-segment and other-obstacle stretches by the 1-Lipschitz interval search (engine.PairSearch): every interval between evaluated poses is proven, bracketed as a violation, or reported unproved"
+       },
+       "summary": {
+        "headline": "lift-off from the declared seat (2 face pairs) along +n to 5 mm: contact only through the declared faces at t = 0, no penetration for t in [0, 5], near-seat gap >= 0.05 mm over [0, 0.5], >= 0.2 mm to the base over [0.5, 5] and to every other present solid over [0, 5]",
+        "lines": [
+         "lift-off from the declared seat (2 face pairs) along +n to 5 mm: contact only through the declared faces at t = 0, no penetration for t in [0, 5], near-seat gap >= 0.05 mm over [0, 0.5], >= 0.2 mm to the base over [0.5, 5] and to every other present solid over [0, 5]",
+         "limiting (floor): 0.5 mm at t = 0.5 mm, proven >= 0.499898 mm"
+        ]
+       },
+       "seconds": 0.06
+      },
+      "sections": [],
+      "seconds": 0.07,
+      "tolerance_skipped": false,
+      "record": {
+       "schema": 1,
+       "rule": "demo/lift_lid",
+       "frame": {
+        "units": "mm",
+        "inputs": [
+         {
+          "role": "a",
+          "slot": 1,
+          "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+          "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6"
+         }
+        ],
+        "datums": [],
+        "envelopes": [],
+        "state": {
+         "id": "assembled",
+         "from": null,
+         "present_solids": 3,
+         "present": "*",
+         "removed": [],
+         "added": [],
+         "after": [],
+         "after_keys": [],
+         "chain": [
+          "assembled"
+         ],
+         "actions": [],
+         "unresolved": []
+        }
+       },
+       "occurrences": [
+        {
+         "role": "moving",
+         "selection": "alias",
+         "aliases": [
+          "lid"
+         ],
+         "solids": [
+          "@1:lid"
+         ],
+         "count": 1,
+         "membership_sha256": "3a963297341c2c287db92d2d69ce1ccd3e5c93f9a2dc538b20082ae08de224dc"
+        },
+        {
+         "role": "base",
+         "selection": "alias",
+         "aliases": [
+          "base"
+         ],
+         "solids": [
+          "@1:base"
+         ],
+         "count": 1,
+         "membership_sha256": "5e2a4b32993d655ad4e7686e5ae8d2100cff05421dcb0395897f797ed4829f94"
+        },
+        {
+         "role": "obstacles",
+         "selection": "*",
+         "aliases": [],
+         "solids": [
+          "@1:card"
+         ],
+         "count": 1,
+         "membership_sha256": "32c1b3f18cde6da063af6298ef2051865469603d4c6839352500e032129ccb7f"
+        }
+       ],
+       "dependencies": [
+        {
+         "alias": "lid",
+         "roles": [
+          "moving"
+         ],
+         "via": [
+          "role moving"
+         ],
+         "required": true,
+         "status": "matched",
+         "identity": "not_pinned",
+         "state": "resolved",
+         "usable": true,
+         "irrelevant_because": null,
+         "candidate_rebind": null
+        },
+        {
+         "alias": "base",
+         "roles": [
+          "base"
+         ],
+         "via": [
+          "role base"
+         ],
+         "required": true,
+         "status": "matched",
+         "identity": "not_pinned",
+         "state": "resolved",
+         "usable": true,
+         "irrelevant_because": null,
+         "candidate_rebind": null
+        }
+       ],
+       "tolerances": {
+        "declared": [],
+        "applicable": [],
+        "applied": [],
+        "not_applied": [],
+        "out_of_scope": []
+       },
+       "binding": {
+        "pinned": false,
+        "sha256": "da3d97506000a32ddee2b1963022c4de2aea734b2d7b5211848557cb0d683436",
+        "pinned_sha256": null,
+        "changes": [],
+        "rebinds": [],
+        "accepted": [],
+        "current": {
+         "rule": "demo/lift_lid",
+         "roles": {
+          "moving": [
+           {
+            "key": "@1:lid",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1408.0,
+             "extents_mm": [
+              44.0,
+              16.0,
+              2.0
+             ],
+             "centroid_mm": [
+              0.0,
+              0.0,
+              11.0
+             ]
+            }
+           }
+          ],
+          "base": [
+           {
+            "key": "@1:base",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 6960.0,
+             "extents_mm": [
+              60.0,
+              40.0,
+              10.0
+             ],
+             "centroid_mm": [
+              0.0,
+              0.4828,
+              2.5172
+             ]
+            }
+           }
+          ],
+          "obstacles": [
+           {
+            "key": "@1:card",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 259.2,
+             "extents_mm": [
+              16.0,
+              1.8,
+              9.0
+             ],
+             "centroid_mm": [
+              0.0,
+              14.0,
+              7.5
+             ]
+            }
+           }
+          ]
+         },
+         "tolerances": [],
+         "datums": [],
+         "context": {
+          "datums": [],
+          "state": {
+           "id": "assembled",
+           "present": [
+            "@1:base",
+            "@1:lid",
+            "@1:card"
+           ],
+           "removed": {},
+           "added": {}
+          },
+          "envelope": null,
+          "seat": [
+           {
+            "pair": "pad_a",
+            "side": "moving",
+            "status": "resolved",
+            "solid": "@1:lid",
+            "plane_offset_mm": 10.0,
+            "normal": [
+             0.0,
+             0.0,
+             -1.0
+            ],
+            "area_mm2": 704.0
+           },
+           {
+            "pair": "pad_a",
+            "side": "base",
+            "status": "resolved",
+            "solid": "@1:base",
+            "plane_offset_mm": 10.0,
+            "normal": [
+             0.0,
+             0.0,
+             1.0
+            ],
+            "area_mm2": 120.0
+           },
+           {
+            "pair": "pad_b",
+            "side": "moving",
+            "status": "resolved",
+            "solid": "@1:lid",
+            "plane_offset_mm": 10.0,
+            "normal": [
+             0.0,
+             0.0,
+             -1.0
+            ],
+            "area_mm2": 704.0
+           },
+           {
+            "pair": "pad_b",
+            "side": "base",
+            "status": "resolved",
+            "solid": "@1:base",
+            "plane_offset_mm": 10.0,
+            "normal": [
+             0.0,
+             0.0,
+             1.0
+            ],
+            "area_mm2": 120.0
+           }
+          ]
+         },
+         "rebinds": []
+        }
+       },
+       "proof": {
+        "required": "nominal",
+        "obtained": "nominal_proved",
+        "complete": true
+       },
+       "gate": {
+        "pass_allowed": true,
+        "blocking": [],
+        "verified_failure": null,
+        "unverified_failure": null
+       },
+       "semantic_sha256": "55f4eff7a646d9b547c7ecce9c41e18fc950c272b1bda992c19106d2a31b2891",
+       "binding_sha256": "da3d97506000a32ddee2b1963022c4de2aea734b2d7b5211848557cb0d683436",
+       "definition_sha256": "846f6a02a4e957462a896312d3aac5a9f927d61a3753b27380b08b66fdf623cc"
+      },
+      "witnesses": [
+       {
+        "id": "demo/lift_lid/seated_volume",
+        "kind": "seated_volume",
+        "family": "lift_off",
+        "rule": "demo/lift_lid",
+        "item": "@1:lid | @1:base",
+        "source": "result.seated.common_volume_mm3",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+          "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:lid"
+         ],
+         "faces": null
+        },
+        "obstacle": {
+         "solids": [
+          "@1:base"
+         ],
+         "faces": null
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm; t = translation along the seat normal from the CAD-seated pose",
+         "t_mm": 0.0,
+         "direction": [
+          0.0,
+          0.0,
+          1.0
+         ],
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "measure": [
+         "distance",
+         "common_volume"
+        ],
+        "expected": {
+         "distance_mm": 0.0,
+         "common_volume_mm3": 0.0,
+         "claim": "no_penetration",
+         "holds": true
+        },
+        "reported": {
+         "common_volume_mm3": 0.0
+        },
+        "points": {
+         "mover_xyz_mm": [
+          -20.0,
+          -6.0,
+          10.0
+         ],
+         "obstacle_xyz_mm": [
+          -20.0,
+          -6.0,
+          10.0
+         ]
+        },
+        "replay": "motioncheck replay RESULT.json --witness demo/lift_lid/seated_volume"
+       },
+       {
+        "id": "demo/lift_lid/local_gap",
+        "kind": "local_gap",
+        "family": "lift_off",
+        "rule": "demo/lift_lid",
+        "item": "@1:lid | @1:base",
+        "source": "result.seated.limiting_local_pair",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+          "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:lid"
+         ],
+         "faces": {
+          "@1:lid": [
+           1
+          ]
+         }
+        },
+        "obstacle": {
+         "solids": [
+          "@1:base"
+         ],
+         "faces": {
+          "@1:base": [
+           7
+          ]
+         }
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm; t = translation along the seat normal from the CAD-seated pose",
+         "t_mm": 0.0,
+         "direction": [
+          0.0,
+          0.0,
+          1.0
+         ],
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "measure": [
+         "distance"
+        ],
+        "expected": {
+         "distance_mm": 2.0,
+         "requirement_mm": 0.05,
+         "band_mm": 0.005,
+         "claim": "value",
+         "holds": true
+        },
+        "reported": {
+         "distance_mm": 2.0,
+         "difference_mm": 0.0
+        },
+        "points": {
+         "mover_xyz_mm": [
+          -22.0,
+          -6.0,
+          10.0
+         ],
+         "obstacle_xyz_mm": [
+          -20.0,
+          -6.0,
+          10.0
+         ]
+        },
+        "replay": "motioncheck replay RESULT.json --witness demo/lift_lid/local_gap"
+       },
+       {
+        "id": "demo/lift_lid/seat_contact_pad_a",
+        "kind": "seat_contact",
+        "family": "lift_off",
+        "rule": "demo/lift_lid",
+        "item": "@1:lid | @1:base",
+        "source": "result.seat.pairs[pad_a]",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+          "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:lid"
+         ],
+         "faces": {
+          "@1:lid": [
+           5
+          ]
+         }
+        },
+        "obstacle": {
+         "solids": [
+          "@1:base"
+         ],
+         "faces": {
+          "@1:base": [
+           23
+          ]
+         }
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm; t = translation along the seat normal from the CAD-seated pose",
+         "t_mm": 0.0,
+         "direction": [
+          0.0,
+          0.0,
+          1.0
+         ],
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "measure": [
+         "distance"
+        ],
+        "expected": {
+         "distance_mm": 0.0,
+         "claim": "contact",
+         "holds": true,
+         "contact_area_mm2": 120.0
+        },
+        "reported": {
+         "distance_mm": 0.0,
+         "contact_area_mm2": 120.0,
+         "difference_mm": 0.0
+        },
+        "points": {
+         "mover_xyz_mm": [
+          -20.0,
+          -6.0,
+          10.0
+         ],
+         "obstacle_xyz_mm": [
+          -20.0,
+          -6.0,
+          10.0
+         ]
+        },
+        "replay": "motioncheck replay RESULT.json --witness demo/lift_lid/seat_contact_pad_a"
+       },
+       {
+        "id": "demo/lift_lid/seat_contact_pad_b",
+        "kind": "seat_contact",
+        "family": "lift_off",
+        "rule": "demo/lift_lid",
+        "item": "@1:lid | @1:base",
+        "source": "result.seat.pairs[pad_b]",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+          "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:lid"
+         ],
+         "faces": {
+          "@1:lid": [
+           5
+          ]
+         }
+        },
+        "obstacle": {
+         "solids": [
+          "@1:base"
+         ],
+         "faces": {
+          "@1:base": [
+           24
+          ]
+         }
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm; t = translation along the seat normal from the CAD-seated pose",
+         "t_mm": 0.0,
+         "direction": [
+          0.0,
+          0.0,
+          1.0
+         ],
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "measure": [
+         "distance"
+        ],
+        "expected": {
+         "distance_mm": 0.0,
+         "claim": "contact",
+         "holds": true,
+         "contact_area_mm2": 120.0
+        },
+        "reported": {
+         "distance_mm": 0.0,
+         "contact_area_mm2": 120.0,
+         "difference_mm": 0.0
+        },
+        "points": {
+         "mover_xyz_mm": [
+          10.0,
+          -6.0,
+          10.0
+         ],
+         "obstacle_xyz_mm": [
+          10.0,
+          -6.0,
+          10.0
+         ]
+        },
+        "replay": "motioncheck replay RESULT.json --witness demo/lift_lid/seat_contact_pad_b"
+       },
+       {
+        "id": "demo/lift_lid/limiting",
+        "kind": "limiting",
+        "family": "lift_off",
+        "rule": "demo/lift_lid",
+        "item": "@1:lid | @1:base",
+        "source": "result.limiting",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+          "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:lid"
+         ],
+         "faces": null
+        },
+        "obstacle": {
+         "solids": [
+          "@1:base"
+         ],
+         "faces": null
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm; t = translation along the seat normal from the CAD-seated pose",
+         "t_mm": 0.5,
+         "direction": [
+          0.0,
+          0.0,
+          1.0
+         ],
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          0.5
+         ]
+        },
+        "measure": [
+         "distance",
+         "common_volume"
+        ],
+        "expected": {
+         "distance_mm": 0.5,
+         "common_volume_mm3": 0.0,
+         "requirement_mm": 0.2,
+         "band_mm": 0.005,
+         "claim": "value",
+         "holds": true
+        },
+        "reported": {
+         "distance_mm": 0.5,
+         "difference_mm": 0.0
+        },
+        "points": {
+         "mover_xyz_mm": [
+          -20.0,
+          -6.0,
+          10.5
+         ],
+         "obstacle_xyz_mm": [
+          -20.0,
+          -6.0,
+          10.0
+         ]
+        },
+        "replay": "motioncheck replay RESULT.json --witness demo/lift_lid/limiting"
+       }
+      ],
+      "overall": "PASS",
+      "semantic_sha256": "55f4eff7a646d9b547c7ecce9c41e18fc950c272b1bda992c19106d2a31b2891",
+      "binding_sha256": "da3d97506000a32ddee2b1963022c4de2aea734b2d7b5211848557cb0d683436",
+      "semantic": {
+       "definition": {
+        "kind": "lift_off",
+        "values": {
+         "direction": [
+          0.0,
+          0.0,
+          1.0
+         ],
+         "min_clearance_mm": 0.2,
+         "band_mm": 0.005,
+         "to_mm": 5.0,
+         "near_seat_mm": 0.5,
+         "near_seat_floor_mm": 0.05
+        },
+        "roles": {
+         "moving": [
+          {
+           "input": "a",
+           "select": [
+            "lid"
+           ],
+           "many": false
+          }
+         ],
+         "base": [
+          {
+           "input": "a",
+           "select": [
+            "base"
+           ],
+           "many": false
+          }
+         ],
+         "obstacles": "*"
+        },
+        "tolerances": [],
+        "context": {
+         "operation": {
+          "kind": "lift_off",
+          "min_clearance_mm": 0.2,
+          "band_mm": 0.005,
+          "roles": {
+           "moving": [
+            {
+             "input": "a",
+             "select": [
+              "lid"
+             ],
+             "many": false
+            }
+           ],
+           "base": [
+            {
+             "input": "a",
+             "select": [
+              "base"
+             ],
+             "many": false
+            }
+           ],
+           "obstacles": "*"
+          },
+          "from_mm": 0.0,
+          "to_mm": 5.0,
+          "near_seat_mm": 0.5,
+          "near_seat_floor_mm": 0.05,
+          "seat": {
+           "moving": {
+            "input": "a",
+            "select": [
+             "lid"
+            ],
+            "many": false
+           },
+           "base": {
+            "input": "a",
+            "select": [
+             "base"
+            ],
+            "many": false
+           },
+           "normal": [
+            0.0,
+            0.0,
+            1.0
+           ],
+           "pairs": [
+            {
+             "name": "pad_a",
+             "moving_near_mm": [
+              -15.0,
+              0.0,
+              10.0
+             ],
+             "base_near_mm": [
+              -15.0,
+              0.0,
+              10.0
+             ]
+            },
+            {
+             "name": "pad_b",
+             "moving_near_mm": [
+              15.0,
+              0.0,
+              10.0
+             ],
+             "base_near_mm": [
+              15.0,
+              0.0,
+              10.0
+             ]
+            }
+           ]
+          }
+         },
+         "state": [
+          {
+           "present": "*",
+           "remove": [],
+           "add": [],
+           "after": [],
+           "checked_by": [],
+           "assumed": 0.0
+          }
+         ],
+         "datums": {},
+         "envelopes": {}
+        }
+       },
+       "tolerance_ids": []
+      }
+     }
+    },
+    {
+     "id": "insert_card",
+     "key": "demo/insert_card",
+     "kind": "move",
+     "state": "assembled",
+     "required": true,
+     "effective_required": true,
+     "required_by": [],
+     "basis": "declared demo values: the card lowered straight down from 15 mm above into its drawn pose, floor 0.200 mm",
+     "depends_on": [],
+     "blocked_by": [],
+     "prerequisites": [],
+     "prerequisite_status": "met",
+     "blocked_by_transitions": [],
+     "assumed_prerequisites": [],
+     "result_conditional": false,
+     "verdict": "FAIL",
+     "overall": "FAIL",
+     "evaluated": true,
+     "mover": {
+      "kind": "part",
+      "alias": "card",
+      "solids": [
+       "@1:card"
+      ]
+     },
+     "frame": {
+      "axis": null,
+      "target": null,
+      "origin_mm": null,
+      "direction": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "frame": "assembly frame of input slot 1, mm",
+      "origin_note": "s = 0 is the CAD pose"
+     },
+     "path": {
+      "from_mm": -15.0,
+      "to_mm": 0.0,
+      "direction": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     "condition": {
+      "min_clearance_mm": 0.2,
+      "band_mm": 0.005,
+      "stop": null
+     },
+     "datums": [],
+     "claims": [],
+     "claims_conditional_on": [],
+     "not_claimed": [
+      "tip engagement",
+      "hand/handle access",
+      "thread engagement",
+      "force",
+      "deformation"
+     ],
+     "requirement": {
+      "id": "demo/insert_card",
+      "kind": "insertion",
+      "definition": {
+       "requirement": {
+        "band_mm": 0.005,
+        "basis": "declared demo values: the card lowered straight down from 15 mm above into its drawn pose, floor 0.200 mm",
+        "direction": [
+         0.0,
+         0.0,
+         -1.0
+        ],
+        "id": "demo/insert_card",
+        "kind": "insertion",
+        "min_clearance_mm": 0.2,
+        "moving": "card",
+        "obstacles": "*",
+        "start_mm": -15.0,
+        "travel_mm": 15.0
+       },
+       "parts": {
+        "card": {
+         "input": "a",
+         "select": [
+          "card"
+         ],
+         "many": false
+        }
+       },
+       "tolerances": []
+      },
+      "definition_sha256": "3f13bd8ac1f6b1efadf07b39d58ddc9178572ecadf482e47e42da1bff811d2af",
+      "basis": "declared demo values: the card lowered straight down from 15 mm above into its drawn pose, floor 0.200 mm",
+      "parts": {
+       "moving": [
+        "card"
+       ],
+       "obstacles": "*"
+      },
+      "verdict": "FAIL",
+      "evaluated": true,
+      "reasons": [
+       {
+        "moving": "card",
+        "obstacle": "base",
+        "code": "below_minimum",
+        "status": "FAIL",
+        "message": "clearance below 0.2 mm over 1 travel interval(s)",
+        "interval": [
+         -5.166015625,
+         0.0
+        ]
+       }
+      ],
+      "margin": {
+       "margin_mm": -0.1,
+       "margin_proved_mm": null,
+       "item": "@1:card | @1:base",
+       "label": "card / base",
+       "requirement_mm": 0.2,
+       "value_mm": 0.1
+      },
+      "items": [
+       {
+        "key": "@1:card | @1:base",
+        "kind": "pair",
+        "label": "card / base",
+        "parts": [
+         "@1:card",
+         "@1:base"
+        ],
+        "status": "FAIL",
+        "value_mm": 0.1,
+        "requirement_mm": 0.2,
+        "margin_mm": -0.1,
+        "margin_proved_mm": null,
+        "margin_kind": "evaluated",
+        "where": {
+         "xyz_mm": [
+          -8.0,
+          13.0,
+          8.0
+         ],
+         "mover_xyz_mm": [
+          -8.0,
+          13.1,
+          8.0
+         ],
+         "plane": "Z = 8.00",
+         "at_stroke_mm": 10.0
+        },
+        "correction": "base comes within 0.100 mm of card, mostly along Y (near Y = 13.000 mm); the requirement is 0.2 mm, so open that gap by 0.100 mm: move the base face toward -Y, or make card smaller there"
+       }
+      ],
+      "summary": {
+       "headline": "demo/insert_card (insertion): FAIL",
+       "lines": [
+        "demo/insert_card (insertion): FAIL",
+        "limiting: card / base: margin -0.1000 mm (value 0.1000 mm, requirement 0.2 mm)",
+        "basis: declared demo values: the card lowered straight down from 15 mm above into its drawn pose, floor 0.200 mm",
+        "change: base comes within 0.100 mm of card, mostly along Y (near Y = 13.000 mm); the requirement is 0.2 mm, so open that gap by 0.100 mm: move the base face toward -Y, or make card smaller there"
+       ]
+      },
+      "tolerance": null,
+      "result": {
+       "tool": {
+        "name": "motioncheck",
+        "version": "0.7.0rc1",
+        "kernel": "OCP 8.0.1.1",
+        "python": "3.13.9"
+       },
+       "rule": {
+        "file": "/opt/motioncheck/app/examples/quickstart/quickstart.toml",
+        "sha256": "b89635da1bf2508cb796ce29a91a5443f7fcd1314c2ba6e21958f97ee99a957f",
+        "name": "MotionCheck quick example: lid and card: demo/insert_card"
+       },
+       "assembly": {
+        "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+        "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+        "root": "quickstart",
+        "files": null,
+        "solids": 3,
+        "placement_cross_check": {
+         "solids_in_step": 3,
+         "named_leaves": 3,
+         "leaves_not_matching_occt_placement": 0,
+         "ok": true,
+         "non_solid_occurrences": []
+        }
+       },
+       "selection": {
+        "moving": [
+         {
+          "selector": "card",
+          "path": "card",
+          "slot": 1,
+          "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+          "bbox_mm": [
+           -8.0,
+           13.1,
+           3.0,
+           8.0,
+           14.9,
+           12.0
+          ]
+         }
+        ],
+        "stops": [],
+        "obstacles": 2,
+        "excluded": 0,
+        "note": "selectors like plug[2] index occurrences in export order; re-check them after re-exporting"
+       },
+       "motion": {
+        "moving": [
+         "card"
+        ],
+        "direction": [
+         0.0,
+         0.0,
+         -1.0
+        ],
+        "travel_mm": [
+         -15.0,
+         0.0
+        ]
+       },
+       "stroke": {
+        "start_travel_mm": -15.0,
+        "end_travel_mm": 0.0,
+        "length_mm": 15.0,
+        "note": "travel_mm is the offset from the pose drawn in the STEP; stroke_mm = travel_mm - start is the distance from the start of the motion"
+       },
+       "requirement": {
+        "min_clearance_mm": 0.2,
+        "band_mm": 0.005,
+        "basis": "declared demo values: the card lowered straight down from 15 mm above into its drawn pose, floor 0.200 mm",
+        "overrides": [],
+        "allowed_contact": []
+       },
+       "verdict": "FAIL",
+       "reasons": [
+        {
+         "moving": "card",
+         "obstacle": "base",
+         "code": "below_minimum",
+         "status": "FAIL",
+         "message": "clearance below 0.2 mm over 1 travel interval(s)",
+         "interval": [
+          -5.166015625,
+          0.0
+         ]
+        }
+       ],
+       "closest_approach": {
+        "moving": "card",
+        "obstacle": "base",
+        "requirement_mm": 0.2,
+        "distance_mm": 0.1,
+        "travel_mm": -5.0,
+        "stroke_mm": 10.0,
+        "translation_mm": [
+         -0.0,
+         -0.0,
+         5.0
+        ],
+        "point_on_moving": [
+         -8.0,
+         13.1,
+         8.0
+        ],
+        "point_on_obstacle": [
+         -8.0,
+         13.0,
+         8.0
+        ],
+        "overlap_mm3": null,
+        "certified_lower_bound_mm": 0.0,
+        "proven_lower_bound_after_band_mm": 0.0,
+        "attained_over_travel_mm": [
+         -5.0,
+         0.0
+        ],
+        "attained_runs_travel_mm": [
+         [
+          -5.0,
+          0.0
+         ]
+        ],
+        "value_kind": "lowest evaluated distance (exact B-rep at that pose); between poses only the proven lower bound is guaranteed"
+       },
+       "first_violation": {
+        "moving": "card",
+        "obstacle": "base",
+        "kind": "below minimum clearance",
+        "travel_bracket_note": "the boundary lies inside bracket_mm",
+        "travel_mm": -5.166016,
+        "stroke_mm": 9.833984,
+        "bracket_mm": [
+         -5.167486,
+         -5.166016
+        ],
+        "translation_mm": [
+         -0.0,
+         -0.0,
+         5.166016
+        ]
+       },
+       "contact_intervals": [],
+       "coverage": {
+        "method": "adaptive sampling with a proven bound: the part translates at unit speed, so clearance changes by at most 1 mm per mm of travel; every interval between evaluated poses is either proven to meet the requirement, bracketed as a violation, or reported unproven; a declared stop is certified by axial separation and a measured seat, never by sampling",
+        "poses_evaluated": 39,
+        "pairs_evaluated": 1,
+        "pairs_pruned": 1,
+        "pruned_pairs_lower_bound_mm": 5.1,
+        "unproven_intervals": 0,
+        "distance": "exact B-rep (OCCT BRepExtrema) on faces near the swept path; overlap by B-rep common volume",
+        "declared_delta_mm": 0.005,
+        "not_computed": "penetration depth (interference is reported as common volume, not depth)"
+       },
+       "settings": {
+        "band": 0.005,
+        "accuracy": 0.005,
+        "contact_tol": 0.0001,
+        "overlap_vol_tol": 0.001,
+        "s_resolution": 0.001,
+        "boundary_res": 0.002,
+        "max_evals": 300,
+        "accuracy_budget": 40,
+        "margin": 1.0,
+        "uniform_step": null,
+        "witness_budget": 64,
+        "axial_eps": 1e-06
+       },
+       "pairs": [
+        {
+         "moving": "card",
+         "obstacle": "base",
+         "status": "FAIL",
+         "reason": "clearance below 0.2 mm over 1 travel interval(s)",
+         "requirement_mm": 0.2,
+         "allowed_contact": null,
+         "reasons": [
+          {
+           "code": "below_minimum",
+           "status": "FAIL",
+           "message": "clearance below 0.2 mm over 1 travel interval(s)",
+           "interval": [
+            -5.166015625,
+            0.0
+           ]
+          }
+         ],
+         "bbox_moving": [
+          -8.0,
+          13.1,
+          3.0,
+          8.0,
+          14.9,
+          12.0
+         ],
+         "bbox_obstacle": [
+          -30.0,
+          -20.0,
+          -0.0,
+          30.0,
+          20.0,
+          10.0
+         ],
+         "dimension": {
+          "kind": "lateral",
+          "part": "base",
+          "axis": "Y",
+          "overlap_mm": -0.1,
+          "requirement_mm": 0.2,
+          "change_mm": 0.1,
+          "direction": "-Y",
+          "xyz_mm": [
+           -8.0,
+           13.0,
+           8.0
+          ],
+          "text": "base comes within 0.100 mm of card, mostly along Y (near Y = 13.000 mm); the requirement is 0.2 mm, so open that gap by 0.100 mm: move the base face toward -Y, or make card smaller there"
+         },
+         "closest": {
+          "distance_mm": 0.1,
+          "travel_mm": -5.0,
+          "stroke_mm": 10.0,
+          "translation_mm": [
+           -0.0,
+           -0.0,
+           5.0
+          ],
+          "point_on_moving": [
+           -8.0,
+           13.1,
+           8.0
+          ],
+          "point_on_obstacle": [
+           -8.0,
+           13.0,
+           8.0
+          ],
+          "overlap_mm3": null
+         },
+         "end_of_travel_window": null,
+         "stop_certificate": null,
+         "contact_intervals": [],
+         "certified_lower_bound_mm": 0.0,
+         "violations": [
+          {
+           "s_from": -5.166016,
+           "s_to": 0.0,
+           "min": 0.1,
+           "overlap_max": 0.0,
+           "bracket_from": [
+            -5.167486,
+            -5.166016
+           ],
+           "bracket_to": [
+            0.0,
+            0.0
+           ],
+           "kind": "below minimum clearance",
+           "stroke_from_mm": 9.833984,
+           "stroke_to_mm": 15.0,
+           "witness": {
+            "distance_mm": 0.195483,
+            "travel_mm": -5.167969,
+            "stroke_mm": 9.832031,
+            "translation_mm": [
+             -0.0,
+             -0.0,
+             5.167969
+            ],
+            "point_on_moving": [
+             -8.0,
+             13.1,
+             8.168
+            ],
+            "point_on_obstacle": [
+             -8.0,
+             13.0,
+             8.0
+            ],
+            "overlap_mm3": null,
+            "note": "last clear pose before this stretch: the two points about to meet"
+           }
+          }
+         ],
+         "allowed_contacts": [],
+         "coverage": {
+          "poses_evaluated": 39,
+          "spacing_mm": [
+           0.001953,
+           0.5
+          ],
+          "could_hide_violation_mm": [],
+          "not_proven_above_band_mm": [
+           [
+            -5.1875,
+            -5.167969
+           ]
+          ],
+          "faces_used_moving_obstacle": [
+           "5/6",
+           "7/26"
+          ]
+         },
+         "probes": [],
+         "seconds": 0.058,
+         "profile": [
+          [
+           -15.0,
+           10.0005
+          ],
+          [
+           -14.5,
+           9.500526
+          ],
+          [
+           -14.0,
+           9.000556
+          ],
+          [
+           -13.5,
+           8.500588
+          ],
+          [
+           -13.0,
+           8.000625
+          ],
+          [
+           -12.5,
+           7.500667
+          ],
+          [
+           -12.0,
+           7.000714
+          ],
+          [
+           -11.5,
+           6.500769
+          ],
+          [
+           -11.0,
+           6.000833
+          ],
+          [
+           -10.5,
+           5.500909
+          ],
+          [
+           -10.0,
+           5.001
+          ],
+          [
+           -9.5,
+           4.501111
+          ],
+          [
+           -9.0,
+           4.00125
+          ],
+          [
+           -8.5,
+           3.501428
+          ],
+          [
+           -8.0,
+           3.001666
+          ],
+          [
+           -7.5,
+           2.501999
+          ],
+          [
+           -7.0,
+           2.002498
+          ],
+          [
+           -6.5,
+           1.50333
+          ],
+          [
+           -6.0,
+           1.004988
+          ],
+          [
+           -5.5,
+           0.509902
+          ],
+          [
+           -5.25,
+           0.269258
+          ],
+          [
+           -5.1875,
+           0.2125
+          ],
+          [
+           -5.171875,
+           0.198849
+          ],
+          [
+           -5.167969,
+           0.195483
+          ],
+          [
+           -5.166016,
+           0.193807
+          ],
+          [
+           -5.164062,
+           0.192137
+          ],
+          [
+           -5.15625,
+           0.18551
+          ],
+          [
+           -5.125,
+           0.160078
+          ],
+          [
+           -5.0,
+           0.1
+          ],
+          [
+           -4.5,
+           0.1
+          ],
+          [
+           -4.0,
+           0.1
+          ],
+          [
+           -3.5,
+           0.1
+          ],
+          [
+           -3.0,
+           0.1
+          ],
+          [
+           -2.5,
+           0.1
+          ],
+          [
+           -2.0,
+           0.1
+          ],
+          [
+           -1.5,
+           0.1
+          ],
+          [
+           -1.0,
+           0.1
+          ],
+          [
+           -0.5,
+           0.1
+          ],
+          [
+           0.0,
+           0.1
+          ]
+         ]
+        },
+        {
+         "moving": "card",
+         "obstacle": "lid",
+         "status": "PASS",
+         "reason": "no surface within 1.205 mm of the swept path (bounding-box bound 5.099898 mm)",
+         "requirement_mm": 0.2,
+         "allowed_contact": null,
+         "reasons": [],
+         "bbox_moving": [
+          -8.0,
+          13.1,
+          3.0,
+          8.0,
+          14.9,
+          12.0
+         ],
+         "bbox_obstacle": [
+          -22.0,
+          -8.0,
+          10.0,
+          22.0,
+          8.0,
+          12.0
+         ],
+         "dimension": null,
+         "pruned": {
+          "bounding_box_lower_bound_mm": 5.1
+         }
+        }
+       ],
+       "seconds": 0.06,
+       "summary": {
+        "headline": "FAIL: card / base",
+        "lines": [
+         "FAIL: card / base",
+         "first clearance violation about 9.834 mm into the -Z stroke (boundary between 9.833 and 9.834 mm), against the 0.2 mm requirement",
+         "change: base comes within 0.100 mm of card, mostly along Y (near Y = 13.000 mm); the requirement is 0.2 mm, so open that gap by 0.100 mm: move the base face toward -Y, or make card smaller there",
+         "requirement 0.2 mm: declared demo values: the card lowered straight down from 15 mm above into its drawn pose, floor 0.200 mm",
+         "stroke checked: 15 mm along -Z, from STEP offset -15 to 0 mm; only this stretch of motion is covered"
+        ],
+        "blocking_or_limiting": {
+         "moving": "card",
+         "obstacle": "base"
+        },
+        "inspect": {
+         "obstacle": "base",
+         "xyz_mm": [
+          -8.0,
+          13.0,
+          8.0
+         ],
+         "mover_xyz_mm": [
+          -8.0,
+          13.1,
+          8.0
+         ],
+         "at_stroke_mm": 10.0,
+         "how": "in CAD, measure or section base near assembly XYZ (-8.00, 13.00, 8.00) mm; a section plane Z = 8.00 mm passes through it"
+        },
+        "dimension": {
+         "kind": "lateral",
+         "part": "base",
+         "axis": "Y",
+         "overlap_mm": -0.1,
+         "requirement_mm": 0.2,
+         "change_mm": 0.1,
+         "direction": "-Y",
+         "xyz_mm": [
+          -8.0,
+          13.0,
+          8.0
+         ],
+         "text": "base comes within 0.100 mm of card, mostly along Y (near Y = 13.000 mm); the requirement is 0.2 mm, so open that gap by 0.100 mm: move the base face toward -Y, or make card smaller there"
+        },
+        "next_steps": [
+         "in CAD, move card -5.166 mm along -Z from its drawn pose (STEP offset of the first violation, 9.834 mm into the stroke) and look at base there; the change line says which face to move and by how much. Re-export in the same frame and rerun this rule"
+        ]
+       },
+       "mode": "general",
+       "start_pose": {
+        "inside_bounding_boxes_of": []
+       }
+      },
+      "sections": [
+       {
+        "id": "demo/insert_card/nominal_limiting",
+        "role": "nominal_limiting",
+        "item": "@1:card | @1:base",
+        "plane": {
+         "label": "Z = 8.00",
+         "origin_mm": [
+          -8.0,
+          13.0,
+          8.0
+         ],
+         "normal": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "u_axis": [
+          1.0,
+          0.0,
+          0.0
+         ],
+         "v_axis": [
+          0.0,
+          1.0,
+          0.0
+         ]
+        },
+        "pose": {
+         "stroke_mm": 10.0,
+         "travel_mm": -5.0,
+         "scenario": null
+        },
+        "mover": {
+         "part": "@1:card",
+         "loops": [
+          [
+           [
+            -8.0,
+            13.1
+           ],
+           [
+            -8.0,
+            14.9
+           ],
+           [
+            2.0,
+            14.9
+           ],
+           [
+            2.0,
+            13.1
+           ]
+          ]
+         ]
+        },
+        "obstacle": {
+         "part": "@1:base",
+         "loops": [
+          [
+           [
+            -18.0,
+            6.0
+           ],
+           [
+            -18.0,
+            3.0
+           ],
+           [
+            -10.0,
+            3.0
+           ],
+           [
+            -10.0,
+            6.0
+           ]
+          ],
+          [
+           [
+            -10.0,
+            12.0
+           ],
+           [
+            -10.0,
+            13.0
+           ],
+           [
+            2.0,
+            13.0
+           ],
+           [
+            2.0,
+            12.0
+           ]
+          ],
+          [
+           [
+            -10.0,
+            15.0
+           ],
+           [
+            -10.0,
+            16.0
+           ],
+           [
+            2.0,
+            16.0
+           ],
+           [
+            2.0,
+            15.0
+           ]
+          ]
+         ]
+        },
+        "points": {
+         "mover_uv": [
+          -8.0,
+          13.1
+         ],
+         "obstacle_uv": [
+          -8.0,
+          13.0
+         ]
+        },
+        "points_xyz_mm": {
+         "mover": [
+          -8.0,
+          13.1,
+          8.0
+         ],
+         "obstacle": [
+          -8.0,
+          13.0,
+          8.0
+         ]
+        },
+        "gap_mm": 0.1,
+        "profile_mm": 0.0,
+        "requirement_mm": 0.2,
+        "margin_mm": -0.1,
+        "reported_margin_mm": -0.1,
+        "window_mm": [
+         -18.0,
+         3.0,
+         2.0,
+         23.1
+        ],
+        "cut": "transverse",
+        "pose_detail": {
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "frame": "assembly frame of input slot 1, mm",
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          5.0
+         ]
+        },
+        "gap_vector": {
+         "vector_mm": [
+          0.0,
+          -0.1,
+          0.0
+         ],
+         "length_mm": 0.1,
+         "along_motion_mm": 0.0,
+         "transverse_mm": 0.1,
+         "axial": false,
+         "criterion": "axial when |along| >= 0.7 x length or transverse <= 0.01 mm"
+        },
+        "seconds": 0.011,
+        "limiting_pose": {
+         "item": "@1:card | @1:base",
+         "stroke_mm": 10.0,
+         "scenario": null,
+         "margin_mm": -0.1,
+         "margin_kind": "evaluated",
+         "same_pose": true
+        }
+       },
+       {
+        "id": "demo/insert_card/nominal_failure",
+        "role": "nominal_failure",
+        "item": "@1:card | @1:base",
+        "plane": {
+         "label": "Z = 8.00",
+         "origin_mm": [
+          -8.0,
+          13.0,
+          8.0
+         ],
+         "normal": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "u_axis": [
+          1.0,
+          0.0,
+          0.0
+         ],
+         "v_axis": [
+          0.0,
+          1.0,
+          0.0
+         ]
+        },
+        "pose": {
+         "stroke_mm": 9.833984,
+         "travel_mm": -5.166016,
+         "scenario": null
+        },
+        "mover": {
+         "part": "@1:card",
+         "loops": [
+          [
+           [
+            -8.0,
+            13.1
+           ],
+           [
+            -8.0,
+            14.9
+           ],
+           [
+            2.0,
+            14.9
+           ],
+           [
+            2.0,
+            13.1
+           ]
+          ]
+         ],
+         "cut_offset_mm": -0.166016
+        },
+        "obstacle": {
+         "part": "@1:base",
+         "loops": [
+          [
+           [
+            -18.0,
+            6.0
+           ],
+           [
+            -18.0,
+            3.0
+           ],
+           [
+            -10.0,
+            3.0
+           ],
+           [
+            -10.0,
+            6.0
+           ]
+          ],
+          [
+           [
+            -10.0,
+            12.0
+           ],
+           [
+            -10.0,
+            13.0
+           ],
+           [
+            2.0,
+            13.0
+           ],
+           [
+            2.0,
+            12.0
+           ]
+          ],
+          [
+           [
+            -10.0,
+            15.0
+           ],
+           [
+            -10.0,
+            16.0
+           ],
+           [
+            2.0,
+            16.0
+           ],
+           [
+            2.0,
+            15.0
+           ]
+          ]
+         ]
+        },
+        "points": {
+         "mover_uv": [
+          -8.0,
+          13.1
+         ],
+         "obstacle_uv": [
+          -8.0,
+          13.0
+         ]
+        },
+        "points_xyz_mm": {
+         "mover": [
+          -8.0,
+          13.1,
+          8.166
+         ],
+         "obstacle": [
+          -8.0,
+          13.0,
+          8.0
+         ]
+        },
+        "gap_mm": 0.193807,
+        "profile_mm": 0.0,
+        "requirement_mm": 0.2,
+        "margin_mm": -0.006193,
+        "reported_margin_mm": -0.1,
+        "window_mm": [
+         -18.0,
+         3.0,
+         2.0,
+         23.1
+        ],
+        "notes": [
+         "mover: does not reach the section plane; drawn cut through its own closest point, -0.166 mm along the normal",
+         "the gap is axial (along the motion): this cut across the motion cannot show it; see the longitudinal section at the same pose"
+        ],
+        "cut": "transverse",
+        "pose_detail": {
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "frame": "assembly frame of input slot 1, mm",
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          5.166016
+         ]
+        },
+        "gap_vector": {
+         "vector_mm": [
+          0.0,
+          -0.1,
+          -0.166016
+         ],
+         "length_mm": 0.193807,
+         "along_motion_mm": 0.166016,
+         "transverse_mm": 0.1,
+         "axial": true,
+         "criterion": "axial when |along| >= 0.7 x length or transverse <= 0.01 mm"
+        },
+        "seconds": 0.006,
+        "limiting_pose": {
+         "item": "@1:card | @1:base",
+         "stroke_mm": 10.0,
+         "scenario": null,
+         "margin_mm": -0.1,
+         "margin_kind": "evaluated",
+         "same_pose": false
+        }
+       },
+       {
+        "id": "demo/insert_card/nominal_failure/longitudinal",
+        "role": "nominal_failure",
+        "item": "@1:card | @1:base",
+        "plane": {
+         "label": "X = -8.00",
+         "origin_mm": [
+          -8.0,
+          13.0,
+          8.0
+         ],
+         "normal": [
+          1.0,
+          0.0,
+          0.0
+         ],
+         "u_axis": [
+          0.0,
+          1.0,
+          0.0
+         ],
+         "v_axis": [
+          0.0,
+          0.0,
+          1.0
+         ]
+        },
+        "pose": {
+         "stroke_mm": 9.833984,
+         "travel_mm": -5.166016,
+         "scenario": null
+        },
+        "mover": {
+         "part": "@1:card",
+         "loops": [
+          [
+           [
+            13.1,
+            8.166
+           ],
+           [
+            13.1,
+            17.166
+           ],
+           [
+            14.9,
+            17.166
+           ],
+           [
+            14.9,
+            8.166
+           ]
+          ]
+         ]
+        },
+        "obstacle": {
+         "part": "@1:base",
+         "loops": [
+          [
+           [
+            3.0,
+            2.0
+           ],
+           [
+            3.0,
+            0.0
+           ],
+           [
+            20.0,
+            0.0
+           ],
+           [
+            20.0,
+            2.0
+           ],
+           [
+            16.0,
+            2.0
+           ],
+           [
+            16.0,
+            8.0
+           ],
+           [
+            15.0,
+            8.0
+           ],
+           [
+            15.0,
+            2.0
+           ],
+           [
+            13.0,
+            2.0
+           ],
+           [
+            13.0,
+            8.0
+           ],
+           [
+            12.0,
+            8.0
+           ],
+           [
+            12.0,
+            2.0
+           ]
+          ]
+         ]
+        },
+        "points": {
+         "mover_uv": [
+          13.1,
+          8.166016
+         ],
+         "obstacle_uv": [
+          13.0,
+          8.0
+         ]
+        },
+        "points_xyz_mm": {
+         "mover": [
+          -8.0,
+          13.1,
+          8.166
+         ],
+         "obstacle": [
+          -8.0,
+          13.0,
+          8.0
+         ]
+        },
+        "gap_mm": 0.193807,
+        "profile_mm": 0.0,
+        "requirement_mm": 0.2,
+        "margin_mm": -0.006193,
+        "reported_margin_mm": -0.1,
+        "window_mm": [
+         3.0,
+         -2.0,
+         23.1,
+         18.166
+        ],
+        "pose_detail": {
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "frame": "assembly frame of input slot 1, mm",
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          5.166016
+         ]
+        },
+        "cut": "longitudinal",
+        "gap_vector": {
+         "vector_mm": [
+          0.0,
+          -0.1,
+          -0.166016
+         ],
+         "length_mm": 0.193807,
+         "along_motion_mm": 0.166016,
+         "transverse_mm": 0.1,
+         "axial": true,
+         "criterion": "axial when |along| >= 0.7 x length or transverse <= 0.01 mm"
+        },
+        "notes": [
+         "longitudinal cut: the plane contains the motion direction and the obstacle's closest point (normal = motion x transverse offset)"
+        ],
+        "seconds": 0.006,
+        "limiting_pose": {
+         "item": "@1:card | @1:base",
+         "stroke_mm": 10.0,
+         "scenario": null,
+         "margin_mm": -0.1,
+         "margin_kind": "evaluated",
+         "same_pose": false
+        }
+       }
+      ],
+      "seconds": 0.11,
+      "tolerance_skipped": false,
+      "record": {
+       "schema": 1,
+       "rule": "demo/insert_card",
+       "frame": {
+        "units": "mm",
+        "inputs": [
+         {
+          "role": "a",
+          "slot": 1,
+          "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+          "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6"
+         }
+        ],
+        "datums": [],
+        "envelopes": [],
+        "state": {
+         "id": "assembled",
+         "from": null,
+         "present_solids": 3,
+         "present": "*",
+         "removed": [],
+         "added": [],
+         "after": [],
+         "after_keys": [],
+         "chain": [
+          "assembled"
+         ],
+         "actions": [],
+         "unresolved": []
+        }
+       },
+       "occurrences": [
+        {
+         "role": "moving",
+         "selection": "alias",
+         "aliases": [
+          "card"
+         ],
+         "solids": [
+          "@1:card"
+         ],
+         "count": 1,
+         "membership_sha256": "32c1b3f18cde6da063af6298ef2051865469603d4c6839352500e032129ccb7f"
+        },
+        {
+         "role": "obstacles",
+         "selection": "*",
+         "aliases": [],
+         "solids": [
+          "@1:base",
+          "@1:lid"
+         ],
+         "count": 2,
+         "membership_sha256": "64631701ff5fe92af7ac5c8cec12e468cf9e06a3e5c54ce0f31aa5a395fdf3aa"
+        }
+       ],
+       "dependencies": [
+        {
+         "alias": "card",
+         "roles": [
+          "moving"
+         ],
+         "via": [
+          "role moving"
+         ],
+         "required": true,
+         "status": "matched",
+         "identity": "not_pinned",
+         "state": "resolved",
+         "usable": true,
+         "irrelevant_because": null,
+         "candidate_rebind": null
+        }
+       ],
+       "tolerances": {
+        "declared": [],
+        "applicable": [],
+        "applied": [],
+        "not_applied": [],
+        "out_of_scope": []
+       },
+       "binding": {
+        "pinned": false,
+        "sha256": "37c5835dd2678dd1a73f1b911d313e38b34585f1147bdb0915c4f0d90b01dbd2",
+        "pinned_sha256": null,
+        "changes": [],
+        "rebinds": [],
+        "accepted": [],
+        "current": {
+         "rule": "demo/insert_card",
+         "roles": {
+          "moving": [
+           {
+            "key": "@1:card",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 259.2,
+             "extents_mm": [
+              16.0,
+              1.8,
+              9.0
+             ],
+             "centroid_mm": [
+              0.0,
+              14.0,
+              7.5
+             ]
+            }
+           }
+          ],
+          "obstacles": [
+           {
+            "key": "@1:base",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 6960.0,
+             "extents_mm": [
+              60.0,
+              40.0,
+              10.0
+             ],
+             "centroid_mm": [
+              0.0,
+              0.4828,
+              2.5172
+             ]
+            }
+           },
+           {
+            "key": "@1:lid",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1408.0,
+             "extents_mm": [
+              44.0,
+              16.0,
+              2.0
+             ],
+             "centroid_mm": [
+              0.0,
+              0.0,
+              11.0
+             ]
+            }
+           }
+          ]
+         },
+         "tolerances": [],
+         "datums": [],
+         "context": {
+          "datums": [],
+          "state": {
+           "id": "assembled",
+           "present": [
+            "@1:base",
+            "@1:lid",
+            "@1:card"
+           ],
+           "removed": {},
+           "added": {}
+          },
+          "envelope": null
+         },
+         "rebinds": []
+        }
+       },
+       "proof": {
+        "required": "nominal",
+        "obtained": "none",
+        "complete": false
+       },
+       "gate": {
+        "pass_allowed": true,
+        "blocking": [],
+        "verified_failure": true,
+        "unverified_failure": null
+       },
+       "semantic_sha256": "9a41b0592058e8b8f53c9f606e905062b8516ebc71df1e4473a6eef778f64dd5",
+       "binding_sha256": "37c5835dd2678dd1a73f1b911d313e38b34585f1147bdb0915c4f0d90b01dbd2",
+       "definition_sha256": "3f13bd8ac1f6b1efadf07b39d58ddc9178572ecadf482e47e42da1bff811d2af"
+      },
+      "witnesses": [
+       {
+        "id": "demo/insert_card/first_violation",
+        "kind": "first_violation",
+        "rule": "demo/insert_card",
+        "item": "@1:card | @1:base",
+        "source": "result.first_violation",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+          "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:card"
+         ],
+         "envelope": null,
+         "key": "@1:card"
+        },
+        "obstacle": {
+         "solids": [
+          "@1:base"
+         ]
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm",
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "start_mm": -15.0,
+         "stroke_mm": 9.833984,
+         "travel_mm": -5.166016,
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          5.166016
+         ],
+         "solid_offsets_mm": {},
+         "rotations": [],
+         "scenario": null
+        },
+        "profile_mm": {
+         "@1:card": 0.0,
+         "@1:base": 0.0
+        },
+        "expected": {
+         "distance_mm": 0.19380741,
+         "overlap_mm3": 0.0,
+         "requirement_mm": 0.2,
+         "profile_total_mm": 0.0,
+         "margin_mm": -0.00619259,
+         "band_mm": 0.005,
+         "definite_violation": true
+        },
+        "points": {
+         "mover_xyz_mm": [
+          -8.0,
+          13.1,
+          8.166016
+         ],
+         "obstacle_xyz_mm": [
+          -8.0,
+          13.0,
+          8.0
+         ]
+        },
+        "reported": {
+         "kind": "below minimum clearance",
+         "bracket_travel_mm": [
+          -5.167486,
+          -5.166016
+         ],
+         "stroke_mm": 9.833984
+        },
+        "replay": "motioncheck replay RESULT.json --witness demo/insert_card/first_violation"
+       },
+       {
+        "id": "demo/insert_card/limiting",
+        "kind": "limiting",
+        "rule": "demo/insert_card",
+        "item": "@1:card | @1:base",
+        "source": "items[limiting].where",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+          "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:card"
+         ],
+         "envelope": null,
+         "key": "@1:card"
+        },
+        "obstacle": {
+         "solids": [
+          "@1:base"
+         ]
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm",
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "start_mm": -15.0,
+         "stroke_mm": 10.0,
+         "travel_mm": -5.0,
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          5.0
+         ],
+         "solid_offsets_mm": {},
+         "rotations": [],
+         "scenario": null
+        },
+        "profile_mm": {
+         "@1:card": 0.0,
+         "@1:base": 0.0
+        },
+        "expected": {
+         "distance_mm": 0.1,
+         "overlap_mm3": 0.0,
+         "requirement_mm": 0.2,
+         "profile_total_mm": 0.0,
+         "margin_mm": -0.1,
+         "band_mm": 0.005,
+         "definite_violation": true
+        },
+        "points": {
+         "mover_xyz_mm": [
+          -8.0,
+          13.1,
+          8.0
+         ],
+         "obstacle_xyz_mm": [
+          -8.0,
+          13.0,
+          8.0
+         ]
+        },
+        "reported": {
+         "margin_mm": -0.1,
+         "value_mm": 0.1,
+         "stroke_mm": 10.0,
+         "margin_kind": "evaluated",
+         "difference_mm": 0.0
+        },
+        "replay": "motioncheck replay RESULT.json --witness demo/insert_card/limiting"
+       }
+      ],
+      "overall": "FAIL",
+      "semantic_sha256": "9a41b0592058e8b8f53c9f606e905062b8516ebc71df1e4473a6eef778f64dd5",
+      "binding_sha256": "37c5835dd2678dd1a73f1b911d313e38b34585f1147bdb0915c4f0d90b01dbd2",
+      "semantic": {
+       "definition": {
+        "kind": "insertion",
+        "values": {
+         "direction": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "start_mm": -15.0,
+         "travel_mm": 15.0,
+         "min_clearance_mm": 0.2,
+         "band_mm": 0.005
+        },
+        "roles": {
+         "moving": [
+          {
+           "input": "a",
+           "select": [
+            "card"
+           ],
+           "many": false
+          }
+         ],
+         "obstacles": "*"
+        },
+        "tolerances": [],
+        "context": {
+         "operation": {
+          "kind": "move",
+          "min_clearance_mm": 0.2,
+          "band_mm": 0.005,
+          "roles": {
+           "moving": [
+            {
+             "input": "a",
+             "select": [
+              "card"
+             ],
+             "many": false
+            }
+           ],
+           "obstacles": "*"
+          },
+          "from_mm": -15.0,
+          "to_mm": 0.0,
+          "direction": [
+           0.0,
+           0.0,
+           -1.0
+          ]
+         },
+         "state": [
+          {
+           "present": "*",
+           "remove": [],
+           "add": [],
+           "after": [],
+           "checked_by": [],
+           "assumed": 0.0
+          }
+         ],
+         "datums": {},
+         "envelopes": {}
+        }
+       },
+       "tolerance_ids": []
+      }
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "kind": "pose",
+     "text": "every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation"
+    }
+   ],
+   "summary": {
+    "headline": "procedure demo: FAIL",
+    "lines": [
+     "procedure demo: FAIL",
+     "assumed: every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation",
+     "first blocked: insert_card (move, state assembled), pair @1:card / @1:base, first violation at s = -5.16602 mm, worst margin of this pair -0.1000 mm",
+     "  lift_lid (lift_off, state assembled): PASS",
+     "  insert_card (move, state assembled): FAIL"
+    ]
+   }
+  }
+ ],
+ "verdict": {
+  "nominal": null,
+  "tolerance": null,
+  "overall": "FAIL",
+  "procedures": "FAIL"
+ },
+ "summary": {
+  "headline": "MotionCheck quick example: lid and card: FAIL (nominal n/a)",
+  "lines": [
+   "MotionCheck quick example: lid and card: FAIL (nominal n/a)",
+   "procedure demo: FAIL",
+   "part identities are not pinned: run `motioncheck project pin` once, so a re-export that renames or reorders parts is flagged"
+  ]
+ },
+ "seconds": 0.24
+}

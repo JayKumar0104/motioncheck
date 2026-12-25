@@ -1,0 +1,34 @@
+# local files of macOS and editors
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# web client: packages and intermediate files; dist/ is committed on purpose
+node_modules/
+*.tsbuildinfo
+
+# builds: MANIFEST.json and RELEASE belong to a release, never to the sources
+/build/
+/release/
+/core/MANIFEST.json
+/workbench/MANIFEST.json
+/workbench/app/workbench/RELEASE
+*.zip
+*.whl
+
+# keys and settings
+.env
+.env.*
+*.pem
+*.key

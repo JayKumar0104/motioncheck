@@ -1,0 +1,138 @@
+# Field logger: authored entirely in the Workbench GUI from field_logger_revA.step (groups, six checks,
+# picked datums and a seat pair). The input points at rev A, the designer's first layout; load
+# field_logger_revB.step as a revision to see the repairs. Runs unchanged with:
+#   bin/motioncheck project check examples/phase13/field_logger/field_logger.toml
+[project]
+name = "Field logger"
+units = "mm"
+
+[inputs]
+a = "field_logger_revA.step"
+
+[parts]
+pcb = { input = "a", select = "pcb" }
+usb_c = { input = "a", select = "usb_c" }
+c1 = { input = "a", select = "c1" }
+j2 = { input = "a", select = "j2" }
+plug_shell = { input = "a", select = "plug_shell" }
+plug_boot = { input = "a", select = "plug_boot" }
+cover = { input = "a", select = "cover" }
+housing = { input = "a", select = "housing" }
+screw_2 = { input = "a", select = "screw_2" }
+
+[groups.pcb_assy]
+members = ["pcb", "usb_c", "c1", "j2"]
+basis = "populated board: the connectors and parts are soldered to the PCB and move with it"
+
+[groups.usb_plug]
+members = ["plug_shell", "plug_boot"]
+basis = "USB-C cable plug: metal shell and overmold are one moulded part"
+
+[[requirement]]
+id = "c1_to_cover"
+kind = "clearance"
+parts = ["c1"]
+against = ["cover"]
+min_clearance_mm = 0.5
+basis = "declared design rule: 0.5 mm air gap between the cover rib and the tall electrolytic C1 (nominal CAD)"
+
+[[requirement]]
+id = "board_mounts"
+kind = "pcb_mounting"
+board = ["pcb"]
+mounts = ["housing"]
+hole_diameter_range_mm = [3.0, 3.4]
+expected_holes = 4
+screw_diameter_mm = 2.5
+min_radial_clearance_mm = 0.1
+max_offset_mm = 0.25
+max_angle_deg = 0.5
+max_seating_gap_mm = 0.1
+basis = "PCB drawing: four D3.2 holes for M2.5 self-tapping screws into the housing bosses; offset budget 0.25 mm (print accuracy)"
+
+[[state]]
+id = "assembled"
+present = "*"
+basis = "every part at its CAD pose (created by the Workbench)"
+
+[[procedure]]
+id = "checks"
+basis = "checks authored in the Workbench"
+
+[[procedure.operation]]
+id = "install_pcb"
+state = "assembled"
+kind = "move"
+moving = "pcb_assy"
+direction = [0.0, 0.0, -1.0]
+from_mm = -30.0
+to_mm = -0.5
+min_clearance_mm = 0.3
+obstacles = ["housing"]
+basis = "assembly step 2: the populated board is lowered straight into the open housing, from 30 mm above to 0.5 mm above its seat on the bosses (seating itself not part of this check); floor 0.3 mm"
+
+[[procedure.operation]]
+id = "insert_usb_plug"
+state = "assembled"
+kind = "move"
+moving = "usb_plug"
+direction = [-1.0, 0.0, 0.0]
+from_mm = -25.0
+to_mm = 0.0
+min_clearance_mm = 0.3
+obstacles = ["housing"]
+basis = "the user plugs in a USB-C cable: plug pushed straight in along -X over 25 mm to the mated pose; overmold envelope 12.4 x 6.5 (cable drawing); housing only (mating with the receptacle is the vendor's); floor 0.3 mm"
+
+[[procedure.operation]]
+id = "driver_screw_2"
+state = "assembled"
+kind = "tool_approach"
+tool = "driver_screw_2_tool"
+axis = "driver_screw_2_axis"
+target = "driver_screw_2_target"
+from_mm = -40.0
+to_mm = -0.5
+min_clearance_mm = 0.3
+exclude = ["cover"]
+basis = "service: a PH1 driver (shank D5.0 x 50, workshop tool list) reaches PCB screw 2 with the cover off; tip parked 0.5 above the head; floor 0.3 mm"
+
+[[procedure.operation]]
+id = "remove_cover"
+state = "assembled"
+kind = "lift_off"
+seat = "remove_cover_seat"
+to_mm = 25.0
+near_seat_mm = 1.0
+near_seat_floor_mm = 0.1
+min_clearance_mm = 0.3
+basis = "service: the cover rests on the wall tops and is lifted straight off (+Z, 25 mm); near the seat 1.0 mm with a 0.1 mm local floor, then 0.3 mm"
+
+[envelopes.driver_screw_2_tool]
+kind = "cylinder"
+diameter_mm = 5.0
+length_mm = 50.0
+
+[datums.driver_screw_2_axis]
+kind = "axis"
+part = "screw_2"
+feature = "cylinder"
+radius_mm = 2.25
+near_mm = [80.0, 10.0, 10.45]
+direction = [0.0, 0.0, -1.0]
+
+[datums.driver_screw_2_target]
+kind = "plane"
+part = "screw_2"
+feature = "plane"
+normal = [0.0, 0.0, 1.0]
+near_mm = [80.0, 10.0, 11.3]
+
+[seats.remove_cover_seat]
+moving = "cover"
+base = "housing"
+normal = [0.0, 0.0, 1.0]
+
+[[seats.remove_cover_seat.pair]]
+name = "pair_1"
+moving_near_mm = [1.363636, 1.168831, 30.0]
+base_near_mm = [1.363636, 1.168831, 30.0]

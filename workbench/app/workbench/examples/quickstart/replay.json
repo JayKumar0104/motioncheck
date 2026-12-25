@@ -1,0 +1,377 @@
+{
+ "kind": "motioncheck.replay",
+ "schema": 1,
+ "created_utc": "2026-12-25T06:30:54Z",
+ "tolerances": {
+  "distance_mm": 1e-05,
+  "volume_mm3": 1e-06,
+  "volume_relative": 0.0001,
+  "margin_mm": 1e-05
+ },
+ "witnesses": [
+  {
+   "id": "demo/lift_lid/seated_volume",
+   "kind": "seated_volume",
+   "family": "lift_off",
+   "rule": "demo/lift_lid",
+   "item": "@1:lid | @1:base",
+   "tolerances": {
+    "distance_mm": 1e-06,
+    "volume_mm3": 0.001,
+    "volume_relative": 0.01
+   },
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0,
+    "claim": "no_penetration",
+    "holds": true
+   },
+   "replayed": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0,
+    "claim": "no_penetration",
+    "holds": true
+   },
+   "differences": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     -20.0,
+     -6.0,
+     10.0
+    ],
+    "obstacle_xyz_mm": [
+     -20.0,
+     -6.0,
+     10.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+     "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+     "ok": true
+    }
+   ],
+   "path": "procedures[demo].operations[lift_lid].requirement.witnesses[0]"
+  },
+  {
+   "id": "demo/lift_lid/local_gap",
+   "kind": "local_gap",
+   "family": "lift_off",
+   "rule": "demo/lift_lid",
+   "item": "@1:lid | @1:base",
+   "tolerances": {
+    "distance_mm": 1e-06,
+    "volume_mm3": 0.001,
+    "volume_relative": 0.01
+   },
+   "status": "agree",
+   "expected": {
+    "distance_mm": 2.0,
+    "requirement_mm": 0.05,
+    "band_mm": 0.005,
+    "claim": "value",
+    "holds": true
+   },
+   "replayed": {
+    "distance_mm": 2.0,
+    "common_volume_mm3": null,
+    "claim": "value",
+    "holds": true
+   },
+   "differences": {
+    "distance_mm": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     -22.0,
+     -6.0,
+     10.0
+    ],
+    "obstacle_xyz_mm": [
+     -20.0,
+     -6.0,
+     10.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+     "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+     "ok": true
+    }
+   ],
+   "path": "procedures[demo].operations[lift_lid].requirement.witnesses[1]"
+  },
+  {
+   "id": "demo/lift_lid/seat_contact_pad_a",
+   "kind": "seat_contact",
+   "family": "lift_off",
+   "rule": "demo/lift_lid",
+   "item": "@1:lid | @1:base",
+   "tolerances": {
+    "distance_mm": 1e-06,
+    "volume_mm3": 0.001,
+    "volume_relative": 0.01
+   },
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.0,
+    "claim": "contact",
+    "holds": true,
+    "contact_area_mm2": 120.0
+   },
+   "replayed": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": null,
+    "claim": "contact",
+    "holds": true
+   },
+   "differences": {
+    "distance_mm": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     -20.0,
+     -6.0,
+     10.0
+    ],
+    "obstacle_xyz_mm": [
+     -20.0,
+     -6.0,
+     10.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+     "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+     "ok": true
+    }
+   ],
+   "path": "procedures[demo].operations[lift_lid].requirement.witnesses[2]"
+  },
+  {
+   "id": "demo/lift_lid/seat_contact_pad_b",
+   "kind": "seat_contact",
+   "family": "lift_off",
+   "rule": "demo/lift_lid",
+   "item": "@1:lid | @1:base",
+   "tolerances": {
+    "distance_mm": 1e-06,
+    "volume_mm3": 0.001,
+    "volume_relative": 0.01
+   },
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.0,
+    "claim": "contact",
+    "holds": true,
+    "contact_area_mm2": 120.0
+   },
+   "replayed": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": null,
+    "claim": "contact",
+    "holds": true
+   },
+   "differences": {
+    "distance_mm": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     10.0,
+     -6.0,
+     10.0
+    ],
+    "obstacle_xyz_mm": [
+     10.0,
+     -6.0,
+     10.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+     "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+     "ok": true
+    }
+   ],
+   "path": "procedures[demo].operations[lift_lid].requirement.witnesses[3]"
+  },
+  {
+   "id": "demo/lift_lid/limiting",
+   "kind": "limiting",
+   "family": "lift_off",
+   "rule": "demo/lift_lid",
+   "item": "@1:lid | @1:base",
+   "tolerances": {
+    "distance_mm": 1e-06,
+    "volume_mm3": 0.001,
+    "volume_relative": 0.01
+   },
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.5,
+    "common_volume_mm3": 0.0,
+    "requirement_mm": 0.2,
+    "band_mm": 0.005,
+    "claim": "value",
+    "holds": true
+   },
+   "replayed": {
+    "distance_mm": 0.5,
+    "common_volume_mm3": 0.0,
+    "claim": "value",
+    "holds": true
+   },
+   "differences": {
+    "distance_mm": 0.0,
+    "common_volume_mm3": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     -20.0,
+     -6.0,
+     10.5
+    ],
+    "obstacle_xyz_mm": [
+     -20.0,
+     -6.0,
+     10.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+     "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+     "ok": true
+    }
+   ],
+   "path": "procedures[demo].operations[lift_lid].requirement.witnesses[4]"
+  },
+  {
+   "id": "demo/insert_card/first_violation",
+   "kind": "first_violation",
+   "rule": "demo/insert_card",
+   "item": "@1:card | @1:base",
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.19380741,
+    "overlap_mm3": 0.0,
+    "requirement_mm": 0.2,
+    "profile_total_mm": 0.0,
+    "margin_mm": -0.00619259,
+    "band_mm": 0.005,
+    "definite_violation": true
+   },
+   "replayed": {
+    "distance_mm": 0.19380741,
+    "overlap_mm3": 0.0,
+    "requirement_mm": 0.2,
+    "profile_total_mm": 0.0,
+    "margin_mm": -0.00619259,
+    "band_mm": 0.005,
+    "definite_violation": true
+   },
+   "differences": {
+    "distance_mm": 0.0,
+    "margin_mm": 0.0,
+    "overlap_mm3": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     -8.0,
+     13.1,
+     8.166016
+    ],
+    "obstacle_xyz_mm": [
+     -8.0,
+     13.0,
+     8.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+     "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+     "ok": true
+    }
+   ],
+   "path": "procedures[demo].operations[insert_card].requirement.witnesses[0]"
+  },
+  {
+   "id": "demo/insert_card/limiting",
+   "kind": "limiting",
+   "rule": "demo/insert_card",
+   "item": "@1:card | @1:base",
+   "status": "agree",
+   "expected": {
+    "distance_mm": 0.1,
+    "overlap_mm3": 0.0,
+    "requirement_mm": 0.2,
+    "profile_total_mm": 0.0,
+    "margin_mm": -0.1,
+    "band_mm": 0.005,
+    "definite_violation": true
+   },
+   "replayed": {
+    "distance_mm": 0.1,
+    "overlap_mm3": 0.0,
+    "requirement_mm": 0.2,
+    "profile_total_mm": 0.0,
+    "margin_mm": -0.1,
+    "band_mm": 0.005,
+    "definite_violation": true
+   },
+   "differences": {
+    "distance_mm": 0.0,
+    "margin_mm": 0.0,
+    "overlap_mm3": 0.0
+   },
+   "points": {
+    "mover_xyz_mm": [
+     -8.0,
+     13.1,
+     8.0
+    ],
+    "obstacle_xyz_mm": [
+     -8.0,
+     13.0,
+     8.0
+    ]
+   },
+   "inputs": [
+    {
+     "slot": 1,
+     "file": "/opt/motioncheck/app/examples/quickstart/quickstart.step",
+     "sha256": "d16b86ae7d53457d44e1499901f693110957f505ac726886932fc52e6da4fed6",
+     "ok": true
+    }
+   ],
+   "path": "procedures[demo].operations[insert_card].requirement.witnesses[1]"
+  }
+ ],
+ "summary": {
+  "witnesses": 7,
+  "agree": 7,
+  "disagree": 0,
+  "not_replayable": 0,
+  "note": null
+ },
+ "exit": 0,
+ "result": {
+  "file": "/opt/motioncheck/app/workbench/examples/quickstart/result.json",
+  "sha256": "e3cb57e5065d2eab761045e6a974caf2c917271aaba65c8080d5e72808e34bef"
+ }
+}

@@ -1,0 +1,832 @@
+{
+ "cases": {
+  "block": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "lower_end_at_most_mm": 2.9999996,
+    "max_width_mm": 1e-05,
+    "must_cover_mm": 2.99999985,
+    "s_contact_mm": 3.0,
+    "witness_at_least_mm": 2.9999996,
+    "witness_at_most_mm": 3.00001
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": 0.494,
+   "first": {
+    "contains_mm": [
+     2.5060000000000002
+    ],
+    "kind": "first_below_fail_line",
+    "max_width_mm": 1e-05
+   },
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.50601,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "what": "review block: unit cubes, b at x 4; distance 3 - s; F 0.5",
+   "why": "distance along x 3 - s (rate 1.0000) definitely below the FAIL line 0.494 after s* = 2.506; contact at 3"
+  },
+  "block_edge": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "lower_end_at_most_mm": 2.9999996,
+    "max_width_mm": 1e-05,
+    "s_contact_mm": 3.0,
+    "witness_at_least_mm": 2.9999996,
+    "witness_at_most_mm": 3.00001
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": 0.494,
+   "first": {
+    "contains_mm": [
+     2.5060000000000002
+    ],
+    "kind": "first_below_fail_line",
+    "max_width_mm": 1e-05
+   },
+   "never": [
+    "PASS"
+   ],
+   "no_interference": true,
+   "pass_line_mm": 0.50601,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "what": "coplanar edge approach: b offset by one unit in y (faces y = 1 coplanar)",
+   "why": "distance along x 3 - s (rate 1.0000) definitely below the FAIL line 0.494 after s* = 2.506; contact at 3; coplanar faces y = 1: touch only, never an overlap"
+  },
+  "block_oblique": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "lower_end_at_most_mm": 4.24264012143386,
+    "max_width_mm": 1e-05,
+    "s_contact_mm": 4.242640687119285,
+    "witness_at_least_mm": 4.24264012143386,
+    "witness_at_most_mm": 4.242650687119284
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": 0.494,
+   "first": {
+    "contains_mm": [
+     3.544019187306976
+    ],
+    "kind": "first_below_fail_line",
+    "max_width_mm": 1e-05
+   },
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.50601,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "what": "unit cube approaching a wall face at 45 deg (approach rate cos 45)",
+   "why": "distance along x 3 - s (rate 0.7071) definitely below the FAIL line 0.494 after s* = 3.54401918731; contact at 4.24264068712"
+  },
+  "comb": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "gap_mm": 5e-08,
+   "no_interference": true,
+   "reasons_any": [
+    "contact_within_resolution",
+    "interpenetration_unresolved",
+    "measured_inside_band"
+   ],
+   "type": "static",
+   "what": "review comb: four-finger combs, 5e-8 gap at four faces; no overlap",
+   "why": "no overlap (gap 5e-08); the FAIL line is negative and the distance is below the PASS line: UNDECIDED; no volume may be claimed (a translated copy enters the four fingers at once)"
+  },
+  "comb0": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "gap_mm": 0.0,
+   "no_interference": true,
+   "reasons_any": [
+    "contact_within_resolution",
+    "interpenetration_unresolved",
+    "measured_inside_band"
+   ],
+   "type": "static",
+   "what": "review comb0: face contact at four faces; no overlap",
+   "why": "no overlap (gap 0); the FAIL line is negative and the distance is below the PASS line: UNDECIDED; no volume may be claimed (a translated copy enters the four fingers at once)"
+  },
+  "comb0_rz": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "gap_mm": 0.0,
+   "no_interference": true,
+   "reasons_any": [
+    "contact_within_resolution",
+    "interpenetration_unresolved",
+    "measured_inside_band"
+   ],
+   "type": "static",
+   "what": "comb0 rotated 30 deg about Z",
+   "why": "no overlap (gap 0); the FAIL line is negative and the distance is below the PASS line: UNDECIDED; no volume may be claimed (a translated copy enters the four fingers at once)"
+  },
+  "comb0_swap": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "gap_mm": 0.0,
+   "no_interference": true,
+   "reasons_any": [
+    "contact_within_resolution",
+    "interpenetration_unresolved",
+    "measured_inside_band"
+   ],
+   "type": "static",
+   "what": "comb0, member order swapped",
+   "why": "no overlap (gap 0); the FAIL line is negative and the distance is below the PASS line: UNDECIDED; no volume may be claimed (a translated copy enters the four fingers at once)"
+  },
+  "comb0back": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": -0.001,
+   "first": null,
+   "never": [
+    "PASS",
+    "FAIL"
+   ],
+   "no_interference": true,
+   "pass_line_mm": 0.011009999999999999,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "what": "comb0 pulled -X 0.1 out of contact",
+   "why": "pulled out of face contact: separation grows, the other side keeps >= 0.3 mm"
+  },
+  "comb0move": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": -0.001,
+   "first": null,
+   "never": [
+    "PASS",
+    "FAIL"
+   ],
+   "no_interference": true,
+   "pass_line_mm": 0.011009999999999999,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "what": "review comb0move: touching comb moving +Z 0.2",
+   "why": "gap 0 kept along the stroke, never an overlap: never FAIL, no first or earliest interference"
+  },
+  "comb0move_r3": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": -0.001,
+   "first": null,
+   "never": [
+    "PASS",
+    "FAIL"
+   ],
+   "no_interference": true,
+   "pass_line_mm": 0.011009999999999999,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "what": "comb0move rotated about three axes at ~1111",
+   "why": "gap 0 kept along the stroke, never an overlap: never FAIL, no first or earliest interference"
+  },
+  "comb0push": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.001,
+   "first": {
+    "contains_mm": [
+     0.0,
+     2.7777777777777777e-10
+    ],
+    "kind": "first_interference",
+    "max_width_mm": 1e-05,
+    "pair": [
+     "a",
+     "b"
+    ]
+   },
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.011009999999999999,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "what": "comb0 pushed +X 0.1 into the other comb (genuine overlap)",
+   "why": "face contact at s = 0, interpenetration 4 x s x 0.9 for s > 0: first entry at 0+"
+  },
+  "comb_r3": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "gap_mm": 5e-08,
+   "no_interference": true,
+   "reasons_any": [
+    "contact_within_resolution",
+    "interpenetration_unresolved",
+    "measured_inside_band"
+   ],
+   "type": "static",
+   "what": "comb rotated about three axes at ~1111",
+   "why": "no overlap (gap 5e-08); the FAIL line is negative and the distance is below the PASS line: UNDECIDED; no volume may be claimed (a translated copy enters the four fingers at once)"
+  },
+  "comb_swap": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "gap_mm": 5e-08,
+   "no_interference": true,
+   "reasons_any": [
+    "contact_within_resolution",
+    "interpenetration_unresolved",
+    "measured_inside_band"
+   ],
+   "type": "static",
+   "what": "review swap: comb with the member order swapped",
+   "why": "no overlap (gap 5e-08); the FAIL line is negative and the distance is below the PASS line: UNDECIDED; no volume may be claimed (a translated copy enters the four fingers at once)"
+  },
+  "combdeep": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "gap_mm": -0.01,
+   "true_common_volume_mm3": 0.036000000000000004,
+   "type": "static",
+   "volume_rel_tol": 0.005,
+   "what": "review combdeep: 0.01 interpenetration at four fingers (0.036 mm3)",
+   "why": "genuine interpenetration 0.01 deep at four fingers: 4 x 0.01 x 0.9 x 1 = 0.036 mm3"
+  },
+  "combdeep_r3": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "gap_mm": -0.01,
+   "true_common_volume_mm3": 0.036000000000000004,
+   "type": "static",
+   "volume_rel_tol": 0.005,
+   "what": "combdeep rotated about three axes at ~1111",
+   "why": "genuine interpenetration 0.01 deep at four fingers: 4 x 0.01 x 0.9 x 1 = 0.036 mm3"
+  },
+  "combdeep_swap": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "gap_mm": -0.01,
+   "true_common_volume_mm3": 0.036000000000000004,
+   "type": "static",
+   "volume_rel_tol": 0.005,
+   "what": "combdeep, member order swapped",
+   "why": "genuine interpenetration 0.01 deep at four fingers: 4 x 0.01 x 0.9 x 1 = 0.036 mm3"
+  },
+  "combdeepmove": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.001,
+   "first": {
+    "contains_mm": [
+     0.0
+    ],
+    "kind": "first_interference",
+    "max_width_mm": 1e-05,
+    "pair": [
+     "a",
+     "b"
+    ]
+   },
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.011009999999999999,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "what": "combdeep moving +Z: interpenetrating from the start",
+   "why": "interpenetrating from the start of the stroke (0.036 mm3 at s = 0)"
+  },
+  "combfree": {
+   "accept": [
+    "PASS"
+   ],
+   "accept_exit": [
+    0
+   ],
+   "decision": "PASS",
+   "exit": 0,
+   "gap_mm": 0.05,
+   "measured_within_mm": [
+    0.04999999,
+    0.050000010000000004
+   ],
+   "no_interference": true,
+   "type": "static",
+   "what": "review combfree: 0.05 separation",
+   "why": "0.05 mm separation >= the PASS line 0.01101"
+  },
+  "combfree_swap": {
+   "accept": [
+    "PASS"
+   ],
+   "accept_exit": [
+    0
+   ],
+   "decision": "PASS",
+   "exit": 0,
+   "gap_mm": 0.05,
+   "measured_within_mm": [
+    0.04999999,
+    0.050000010000000004
+   ],
+   "no_interference": true,
+   "type": "static",
+   "what": "combfree, member order swapped",
+   "why": "0.05 mm separation >= the PASS line 0.01101"
+  },
+  "combfreemove": {
+   "accept": [
+    "PASS"
+   ],
+   "accept_exit": [
+    0
+   ],
+   "decision": "PASS",
+   "exit": 0,
+   "fail_line_mm": -0.001,
+   "never": [],
+   "no_interference": true,
+   "pass_line_mm": 0.011009999999999999,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "what": "review combfreemove: 0.05 separation moving +Z",
+   "why": "0.05 mm separation kept along the stroke"
+  },
+  "combmove": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": -0.001,
+   "first": null,
+   "never": [
+    "PASS",
+    "FAIL"
+   ],
+   "no_interference": true,
+   "pass_line_mm": 0.011009999999999999,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "what": "review combmove: comb moving +Z 0.2 (gap kept)",
+   "why": "gap 5e-08 kept along the stroke, never an overlap: never FAIL, no first or earliest interference"
+  },
+  "flush": {
+   "accept": [
+    "FAIL",
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    1,
+    3
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "gap_mm": 3.65e-07,
+   "true_common_volume_mm3": 1.8,
+   "type": "static",
+   "undecided_reasons_any": [
+    "interpenetration_unresolved"
+   ],
+   "what": "a box running through a boss, far faces 3.65e-7 apart (kernel Boolean failure band); genuine 1.8 mm3 overlap",
+   "why": "genuine 1.8 mm3 overlap (2 x 3 x 0.3) whose far faces lie 3.65e-7 apart, where the kernel's Boolean was measured to return 0: FAIL is the truth; UNDECIDED only with the stated reason"
+  },
+  "land": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     3.097,
+     3.177
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 3.097001,
+    "rib_box_local": [
+     3.137,
+     0.0,
+     0.0,
+     3.177,
+     1.0,
+     0.1
+    ]
+   },
+   "exit": 1,
+   "fail_line_mm": -0.001,
+   "first": null,
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.011009999999999999,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.5485
+    ]
+   ],
+   "what": "review land: pad sliding on a rail over one raised feature",
+   "why": "sliding contact from s = 0, the raised feature overlaps for s in (3.0970, 3.1770): earliest witnessed there, first entry not established"
+  },
+  "lift": {
+   "accept": [
+    "PASS"
+   ],
+   "accept_exit": [
+    0
+   ],
+   "decision": "PASS",
+   "exit": 0,
+   "fail_line_mm": -0.001,
+   "never": [],
+   "no_interference": true,
+   "pass_line_mm": 0.011009999999999999,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "what": "review lift: pad 1 mm above the rail",
+   "why": "pad 1 mm above the rail, 0.9 mm above the feature"
+  },
+  "precontact": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "astra_station_mm": 2.99999985,
+    "at_start": true,
+    "s0": 2.99999985
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": 0.494,
+   "first": {
+    "contains_mm": [
+     2.99999985
+    ],
+    "kind": "first_below_fail_line",
+    "max_width_mm": 1e-05
+   },
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.50601,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "what": "review precontact: block starting 1.5e-7 from contact",
+   "why": "distance along x 3 - s (rate 1.0000) definitely below the FAIL line 0.494 after s* = 2.506; contact at 3"
+  },
+  "skew": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "contact": {
+    "lower_end_at_most_mm": 2.9999996,
+    "max_width_mm": 1e-05,
+    "s_contact_mm": 3.0,
+    "witness_at_least_mm": 2.9999996,
+    "witness_at_most_mm": 3.00001
+   },
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": 0.49400003400000003,
+   "first": {
+    "contains_mm": [
+     2.505999966
+    ],
+    "kind": "first_below_fail_line",
+    "max_width_mm": 1e-05
+   },
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.506010034,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "what": "review skew: block with F 0.500000034 (crossing 2.505999966)",
+   "why": "distance along x 3 - s (rate 1.0000) definitely below the FAIL line 0.494000034 after s* = 2.505999966; contact at 3"
+  },
+  "slice0": {
+   "accept": [
+    "FAIL",
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    1,
+    3
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "floor_mm": 0.001,
+   "gap_mm": -3e-07,
+   "lower_bound_never_above_mm3": 3e-07,
+   "pass_line_mm": 0.00701,
+   "true_common_volume_mm3": 3e-07,
+   "true_distance_mm": 0.0,
+   "truth": "interference (common volume 3e-07 mm3 > 1e-9)",
+   "type": "static",
+   "undecided_reasons_any": [
+    "interpenetration_unresolved"
+   ],
+   "what": "review rc3 slice0: 3e-7 penetration, F 0.001",
+   "why": "the true answer is FAIL; the penetration lies below the measured Boolean resolution (4.87e-7 reads 0), so UNDECIDED is acceptable only with the explicit unresolved-interpenetration reason; never PASS"
+  },
+  "slice0_r3": {
+   "accept": [
+    "FAIL",
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    1,
+    3
+   ],
+   "decision": "FAIL",
+   "exit": 1,
+   "fail_line_mm": -0.005,
+   "floor_mm": 0.001,
+   "gap_mm": -3e-07,
+   "lower_bound_never_above_mm3": 3e-07,
+   "pass_line_mm": 0.00701,
+   "true_common_volume_mm3": 3e-07,
+   "true_distance_mm": 0.0,
+   "truth": "interference (common volume 3e-07 mm3 > 1e-9)",
+   "type": "static",
+   "undecided_reasons_any": [
+    "interpenetration_unresolved"
+   ],
+   "what": "slice0 rotated about three axes at ~1111",
+   "why": "the true answer is FAIL; the penetration lies below the measured Boolean resolution (4.87e-7 reads 0), so UNDECIDED is acceptable only with the explicit unresolved-interpenetration reason; never PASS"
+  },
+  "slide": {
+   "accept": [
+    "UNDECIDED"
+   ],
+   "accept_exit": [
+    3
+   ],
+   "decision": "UNDECIDED",
+   "exit": 3,
+   "fail_line_mm": -0.001,
+   "first": null,
+   "never": [
+    "PASS",
+    "FAIL"
+   ],
+   "no_interference": true,
+   "pass_line_mm": 0.011009999999999999,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     4.5
+    ]
+   ],
+   "what": "review slide: pad sliding on a flat rail",
+   "why": "sliding touch on a flat rail: never FAIL; sub-resolution contact disclosed"
+  },
+  "two": {
+   "accept": [
+    "FAIL"
+   ],
+   "accept_exit": [
+    1
+   ],
+   "decision": "FAIL",
+   "earliest": {
+    "open_interval_mm": [
+     3.097,
+     3.177
+    ],
+    "pair": [
+     "a",
+     "b"
+    ],
+    "resolved_lower_end_at_most_mm": 3.097001,
+    "rib_box_local": [
+     3.137,
+     0.0,
+     0.0,
+     3.177,
+     1.0,
+     0.1
+    ]
+   },
+   "exit": 1,
+   "fail_line_mm": -0.001,
+   "first": null,
+   "never": [
+    "PASS"
+   ],
+   "pass_line_mm": 0.011009999999999999,
+   "text": {
+    "brackets_outward": true,
+    "witness_as_recorded": true,
+    "witnessed_language": true
+   },
+   "type": "move",
+   "unresolved_contains": [
+    [
+     [
+      "a",
+      "b"
+     ],
+     1.5485
+    ]
+   ],
+   "what": "review two: two raised features",
+   "why": "sliding contact from s = 0, the raised feature overlaps for s in (3.0970, 3.1770): earliest witnessed there, first entry not established"
+  }
+ },
+ "keys": {
+  "contact_out_mm": 4e-07,
+  "dist_res_mm": 2e-07,
+  "dist_unc_mm": 1e-08,
+  "entry_res_mm": 1e-05,
+  "pen_res_mm": 1e-06,
+  "volume_cutoff_mm3": 1e-09
+ },
+ "schema": "motioncheck.analytic16-answers/1-rc2"
+}

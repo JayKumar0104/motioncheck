@@ -1,0 +1,27 @@
+#!/bin/sh
+# Python with build123d + OCP for the helper scripts (same interpreter as bin/motioncheck).
+set -eu
+here="$(cd "$(dirname "$0")/.." && pwd)"
+# Interpreter: MOTIONCHECK_PYTHON, else the one remembered by the installer or by `bin/motioncheck-app --python PATH`
+# (<app home>/python; app home = MOTIONCHECK_APP_HOME alone when it is set, else ~/.motioncheck-app or the Workbench's own folder).
+py="${MOTIONCHECK_PYTHON:-}"
+if [ -z "$py" ]; then
+  if [ -n "${MOTIONCHECK_APP_HOME:-}" ]; then set_in="$MOTIONCHECK_APP_HOME/python"; else
+    set_in="$HOME/.motioncheck-app/python"; [ -f "$set_in" ] || set_in="$HOME/.motioncheck-workbench-preview/python"; fi
+  [ ! -f "$set_in" ] || py="$(head -n 1 "$set_in")"
+fi
+if [ -z "$py" ]; then
+  echo "bin/py: no Python chosen. It needs CPython 3.13 with build123d 0.13.0 and OCP 8.0.1.1 (docs/INSTALL.md section 1)." >&2
+  echo "  Set it for this shell:   export MOTIONCHECK_PYTHON=/path/to/venv/bin/python" >&2
+  echo "  or remember it once:     bin/motioncheck-app --python /path/to/venv/bin/python" >&2
+  exit 3
+fi
+if [ ! -x "$py" ]; then
+  echo "bin/py: the chosen Python is not executable: $py" >&2
+  echo "  Fix MOTIONCHECK_PYTHON, or remember another one: bin/motioncheck-app --python /path/to/venv/bin/python" >&2
+  exit 3
+fi
+export PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR="${TMPDIR:-/tmp}/motioncheck-mpl" XDG_CACHE_HOME="${TMPDIR:-/tmp}/motioncheck-cache"
+export PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}"
+exec "$py" -B "$@"

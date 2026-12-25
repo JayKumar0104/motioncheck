@@ -1,0 +1,42 @@
+{
+ "schema": "motioncheck.core.expected-adjudications/1",
+ "author": "Phase 15 lead, rc3 (after review rc2); sealed rows of phase15_examples.json are not edited",
+ "rows": {
+  "quickstart/card_to_lid: bound basis names 'bounding-box'": {
+   "id": "X-15",
+   "rule": "pruned static pairs are measured exactly by the core (review rc2 C-E): the bound basis names the exact distance; the bound still equals the analytic 5.1",
+   "expect": {
+    "bound_basis_contains": "exact distance"
+   }
+  },
+  "quickstart/card_to_lid: no measurement claimed (and none printed)": {
+   "id": "X-15",
+   "rule": "the core's exact measurement of the pruned pair is reported as the measurement (analytic 5.1); this also resolves Phase 14 erratum E1",
+   "expect": {
+    "measured_mm": [
+     5.1,
+     1e-06
+    ],
+    "measured_basis_contains": "measured by the core"
+   }
+  },
+  "quickstart/insert_card: first event carries no distance": {
+   "id": "D-L14",
+   "rule": "the first event carries its exact distance, which is below the FAIL line 0.2 - 0.005 - 0.001 = 0.194",
+   "expect": {
+    "first_event_distance_below": 0.194
+   }
+  },
+  "quickstart/insert_card: limiting case 0.1 mm reported separately": {
+   "id": "D-L14",
+   "rule": "the first event's kind is first_below_fail_line (was 'first'); the limiting case 0.1 mm is still reported separately",
+   "expect": {
+    "limiting_distance_mm": [
+     0.1,
+     1e-06
+    ],
+    "first_event_kind": "first_below_fail_line"
+   }
+  }
+ }
+}

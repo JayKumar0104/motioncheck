@@ -1,0 +1,65 @@
+{
+  "checked_utc": "2026-12-13T21:05Z",
+  "integration": "QUARANTINED",
+  "audit_summary": "Independent audit (2026-12-13): integration decision HOLD. 508/508 independent numerical checks agreed; 36/65 adversarial discrepancies, 30 of them unexpected PASS; 1108/1108 original case-study outcomes reproduced; 5 controlled grading mutations escaped detection. Confirmed critical defects: obstructed screw passages PASS, freely spinning captive nuts PASS, requested requirements missing, wrong geometry selection, hardware optimization bypassing geometric failures. The DFMA engine is QUARANTINED in the Workbench: its results are uncertified diagnostics.",
+  "audit_archive": {
+    "sha256": "0f4b2784cef16d0852dd86396b4d2a46155cff00a9f3bfbfcb846ca4746adf59",
+    "decision": "HOLD",
+    "numerical_checks_agreed": "508/508",
+    "adversarial_discrepancies": "36/65",
+    "unexpected_pass": 30,
+    "case_study_outcomes_reproduced": "1108/1108",
+    "grading_mutations_escaped": 5
+  },
+  "never": [
+    "an overall engineering PASS",
+    "a verified fix",
+    "a hardware purchasing recommendation",
+    "a manufacturing approval"
+  ],
+  "blocked_operations": {
+    "select": "Inventory optimization and hardware selection: HOLD (audit O3-O7: actual feasibility, waivers and recheck logic are unsafe; selection can bypass an obstruction the project checker finds). Not run from the Workbench.",
+    "compare": "CLI comparison and fix credit: HOLD. mcdfma's comparison is never used; DFMA never earns a verified fix.",
+    "export_mc": "MotionCheck export: HOLD. Never used; MotionCheck requirements are authored in the Workbench."
+  },
+  "capabilities": {
+    "expression_algebra": {"audit": "ACCEPT", "workbench": "internal to the engine; results still uncertified (inputs not validated)"},
+    "lp_extrema": {"audit": "CONDITIONAL ACCEPT", "workbench": "diagnostic only: margins shown as the engine's, without an independent certificate"},
+    "units_bands_evidence": {"audit": "HOLD", "workbench": "diagnostic only; the Workbench's own unit conversion (units.py) is used for its forms"},
+    "length_transformations": {"audit": "ACCEPT", "workbench": "diagnostic only (reference planes from unvalidated CAD binding)"},
+    "joint_stacks": {"audit": "HOLD", "workbench": "diagnostic display (section, margins) marked UNCERTIFIED"},
+    "usable_thread": {"audit": "HOLD", "workbench": "diagnostic display marked UNCERTIFIED"},
+    "countersink_depth": {"audit": "CONDITIONAL ACCEPT", "workbench": "diagnostic only (coaxial ideal cones; no independent bound attached)"},
+    "countersink_match": {"audit": "HOLD", "workbench": "diagnostic display marked UNCERTIFIED; corrective dimensions are uncertified engine suggestions"},
+    "captive_nuts": {"audit": "HOLD", "workbench": "diagnostic display marked UNCERTIFIED"},
+    "passage": {"audit": "HOLD", "workbench": "diagnostic display marked UNCERTIFIED; MotionCheck tool_approach / move checks are the certified path"},
+    "step_identity": {"audit": "HOLD", "workbench": "the joint wizard proposes features from the Workbench's own geometry; the engine's binding stays uncertified"},
+    "static_distance": {"audit": "CONDITIONAL ACCEPT", "workbench": "diagnostic only"},
+    "driver_reach": {"audit": "HOLD", "workbench": "diagnostic only; certified access comes from MotionCheck tool_approach"},
+    "selection": {"audit": "HOLD", "workbench": "BLOCKED"},
+    "fdm": {"audit": "CONDITIONAL ACCEPT", "workbench": "advisory display only, never a verdict"},
+    "calibration": {"audit": "HOLD", "workbench": "advisory display only"},
+    "cli_report_compare_export": {"audit": "HOLD", "workbench": "only the engine's result JSON and section primitives are read; compare and export are BLOCKED"},
+    "benchmarks": {"audit": "HOLD", "workbench": "the sensor pod example is engine regression only"}
+  },
+  "check_capability": {
+    "engagement": "usable_thread", "overlap": "usable_thread", "thread_past_nut": "usable_thread",
+    "no_thread_out": "usable_thread", "bottom_clearance": "usable_thread",
+    "protrusion_past_nut": "joint_stacks", "protrusion_past_nut_max": "joint_stacks", "interface_gap": "joint_stacks",
+    "radial_clearance": "passage", "head_bearing": "joint_stacks",
+    "head_recess": "countersink_match", "countersink_angle": "countersink_match", "countersink_seating": "countersink_match",
+    "captive": "captive_nuts", "tool_access": "driver_reach", "driver": "driver_reach", "envelope_intrusion": "driver_reach"
+  },
+  "default_experimental": "QUARANTINED (independent audit HOLD): an uncertified diagnostic; it issues no engineering PASS, no verified fix, no purchasing recommendation and no manufacturing approval",
+  "experimental_families": {
+    "countersink_angle": "audit C3 (confirmed in joint.py): a 92 deg head in a 90 deg seat passes a 0.5 deg tolerance (containment test, not a worst-pair match)",
+    "bottom_clearance": "audit L5: a requested minimum bottom clearance vanishes when the female part has no blind bottom",
+    "head_recess": "audit L9: a requested head recess vanishes without a surface",
+    "engagement": "audit L7: full-thread engagement can PASS with negative radial purchase",
+    "radial_clearance": "audit G1: a stepped bore that obstructs the shank (-0.300 mm) reports +0.2999995 mm and PASS",
+    "tool_access": "audit: driver reach HOLD (a static pose cannot establish a continuous approach)"
+  },
+  "accepted": {
+    "fdm": "CONDITIONAL ACCEPT: advisory display only (already on the advisory axis)"
+  }
+}

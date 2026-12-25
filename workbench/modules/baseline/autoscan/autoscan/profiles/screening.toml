@@ -1,0 +1,26 @@
+# AutoScan profile: screening (the default). Values chosen to surface likely problems for review.
+# They are NOT engineering requirements: every finding that uses one says so and names this profile.
+[profile]
+name = "screening"
+title = "Screening (default)"
+description = "Generic screening values for a first review of an unknown assembly. Replace them with your own requirements before treating any result as a design rule."
+
+[values]
+static_clearance_mm = 0.30
+near_band_mm = 0.05
+alignment_tol_mm = 0.01
+tool_margin_mm = 0.25
+tool_length_mm = 40.0
+corridor_length_mm = 40.0
+mouth_zone_mm = 1.0
+near_miss_mm = 2.0
+
+[basis]
+static_clearance_mm = "screening assumption: gaps under 0.3 mm between separate parts often fall inside typical manufacturing and assembly variation; not a requirement"
+near_band_mm = "screening assumption: parallel faces closer than 0.05 mm without touching (or overlapping by less) usually mean an intended contact modelled imprecisely"
+alignment_tol_mm = "screening assumption: hole axes meant to be coaxial are normally modelled coaxial within 0.01 mm"
+tool_margin_mm = "screening assumption: a driver or wrench needs at least the head diameter plus 0.25 mm per side"
+tool_length_mm = "screening assumption: a 40 mm straight tool approach above a fastener head"
+corridor_length_mm = "screening assumption: an opening is checked for blocking material 40 mm outward along its axis"
+mouth_zone_mm = "screening assumption: material within 1 mm of an opening's mouth effectively closes it"
+near_miss_mm = "screening assumption: a removal direction blocked only by an intrusion of 2 mm or less is worth a look"

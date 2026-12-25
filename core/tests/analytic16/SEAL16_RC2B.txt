@@ -1,0 +1,14 @@
+Phase 16 rc2 addendum 2 (motion). Sealed in lanes/motion/SEAL_rc2b_20261221.txt at 2026-12-21T07:53:23Z, before
+the bracket fix was written; byte-identical copies (checked by run_analytic16_rc2b.py, written after the seal; it
+applies the sealed keys and contains no expectation).
+b44d1b045e123552078c7e789eeecd069add0f039102e180b1341f517c78fcfc   cases16_rc2b.py
+4153957e8addaf860bb24bfa3a648948227be03644420c880bb749eab8f1c9e4   derive16_rc2b.py
+d28971569568c435ba98c07f5acb7677f56ac9bb1b64de006268255df619487d   make_analytic16_rc2b.py
+1554a84f013890edf18bbd3406d0c6bfa5718231fe25a14b8f2865ec1f6495f6   answers16_rc2b.json
+62332d4973a271604498463a9a0450ca2b2998dc798c5370384c23f8f7575407   ANSWERS16_RC2B.md
+
+The names of reviewers were taken out of the texts of these files for the public tree; every number is unchanged. SHA-256 of the files as they were sealed:
+  cases16_rc2b.py: 36ac0b00dd66c6a5208d7234d93e22cde2c52cbd6f8bfeebd51ad973c6135240
+  derive16_rc2b.py: 682e6d2e660e43d78c09cafe6793a78afe1390ee970e210f1e6b76b7d79754d8
+  answers16_rc2b.json: 7c2c6802a0ed8af75c79c2943a48429d9dda37885815f35132fb2e942bc31545
+  ANSWERS16_RC2B.md: 4725209b7e28b5d1f4e1b3aa305539d5c60736464926ac048f33654b3b2b2bbf

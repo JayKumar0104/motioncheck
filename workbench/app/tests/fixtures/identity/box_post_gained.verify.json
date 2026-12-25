@@ -1,0 +1,29 @@
+{
+ "fixture": "box_post_gained.step",
+ "synthetic": true,
+ "source": "tests/fixtures/identity/box_base.step",
+ "source_sha256": "1ef71780dd9840bfc75309c3c27955519898a8eafae941aed23911a0fab65f39",
+ "variant_sha256": "b7c2c3cf6e9e2104a3ddd6a7018bb589e4f51b38d2cf6ce950a87f5e90943a85",
+ "intended_change": "H5_post added at (30, 20)",
+ "observed": {
+  "identical": 12,
+  "path_changed": [],
+  "translated": [],
+  "changed": [],
+  "removed": [],
+  "added": [
+   "H5_post"
+  ],
+  "solids": [
+   12,
+   13
+  ]
+ },
+ "expected": {
+  "added": [
+   "H5_post"
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

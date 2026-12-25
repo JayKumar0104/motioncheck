@@ -1,0 +1,1887 @@
+{
+ "kind": "motioncheck.project_result",
+ "schema": 1,
+ "tool": {
+  "name": "motioncheck",
+  "version": "0.7.0rc1",
+  "kernel": "OCP 8.0.1.1"
+ },
+ "project": {
+  "file": "/opt/motioncheck/case_studies/tray/tray_side_omitted.toml",
+  "sha256": "b3dfa132f8ec178d2b67df37a5a14a9924f99e431556dcda868e3e568c0be438",
+  "name": "Phase 9 rule transfer, control T5: the wall pair omitted (synthetic)",
+  "units": "mm",
+  "compare": {
+   "reduced_margin_mm": 0.01
+  }
+ },
+ "inputs": [
+  {
+   "role": "a",
+   "slot": 1,
+   "file": "/opt/motioncheck/case_studies/tray/tray_source.step",
+   "sha256": "c8010e4c4c7bb046ecea7182323931cc8704367d7a20e6df2515b7ee405c5f8f",
+   "solids": 2,
+   "placement_check_ok": true,
+   "units_in_file": [
+    {
+     "unit": "millimetre",
+     "mm_per_unit": 1.0
+    }
+   ]
+  }
+ ],
+ "lock": {
+  "file": "/opt/motioncheck/case_studies/tray/tray_side_omitted.lock.json",
+  "present": false
+ },
+ "parts": [
+  {
+   "alias": "rail",
+   "input": "a",
+   "select": [
+    "rail"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "rail",
+     "selector": "rail",
+     "path": "rail",
+     "label": "rail",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 47390.0,
+    "bbox_mm": [
+     0.0,
+     -6.0,
+     0.0,
+     140.0,
+     36.5,
+     20.0
+    ],
+    "extents_mm": [
+     140.0,
+     42.5,
+     20.0
+    ],
+    "centroid_mm": [
+     70.0,
+     12.6621,
+     5.8619
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/case_studies/tray/tray_side_omitted.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "tray",
+   "input": "a",
+   "select": [
+    "tray"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "tray",
+     "selector": "tray",
+     "path": "tray",
+     "label": "tray",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 6000.0,
+    "bbox_mm": [
+     10.0,
+     0.0,
+     5.0,
+     30.0,
+     30.0,
+     15.0
+    ],
+    "extents_mm": [
+     20.0,
+     30.0,
+     10.0
+    ],
+    "centroid_mm": [
+     20.0,
+     15.0,
+     10.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/case_studies/tray/tray_side_omitted.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  }
+ ],
+ "requirements": [],
+ "reasons": [],
+ "comparison": null,
+ "options": {
+  "tolerance": true
+ },
+ "design_revision": null,
+ "procedures": [
+  {
+   "id": "tray_slide",
+   "basis": "synthetic rule-transfer case: slide the tray along the rail, guided by its floor and its datum wall",
+   "verdict": "FAIL",
+   "first_blocked": {
+    "operation": "slide_tray",
+    "key": "tray_slide/slide_tray",
+    "kind": "slide",
+    "state": "assembled",
+    "required": true,
+    "effective_required": true,
+    "required_by": [],
+    "pair": [
+     "@1:tray",
+     "@1:rail"
+    ],
+    "pose": {
+     "stroke_mm": 0.0,
+     "from_start_mm": 0.0,
+     "translation_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "frame": "assembly frame of input slot 1, mm"
+    },
+    "where": {
+     "kind": "below_minimum",
+     "at_t_mm": 0.0,
+     "interval_mm": [
+      0.0,
+      80.0
+     ],
+     "bracket_mm": [
+      0.0,
+      80.0
+     ],
+     "faces": {
+      "moving": {
+       "solid": "@1:tray",
+       "face_index": 1
+      },
+      "base": {
+       "solid": "@1:rail",
+       "face_index": 11
+      }
+     },
+     "distance_mm": 0.0,
+     "xyz_mm": [
+      10.0,
+      0.0,
+      15.0
+     ],
+     "mover_xyz_mm": [
+      10.0,
+      0.0,
+      15.0
+     ],
+     "interval_note": "t = translation along the declared direction from the CAD pose"
+    },
+    "margin_mm": -0.2,
+    "aspect": "nominal",
+    "source": "first failure",
+    "margin_note": "worst evaluated margin of this pair over the operation (an upper bound on its true minimum), not the margin at `pose`",
+    "reasons": [
+     "below_minimum"
+    ],
+    "dependents": []
+   },
+   "first_unresolved": null,
+   "informational_failures": [],
+   "transitions": [],
+   "states": [
+    {
+     "id": "assembled",
+     "from": null,
+     "present_solids": 2,
+     "present": "*",
+     "removed": [],
+     "added": [],
+     "after": [],
+     "after_keys": [],
+     "chain": [
+      "assembled"
+     ],
+     "actions": [],
+     "unresolved": []
+    }
+   ],
+   "operations": [
+    {
+     "id": "slide_tray",
+     "key": "tray_slide/slide_tray",
+     "kind": "slide",
+     "state": "assembled",
+     "required": true,
+     "effective_required": true,
+     "required_by": [],
+     "basis": "declared test values: +X along the rail from the CAD pose (t = 0, tray X 10..30) to 80 mm (tray X 90..110, still on the rail X 0..140); floor 0.200 mm and band 0.005 mm for everything that is not a declared guide contact",
+     "depends_on": [],
+     "blocked_by": [],
+     "prerequisites": [],
+     "prerequisite_status": "met",
+     "blocked_by_transitions": [],
+     "assumed_prerequisites": [],
+     "result_conditional": false,
+     "verdict": "FAIL",
+     "overall": "FAIL",
+     "evaluated": true,
+     "mover": {
+      "kind": "part",
+      "alias": "tray",
+      "solids": [
+       "@1:tray"
+      ],
+      "guide": "tray_on_rail",
+      "base": "rail"
+     },
+     "frame": {
+      "axis": null,
+      "target": null,
+      "origin_mm": null,
+      "direction": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "frame": "assembly frame of input slot 1, mm",
+      "origin_note": "t = 0 is the CAD pose; t is the translation along the declared direction"
+     },
+     "path": {
+      "from_mm": 0.0,
+      "to_mm": 80.0,
+      "direction": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     "condition": {
+      "min_clearance_mm": 0.2,
+      "band_mm": 0.005,
+      "stop": null,
+      "guide": "tray_on_rail"
+     },
+     "datums": [],
+     "claims": [],
+     "claims_conditional_on": [],
+     "not_claimed": [
+      "tip engagement",
+      "hand/handle access",
+      "thread engagement",
+      "force",
+      "deformation",
+      "support or stability along the path: the path is prescribed, and the declared guide pairs can carry the part only for t in contact_possible_t_mm",
+      "friction, force, tilt or rocking about a guide edge",
+      "fit range of printed parts",
+      "the guide neighbourhood (faces that meet a guide plane only on the declared faces' closures, or lie under them) is held only to non-penetration"
+     ],
+     "requirement": {
+      "id": "tray_slide/slide_tray",
+      "kind": "slide",
+      "definition": {
+       "requirement": {
+        "band_mm": 0.005,
+        "base": "rail",
+        "basis": "declared test values: +X along the rail from the CAD pose (t = 0, tray X 10..30) to 80 mm (tray X 90..110, still on the rail X 0..140); floor 0.200 mm and band 0.005 mm for everything that is not a declared guide contact",
+        "direction": [
+         1.0,
+         0.0,
+         0.0
+        ],
+        "guide": "tray_on_rail",
+        "id": "tray_slide/slide_tray",
+        "kind": "slide",
+        "min_clearance_mm": 0.2,
+        "moving": "tray",
+        "obstacles": "*",
+        "to_mm": 80.0
+       },
+       "parts": {
+        "rail": {
+         "input": "a",
+         "select": [
+          "rail"
+         ],
+         "many": false
+        },
+        "tray": {
+         "input": "a",
+         "select": [
+          "tray"
+         ],
+         "many": false
+        }
+       },
+       "tolerances": []
+      },
+      "definition_sha256": "e3a5717425f56f8d4989da8d2583684865cb8bf4e89f78ff490bc8ee0cdef092",
+      "basis": "declared test values: +X along the rail from the CAD pose (t = 0, tray X 10..30) to 80 mm (tray X 90..110, still on the rail X 0..140); floor 0.200 mm and band 0.005 mm for everything that is not a declared guide contact",
+      "parts": {
+       "moving": [
+        "tray"
+       ],
+       "base": [
+        "rail"
+       ],
+       "obstacles": "*"
+      },
+      "verdict": "FAIL",
+      "evaluated": true,
+      "reasons": [
+       {
+        "code": "below_minimum",
+        "status": "FAIL",
+        "message": "non_separated @1:tray#+ / @1:rail#+: below the floor 0.2 mm (band 0.005) from t = 0.0000 to 80.0000 mm (start between 0.0000 and 0.0000); lowest evaluated 0.000000 mm",
+        "stage": "non_separated",
+        "pair": [
+         "@1:tray",
+         "@1:rail"
+        ],
+        "interval": [
+         0.0,
+         80.0
+        ],
+        "t_mm": 0.0,
+        "faces": {
+         "moving": {
+          "solid": "@1:tray",
+          "face_index": 1
+         },
+         "base": {
+          "solid": "@1:rail",
+          "face_index": 11
+         }
+        }
+       }
+      ],
+      "margin": {
+       "margin_mm": -0.2,
+       "margin_proved_mm": null,
+       "item": "@1:tray | @1:rail",
+       "label": "tray / rail (guide tray_on_rail)",
+       "requirement_mm": 0.2,
+       "value_mm": 0.0
+      },
+      "items": [
+       {
+        "key": "@1:tray | @1:rail",
+        "kind": "guide",
+        "label": "tray / rail (guide tray_on_rail)",
+        "parts": [
+         "@1:tray",
+         "@1:rail"
+        ],
+        "status": "FAIL",
+        "value_mm": 0.0,
+        "requirement_mm": 0.2,
+        "margin_mm": -0.2,
+        "margin_proved_mm": null,
+        "margin_kind": "at_most",
+        "where": {
+         "xyz_mm": [
+          10.0,
+          0.0,
+          15.0
+         ],
+         "mover_xyz_mm": [
+          10.0,
+          0.0,
+          15.0
+         ],
+         "at_stroke_mm": 0.0,
+         "at_t_mm": 0.0,
+         "kind": "below_minimum"
+        },
+        "correction": null,
+        "stage": "guide",
+        "floor_mm": 0.2,
+        "allowance": "granted",
+        "note": "value: the smallest evaluated distance of non-guide geometry to the base (c1, c2, d)"
+       }
+      ],
+      "summary": {
+       "headline": "tray_slide/slide_tray (slide): FAIL",
+       "lines": [
+        "tray_slide/slide_tray (slide): FAIL",
+        "limiting: tray / rail (guide tray_on_rail): margin -0.2000 mm (value 0.0000 mm, requirement 0.2 mm)",
+        "basis: declared test values: +X along the rail from the CAD pose (t = 0, tray X 10..30) to 80 mm (tray X 90..110, still on the rail X 0..140); floor 0.200 mm and band 0.005 mm for everything that is not a declared guide contact"
+       ]
+      },
+      "tolerance": null,
+      "result": {
+       "kind": "slide",
+       "verdict": "FAIL",
+       "reasons": [
+        {
+         "code": "below_minimum",
+         "status": "FAIL",
+         "message": "non_separated @1:tray#+ / @1:rail#+: below the floor 0.2 mm (band 0.005) from t = 0.0000 to 80.0000 mm (start between 0.0000 and 0.0000); lowest evaluated 0.000000 mm",
+         "stage": "non_separated",
+         "pair": [
+          "@1:tray",
+          "@1:rail"
+         ],
+         "interval": [
+          0.0,
+          80.0
+         ],
+         "t_mm": 0.0,
+         "faces": {
+          "moving": {
+           "solid": "@1:tray",
+           "face_index": 1
+          },
+          "base": {
+           "solid": "@1:rail",
+           "face_index": 11
+          }
+         }
+        }
+       ],
+       "guide": {
+        "id": "tray_on_rail",
+        "moving": "tray",
+        "base": "rail",
+        "planes": [
+         {
+          "index": 0,
+          "normal": [
+           0.0,
+           0.0,
+           1.0
+          ],
+          "offset_mm": 5.0,
+          "pairs": [
+           "bottom_on_floor"
+          ],
+          "exact": true,
+          "depth_mm": 0.0,
+          "lowest_moving_face": {
+           "solid": "@1:tray",
+           "face_index": 5
+          }
+         }
+        ],
+        "pairs": [
+         {
+          "name": "bottom_on_floor",
+          "plane": 0,
+          "status": "on_guide",
+          "normal": [
+           0.0,
+           0.0,
+           1.0
+          ],
+          "moving_face": {
+           "alias": "tray",
+           "solid": "@1:tray",
+           "face_index": 5,
+           "surface": "plane",
+           "normal": [
+            0.0,
+            0.0,
+            -1.0
+           ],
+           "plane_offset_mm": 5.0,
+           "area_mm2": 600.0,
+           "bbox_mm": [
+            10.0,
+            0.0,
+            5.0,
+            30.0,
+            30.0,
+            5.0
+           ],
+           "distance_from_near_mm": 0.0,
+           "status": "resolved",
+           "message": "measured: plane of @1:tray face 5, 0.000000 mm from moving_near_mm [20.0, 15.0, 5.0]"
+          },
+          "base_face": {
+           "alias": "rail",
+           "solid": "@1:rail",
+           "face_index": 16,
+           "surface": "plane",
+           "normal": [
+            0.0,
+            0.0,
+            1.0
+           ],
+           "plane_offset_mm": 5.0,
+           "area_mm2": 3990.0,
+           "bbox_mm": [
+            0.0,
+            1.0,
+            5.0,
+            140.0,
+            29.5,
+            5.0
+           ],
+           "distance_from_near_mm": 0.0,
+           "status": "resolved",
+           "message": "measured: plane of @1:rail face 16, 0.000000 mm from base_near_mm [20.0, 15.0, 5.0]"
+          },
+          "gap_mm": 0.0,
+          "area_start_mm2": 570.0,
+          "area_end_mm2": 570.0,
+          "contact_possible_t_mm": [
+           0.0,
+           80.0
+          ],
+          "message": "on the guide: @1:tray face 5 over @1:rail face 16, gap +0.00e+00 mm, overlap at t = 0 570.0000 mm^2",
+          "contact_possible_note": "a window that contains every t of overlap (u-extents; v-extents checked)"
+         }
+        ],
+        "allowance": "granted",
+        "withheld_because": [],
+        "binding_complete": true
+       },
+       "path": {
+        "direction": [
+         1.0,
+         0.0,
+         0.0
+        ],
+        "from_mm": 0.0,
+        "to_mm": 80.0,
+        "frame": "assembly frame of input slot 1, mm; t = translation along the declared direction from the CAD pose"
+       },
+       "requirement": {
+        "min_clearance_mm": 0.2,
+        "band_mm": 0.005,
+        "contact_floor_mm": 0.0001,
+        "basis": "declared test values: +X along the rail from the CAD pose (t = 0, tray X 10..30) to 80 mm (tray X 90..110, still on the rail X 0..140); floor 0.200 mm and band 0.005 mm for everything that is not a declared guide contact"
+       },
+       "solids": {
+        "moving": [
+         "@1:tray"
+        ],
+        "base": [
+         "@1:rail"
+        ],
+        "obstacles": []
+       },
+       "start": {
+        "status": "PASS",
+        "common_volume_mm3": 0.0,
+        "boolean_ok": true,
+        "contacts": [
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 1
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 11
+          },
+          "class": "undeclared",
+          "area_mm2": null,
+          "witness_mm": [
+           10.0,
+           0.0,
+           15.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 1
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 12
+          },
+          "class": "undeclared",
+          "area_mm2": null,
+          "witness_mm": [
+           10.0,
+           0.0,
+           6.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 1
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 15
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           10.0,
+           1.0,
+           5.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 1
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 16
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           10.0,
+           1.0,
+           5.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 1
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 17
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           10.0,
+           29.5,
+           5.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 2
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 11
+          },
+          "class": "undeclared",
+          "area_mm2": null,
+          "witness_mm": [
+           30.0,
+           0.0,
+           15.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 2
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 12
+          },
+          "class": "undeclared",
+          "area_mm2": null,
+          "witness_mm": [
+           30.0,
+           0.0,
+           6.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 2
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 15
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           30.0,
+           1.0,
+           5.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 2
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 16
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           30.0,
+           1.0,
+           5.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 2
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 17
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           30.0,
+           29.5,
+           5.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 3
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 11
+          },
+          "class": "undeclared",
+          "area_mm2": 180.0,
+          "witness_mm": [
+           10.0,
+           0.0,
+           15.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 3
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 12
+          },
+          "class": "undeclared",
+          "area_mm2": null,
+          "witness_mm": [
+           10.0,
+           0.0,
+           6.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 5
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 15
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           10.0,
+           1.0,
+           5.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 5
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 16
+          },
+          "class": "guide",
+          "area_mm2": 570.0,
+          "witness_mm": [
+           10.0,
+           1.0,
+           5.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 5
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 17
+          },
+          "class": "patch_boundary",
+          "area_mm2": null,
+          "witness_mm": [
+           10.0,
+           29.5,
+           5.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:tray",
+           "face_index": 6
+          },
+          "base_face": {
+           "solid": "@1:rail",
+           "face_index": 11
+          },
+          "class": "undeclared",
+          "area_mm2": null,
+          "witness_mm": [
+           10.0,
+           0.0,
+           15.0
+          ],
+          "distance_mm": 0.0
+         }
+        ],
+        "penetration": null,
+        "contact_classes": {
+         "undeclared": 7,
+         "patch_boundary": 8,
+         "guide": 1
+        },
+        "note": "information only (phase9/SPEC.md 3 a): stages (c)-(e) decide"
+       },
+       "split": {
+        "status": "PASS",
+        "verified": true,
+        "planes": {
+         "planes": [
+          {
+           "index": 0,
+           "normal": [
+            0.0,
+            0.0,
+            1.0
+           ],
+           "offset_mm": 5.0
+          }
+         ],
+         "centre_mm": [
+          70.0,
+          15.25,
+          10.0
+         ],
+         "half_size_mm": 157.669
+        },
+        "cells": {
+         "moving": [
+          {
+           "id": "@1:tray#+",
+           "solid": "@1:tray",
+           "sides": "+",
+           "volume_mm3": 6000.0,
+           "extent_mm": [
+            [
+             5.0,
+             15.0
+            ]
+           ]
+          }
+         ],
+         "base": [
+          {
+           "id": "@1:rail#+",
+           "solid": "@1:rail",
+           "sides": "+",
+           "volume_mm3": 18200.0,
+           "extent_mm": [
+            [
+             5.0,
+             20.0
+            ]
+           ]
+          },
+          {
+           "id": "@1:rail#-",
+           "solid": "@1:rail",
+           "sides": "-",
+           "volume_mm3": 29190.0,
+           "extent_mm": [
+            [
+             0.0,
+             5.0
+            ]
+           ]
+          }
+         ]
+        },
+        "face_parts": {
+         "parts": 30,
+         "faces_clipped": 6,
+         "note": "every original face clipped to the cells of its solid (areas sum within 1e-6 relative; extents on their sides within 1e-6); cut faces are never traces (P9-E1 1)"
+        }
+       },
+       "separated": [
+        {
+         "moving_cell": "@1:tray#+",
+         "base_cell": "@1:rail#-",
+         "plane": 0,
+         "planes": [
+          0
+         ],
+         "claim": "plane-separated by plane(s) [0]: n.x is the same at every pose (u is parallel to the plane), so these cells never interpenetrate and touch only on the plane(s); contact location and floors are proved by the trace searches",
+         "classes": {
+          "moving": {
+           "D": 1,
+           "G": 4,
+           "U": 0,
+           "H": 1
+          },
+          "base": {
+           "D": 1,
+           "G": 4,
+           "U": 6,
+           "H": 3
+          }
+         }
+        }
+       ],
+       "traces": [
+        {
+         "plane": 0,
+         "planes": [
+          0
+         ],
+         "moving_cell": "@1:tray#+",
+         "base_cell": "@1:rail#-",
+         "search": "c1",
+         "moving_parts": 0,
+         "base_parts": 14,
+         "status": "PASS",
+         "certified_lower_bound_mm": null,
+         "closest": null,
+         "note": "no part pair to search (undeclared moving parts: 0 moving, 14 base)"
+        },
+        {
+         "plane": 0,
+         "planes": [
+          0
+         ],
+         "moving_cell": "@1:tray#+",
+         "base_cell": "@1:rail#-",
+         "search": "c2",
+         "moving_parts": 6,
+         "base_parts": 9,
+         "status": "PASS",
+         "certified_lower_bound_mm": 0.375,
+         "pruned_bound_mm": null,
+         "poses": 105,
+         "seconds": 0.099,
+         "closest": {
+          "t_mm": 0.0,
+          "distance_mm": 1.0,
+          "moving_xyz_mm": [
+           10.0,
+           0.0,
+           5.0
+          ],
+          "base_xyz_mm": [
+           10.0,
+           -1.0,
+           5.0
+          ],
+          "faces": {
+           "moving": {
+            "solid": "@1:tray",
+            "face_index": 1
+           },
+           "base": {
+            "solid": "@1:rail",
+            "face_index": 13,
+            "cell": "-"
+           }
+          }
+         }
+        },
+        {
+         "plane": 0,
+         "planes": [
+          0
+         ],
+         "moving_cell": "@1:tray#+",
+         "base_cell": "@1:rail#-",
+         "search": "c3",
+         "moving_parts": 1,
+         "base_parts": 5,
+         "status": "PASS",
+         "certified_lower_bound_mm": 10.0,
+         "pruned_bound_mm": 10.0,
+         "poses": 0,
+         "seconds": 0.0,
+         "closest": null
+        }
+       ],
+       "non_separated": [
+        {
+         "moving_cell": "@1:tray#+",
+         "base_cell": "@1:rail#+",
+         "status": "FAIL",
+         "certified_lower_bound_mm": 0.0,
+         "pruned_bound_mm": null,
+         "poses": 65,
+         "seconds": 0.184,
+         "closest": {
+          "t_mm": 0.0,
+          "distance_mm": 0.0,
+          "moving_xyz_mm": [
+           10.0,
+           0.0,
+           15.0
+          ],
+          "base_xyz_mm": [
+           10.0,
+           0.0,
+           15.0
+          ],
+          "faces": {
+           "moving": {
+            "solid": "@1:tray",
+            "face_index": 1
+           },
+           "base": {
+            "solid": "@1:rail",
+            "face_index": 11
+           }
+          }
+         }
+        }
+       ],
+       "others": [],
+       "first_failure": {
+        "t_mm": 0.0,
+        "interval_mm": [
+         0.0,
+         80.0
+        ],
+        "bracket_mm": [
+         0.0,
+         80.0
+        ],
+        "pair": [
+         "@1:tray",
+         "@1:rail"
+        ],
+        "faces": {
+         "moving": {
+          "solid": "@1:tray",
+          "face_index": 1
+         },
+         "base": {
+          "solid": "@1:rail",
+          "face_index": 11
+         }
+        },
+        "kind": "below_minimum",
+        "common_volume_mm3": null,
+        "distance_mm": 0.0,
+        "witness": {
+         "moving_xyz_mm": [
+          10.0,
+          0.0,
+          15.0
+         ],
+         "base_xyz_mm": [
+          10.0,
+          0.0,
+          15.0
+         ]
+        },
+        "stage": "non_separated",
+        "start_bracket_mm": [
+         0.0,
+         0.0
+        ],
+        "member": null,
+        "translation_mm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "witness_id": "tray_slide/slide_tray/first_failure"
+       },
+       "first_unproved": null,
+       "limiting": {
+        "pair": [
+         "@1:tray",
+         "@1:rail"
+        ],
+        "faces": {
+         "moving": {
+          "solid": "@1:tray",
+          "face_index": 1
+         },
+         "base": {
+          "solid": "@1:rail",
+          "face_index": 11
+         }
+        },
+        "criterion": "floor",
+        "search": "d",
+        "proved_bound_mm": 0.0,
+        "worst_observed_mm": 0.0,
+        "at_t_mm": 0.0,
+        "margin_mm": -0.2,
+        "note": "the searched pair with the smallest margin over its own floor (min_clearance_mm; c3: 1e-4)",
+        "member": null,
+        "base_member": null
+       },
+       "reverse": {
+        "status": "FAIL",
+        "claim": "not certified: the reverse traversal (sliding in) is the same set of poses, so it has the same status (FAIL)"
+       },
+       "end_pose": {
+        "t_mm": 80.0,
+        "translation_mm": [
+         80.0,
+         0.0,
+         0.0
+        ]
+       },
+       "search_budget": {
+        "max_evals": 1200,
+        "basis": "phase9/SPEC.md 3 (g), P9-E1 10: the 1-Lipschitz search's decision budget per search; the proof rules are unchanged"
+       },
+       "witnesses": [
+        "tray_slide/slide_tray/start_volume",
+        "tray_slide/slide_tray/first_failure",
+        "tray_slide/slide_tray/guide_contact_bottom_on_floor"
+       ],
+       "claims": [],
+       "not_claimed": [
+        "support or stability along the path: the path is prescribed, and the declared guide pairs can carry the part only for t in contact_possible_t_mm",
+        "friction, force, tilt or rocking about a guide edge",
+        "fit range of printed parts",
+        "the guide neighbourhood (faces that meet a guide plane only on the declared faces' closures, or lie under them) is held only to non-penetration"
+       ],
+       "coverage": {
+        "poses_evaluated": 170,
+        "searches": 3,
+        "extremal_points_dropped": 0,
+        "extremal_points_note": "extremal solution pairs with a point more than 1e-6 mm off its own shape (BRepExtrema can leave points unset at the origin) are never used to classify a witness (fail closed)",
+        "method": "start pose by Boolean; cells by verified Boolean split at the guide planes; separated cell pairs by trace classes and face-part searches (c1-c3), non-separated cell pairs and other obstacles by the 1-Lipschitz interval search (engine.PairSearch): every interval between evaluated poses is proven, bracketed as a violation, or reported unproved"
+       },
+       "summary": {
+        "headline": "slide_tray FAIL: tray f1 below the floor against rail f11 at t = 0.0 mm (0.0 mm)",
+        "lines": [
+         "slide_tray FAIL: tray f1 below the floor against rail f11 at t = 0.0 mm (0.0 mm)"
+        ]
+       },
+       "seconds": 0.47
+      },
+      "sections": [],
+      "seconds": 0.47,
+      "tolerance_skipped": false,
+      "record": {
+       "schema": 1,
+       "rule": "tray_slide/slide_tray",
+       "frame": {
+        "units": "mm",
+        "inputs": [
+         {
+          "role": "a",
+          "slot": 1,
+          "file": "/opt/motioncheck/case_studies/tray/tray_source.step",
+          "sha256": "c8010e4c4c7bb046ecea7182323931cc8704367d7a20e6df2515b7ee405c5f8f"
+         }
+        ],
+        "datums": [],
+        "envelopes": [],
+        "state": {
+         "id": "assembled",
+         "from": null,
+         "present_solids": 2,
+         "present": "*",
+         "removed": [],
+         "added": [],
+         "after": [],
+         "after_keys": [],
+         "chain": [
+          "assembled"
+         ],
+         "actions": [],
+         "unresolved": []
+        }
+       },
+       "occurrences": [
+        {
+         "role": "moving",
+         "selection": "alias",
+         "aliases": [
+          "tray"
+         ],
+         "solids": [
+          "@1:tray"
+         ],
+         "count": 1,
+         "membership_sha256": "08158f85746301e876d9500f43b08f03fe0356ea43470e42fefd2b935a2f1865"
+        },
+        {
+         "role": "base",
+         "selection": "alias",
+         "aliases": [
+          "rail"
+         ],
+         "solids": [
+          "@1:rail"
+         ],
+         "count": 1,
+         "membership_sha256": "75138f02740fcee806811b0251f60724c479541506894da5e4ff9f21126bf85c"
+        },
+        {
+         "role": "obstacles",
+         "selection": "*",
+         "aliases": [],
+         "solids": [],
+         "count": 0,
+         "membership_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+       ],
+       "dependencies": [
+        {
+         "alias": "tray",
+         "roles": [
+          "moving"
+         ],
+         "via": [
+          "role moving"
+         ],
+         "required": true,
+         "status": "matched",
+         "identity": "not_pinned",
+         "state": "resolved",
+         "usable": true,
+         "irrelevant_because": null,
+         "candidate_rebind": null
+        },
+        {
+         "alias": "rail",
+         "roles": [
+          "base"
+         ],
+         "via": [
+          "role base"
+         ],
+         "required": true,
+         "status": "matched",
+         "identity": "not_pinned",
+         "state": "resolved",
+         "usable": true,
+         "irrelevant_because": null,
+         "candidate_rebind": null
+        }
+       ],
+       "tolerances": {
+        "declared": [],
+        "applicable": [],
+        "applied": [],
+        "not_applied": [],
+        "out_of_scope": []
+       },
+       "binding": {
+        "pinned": false,
+        "sha256": "131f8e4e3d8223ea316e4b83f9e6849b803d6f81108ad7ca56441bed23a9113d",
+        "pinned_sha256": null,
+        "changes": [],
+        "rebinds": [],
+        "accepted": [],
+        "current": {
+         "rule": "tray_slide/slide_tray",
+         "roles": {
+          "moving": [
+           {
+            "key": "@1:tray",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 6000.0,
+             "extents_mm": [
+              20.0,
+              30.0,
+              10.0
+             ],
+             "centroid_mm": [
+              20.0,
+              15.0,
+              10.0
+             ]
+            }
+           }
+          ],
+          "base": [
+           {
+            "key": "@1:rail",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 47390.0,
+             "extents_mm": [
+              140.0,
+              42.5,
+              20.0
+             ],
+             "centroid_mm": [
+              70.0,
+              12.6621,
+              5.8619
+             ]
+            }
+           }
+          ],
+          "obstacles": []
+         },
+         "tolerances": [],
+         "datums": [],
+         "context": {
+          "datums": [],
+          "state": {
+           "id": "assembled",
+           "present": [
+            "@1:rail",
+            "@1:tray"
+           ],
+           "removed": {},
+           "added": {}
+          },
+          "envelope": null,
+          "guide": [
+           {
+            "pair": "bottom_on_floor",
+            "side": "moving",
+            "status": "resolved",
+            "solid": "@1:tray",
+            "plane_offset_mm": 5.0,
+            "normal": [
+             0.0,
+             0.0,
+             -1.0
+            ],
+            "area_mm2": 600.0
+           },
+           {
+            "pair": "bottom_on_floor",
+            "side": "base",
+            "status": "resolved",
+            "solid": "@1:rail",
+            "plane_offset_mm": 5.0,
+            "normal": [
+             0.0,
+             0.0,
+             1.0
+            ],
+            "area_mm2": 3990.0
+           }
+          ]
+         },
+         "rebinds": []
+        }
+       },
+       "proof": {
+        "required": "nominal",
+        "obtained": "none",
+        "complete": false
+       },
+       "gate": {
+        "pass_allowed": true,
+        "blocking": [],
+        "verified_failure": true,
+        "unverified_failure": null
+       },
+       "semantic_sha256": "f55a568c3a2aebdbfaaef8c87736a2dd8393322d46d2eb63cf8a87a36e2433cc",
+       "binding_sha256": "131f8e4e3d8223ea316e4b83f9e6849b803d6f81108ad7ca56441bed23a9113d",
+       "definition_sha256": "e3a5717425f56f8d4989da8d2583684865cb8bf4e89f78ff490bc8ee0cdef092"
+      },
+      "witnesses": [
+       {
+        "id": "tray_slide/slide_tray/start_volume",
+        "kind": "start_volume",
+        "family": "slide",
+        "rule": "tray_slide/slide_tray",
+        "item": "@1:tray | @1:rail",
+        "source": "result.start.common_volume_mm3",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/case_studies/tray/tray_source.step",
+          "sha256": "c8010e4c4c7bb046ecea7182323931cc8704367d7a20e6df2515b7ee405c5f8f",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:tray"
+         ],
+         "parts": [
+          {
+           "solid": "@1:tray",
+           "face_index": null,
+           "cell": null
+          }
+         ]
+        },
+        "obstacle": {
+         "solids": [
+          "@1:rail"
+         ],
+         "parts": [
+          {
+           "solid": "@1:rail",
+           "face_index": null,
+           "cell": null
+          }
+         ]
+        },
+        "guide_planes": {
+         "planes": [
+          {
+           "index": 0,
+           "normal": [
+            0.0,
+            0.0,
+            1.0
+           ],
+           "offset_mm": 5.0
+          }
+         ],
+         "centre_mm": [
+          70.0,
+          15.25,
+          10.0
+         ],
+         "half_size_mm": 157.669
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm; t = translation along the declared direction from the CAD pose",
+         "t_mm": 0.0,
+         "direction": [
+          1.0,
+          0.0,
+          0.0
+         ],
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "measure": [
+         "distance",
+         "common_volume"
+        ],
+        "expected": {
+         "distance_mm": 0.0,
+         "common_volume_mm3": 0.0,
+         "claim": "no_penetration",
+         "holds": true
+        },
+        "points": {
+         "mover_xyz_mm": [
+          10.0,
+          0.0,
+          15.0
+         ],
+         "obstacle_xyz_mm": [
+          10.0,
+          0.0,
+          15.0
+         ]
+        },
+        "replay": "motioncheck replay RESULT.json --witness tray_slide/slide_tray/start_volume"
+       },
+       {
+        "id": "tray_slide/slide_tray/first_failure",
+        "kind": "first_failure",
+        "family": "slide",
+        "rule": "tray_slide/slide_tray",
+        "item": "@1:tray | @1:rail",
+        "source": "result.first_failure (non_separated)",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/case_studies/tray/tray_source.step",
+          "sha256": "c8010e4c4c7bb046ecea7182323931cc8704367d7a20e6df2515b7ee405c5f8f",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:tray"
+         ],
+         "parts": [
+          {
+           "solid": "@1:tray",
+           "face_index": null,
+           "cell": null
+          }
+         ]
+        },
+        "obstacle": {
+         "solids": [
+          "@1:rail"
+         ],
+         "parts": [
+          {
+           "solid": "@1:rail",
+           "face_index": null,
+           "cell": "+"
+          }
+         ]
+        },
+        "guide_planes": {
+         "planes": [
+          {
+           "index": 0,
+           "normal": [
+            0.0,
+            0.0,
+            1.0
+           ],
+           "offset_mm": 5.0
+          }
+         ],
+         "centre_mm": [
+          70.0,
+          15.25,
+          10.0
+         ],
+         "half_size_mm": 157.669
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm; t = translation along the declared direction from the CAD pose",
+         "t_mm": 0.0,
+         "direction": [
+          1.0,
+          0.0,
+          0.0
+         ],
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "measure": [
+         "distance",
+         "common_volume"
+        ],
+        "expected": {
+         "distance_mm": 0.0,
+         "common_volume_mm3": 0.0,
+         "requirement_mm": 0.2,
+         "band_mm": 0.005,
+         "claim": "below_floor",
+         "holds": true
+        },
+        "points": {
+         "mover_xyz_mm": [
+          10.0,
+          0.0,
+          15.0
+         ],
+         "obstacle_xyz_mm": [
+          10.0,
+          0.0,
+          15.0
+         ]
+        },
+        "replay": "motioncheck replay RESULT.json --witness tray_slide/slide_tray/first_failure"
+       },
+       {
+        "id": "tray_slide/slide_tray/guide_contact_bottom_on_floor",
+        "kind": "guide_contact",
+        "family": "slide",
+        "rule": "tray_slide/slide_tray",
+        "item": "@1:tray | @1:rail",
+        "source": "result.guide.pairs[bottom_on_floor]",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/case_studies/tray/tray_source.step",
+          "sha256": "c8010e4c4c7bb046ecea7182323931cc8704367d7a20e6df2515b7ee405c5f8f",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:tray"
+         ],
+         "parts": [
+          {
+           "solid": "@1:tray",
+           "face_index": 5,
+           "cell": null
+          }
+         ]
+        },
+        "obstacle": {
+         "solids": [
+          "@1:rail"
+         ],
+         "parts": [
+          {
+           "solid": "@1:rail",
+           "face_index": 16,
+           "cell": null
+          }
+         ]
+        },
+        "guide_planes": {
+         "planes": [
+          {
+           "index": 0,
+           "normal": [
+            0.0,
+            0.0,
+            1.0
+           ],
+           "offset_mm": 5.0
+          }
+         ],
+         "centre_mm": [
+          70.0,
+          15.25,
+          10.0
+         ],
+         "half_size_mm": 157.669
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm; t = translation along the declared direction from the CAD pose",
+         "t_mm": 0.0,
+         "direction": [
+          1.0,
+          0.0,
+          0.0
+         ],
+         "mover_translation_mm": [
+          0.0,
+          0.0,
+          0.0
+         ]
+        },
+        "measure": [
+         "distance"
+        ],
+        "expected": {
+         "distance_mm": 0.0,
+         "claim": "contact",
+         "holds": true,
+         "contact_area_mm2": 570.0
+        },
+        "points": {
+         "mover_xyz_mm": [
+          10.0,
+          1.0,
+          5.0
+         ],
+         "obstacle_xyz_mm": [
+          10.0,
+          1.0,
+          5.0
+         ]
+        },
+        "replay": "motioncheck replay RESULT.json --witness tray_slide/slide_tray/guide_contact_bottom_on_floor"
+       }
+      ],
+      "overall": "FAIL",
+      "semantic_sha256": "f55a568c3a2aebdbfaaef8c87736a2dd8393322d46d2eb63cf8a87a36e2433cc",
+      "binding_sha256": "131f8e4e3d8223ea316e4b83f9e6849b803d6f81108ad7ca56441bed23a9113d",
+      "semantic": {
+       "definition": {
+        "kind": "slide",
+        "values": {
+         "direction": [
+          1.0,
+          0.0,
+          0.0
+         ],
+         "min_clearance_mm": 0.2,
+         "band_mm": 0.005,
+         "to_mm": 80.0
+        },
+        "roles": {
+         "moving": [
+          {
+           "input": "a",
+           "select": [
+            "tray"
+           ],
+           "many": false
+          }
+         ],
+         "base": [
+          {
+           "input": "a",
+           "select": [
+            "rail"
+           ],
+           "many": false
+          }
+         ],
+         "obstacles": "*"
+        },
+        "tolerances": [],
+        "context": {
+         "operation": {
+          "kind": "slide",
+          "min_clearance_mm": 0.2,
+          "band_mm": 0.005,
+          "roles": {
+           "moving": [
+            {
+             "input": "a",
+             "select": [
+              "tray"
+             ],
+             "many": false
+            }
+           ],
+           "base": [
+            {
+             "input": "a",
+             "select": [
+              "rail"
+             ],
+             "many": false
+            }
+           ],
+           "obstacles": "*"
+          },
+          "from_mm": 0.0,
+          "to_mm": 80.0,
+          "guide": {
+           "moving": {
+            "input": "a",
+            "select": [
+             "tray"
+            ],
+            "many": false
+           },
+           "base": {
+            "input": "a",
+            "select": [
+             "rail"
+            ],
+            "many": false
+           },
+           "pairs": [
+            {
+             "name": "bottom_on_floor",
+             "normal": [
+              0.0,
+              0.0,
+              1.0
+             ],
+             "moving_near_mm": [
+              20.0,
+              15.0,
+              5.0
+             ],
+             "base_near_mm": [
+              20.0,
+              15.0,
+              5.0
+             ]
+            }
+           ]
+          },
+          "direction": [
+           1.0,
+           0.0,
+           0.0
+          ]
+         },
+         "state": [
+          {
+           "present": "*",
+           "remove": [],
+           "add": [],
+           "after": [],
+           "checked_by": [],
+           "assumed": 0.0
+          }
+         ],
+         "datums": {},
+         "envelopes": {}
+        }
+       },
+       "tolerance_ids": []
+      }
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "kind": "pose",
+     "text": "every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation"
+    }
+   ],
+   "summary": {
+    "headline": "procedure tray_slide: FAIL",
+    "lines": [
+     "procedure tray_slide: FAIL",
+     "assumed: every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation",
+     "first blocked: slide_tray (slide, state assembled), pair @1:tray / @1:rail, first failure at t = 0 mm, worst margin of this pair -0.2000 mm",
+     "  slide_tray (slide, state assembled): FAIL"
+    ]
+   }
+  }
+ ],
+ "verdict": {
+  "nominal": null,
+  "tolerance": null,
+  "overall": "FAIL",
+  "procedures": "FAIL"
+ },
+ "summary": {
+  "headline": "Phase 9 rule transfer, control T5: the wall pair omitted (synthetic): FAIL (nominal n/a)",
+  "lines": [
+   "Phase 9 rule transfer, control T5: the wall pair omitted (synthetic): FAIL (nominal n/a)",
+   "procedure tray_slide: FAIL",
+   "part identities are not pinned: run `motioncheck project pin` once, so a re-export that renames or reorders parts is flagged"
+  ]
+ },
+ "seconds": 0.5
+}

@@ -1,0 +1,19 @@
+{
+ "case": "slot",
+ "rule": "fixtures/slot.toml",
+ "verdict": "INCONCLUSIVE",
+ "reasons": ["unsupported_hole_shape"],
+ "comparison_tolerance": {"distance_mm": 0.002, "location_mm": 0.01, "angle_deg": 0.01},
+ "derivation": [
+  "Board hole at (-21, 11) replaced by a slot: two r = 1.6 arcs centred at x = -21.9 and -20.1, joined by lines; width 3.2, length 5.0.",
+  "Width 3.2 is inside [2.4, 6.0], so it is a candidate; slots are not analysed: INCONCLUSIVE (unsupported_hole_shape), shape 'slot'.",
+  "Candidates: 3 round + 1 slot = 4 = expected_holes. The other three PASS as in nominal."
+ ],
+ "holes": [
+  {"center_seat_xyz": [-21.0, 11.0, 7.0], "status": "INCONCLUSIVE", "shape": "slot", "reasons": ["unsupported_hole_shape"]},
+  {"center_seat_xyz": [21.0, 11.0, 7.0], "status": "PASS", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.0},
+  {"center_seat_xyz": [-21.0, -11.0, 7.0], "status": "PASS", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.0},
+  {"center_seat_xyz": [21.0, -11.0, 7.0], "status": "PASS", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.0}
+ ],
+ "unacceptable": {"PASS": "false PASS: slot treated as a round hole"}
+}

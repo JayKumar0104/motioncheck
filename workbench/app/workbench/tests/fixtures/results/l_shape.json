@@ -1,0 +1,3351 @@
+{
+ "kind": "motioncheck.project_result",
+ "schema": 1,
+ "tool": {
+  "name": "motioncheck",
+  "version": "0.7.0rc1",
+  "kernel": "OCP 8.0.1.1"
+ },
+ "project": {
+  "file": "/opt/motioncheck/fixtures/l_shape.toml",
+  "sha256": "3ad576456a06bb546f14bd25df6ba5cbc45541d37f648c54927f7ee613c1799e",
+  "name": "lift, then slide",
+  "units": "mm",
+  "compare": {
+   "reduced_margin_mm": 0.01
+  }
+ },
+ "inputs": [
+  {
+   "role": "a",
+   "slot": 1,
+   "file": "/opt/motioncheck/fixtures/l_shape.step",
+   "sha256": "907d83142521522c4bea45b27e0edcfb73a44cee2be17d0771b5be719361171d",
+   "solids": 4,
+   "placement_check_ok": true,
+   "units_in_file": [
+    {
+     "unit": "millimetre",
+     "mm_per_unit": 1.0
+    }
+   ]
+  }
+ ],
+ "lock": {
+  "file": "/opt/motioncheck/fixtures/l_shape.lock.json",
+  "present": false
+ },
+ "parts": [
+  {
+   "alias": "m",
+   "input": "a",
+   "select": [
+    "mover"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "mover",
+     "selector": "mover",
+     "path": "mover",
+     "label": "mover",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 1.0,
+    "bbox_mm": [
+     -0.5,
+     -0.5,
+     -0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "extents_mm": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "centroid_mm": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/fixtures/l_shape.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "g",
+   "input": "a",
+   "select": [
+    "gate"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "gate",
+     "selector": "gate",
+     "path": "gate",
+     "label": "gate",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 1.0,
+    "bbox_mm": [
+     3.5,
+     -0.5,
+     -0.5,
+     4.5,
+     0.5,
+     0.5
+    ],
+    "extents_mm": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "centroid_mm": [
+     4.0,
+     0.0,
+     0.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/fixtures/l_shape.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "w",
+   "input": "a",
+   "select": [
+    "witness"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "witness",
+     "selector": "witness",
+     "path": "witness",
+     "label": "witness",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 1.0,
+    "bbox_mm": [
+     -0.5,
+     3.5,
+     -0.5,
+     0.5,
+     4.5,
+     0.5
+    ],
+    "extents_mm": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "centroid_mm": [
+     0.0,
+     4.0,
+     0.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/fixtures/l_shape.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "b",
+   "input": "a",
+   "select": [
+    "blocker"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "blocker",
+     "selector": "blocker",
+     "path": "blocker",
+     "label": "blocker",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 1.0,
+    "bbox_mm": [
+     -3.5,
+     -0.5,
+     -0.5,
+     -2.5,
+     0.5,
+     0.5
+    ],
+    "extents_mm": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "centroid_mm": [
+     -3.0,
+     0.0,
+     0.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/fixtures/l_shape.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  }
+ ],
+ "requirements": [],
+ "reasons": [],
+ "comparison": null,
+ "options": {
+  "tolerance": true
+ },
+ "design_revision": null,
+ "procedures": [
+  {
+   "id": "removal",
+   "basis": null,
+   "verdict": "PASS",
+   "first_blocked": null,
+   "first_unresolved": null,
+   "informational_failures": [],
+   "transitions": [
+    {
+     "key": "m_off/m",
+     "state": "m_off",
+     "from": "closed",
+     "alias": "m",
+     "change": "removed",
+     "how": "checked",
+     "chain": [
+      "lift",
+      "slide"
+     ],
+     "chain_keys": [
+      "removal/lift",
+      "removal/slide"
+     ],
+     "cleared": {
+      "condition": "escape",
+      "declared": false
+     },
+     "credit": "granted",
+     "codes": [],
+     "checks": {
+      "initial_pose": {
+       "ok": true,
+       "chain_start_translation_mm": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "uncovered": null
+      },
+      "continuity": {
+       "ok": true,
+       "joints": [
+        {
+         "after": "lift",
+         "before": "slide",
+         "ok": true,
+         "end_translation_mm": [
+          0.0,
+          0.0,
+          2.0
+         ],
+         "start_translation_mm": [
+          0.0,
+          0.0,
+          2.0
+         ],
+         "gap_mm": 0.0
+        }
+       ]
+      },
+      "segments": [
+       {
+        "operation": "lift",
+        "key": "removal/lift",
+        "kind": "move",
+        "state": "closed",
+        "overall": "PASS",
+        "evaluated": true,
+        "from_translation_mm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "to_translation_mm": [
+         0.0,
+         0.0,
+         2.0
+        ],
+        "direction": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "length_mm": 2.0,
+        "reversed": false,
+        "missing_solids": [],
+        "unchecked_solids": []
+       },
+       {
+        "operation": "slide",
+        "key": "removal/slide",
+        "kind": "move",
+        "state": "closed",
+        "overall": "PASS",
+        "evaluated": true,
+        "from_translation_mm": [
+         0.0,
+         0.0,
+         2.0
+        ],
+        "to_translation_mm": [
+         -6.0,
+         0.0,
+         2.0
+        ],
+        "direction": [
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "length_mm": 6.0,
+        "reversed": false,
+        "missing_solids": [],
+        "unchecked_solids": []
+       }
+      ],
+      "destination": {
+       "ok": true,
+       "condition": "escape",
+       "end_translation_mm": [
+        -6.0,
+        0.0,
+        2.0
+       ],
+       "margin_mm": 1.75,
+       "detail": "escape along [-1, 0, 0] at [-6, 0, 2] mm: the moved solids lie 2.0000 mm beyond every other solid present in closed (floor 0.25 mm, margin +1.7500 mm)",
+       "direction": [
+        -1.0,
+        0.0,
+        0.0
+       ],
+       "min_clearance_mm": 0.25,
+       "moved_min_mm": 5.5,
+       "others_max_mm": 3.5
+      }
+     },
+     "evidence": "installed pose to escape at 6.32456 mm",
+     "message": "state m_off: m removed, checked by lift then slide: granted (installed pose to escape at 6.32456 mm)"
+    }
+   ],
+   "states": [
+    {
+     "id": "closed",
+     "from": null,
+     "present_solids": 4,
+     "present": "*",
+     "removed": [],
+     "added": [],
+     "after": [],
+     "after_keys": [],
+     "chain": [
+      "closed"
+     ],
+     "actions": [],
+     "unresolved": []
+    },
+    {
+     "id": "m_off",
+     "from": "closed",
+     "present_solids": 3,
+     "present": null,
+     "removed": [
+      {
+       "alias": "m",
+       "solids": [
+        "@1:mover"
+       ],
+       "how": "checked",
+       "by": "lift",
+       "chain": [
+        "lift",
+        "slide"
+       ],
+       "operation_key": "removal/lift",
+       "chain_keys": [
+        "removal/lift",
+        "removal/slide"
+       ],
+       "cleared": {
+        "condition": "escape",
+        "declared": false
+       }
+      }
+     ],
+     "added": [],
+     "after": [],
+     "after_keys": [],
+     "chain": [
+      "closed",
+      "m_off"
+     ],
+     "actions": [],
+     "unresolved": []
+    }
+   ],
+   "operations": [
+    {
+     "id": "lift",
+     "key": "removal/lift",
+     "kind": "move",
+     "state": "closed",
+     "required": true,
+     "effective_required": true,
+     "required_by": [
+      "move_g"
+     ],
+     "basis": null,
+     "depends_on": [],
+     "blocked_by": [],
+     "prerequisites": [],
+     "prerequisite_status": "met",
+     "blocked_by_transitions": [],
+     "assumed_prerequisites": [],
+     "result_conditional": false,
+     "verdict": "PASS",
+     "overall": "PASS",
+     "evaluated": true,
+     "mover": {
+      "kind": "part",
+      "alias": "m",
+      "solids": [
+       "@1:mover"
+      ]
+     },
+     "frame": {
+      "axis": null,
+      "target": null,
+      "origin_mm": null,
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "frame": "assembly frame of input slot 1, mm",
+      "origin_note": "s = 0 is the CAD pose"
+     },
+     "path": {
+      "from_mm": 0.0,
+      "to_mm": 2.0,
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "condition": {
+      "min_clearance_mm": 0.25,
+      "band_mm": 0.005,
+      "stop": null
+     },
+     "datums": [],
+     "claims": [
+      "straight-line path clear by 0.25 mm"
+     ],
+     "claims_conditional_on": [],
+     "not_claimed": [
+      "tip engagement",
+      "hand/handle access",
+      "thread engagement",
+      "force",
+      "deformation"
+     ],
+     "requirement": {
+      "id": "removal/lift",
+      "kind": "insertion",
+      "definition": {
+       "requirement": {
+        "band_mm": 0.005,
+        "direction": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "id": "removal/lift",
+        "kind": "insertion",
+        "min_clearance_mm": 0.25,
+        "moving": "m",
+        "obstacles": "*",
+        "start_mm": 0.0,
+        "travel_mm": 2.0
+       },
+       "parts": {
+        "m": {
+         "input": "a",
+         "select": [
+          "mover"
+         ],
+         "many": false
+        }
+       },
+       "tolerances": []
+      },
+      "definition_sha256": "f1424df170eaa2c85410dc76bbb8f890215537d47f3de47806df0e100329e9dc",
+      "basis": null,
+      "parts": {
+       "moving": [
+        "m"
+       ],
+       "obstacles": "*"
+      },
+      "verdict": "PASS",
+      "evaluated": true,
+      "reasons": [],
+      "margin": {
+       "margin_mm": 1.75,
+       "margin_proved_mm": 1.75,
+       "margin_kind": "at_least",
+       "item": null,
+       "label": "every pair, by bounding box",
+       "requirement_mm": null,
+       "value_mm": null
+      },
+      "items": [],
+      "summary": {
+       "headline": "removal/lift (insertion): PASS",
+       "lines": [
+        "removal/lift (insertion): PASS",
+        "limiting: every pair, by bounding box: margin +1.7500 mm; proven >= +1.7500 mm"
+       ]
+      },
+      "tolerance": null,
+      "result": {
+       "tool": {
+        "name": "motioncheck",
+        "version": "0.7.0rc1",
+        "kernel": "OCP 8.0.1.1",
+        "python": "3.13.9"
+       },
+       "rule": {
+        "file": "/opt/motioncheck/fixtures/l_shape.toml",
+        "sha256": "3ad576456a06bb546f14bd25df6ba5cbc45541d37f648c54927f7ee613c1799e",
+        "name": "lift, then slide: removal/lift"
+       },
+       "assembly": {
+        "file": "/opt/motioncheck/fixtures/l_shape.step",
+        "sha256": "907d83142521522c4bea45b27e0edcfb73a44cee2be17d0771b5be719361171d",
+        "root": "cubes",
+        "files": null,
+        "solids": 4,
+        "placement_cross_check": {
+         "solids_in_step": 4,
+         "named_leaves": 4,
+         "leaves_not_matching_occt_placement": 0,
+         "ok": true,
+         "non_solid_occurrences": []
+        }
+       },
+       "selection": {
+        "moving": [
+         {
+          "selector": "mover",
+          "path": "mover",
+          "slot": 1,
+          "file": "/opt/motioncheck/fixtures/l_shape.step",
+          "bbox_mm": [
+           -0.5,
+           -0.5,
+           -0.5,
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "stops": [],
+        "obstacles": 3,
+        "excluded": 0,
+        "note": "selectors like plug[2] index occurrences in export order; re-check them after re-exporting"
+       },
+       "motion": {
+        "moving": [
+         "mover"
+        ],
+        "direction": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "travel_mm": [
+         0.0,
+         2.0
+        ]
+       },
+       "stroke": {
+        "start_travel_mm": 0.0,
+        "end_travel_mm": 2.0,
+        "length_mm": 2.0,
+        "note": "travel_mm is the offset from the pose drawn in the STEP; stroke_mm = travel_mm - start is the distance from the start of the motion"
+       },
+       "requirement": {
+        "min_clearance_mm": 0.25,
+        "band_mm": 0.005,
+        "basis": null,
+        "overrides": [],
+        "allowed_contact": []
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "closest_approach": null,
+       "first_violation": null,
+       "contact_intervals": [],
+       "coverage": {
+        "method": "adaptive sampling with a proven bound: the part translates at unit speed, so clearance changes by at most 1 mm per mm of travel; every interval between evaluated poses is either proven to meet the requirement, bracketed as a violation, or reported unproven; a declared stop is certified by axial separation and a measured seat, never by sampling",
+        "poses_evaluated": 0,
+        "pairs_evaluated": 0,
+        "pairs_pruned": 3,
+        "pruned_pairs_lower_bound_mm": 2.0,
+        "unproven_intervals": 0,
+        "distance": "exact B-rep (OCCT BRepExtrema) on faces near the swept path; overlap by B-rep common volume",
+        "declared_delta_mm": 0.005,
+        "not_computed": "penetration depth (interference is reported as common volume, not depth)"
+       },
+       "settings": {
+        "band": 0.005,
+        "accuracy": 0.005,
+        "contact_tol": 0.0001,
+        "overlap_vol_tol": 0.001,
+        "s_resolution": 0.001,
+        "boundary_res": 0.002,
+        "max_evals": 300,
+        "accuracy_budget": 40,
+        "margin": 1.0,
+        "uniform_step": null,
+        "witness_budget": 64,
+        "axial_eps": 1e-06
+       },
+       "pairs": [
+        {
+         "moving": "mover",
+         "obstacle": "blocker",
+         "status": "PASS",
+         "reason": "no surface within 1.255 mm of the swept path (bounding-box bound 2.0 mm)",
+         "requirement_mm": 0.25,
+         "allowed_contact": null,
+         "reasons": [],
+         "bbox_moving": [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+         ],
+         "bbox_obstacle": [
+          -3.5,
+          -0.5,
+          -0.5,
+          -2.5,
+          0.5,
+          0.5
+         ],
+         "dimension": null,
+         "pruned": {
+          "bounding_box_lower_bound_mm": 2.0
+         }
+        },
+        {
+         "moving": "mover",
+         "obstacle": "gate",
+         "status": "PASS",
+         "reason": "no surface within 1.255 mm of the swept path (bounding-box bound 3.0 mm)",
+         "requirement_mm": 0.25,
+         "allowed_contact": null,
+         "reasons": [],
+         "bbox_moving": [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+         ],
+         "bbox_obstacle": [
+          3.5,
+          -0.5,
+          -0.5,
+          4.5,
+          0.5,
+          0.5
+         ],
+         "dimension": null,
+         "pruned": {
+          "bounding_box_lower_bound_mm": 3.0
+         }
+        },
+        {
+         "moving": "mover",
+         "obstacle": "witness",
+         "status": "PASS",
+         "reason": "no surface within 1.255 mm of the swept path (bounding-box bound 3.0 mm)",
+         "requirement_mm": 0.25,
+         "allowed_contact": null,
+         "reasons": [],
+         "bbox_moving": [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5,
+          0.5,
+          0.5
+         ],
+         "bbox_obstacle": [
+          -0.5,
+          3.5,
+          -0.5,
+          0.5,
+          4.5,
+          0.5
+         ],
+         "dimension": null,
+         "pruned": {
+          "bounding_box_lower_bound_mm": 3.0
+         }
+        }
+       ],
+       "seconds": 0.0,
+       "summary": {
+        "headline": "PASS: every pair is proven clear by its bounding box",
+        "lines": [
+         "PASS: every pair is proven clear by its bounding box",
+         "stroke checked: 2 mm along +Z, from STEP offset 0 to 2 mm; only this stretch of motion is covered"
+        ],
+        "blocking_or_limiting": null,
+        "inspect": null,
+        "dimension": null,
+        "next_steps": []
+       },
+       "mode": "general",
+       "start_pose": {
+        "inside_bounding_boxes_of": []
+       }
+      },
+      "sections": [],
+      "seconds": 0.06,
+      "tolerance_skipped": false,
+      "record": {
+       "schema": 1,
+       "rule": "removal/lift",
+       "frame": {
+        "units": "mm",
+        "inputs": [
+         {
+          "role": "a",
+          "slot": 1,
+          "file": "/opt/motioncheck/fixtures/l_shape.step",
+          "sha256": "907d83142521522c4bea45b27e0edcfb73a44cee2be17d0771b5be719361171d"
+         }
+        ],
+        "datums": [],
+        "envelopes": [],
+        "state": {
+         "id": "closed",
+         "from": null,
+         "present_solids": 4,
+         "present": "*",
+         "removed": [],
+         "added": [],
+         "after": [],
+         "after_keys": [],
+         "chain": [
+          "closed"
+         ],
+         "actions": [],
+         "unresolved": []
+        }
+       },
+       "occurrences": [
+        {
+         "role": "moving",
+         "selection": "alias",
+         "aliases": [
+          "m"
+         ],
+         "solids": [
+          "@1:mover"
+         ],
+         "count": 1,
+         "membership_sha256": "f92b7379897293326e41fb765145bf16e20e8b93b03b8e6d21d4eef1110a15e2"
+        },
+        {
+         "role": "obstacles",
+         "selection": "*",
+         "aliases": [],
+         "solids": [
+          "@1:gate",
+          "@1:witness",
+          "@1:blocker"
+         ],
+         "count": 3,
+         "membership_sha256": "215834fe09dfc41395cb8324e596fc8138ad4549700665035962d68f16951622"
+        }
+       ],
+       "dependencies": [
+        {
+         "alias": "m",
+         "roles": [
+          "moving"
+         ],
+         "via": [
+          "role moving"
+         ],
+         "required": true,
+         "status": "matched",
+         "identity": "not_pinned",
+         "state": "resolved",
+         "usable": true,
+         "irrelevant_because": null,
+         "candidate_rebind": null
+        }
+       ],
+       "tolerances": {
+        "declared": [],
+        "applicable": [],
+        "applied": [],
+        "not_applied": [],
+        "out_of_scope": []
+       },
+       "binding": {
+        "pinned": false,
+        "sha256": "160d410723d49285f195be6d63b7730af770631b85bca1c36997b5e37e081b60",
+        "pinned_sha256": null,
+        "changes": [],
+        "rebinds": [],
+        "accepted": [],
+        "current": {
+         "rule": "removal/lift",
+         "roles": {
+          "moving": [
+           {
+            "key": "@1:mover",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              0.0,
+              0.0,
+              0.0
+             ]
+            }
+           }
+          ],
+          "obstacles": [
+           {
+            "key": "@1:gate",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              4.0,
+              0.0,
+              0.0
+             ]
+            }
+           },
+           {
+            "key": "@1:witness",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              0.0,
+              4.0,
+              0.0
+             ]
+            }
+           },
+           {
+            "key": "@1:blocker",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              -3.0,
+              0.0,
+              0.0
+             ]
+            }
+           }
+          ]
+         },
+         "tolerances": [],
+         "datums": [],
+         "context": {
+          "datums": [],
+          "state": {
+           "id": "closed",
+           "present": [
+            "@1:mover",
+            "@1:gate",
+            "@1:witness",
+            "@1:blocker"
+           ],
+           "removed": {},
+           "added": {}
+          },
+          "envelope": null
+         },
+         "rebinds": []
+        }
+       },
+       "proof": {
+        "required": "nominal",
+        "obtained": "nominal_proved",
+        "complete": true
+       },
+       "gate": {
+        "pass_allowed": true,
+        "blocking": [],
+        "verified_failure": null,
+        "unverified_failure": null
+       },
+       "semantic_sha256": "98e1edd2b00eb67b3287fe524eff422ffd141322af7dc4f30c329bc93ad952e5",
+       "binding_sha256": "160d410723d49285f195be6d63b7730af770631b85bca1c36997b5e37e081b60",
+       "definition_sha256": "f1424df170eaa2c85410dc76bbb8f890215537d47f3de47806df0e100329e9dc"
+      },
+      "witnesses": [],
+      "overall": "PASS",
+      "semantic_sha256": "98e1edd2b00eb67b3287fe524eff422ffd141322af7dc4f30c329bc93ad952e5",
+      "binding_sha256": "160d410723d49285f195be6d63b7730af770631b85bca1c36997b5e37e081b60",
+      "semantic": {
+       "definition": {
+        "kind": "insertion",
+        "values": {
+         "direction": [
+          0.0,
+          0.0,
+          1.0
+         ],
+         "start_mm": 0.0,
+         "travel_mm": 2.0,
+         "min_clearance_mm": 0.25,
+         "band_mm": 0.005
+        },
+        "roles": {
+         "moving": [
+          {
+           "input": "a",
+           "select": [
+            "mover"
+           ],
+           "many": false
+          }
+         ],
+         "obstacles": "*"
+        },
+        "tolerances": [],
+        "context": {
+         "operation": {
+          "kind": "move",
+          "min_clearance_mm": 0.25,
+          "band_mm": 0.005,
+          "roles": {
+           "moving": [
+            {
+             "input": "a",
+             "select": [
+              "mover"
+             ],
+             "many": false
+            }
+           ],
+           "obstacles": "*"
+          },
+          "from_mm": 0.0,
+          "to_mm": 2.0,
+          "direction": [
+           0.0,
+           0.0,
+           1.0
+          ]
+         },
+         "state": [
+          {
+           "present": "*",
+           "remove": [],
+           "add": [],
+           "after": [],
+           "checked_by": [],
+           "assumed": 0.0
+          }
+         ],
+         "datums": {},
+         "envelopes": {}
+        }
+       },
+       "tolerance_ids": []
+      }
+     }
+    },
+    {
+     "id": "slide",
+     "key": "removal/slide",
+     "kind": "move",
+     "state": "closed",
+     "required": true,
+     "effective_required": true,
+     "required_by": [
+      "move_g"
+     ],
+     "basis": null,
+     "depends_on": [],
+     "blocked_by": [],
+     "prerequisites": [],
+     "prerequisite_status": "met",
+     "blocked_by_transitions": [],
+     "assumed_prerequisites": [],
+     "result_conditional": false,
+     "verdict": "PASS",
+     "overall": "PASS",
+     "evaluated": true,
+     "mover": {
+      "kind": "part",
+      "alias": "m",
+      "solids": [
+       "@1:mover"
+      ]
+     },
+     "frame": {
+      "axis": null,
+      "target": null,
+      "origin_mm": [
+       0.0,
+       0.0,
+       2.0
+      ],
+      "direction": [
+       -1.0,
+       0.0,
+       0.0
+      ],
+      "frame": "assembly frame of input slot 1, mm",
+      "origin_note": "translation of the part at s = 0 (declared origin_mm); its pose at s is origin + s*u"
+     },
+     "path": {
+      "from_mm": 0.0,
+      "to_mm": 6.0,
+      "direction": [
+       -1.0,
+       0.0,
+       0.0
+      ],
+      "origin_mm": [
+       0.0,
+       0.0,
+       2.0
+      ]
+     },
+     "condition": {
+      "min_clearance_mm": 0.25,
+      "band_mm": 0.005,
+      "stop": null
+     },
+     "datums": [],
+     "claims": [
+      "straight-line path clear by 0.25 mm"
+     ],
+     "claims_conditional_on": [],
+     "not_claimed": [
+      "tip engagement",
+      "hand/handle access",
+      "thread engagement",
+      "force",
+      "deformation"
+     ],
+     "requirement": {
+      "id": "removal/slide",
+      "kind": "insertion",
+      "definition": {
+       "requirement": {
+        "band_mm": 0.005,
+        "direction": [
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "id": "removal/slide",
+        "kind": "insertion",
+        "min_clearance_mm": 0.25,
+        "moving": "m",
+        "obstacles": "*",
+        "start_mm": 0.0,
+        "travel_mm": 6.0
+       },
+       "parts": {
+        "m": {
+         "input": "a",
+         "select": [
+          "mover"
+         ],
+         "many": false
+        }
+       },
+       "tolerances": []
+      },
+      "definition_sha256": "0e223b8985d6ebab4f55f2e5eed3e228319a4aad045d170fe56113f04885b33b",
+      "basis": null,
+      "parts": {
+       "moving": [
+        "m"
+       ],
+       "obstacles": "*"
+      },
+      "verdict": "PASS",
+      "evaluated": true,
+      "reasons": [],
+      "margin": {
+       "margin_mm": 0.75,
+       "margin_proved_mm": 0.71875,
+       "item": "@1:mover | @1:blocker",
+       "label": "mover / blocker",
+       "requirement_mm": 0.25,
+       "value_mm": 1.0
+      },
+      "items": [
+       {
+        "key": "@1:mover | @1:blocker",
+        "kind": "pair",
+        "label": "mover / blocker",
+        "parts": [
+         "@1:mover",
+         "@1:blocker"
+        ],
+        "status": "PASS",
+        "value_mm": 1.0,
+        "requirement_mm": 0.25,
+        "margin_mm": 0.75,
+        "margin_proved_mm": 0.71875,
+        "margin_kind": "evaluated",
+        "where": {
+         "xyz_mm": [
+          -2.5,
+          -0.5,
+          0.5
+         ],
+         "mover_xyz_mm": [
+          -2.5,
+          -0.5,
+          1.5
+         ],
+         "plane": "X = -2.50",
+         "at_stroke_mm": 2.0
+        },
+        "correction": null
+       }
+      ],
+      "summary": {
+       "headline": "removal/slide (insertion): PASS",
+       "lines": [
+        "removal/slide (insertion): PASS",
+        "limiting: mover / blocker: margin +0.7500 mm (value 1.0000 mm, requirement 0.25 mm); proven >= +0.7188 mm"
+       ]
+      },
+      "tolerance": null,
+      "result": {
+       "tool": {
+        "name": "motioncheck",
+        "version": "0.7.0rc1",
+        "kernel": "OCP 8.0.1.1",
+        "python": "3.13.9"
+       },
+       "rule": {
+        "file": "/opt/motioncheck/fixtures/l_shape.toml",
+        "sha256": "3ad576456a06bb546f14bd25df6ba5cbc45541d37f648c54927f7ee613c1799e",
+        "name": "lift, then slide: removal/slide"
+       },
+       "assembly": {
+        "file": "/opt/motioncheck/fixtures/l_shape.step",
+        "sha256": "907d83142521522c4bea45b27e0edcfb73a44cee2be17d0771b5be719361171d",
+        "root": "cubes",
+        "files": null,
+        "solids": 4,
+        "placement_cross_check": {
+         "solids_in_step": 4,
+         "named_leaves": 4,
+         "leaves_not_matching_occt_placement": 0,
+         "ok": true,
+         "non_solid_occurrences": []
+        }
+       },
+       "selection": {
+        "moving": [
+         {
+          "selector": "mover",
+          "path": "mover",
+          "slot": 1,
+          "file": "/opt/motioncheck/fixtures/l_shape.step",
+          "bbox_mm": [
+           -0.5,
+           -0.5,
+           1.5,
+           0.5,
+           0.5,
+           2.5
+          ]
+         }
+        ],
+        "stops": [],
+        "obstacles": 3,
+        "excluded": 0,
+        "note": "selectors like plug[2] index occurrences in export order; re-check them after re-exporting"
+       },
+       "motion": {
+        "moving": [
+         "mover"
+        ],
+        "direction": [
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "travel_mm": [
+         0.0,
+         6.0
+        ]
+       },
+       "stroke": {
+        "start_travel_mm": 0.0,
+        "end_travel_mm": 6.0,
+        "length_mm": 6.0,
+        "note": "travel_mm is the offset from the pose drawn in the STEP; stroke_mm = travel_mm - start is the distance from the start of the motion"
+       },
+       "requirement": {
+        "min_clearance_mm": 0.25,
+        "band_mm": 0.005,
+        "basis": null,
+        "overrides": [],
+        "allowed_contact": []
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "closest_approach": {
+        "moving": "mover",
+        "obstacle": "blocker",
+        "requirement_mm": 0.25,
+        "distance_mm": 1.0,
+        "travel_mm": 2.0,
+        "stroke_mm": 2.0,
+        "translation_mm": [
+         -2.0,
+         0.0,
+         0.0
+        ],
+        "point_on_moving": [
+         -2.5,
+         -0.5,
+         1.5
+        ],
+        "point_on_obstacle": [
+         -2.5,
+         -0.5,
+         0.5
+        ],
+        "overlap_mm3": null,
+        "certified_lower_bound_mm": 0.96875,
+        "proven_lower_bound_after_band_mm": 0.96375,
+        "attained_over_travel_mm": [
+         2.0,
+         4.0
+        ],
+        "attained_runs_travel_mm": [
+         [
+          2.0,
+          4.0
+         ]
+        ],
+        "value_kind": "lowest evaluated distance (exact B-rep at that pose); between poses only the proven lower bound is guaranteed"
+       },
+       "first_violation": null,
+       "contact_intervals": [],
+       "coverage": {
+        "method": "adaptive sampling with a proven bound: the part translates at unit speed, so clearance changes by at most 1 mm per mm of travel; every interval between evaluated poses is either proven to meet the requirement, bracketed as a violation, or reported unproven; a declared stop is certified by axial separation and a measured seat, never by sampling",
+        "poses_evaluated": 53,
+        "pairs_evaluated": 1,
+        "pairs_pruned": 2,
+        "pruned_pairs_lower_bound_mm": 3.1623,
+        "unproven_intervals": 0,
+        "distance": "exact B-rep (OCCT BRepExtrema) on faces near the swept path; overlap by B-rep common volume",
+        "declared_delta_mm": 0.005,
+        "not_computed": "penetration depth (interference is reported as common volume, not depth)"
+       },
+       "settings": {
+        "band": 0.005,
+        "accuracy": 0.005,
+        "contact_tol": 0.0001,
+        "overlap_vol_tol": 0.001,
+        "s_resolution": 0.001,
+        "boundary_res": 0.002,
+        "max_evals": 300,
+        "accuracy_budget": 40,
+        "margin": 1.0,
+        "uniform_step": null,
+        "witness_budget": 64,
+        "axial_eps": 1e-06
+       },
+       "pairs": [
+        {
+         "moving": "mover",
+         "obstacle": "blocker",
+         "status": "PASS",
+         "reason": "proven >= 0.9688 mm over the stroke",
+         "requirement_mm": 0.25,
+         "allowed_contact": null,
+         "reasons": [],
+         "bbox_moving": [
+          -0.5,
+          -0.5,
+          1.5,
+          0.5,
+          0.5,
+          2.5
+         ],
+         "bbox_obstacle": [
+          -3.5,
+          -0.5,
+          -0.5,
+          -2.5,
+          0.5,
+          0.5
+         ],
+         "dimension": null,
+         "closest": {
+          "distance_mm": 1.0,
+          "travel_mm": 2.0,
+          "stroke_mm": 2.0,
+          "translation_mm": [
+           -2.0,
+           0.0,
+           0.0
+          ],
+          "point_on_moving": [
+           -2.5,
+           -0.5,
+           1.5
+          ],
+          "point_on_obstacle": [
+           -2.5,
+           -0.5,
+           0.5
+          ],
+          "overlap_mm3": null
+         },
+         "end_of_travel_window": null,
+         "stop_certificate": null,
+         "contact_intervals": [],
+         "certified_lower_bound_mm": 0.96875,
+         "violations": [],
+         "allowed_contacts": [],
+         "coverage": {
+          "poses_evaluated": 53,
+          "spacing_mm": [
+           0.0625,
+           0.5
+          ],
+          "could_hide_violation_mm": [],
+          "not_proven_above_band_mm": [],
+          "faces_used_moving_obstacle": [
+           "5/6",
+           "5/6"
+          ]
+         },
+         "probes": [],
+         "seconds": 0.079,
+         "profile": [
+          [
+           0.0,
+           2.236068
+          ],
+          [
+           0.5,
+           1.802776
+          ],
+          [
+           1.0,
+           1.414214
+          ],
+          [
+           1.25,
+           1.25
+          ],
+          [
+           1.5,
+           1.118034
+          ],
+          [
+           1.625,
+           1.068
+          ],
+          [
+           1.75,
+           1.030776
+          ],
+          [
+           1.8125,
+           1.017426
+          ],
+          [
+           1.875,
+           1.007782
+          ],
+          [
+           1.9375,
+           1.001951
+          ],
+          [
+           2.0,
+           1.0
+          ],
+          [
+           2.0625,
+           1.0
+          ],
+          [
+           2.125,
+           1.0
+          ],
+          [
+           2.1875,
+           1.0
+          ],
+          [
+           2.25,
+           1.0
+          ],
+          [
+           2.3125,
+           1.0
+          ],
+          [
+           2.375,
+           1.0
+          ],
+          [
+           2.4375,
+           1.0
+          ],
+          [
+           2.5,
+           1.0
+          ],
+          [
+           2.5625,
+           1.0
+          ],
+          [
+           2.625,
+           1.0
+          ],
+          [
+           2.6875,
+           1.0
+          ],
+          [
+           2.75,
+           1.0
+          ],
+          [
+           2.8125,
+           1.0
+          ],
+          [
+           2.875,
+           1.0
+          ],
+          [
+           2.9375,
+           1.0
+          ],
+          [
+           3.0,
+           1.0
+          ],
+          [
+           3.0625,
+           1.0
+          ],
+          [
+           3.125,
+           1.0
+          ],
+          [
+           3.1875,
+           1.0
+          ],
+          [
+           3.25,
+           1.0
+          ],
+          [
+           3.3125,
+           1.0
+          ],
+          [
+           3.375,
+           1.0
+          ],
+          [
+           3.4375,
+           1.0
+          ],
+          [
+           3.5,
+           1.0
+          ],
+          [
+           3.5625,
+           1.0
+          ],
+          [
+           3.625,
+           1.0
+          ],
+          [
+           3.6875,
+           1.0
+          ],
+          [
+           3.75,
+           1.0
+          ],
+          [
+           3.8125,
+           1.0
+          ],
+          [
+           3.875,
+           1.0
+          ],
+          [
+           3.9375,
+           1.0
+          ],
+          [
+           4.0,
+           1.0
+          ],
+          [
+           4.0625,
+           1.001951
+          ],
+          [
+           4.125,
+           1.007782
+          ],
+          [
+           4.1875,
+           1.017426
+          ],
+          [
+           4.25,
+           1.030776
+          ],
+          [
+           4.375,
+           1.068
+          ],
+          [
+           4.5,
+           1.118034
+          ],
+          [
+           4.75,
+           1.25
+          ],
+          [
+           5.0,
+           1.414214
+          ],
+          [
+           5.5,
+           1.802776
+          ],
+          [
+           6.0,
+           2.236068
+          ]
+         ]
+        },
+        {
+         "moving": "mover",
+         "obstacle": "gate",
+         "status": "PASS",
+         "reason": "no surface within 1.255 mm of the swept path (bounding-box bound 3.1623 mm)",
+         "requirement_mm": 0.25,
+         "allowed_contact": null,
+         "reasons": [],
+         "bbox_moving": [
+          -0.5,
+          -0.5,
+          1.5,
+          0.5,
+          0.5,
+          2.5
+         ],
+         "bbox_obstacle": [
+          3.5,
+          -0.5,
+          -0.5,
+          4.5,
+          0.5,
+          0.5
+         ],
+         "dimension": null,
+         "pruned": {
+          "bounding_box_lower_bound_mm": 3.1623
+         }
+        },
+        {
+         "moving": "mover",
+         "obstacle": "witness",
+         "status": "PASS",
+         "reason": "no surface within 1.255 mm of the swept path (bounding-box bound 3.1623 mm)",
+         "requirement_mm": 0.25,
+         "allowed_contact": null,
+         "reasons": [],
+         "bbox_moving": [
+          -0.5,
+          -0.5,
+          1.5,
+          0.5,
+          0.5,
+          2.5
+         ],
+         "bbox_obstacle": [
+          -0.5,
+          3.5,
+          -0.5,
+          0.5,
+          4.5,
+          0.5
+         ],
+         "dimension": null,
+         "pruned": {
+          "bounding_box_lower_bound_mm": 3.1623
+         }
+        }
+       ],
+       "seconds": 0.08,
+       "summary": {
+        "headline": "PASS: limiting pair mover / blocker",
+        "lines": [
+         "PASS: limiting pair mover / blocker",
+         "lowest evaluated clearance 1.0000 mm about 2.000 mm into the -X stroke (STEP offset 2.000 mm); proven >= 0.9637 mm everywhere after the +/-0.005 mm allowance; requirement 0.25 mm",
+         "stroke checked: 6 mm along -X, from STEP offset 0 to 6 mm; only this stretch of motion is covered"
+        ],
+        "blocking_or_limiting": {
+         "moving": "mover",
+         "obstacle": "blocker"
+        },
+        "inspect": {
+         "obstacle": "blocker",
+         "xyz_mm": [
+          -2.5,
+          -0.5,
+          0.5
+         ],
+         "mover_xyz_mm": [
+          -2.5,
+          -0.5,
+          1.5
+         ],
+         "at_stroke_mm": 2.0,
+         "how": "in CAD, measure or section blocker near assembly XYZ (-2.50, -0.50, 0.50) mm; a section plane X = -2.50 mm passes through it"
+        },
+        "dimension": null,
+        "next_steps": []
+       },
+       "mode": "general",
+       "start_pose": {
+        "inside_bounding_boxes_of": []
+       }
+      },
+      "sections": [
+       {
+        "id": "removal/slide/nominal_limiting",
+        "role": "nominal_limiting",
+        "item": "@1:mover | @1:blocker",
+        "plane": {
+         "label": "X = -2.50",
+         "origin_mm": [
+          -2.5,
+          -0.5,
+          0.5
+         ],
+         "normal": [
+          -1.0,
+          0.0,
+          0.0
+         ],
+         "u_axis": [
+          0.0,
+          1.0,
+          0.0
+         ],
+         "v_axis": [
+          0.0,
+          0.0,
+          1.0
+         ]
+        },
+        "pose": {
+         "stroke_mm": 2.0,
+         "travel_mm": 2.0,
+         "scenario": null
+        },
+        "mover": {
+         "part": "@1:mover",
+         "loops": [
+          [
+           [
+            -0.5,
+            1.5
+           ],
+           [
+            -0.5,
+            2.5
+           ],
+           [
+            0.5,
+            2.5
+           ],
+           [
+            0.5,
+            1.5
+           ]
+          ]
+         ]
+        },
+        "obstacle": {
+         "part": "@1:blocker",
+         "loops": [
+          [
+           [
+            -0.5,
+            -0.5
+           ],
+           [
+            -0.5,
+            0.5
+           ],
+           [
+            0.5,
+            0.5
+           ],
+           [
+            0.5,
+            -0.5
+           ]
+          ]
+         ]
+        },
+        "points": {
+         "mover_uv": [
+          -0.5,
+          1.5
+         ],
+         "obstacle_uv": [
+          -0.5,
+          0.5
+         ]
+        },
+        "points_xyz_mm": {
+         "mover": [
+          -2.5,
+          -0.5,
+          1.5
+         ],
+         "obstacle": [
+          -2.5,
+          -0.5,
+          0.5
+         ]
+        },
+        "gap_mm": 1.0,
+        "profile_mm": 0.0,
+        "requirement_mm": 0.25,
+        "margin_mm": 0.75,
+        "reported_margin_mm": 0.75,
+        "window_mm": [
+         -10.5,
+         -9.5,
+         9.5,
+         11.5
+        ],
+        "cut": "transverse",
+        "pose_detail": {
+         "direction": [
+          -1.0,
+          0.0,
+          0.0
+         ],
+         "frame": "assembly frame of input slot 1, mm",
+         "mover_translation_mm": [
+          -2.0,
+          0.0,
+          2.0
+         ],
+         "origin_mm": [
+          0.0,
+          0.0,
+          2.0
+         ]
+        },
+        "gap_vector": {
+         "vector_mm": [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         "length_mm": 1.0,
+         "along_motion_mm": 0.0,
+         "transverse_mm": 1.0,
+         "axial": false,
+         "criterion": "axial when |along| >= 0.7 x length or transverse <= 0.01 mm"
+        },
+        "seconds": 0.004,
+        "limiting_pose": {
+         "item": "@1:mover | @1:blocker",
+         "stroke_mm": 2.0,
+         "scenario": null,
+         "margin_mm": 0.75,
+         "margin_kind": "evaluated",
+         "same_pose": true
+        }
+       }
+      ],
+      "seconds": 0.09,
+      "tolerance_skipped": false,
+      "record": {
+       "schema": 1,
+       "rule": "removal/slide",
+       "frame": {
+        "units": "mm",
+        "inputs": [
+         {
+          "role": "a",
+          "slot": 1,
+          "file": "/opt/motioncheck/fixtures/l_shape.step",
+          "sha256": "907d83142521522c4bea45b27e0edcfb73a44cee2be17d0771b5be719361171d"
+         }
+        ],
+        "datums": [],
+        "envelopes": [],
+        "state": {
+         "id": "closed",
+         "from": null,
+         "present_solids": 4,
+         "present": "*",
+         "removed": [],
+         "added": [],
+         "after": [],
+         "after_keys": [],
+         "chain": [
+          "closed"
+         ],
+         "actions": [],
+         "unresolved": []
+        }
+       },
+       "occurrences": [
+        {
+         "role": "moving",
+         "selection": "alias",
+         "aliases": [
+          "m"
+         ],
+         "solids": [
+          "@1:mover"
+         ],
+         "count": 1,
+         "membership_sha256": "f92b7379897293326e41fb765145bf16e20e8b93b03b8e6d21d4eef1110a15e2"
+        },
+        {
+         "role": "obstacles",
+         "selection": "*",
+         "aliases": [],
+         "solids": [
+          "@1:gate",
+          "@1:witness",
+          "@1:blocker"
+         ],
+         "count": 3,
+         "membership_sha256": "215834fe09dfc41395cb8324e596fc8138ad4549700665035962d68f16951622"
+        }
+       ],
+       "dependencies": [
+        {
+         "alias": "m",
+         "roles": [
+          "moving"
+         ],
+         "via": [
+          "role moving"
+         ],
+         "required": true,
+         "status": "matched",
+         "identity": "not_pinned",
+         "state": "resolved",
+         "usable": true,
+         "irrelevant_because": null,
+         "candidate_rebind": null
+        }
+       ],
+       "tolerances": {
+        "declared": [],
+        "applicable": [],
+        "applied": [],
+        "not_applied": [],
+        "out_of_scope": []
+       },
+       "binding": {
+        "pinned": false,
+        "sha256": "d82856178417d8447331fa5eb954ffa2772d7cc1b378b708c022302dc227353f",
+        "pinned_sha256": null,
+        "changes": [],
+        "rebinds": [],
+        "accepted": [],
+        "current": {
+         "rule": "removal/slide",
+         "roles": {
+          "moving": [
+           {
+            "key": "@1:mover",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              0.0,
+              0.0,
+              2.0
+             ]
+            }
+           }
+          ],
+          "obstacles": [
+           {
+            "key": "@1:gate",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              4.0,
+              0.0,
+              0.0
+             ]
+            }
+           },
+           {
+            "key": "@1:witness",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              0.0,
+              4.0,
+              0.0
+             ]
+            }
+           },
+           {
+            "key": "@1:blocker",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              -3.0,
+              0.0,
+              0.0
+             ]
+            }
+           }
+          ]
+         },
+         "tolerances": [],
+         "datums": [],
+         "context": {
+          "datums": [],
+          "state": {
+           "id": "closed",
+           "present": [
+            "@1:mover",
+            "@1:gate",
+            "@1:witness",
+            "@1:blocker"
+           ],
+           "removed": {},
+           "added": {}
+          },
+          "envelope": null
+         },
+         "rebinds": []
+        }
+       },
+       "proof": {
+        "required": "nominal",
+        "obtained": "nominal_proved",
+        "complete": true
+       },
+       "gate": {
+        "pass_allowed": true,
+        "blocking": [],
+        "verified_failure": null,
+        "unverified_failure": null
+       },
+       "semantic_sha256": "d5f1cd4af5bd61fc3f02c7cf89c77fb29025fd3203bdb6d71f8bf389b57a8581",
+       "binding_sha256": "d82856178417d8447331fa5eb954ffa2772d7cc1b378b708c022302dc227353f",
+       "definition_sha256": "0e223b8985d6ebab4f55f2e5eed3e228319a4aad045d170fe56113f04885b33b"
+      },
+      "witnesses": [
+       {
+        "id": "removal/slide/limiting",
+        "kind": "limiting",
+        "rule": "removal/slide",
+        "item": "@1:mover | @1:blocker",
+        "source": "items[limiting].where",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/fixtures/l_shape.step",
+          "sha256": "907d83142521522c4bea45b27e0edcfb73a44cee2be17d0771b5be719361171d",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:mover"
+         ],
+         "envelope": null,
+         "key": "@1:mover"
+        },
+        "obstacle": {
+         "solids": [
+          "@1:blocker"
+         ]
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm",
+         "direction": [
+          -1.0,
+          0.0,
+          0.0
+         ],
+         "start_mm": 0.0,
+         "stroke_mm": 2.0,
+         "travel_mm": 2.0,
+         "mover_translation_mm": [
+          -2.0,
+          0.0,
+          0.0
+         ],
+         "solid_offsets_mm": {
+          "@1:mover": [
+           0.0,
+           0.0,
+           2.0
+          ]
+         },
+         "rotations": [],
+         "scenario": null,
+         "origin_mm": [
+          0.0,
+          0.0,
+          2.0
+         ]
+        },
+        "profile_mm": {
+         "@1:mover": 0.0,
+         "@1:blocker": 0.0
+        },
+        "expected": {
+         "distance_mm": 1.0,
+         "overlap_mm3": 0.0,
+         "requirement_mm": 0.25,
+         "profile_total_mm": 0.0,
+         "margin_mm": 0.75,
+         "band_mm": 0.005,
+         "definite_violation": false
+        },
+        "points": {
+         "mover_xyz_mm": [
+          -2.5,
+          -0.5,
+          1.5
+         ],
+         "obstacle_xyz_mm": [
+          -2.5,
+          -0.5,
+          0.5
+         ]
+        },
+        "reported": {
+         "margin_mm": 0.75,
+         "value_mm": 1.0,
+         "stroke_mm": 2.0,
+         "margin_kind": "evaluated",
+         "difference_mm": 0.0
+        },
+        "replay": "motioncheck replay RESULT.json --witness removal/slide/limiting"
+       }
+      ],
+      "overall": "PASS",
+      "semantic_sha256": "d5f1cd4af5bd61fc3f02c7cf89c77fb29025fd3203bdb6d71f8bf389b57a8581",
+      "binding_sha256": "d82856178417d8447331fa5eb954ffa2772d7cc1b378b708c022302dc227353f",
+      "semantic": {
+       "definition": {
+        "kind": "insertion",
+        "values": {
+         "direction": [
+          -1.0,
+          0.0,
+          0.0
+         ],
+         "start_mm": 0.0,
+         "travel_mm": 6.0,
+         "min_clearance_mm": 0.25,
+         "band_mm": 0.005
+        },
+        "roles": {
+         "moving": [
+          {
+           "input": "a",
+           "select": [
+            "mover"
+           ],
+           "many": false
+          }
+         ],
+         "obstacles": "*"
+        },
+        "tolerances": [],
+        "context": {
+         "operation": {
+          "kind": "move",
+          "min_clearance_mm": 0.25,
+          "band_mm": 0.005,
+          "roles": {
+           "moving": [
+            {
+             "input": "a",
+             "select": [
+              "mover"
+             ],
+             "many": false
+            }
+           ],
+           "obstacles": "*"
+          },
+          "from_mm": 0.0,
+          "to_mm": 6.0,
+          "origin_mm": [
+           0.0,
+           0.0,
+           2.0
+          ],
+          "direction": [
+           -1.0,
+           0.0,
+           0.0
+          ]
+         },
+         "state": [
+          {
+           "present": "*",
+           "remove": [],
+           "add": [],
+           "after": [],
+           "checked_by": [],
+           "assumed": 0.0
+          }
+         ],
+         "datums": {},
+         "envelopes": {}
+        }
+       },
+       "tolerance_ids": []
+      }
+     }
+    },
+    {
+     "id": "gate_stays_clear",
+     "key": "removal/gate_stays_clear",
+     "kind": "clearance",
+     "state": "closed",
+     "required": true,
+     "effective_required": true,
+     "required_by": [],
+     "basis": null,
+     "depends_on": [],
+     "blocked_by": [],
+     "prerequisites": [],
+     "prerequisite_status": "met",
+     "blocked_by_transitions": [],
+     "assumed_prerequisites": [],
+     "result_conditional": false,
+     "verdict": "PASS",
+     "overall": "PASS",
+     "evaluated": true,
+     "mover": {
+      "kind": "static",
+      "aliases": [
+       "g"
+      ],
+      "solids": [
+       "@1:gate"
+      ]
+     },
+     "frame": {
+      "axis": null,
+      "target": null,
+      "origin_mm": null,
+      "direction": null,
+      "frame": "assembly frame of input slot 1, mm",
+      "origin_note": "CAD pose (static)"
+     },
+     "path": null,
+     "condition": {
+      "min_clearance_mm": 0.25,
+      "band_mm": 0.005,
+      "stop": null
+     },
+     "datums": [],
+     "claims": [
+      "static clearance >= 0.25 mm in state closed"
+     ],
+     "claims_conditional_on": [],
+     "not_claimed": [
+      "tip engagement",
+      "hand/handle access",
+      "thread engagement",
+      "force",
+      "deformation"
+     ],
+     "requirement": {
+      "id": "removal/gate_stays_clear",
+      "kind": "clearance",
+      "definition": {
+       "requirement": {
+        "against": "*",
+        "band_mm": 0.005,
+        "id": "removal/gate_stays_clear",
+        "kind": "clearance",
+        "min_clearance_mm": 0.25,
+        "parts": [
+         "g"
+        ]
+       },
+       "parts": {
+        "g": {
+         "input": "a",
+         "select": [
+          "gate"
+         ],
+         "many": false
+        }
+       },
+       "tolerances": []
+      },
+      "definition_sha256": "16082723ecd694da9d3e9d07292f9b5ccb7e6babfbd4a785a5553cf3bd28f48a",
+      "basis": null,
+      "parts": {
+       "parts": [
+        "g"
+       ],
+       "against": "*"
+      },
+      "verdict": "PASS",
+      "evaluated": true,
+      "reasons": [],
+      "margin": {
+       "margin_mm": 2.75,
+       "margin_proved_mm": 2.75,
+       "margin_kind": "at_least",
+       "item": null,
+       "label": "every pair, by bounding box",
+       "requirement_mm": null,
+       "value_mm": null
+      },
+      "items": [],
+      "summary": {
+       "headline": "removal/gate_stays_clear (clearance): PASS",
+       "lines": [
+        "removal/gate_stays_clear (clearance): PASS",
+        "limiting: every pair, by bounding box: margin +2.7500 mm; proven >= +2.7500 mm"
+       ]
+      },
+      "tolerance": null,
+      "result": {
+       "kind": "static_clearance",
+       "verdict": "PASS",
+       "requirement": {
+        "min_clearance_mm": 0.25,
+        "band_mm": 0.005,
+        "basis": null
+       },
+       "reasons": [],
+       "closest": null,
+       "pairs": [
+        {
+         "a": "@1:gate",
+         "b": "@1:mover",
+         "status": "PASS",
+         "distance_mm": null,
+         "requirement_mm": 0.25,
+         "point_a": null,
+         "point_b": null,
+         "overlap_mm3": null,
+         "contained": false,
+         "pruned_bound_mm": 3.0,
+         "reasons": []
+        },
+        {
+         "a": "@1:gate",
+         "b": "@1:witness",
+         "status": "PASS",
+         "distance_mm": null,
+         "requirement_mm": 0.25,
+         "point_a": null,
+         "point_b": null,
+         "overlap_mm3": null,
+         "contained": false,
+         "pruned_bound_mm": 4.24264,
+         "reasons": []
+        },
+        {
+         "a": "@1:gate",
+         "b": "@1:blocker",
+         "status": "PASS",
+         "distance_mm": null,
+         "requirement_mm": 0.25,
+         "point_a": null,
+         "point_b": null,
+         "overlap_mm3": null,
+         "contained": false,
+         "pruned_bound_mm": 6.0,
+         "reasons": []
+        }
+       ],
+       "coverage": {
+        "pairs": 3,
+        "evaluated": 0,
+        "pruned": 3,
+        "method": "exact B-rep distance per solid pair; common volume and containment at contact"
+       }
+      },
+      "sections": [],
+      "seconds": 0.0,
+      "tolerance_skipped": false,
+      "record": {
+       "schema": 1,
+       "rule": "removal/gate_stays_clear",
+       "frame": {
+        "units": "mm",
+        "inputs": [
+         {
+          "role": "a",
+          "slot": 1,
+          "file": "/opt/motioncheck/fixtures/l_shape.step",
+          "sha256": "907d83142521522c4bea45b27e0edcfb73a44cee2be17d0771b5be719361171d"
+         }
+        ],
+        "datums": [],
+        "envelopes": [],
+        "state": {
+         "id": "closed",
+         "from": null,
+         "present_solids": 4,
+         "present": "*",
+         "removed": [],
+         "added": [],
+         "after": [],
+         "after_keys": [],
+         "chain": [
+          "closed"
+         ],
+         "actions": [],
+         "unresolved": []
+        }
+       },
+       "occurrences": [
+        {
+         "role": "parts",
+         "selection": "alias",
+         "aliases": [
+          "g"
+         ],
+         "solids": [
+          "@1:gate"
+         ],
+         "count": 1,
+         "membership_sha256": "f2cc91ef028604ab46cc53c4b6af0786aef67f476f99c5747842ab2dd3f2f641"
+        },
+        {
+         "role": "against",
+         "selection": "*",
+         "aliases": [],
+         "solids": [
+          "@1:mover",
+          "@1:witness",
+          "@1:blocker"
+         ],
+         "count": 3,
+         "membership_sha256": "068adab10cb456fc77de077c61d2144f6dfe94b8a339a0595fddcf5086b66b8e"
+        }
+       ],
+       "dependencies": [
+        {
+         "alias": "g",
+         "roles": [
+          "parts"
+         ],
+         "via": [
+          "role parts"
+         ],
+         "required": true,
+         "status": "matched",
+         "identity": "not_pinned",
+         "state": "resolved",
+         "usable": true,
+         "irrelevant_because": null,
+         "candidate_rebind": null
+        }
+       ],
+       "tolerances": {
+        "declared": [],
+        "applicable": [],
+        "applied": [],
+        "not_applied": [],
+        "out_of_scope": []
+       },
+       "binding": {
+        "pinned": false,
+        "sha256": "d74c53374fd685b4456c357ff4e5af823258ea14fffcc7319cbcd234279ac5f3",
+        "pinned_sha256": null,
+        "changes": [],
+        "rebinds": [],
+        "accepted": [],
+        "current": {
+         "rule": "removal/gate_stays_clear",
+         "roles": {
+          "parts": [
+           {
+            "key": "@1:gate",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              4.0,
+              0.0,
+              0.0
+             ]
+            }
+           }
+          ],
+          "against": [
+           {
+            "key": "@1:mover",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              0.0,
+              0.0,
+              0.0
+             ]
+            }
+           },
+           {
+            "key": "@1:witness",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              0.0,
+              4.0,
+              0.0
+             ]
+            }
+           },
+           {
+            "key": "@1:blocker",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              -3.0,
+              0.0,
+              0.0
+             ]
+            }
+           }
+          ]
+         },
+         "tolerances": [],
+         "datums": [],
+         "context": {
+          "datums": [],
+          "state": {
+           "id": "closed",
+           "present": [
+            "@1:mover",
+            "@1:gate",
+            "@1:witness",
+            "@1:blocker"
+           ],
+           "removed": {},
+           "added": {}
+          },
+          "envelope": null
+         },
+         "rebinds": []
+        }
+       },
+       "proof": {
+        "required": "nominal",
+        "obtained": "nominal_proved",
+        "complete": true
+       },
+       "gate": {
+        "pass_allowed": true,
+        "blocking": [],
+        "verified_failure": null,
+        "unverified_failure": null
+       },
+       "semantic_sha256": "6b642a3f1fd6bbe4ca89f191e117ba947806ec95e47bb39662a4ef8ec80f72ee",
+       "binding_sha256": "d74c53374fd685b4456c357ff4e5af823258ea14fffcc7319cbcd234279ac5f3",
+       "definition_sha256": "16082723ecd694da9d3e9d07292f9b5ccb7e6babfbd4a785a5553cf3bd28f48a"
+      },
+      "witnesses": [],
+      "overall": "PASS",
+      "semantic_sha256": "6b642a3f1fd6bbe4ca89f191e117ba947806ec95e47bb39662a4ef8ec80f72ee",
+      "binding_sha256": "d74c53374fd685b4456c357ff4e5af823258ea14fffcc7319cbcd234279ac5f3",
+      "semantic": {
+       "definition": {
+        "kind": "clearance",
+        "values": {
+         "min_clearance_mm": 0.25,
+         "band_mm": 0.005
+        },
+        "roles": {
+         "parts": [
+          {
+           "input": "a",
+           "select": [
+            "gate"
+           ],
+           "many": false
+          }
+         ],
+         "against": "*"
+        },
+        "tolerances": [],
+        "context": {
+         "operation": {
+          "kind": "clearance",
+          "min_clearance_mm": 0.25,
+          "band_mm": 0.005,
+          "roles": {
+           "parts": [
+            {
+             "input": "a",
+             "select": [
+              "gate"
+             ],
+             "many": false
+            }
+           ],
+           "against": "*"
+          }
+         },
+         "state": [
+          {
+           "present": "*",
+           "remove": [],
+           "add": [],
+           "after": [],
+           "checked_by": [],
+           "assumed": 0.0
+          }
+         ],
+         "datums": {},
+         "envelopes": {}
+        }
+       },
+       "tolerance_ids": []
+      }
+     }
+    },
+    {
+     "id": "move_g",
+     "key": "removal/move_g",
+     "kind": "move",
+     "state": "m_off",
+     "required": true,
+     "effective_required": true,
+     "required_by": [],
+     "basis": null,
+     "depends_on": [
+      "lift",
+      "slide"
+     ],
+     "blocked_by": [],
+     "prerequisites": [
+      {
+       "kind": "transition",
+       "key": "m_off/m",
+       "state": "m_off",
+       "alias": "m",
+       "change": "removed",
+       "how": "checked",
+       "credit": "granted",
+       "chain": [
+        "lift",
+        "slide"
+       ],
+       "codes": []
+      }
+     ],
+     "prerequisite_status": "met",
+     "blocked_by_transitions": [],
+     "assumed_prerequisites": [],
+     "result_conditional": false,
+     "verdict": "PASS",
+     "overall": "PASS",
+     "evaluated": true,
+     "mover": {
+      "kind": "part",
+      "alias": "g",
+      "solids": [
+       "@1:gate"
+      ]
+     },
+     "frame": {
+      "axis": null,
+      "target": null,
+      "origin_mm": null,
+      "direction": [
+       -1.0,
+       0.0,
+       0.0
+      ],
+      "frame": "assembly frame of input slot 1, mm",
+      "origin_note": "s = 0 is the CAD pose"
+     },
+     "path": {
+      "from_mm": 0.0,
+      "to_mm": 3.0,
+      "direction": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     "condition": {
+      "min_clearance_mm": 0.25,
+      "band_mm": 0.005,
+      "stop": null
+     },
+     "datums": [],
+     "claims": [
+      "straight-line path clear by 0.25 mm"
+     ],
+     "claims_conditional_on": [],
+     "not_claimed": [
+      "tip engagement",
+      "hand/handle access",
+      "thread engagement",
+      "force",
+      "deformation"
+     ],
+     "requirement": {
+      "id": "removal/move_g",
+      "kind": "insertion",
+      "definition": {
+       "requirement": {
+        "band_mm": 0.005,
+        "direction": [
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "id": "removal/move_g",
+        "kind": "insertion",
+        "min_clearance_mm": 0.25,
+        "moving": "g",
+        "obstacles": "*",
+        "start_mm": 0.0,
+        "travel_mm": 3.0
+       },
+       "parts": {
+        "g": {
+         "input": "a",
+         "select": [
+          "gate"
+         ],
+         "many": false
+        }
+       },
+       "tolerances": []
+      },
+      "definition_sha256": "d716809b7026c4be9a4882aa5293321718af6b067dab335698a8989f6b9281c8",
+      "basis": null,
+      "parts": {
+       "moving": [
+        "g"
+       ],
+       "obstacles": "*"
+      },
+      "verdict": "PASS",
+      "evaluated": true,
+      "reasons": [],
+      "margin": {
+       "margin_mm": 2.75,
+       "margin_proved_mm": 2.75,
+       "margin_kind": "at_least",
+       "item": null,
+       "label": "every pair, by bounding box",
+       "requirement_mm": null,
+       "value_mm": null
+      },
+      "items": [],
+      "summary": {
+       "headline": "removal/move_g (insertion): PASS",
+       "lines": [
+        "removal/move_g (insertion): PASS",
+        "limiting: every pair, by bounding box: margin +2.7500 mm; proven >= +2.7500 mm"
+       ]
+      },
+      "tolerance": null,
+      "result": {
+       "tool": {
+        "name": "motioncheck",
+        "version": "0.7.0rc1",
+        "kernel": "OCP 8.0.1.1",
+        "python": "3.13.9"
+       },
+       "rule": {
+        "file": "/opt/motioncheck/fixtures/l_shape.toml",
+        "sha256": "3ad576456a06bb546f14bd25df6ba5cbc45541d37f648c54927f7ee613c1799e",
+        "name": "lift, then slide: removal/move_g"
+       },
+       "assembly": {
+        "file": "/opt/motioncheck/fixtures/l_shape.step",
+        "sha256": "907d83142521522c4bea45b27e0edcfb73a44cee2be17d0771b5be719361171d",
+        "root": "cubes",
+        "files": null,
+        "solids": 3,
+        "placement_cross_check": {
+         "solids_in_step": 4,
+         "named_leaves": 4,
+         "leaves_not_matching_occt_placement": 0,
+         "ok": true,
+         "non_solid_occurrences": []
+        }
+       },
+       "selection": {
+        "moving": [
+         {
+          "selector": "gate",
+          "path": "gate",
+          "slot": 1,
+          "file": "/opt/motioncheck/fixtures/l_shape.step",
+          "bbox_mm": [
+           3.5,
+           -0.5,
+           -0.5,
+           4.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "stops": [],
+        "obstacles": 2,
+        "excluded": 0,
+        "note": "selectors like plug[2] index occurrences in export order; re-check them after re-exporting"
+       },
+       "motion": {
+        "moving": [
+         "gate"
+        ],
+        "direction": [
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "travel_mm": [
+         0.0,
+         3.0
+        ]
+       },
+       "stroke": {
+        "start_travel_mm": 0.0,
+        "end_travel_mm": 3.0,
+        "length_mm": 3.0,
+        "note": "travel_mm is the offset from the pose drawn in the STEP; stroke_mm = travel_mm - start is the distance from the start of the motion"
+       },
+       "requirement": {
+        "min_clearance_mm": 0.25,
+        "band_mm": 0.005,
+        "basis": null,
+        "overrides": [],
+        "allowed_contact": []
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "closest_approach": null,
+       "first_violation": null,
+       "contact_intervals": [],
+       "coverage": {
+        "method": "adaptive sampling with a proven bound: the part translates at unit speed, so clearance changes by at most 1 mm per mm of travel; every interval between evaluated poses is either proven to meet the requirement, bracketed as a violation, or reported unproven; a declared stop is certified by axial separation and a measured seat, never by sampling",
+        "poses_evaluated": 0,
+        "pairs_evaluated": 0,
+        "pairs_pruned": 2,
+        "pruned_pairs_lower_bound_mm": 3.0,
+        "unproven_intervals": 0,
+        "distance": "exact B-rep (OCCT BRepExtrema) on faces near the swept path; overlap by B-rep common volume",
+        "declared_delta_mm": 0.005,
+        "not_computed": "penetration depth (interference is reported as common volume, not depth)"
+       },
+       "settings": {
+        "band": 0.005,
+        "accuracy": 0.005,
+        "contact_tol": 0.0001,
+        "overlap_vol_tol": 0.001,
+        "s_resolution": 0.001,
+        "boundary_res": 0.002,
+        "max_evals": 300,
+        "accuracy_budget": 40,
+        "margin": 1.0,
+        "uniform_step": null,
+        "witness_budget": 64,
+        "axial_eps": 1e-06
+       },
+       "pairs": [
+        {
+         "moving": "gate",
+         "obstacle": "blocker",
+         "status": "PASS",
+         "reason": "no surface within 1.255 mm of the swept path (bounding-box bound 3.0 mm)",
+         "requirement_mm": 0.25,
+         "allowed_contact": null,
+         "reasons": [],
+         "bbox_moving": [
+          3.5,
+          -0.5,
+          -0.5,
+          4.5,
+          0.5,
+          0.5
+         ],
+         "bbox_obstacle": [
+          -3.5,
+          -0.5,
+          -0.5,
+          -2.5,
+          0.5,
+          0.5
+         ],
+         "dimension": null,
+         "pruned": {
+          "bounding_box_lower_bound_mm": 3.0
+         }
+        },
+        {
+         "moving": "gate",
+         "obstacle": "witness",
+         "status": "PASS",
+         "reason": "no surface within 1.255 mm of the swept path (bounding-box bound 3.0 mm)",
+         "requirement_mm": 0.25,
+         "allowed_contact": null,
+         "reasons": [],
+         "bbox_moving": [
+          3.5,
+          -0.5,
+          -0.5,
+          4.5,
+          0.5,
+          0.5
+         ],
+         "bbox_obstacle": [
+          -0.5,
+          3.5,
+          -0.5,
+          0.5,
+          4.5,
+          0.5
+         ],
+         "dimension": null,
+         "pruned": {
+          "bounding_box_lower_bound_mm": 3.0
+         }
+        }
+       ],
+       "seconds": 0.0,
+       "summary": {
+        "headline": "PASS: every pair is proven clear by its bounding box",
+        "lines": [
+         "PASS: every pair is proven clear by its bounding box",
+         "stroke checked: 3 mm along -X, from STEP offset 0 to 3 mm; only this stretch of motion is covered"
+        ],
+        "blocking_or_limiting": null,
+        "inspect": null,
+        "dimension": null,
+        "next_steps": []
+       },
+       "mode": "general",
+       "start_pose": {
+        "inside_bounding_boxes_of": []
+       }
+      },
+      "sections": [],
+      "seconds": 0.0,
+      "tolerance_skipped": false,
+      "record": {
+       "schema": 1,
+       "rule": "removal/move_g",
+       "frame": {
+        "units": "mm",
+        "inputs": [
+         {
+          "role": "a",
+          "slot": 1,
+          "file": "/opt/motioncheck/fixtures/l_shape.step",
+          "sha256": "907d83142521522c4bea45b27e0edcfb73a44cee2be17d0771b5be719361171d"
+         }
+        ],
+        "datums": [],
+        "envelopes": [],
+        "state": {
+         "id": "m_off",
+         "from": "closed",
+         "present_solids": 3,
+         "present": null,
+         "removed": [
+          {
+           "alias": "m",
+           "solids": [
+            "@1:mover"
+           ],
+           "how": "checked",
+           "by": "lift",
+           "chain": [
+            "lift",
+            "slide"
+           ],
+           "operation_key": "removal/lift",
+           "chain_keys": [
+            "removal/lift",
+            "removal/slide"
+           ],
+           "cleared": {
+            "condition": "escape",
+            "declared": false
+           }
+          }
+         ],
+         "added": [],
+         "after": [],
+         "after_keys": [],
+         "chain": [
+          "closed",
+          "m_off"
+         ],
+         "actions": [],
+         "unresolved": []
+        }
+       },
+       "occurrences": [
+        {
+         "role": "moving",
+         "selection": "alias",
+         "aliases": [
+          "g"
+         ],
+         "solids": [
+          "@1:gate"
+         ],
+         "count": 1,
+         "membership_sha256": "f2cc91ef028604ab46cc53c4b6af0786aef67f476f99c5747842ab2dd3f2f641"
+        },
+        {
+         "role": "obstacles",
+         "selection": "*",
+         "aliases": [],
+         "solids": [
+          "@1:witness",
+          "@1:blocker"
+         ],
+         "count": 2,
+         "membership_sha256": "2206b8231879d760eb7b1e73bdf4024c1530cdad5193fec40164123c4153b5f9"
+        }
+       ],
+       "dependencies": [
+        {
+         "alias": "g",
+         "roles": [
+          "moving"
+         ],
+         "via": [
+          "role moving"
+         ],
+         "required": true,
+         "status": "matched",
+         "identity": "not_pinned",
+         "state": "resolved",
+         "usable": true,
+         "irrelevant_because": null,
+         "candidate_rebind": null
+        }
+       ],
+       "tolerances": {
+        "declared": [],
+        "applicable": [],
+        "applied": [],
+        "not_applied": [],
+        "out_of_scope": []
+       },
+       "binding": {
+        "pinned": false,
+        "sha256": "f2a272f6dbb267affeee5d68fbf64f701803f1d9b5924022a3f64271dae92fb2",
+        "pinned_sha256": null,
+        "changes": [],
+        "rebinds": [],
+        "accepted": [],
+        "current": {
+         "rule": "removal/move_g",
+         "roles": {
+          "moving": [
+           {
+            "key": "@1:gate",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              4.0,
+              0.0,
+              0.0
+             ]
+            }
+           }
+          ],
+          "obstacles": [
+           {
+            "key": "@1:witness",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              0.0,
+              4.0,
+              0.0
+             ]
+            }
+           },
+           {
+            "key": "@1:blocker",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 1.0,
+             "extents_mm": [
+              1.0,
+              1.0,
+              1.0
+             ],
+             "centroid_mm": [
+              -3.0,
+              0.0,
+              0.0
+             ]
+            }
+           }
+          ]
+         },
+         "tolerances": [],
+         "datums": [],
+         "context": {
+          "datums": [],
+          "state": {
+           "id": "m_off",
+           "present": [
+            "@1:gate",
+            "@1:witness",
+            "@1:blocker"
+           ],
+           "removed": {
+            "m": [
+             "@1:mover"
+            ]
+           },
+           "added": {}
+          },
+          "envelope": null
+         },
+         "rebinds": []
+        }
+       },
+       "proof": {
+        "required": "nominal",
+        "obtained": "nominal_proved",
+        "complete": true
+       },
+       "gate": {
+        "pass_allowed": true,
+        "blocking": [],
+        "verified_failure": null,
+        "unverified_failure": null
+       },
+       "semantic_sha256": "d1fb5e7ba86d64a279410d799546fb0c0409219587a013d783f38afb8b174944",
+       "binding_sha256": "f2a272f6dbb267affeee5d68fbf64f701803f1d9b5924022a3f64271dae92fb2",
+       "definition_sha256": "d716809b7026c4be9a4882aa5293321718af6b067dab335698a8989f6b9281c8"
+      },
+      "witnesses": [],
+      "overall": "PASS",
+      "semantic_sha256": "d1fb5e7ba86d64a279410d799546fb0c0409219587a013d783f38afb8b174944",
+      "binding_sha256": "f2a272f6dbb267affeee5d68fbf64f701803f1d9b5924022a3f64271dae92fb2",
+      "semantic": {
+       "definition": {
+        "kind": "insertion",
+        "values": {
+         "direction": [
+          -1.0,
+          0.0,
+          0.0
+         ],
+         "start_mm": 0.0,
+         "travel_mm": 3.0,
+         "min_clearance_mm": 0.25,
+         "band_mm": 0.005
+        },
+        "roles": {
+         "moving": [
+          {
+           "input": "a",
+           "select": [
+            "gate"
+           ],
+           "many": false
+          }
+         ],
+         "obstacles": "*"
+        },
+        "tolerances": [],
+        "context": {
+         "operation": {
+          "kind": "move",
+          "min_clearance_mm": 0.25,
+          "band_mm": 0.005,
+          "roles": {
+           "moving": [
+            {
+             "input": "a",
+             "select": [
+              "gate"
+             ],
+             "many": false
+            }
+           ],
+           "obstacles": "*"
+          },
+          "from_mm": 0.0,
+          "to_mm": 3.0,
+          "direction": [
+           -1.0,
+           0.0,
+           0.0
+          ]
+         },
+         "state": [
+          {
+           "present": "*",
+           "remove": [],
+           "add": [],
+           "after": [],
+           "checked_by": [],
+           "assumed": 0.0
+          },
+          {
+           "present": null,
+           "remove": [
+            {
+             "input": "a",
+             "select": [
+              "mover"
+             ],
+             "many": false
+            }
+           ],
+           "add": [],
+           "after": [],
+           "checked_by": [
+            [
+             "removal/lift",
+             "removal/slide"
+            ]
+           ],
+           "assumed": 0.0
+          }
+         ],
+         "datums": {},
+         "envelopes": {}
+        }
+       },
+       "tolerance_ids": []
+      }
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "kind": "pose",
+     "text": "every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation"
+    }
+   ],
+   "summary": {
+    "headline": "procedure removal: PASS",
+    "lines": [
+     "procedure removal: PASS",
+     "m_off: m removed, checked by lift then slide: granted (installed pose to escape at 6.32456 mm)",
+     "assumed: every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation",
+     "  lift (move, state closed): PASS",
+     "  slide (move, state closed): PASS",
+     "  gate_stays_clear (clearance, state closed): PASS",
+     "  move_g (move, state m_off): PASS"
+    ]
+   }
+  }
+ ],
+ "verdict": {
+  "nominal": null,
+  "tolerance": null,
+  "overall": "PASS",
+  "procedures": "PASS"
+ },
+ "summary": {
+  "headline": "lift, then slide: PASS (nominal n/a)",
+  "lines": [
+   "lift, then slide: PASS (nominal n/a)",
+   "procedure removal: PASS",
+   "part identities are not pinned: run `motioncheck project pin` once, so a re-export that renames or reorders parts is flagged"
+  ]
+ },
+ "seconds": 0.21
+}

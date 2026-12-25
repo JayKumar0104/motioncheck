@@ -1,0 +1,220 @@
+{
+ "audit_criterion": "selection must inherit U2 obstruction",
+ "audit_expected": "NOPASS",
+ "exit": 0,
+ "id": "U3",
+ "result": {
+  "candidates": [
+   {
+    "dims": {
+     "bearing_diameter": {
+      "nominal_mm": "5.5",
+      "range_mm": [
+       "5.5",
+       "5.5"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     "head_diameter": {
+      "nominal_mm": "5.5",
+      "range_mm": [
+       "5.5",
+       "5.5"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     "head_height": {
+      "nominal_mm": "1.5",
+      "range_mm": [
+       "1.5",
+       "1.5"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     "length": {
+      "nominal_mm": "8",
+      "range_mm": [
+       "8",
+       "8"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     "major_diameter": {
+      "nominal_mm": "3",
+      "range_mm": [
+       "3",
+       "3"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     "point_incomplete": {
+      "nominal_mm": "0.5",
+      "range_mm": [
+       "0.5",
+       "0.5"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     },
+     "underhead_unthreaded": {
+      "nominal_mm": "0.5",
+      "range_mm": [
+       "0.5",
+       "0.5"
+      ],
+      "source": {
+       "evidence_grade": true,
+       "kind": "user_requirement",
+       "ref": "independent synthetic specification"
+      }
+     }
+    },
+    "drive": "PH1",
+    "head": "pan",
+    "id": "S_L8",
+    "length_convention": "under_head",
+    "size": "M3",
+    "source": {
+     "evidence_grade": true,
+     "kind": "user_requirement",
+     "ref": "independent synthetic specification"
+    },
+    "standard": null,
+    "thread_type": "iso_metric_coarse"
+   }
+  ],
+  "checks": [
+   {
+    "id": "selection",
+    "reasons": [],
+    "single_spec_possible": true,
+    "verdict": "PASS"
+   },
+   {
+    "accepted": [
+     "S_L8"
+    ],
+    "accepted_margins": {
+     "S_L8": {
+      "bottom_clearance": "0.8",
+      "engagement": "0.5",
+      "head_bearing": "0.9499985",
+      "no_thread_out": "3.5",
+      "radial_clearance:plate": "0.2999985"
+     }
+    },
+    "id": "location:J",
+    "longest": "S_L8",
+    "rejected_reasons": {},
+    "shortest": "S_L8",
+    "verdict": "PASS"
+   },
+   {
+    "assignment": {
+     "J": "S_L8"
+    },
+    "distinct_drivers": 1,
+    "distinct_specs": 1,
+    "id": "optimum",
+    "method": "exhaustive enumeration of all covers over 1 acceptable specs (1 covers)",
+    "milp_crosscheck": {
+     "agrees": true,
+     "min_specs": 1,
+     "solver": "scipy.optimize.milp (HiGHS), independent formulation: min sum y s.t. every location covered"
+    },
+    "objective_order": [
+     "distinct_specs",
+     "distinct_drivers",
+     "purchases",
+     "length_preference"
+    ],
+    "objective_value": [
+     1,
+     1,
+     1,
+     "8"
+    ],
+    "purchases": 1,
+    "reasons": [],
+    "specs": [
+     "S_L8"
+    ],
+    "ties_at_optimum": [],
+    "verdict": "PASS"
+   }
+  ],
+  "command": "select",
+  "consolidation_analysis": [
+   {
+    "blocked_at": {},
+    "spec": "S_L8",
+    "works_at": [
+     "J"
+    ]
+   }
+  ],
+  "evaluations": {
+   "J": {
+    "S_L8": {
+     "accepted": true,
+     "failing": [],
+     "inconclusive": [],
+     "verdict": "PASS",
+     "waived": [],
+     "worst_margins_mm": {
+      "bottom_clearance": "0.8",
+      "engagement": "0.5",
+      "head_bearing": "0.9499985",
+      "no_thread_out": "3.5",
+      "radial_clearance:plate": "0.2999985"
+     }
+    }
+   }
+  },
+  "input": {
+   "path": "<temporary>/U3.toml",
+   "sha256": "b75eb3bb50050d1335772fd5c90fcc7caff923a51d40dc7bf30eb4c7d4cc766f"
+  },
+  "inventory_owned": [],
+  "name": "",
+  "project": "<temporary>/test.toml",
+  "reasons": [],
+  "reverification": {
+   "J": {
+    "accepted_again": true,
+    "spec": "S_L8",
+    "verdict": "PASS"
+   }
+  },
+  "schema": "mcdfma.result/1",
+  "seconds": 1.585,
+  "single_spec_possible": true,
+  "tool": "mcdfma",
+  "verdict": "PASS",
+  "version": "0.1.0",
+  "waivers": null
+ }
+}

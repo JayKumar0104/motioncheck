@@ -1,0 +1,29 @@
+{
+ "fixture": "box_shadowing_path.step",
+ "synthetic": true,
+ "source": "tests/fixtures/identity/box_base.step",
+ "source_sha256": "1ef71780dd9840bfc75309c3c27955519898a8eafae941aed23911a0fab65f39",
+ "variant_sha256": "b2494b76e3667c4e162a3c5db94dbdf3c901b17c0677dc67b0774715e2f17456",
+ "intended_change": "a second part named PCB added at the top level (its path 'PCB' equals the old label selector)",
+ "observed": {
+  "identical": 12,
+  "path_changed": [],
+  "translated": [],
+  "changed": [],
+  "removed": [],
+  "added": [
+   "PCB"
+  ],
+  "solids": [
+   12,
+   13
+  ]
+ },
+ "expected": {
+  "added": [
+   "PCB"
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

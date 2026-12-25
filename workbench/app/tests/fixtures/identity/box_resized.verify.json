@@ -1,0 +1,29 @@
+{
+ "fixture": "box_resized.step",
+ "synthetic": true,
+ "source": "tests/fixtures/identity/box_base.step",
+ "source_sha256": "1ef71780dd9840bfc75309c3c27955519898a8eafae941aed23911a0fab65f39",
+ "variant_sha256": "2b8c6bc665b488338ecdb4d50f0af2eaeb95a16557a541c10d1edd095a8d0220",
+ "intended_change": "Lid thickened from 2 mm to 3 mm (top face z 22 -> 23)",
+ "observed": {
+  "identical": 11,
+  "path_changed": [],
+  "translated": [],
+  "changed": [
+   "Lid"
+  ],
+  "removed": [],
+  "added": [],
+  "solids": [
+   12,
+   12
+  ]
+ },
+ "expected": {
+  "changed": [
+   "Lid"
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

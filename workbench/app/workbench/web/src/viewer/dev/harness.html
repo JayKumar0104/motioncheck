@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MotionCheck viewer harness (dev only)</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0d0f11; color: #e4e7eb; font: 12.5px/1.35 -apple-system, system-ui, sans-serif; }
+      #app { display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
+      #bar { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 8px; border-bottom: 1px solid #262a30; background: #16181b; }
+      #bar button, #bar label { background: #22262b; color: #e4e7eb; border: 1px solid #343940; border-radius: 4px; padding: 3px 8px; font: inherit; cursor: pointer; }
+      #bar button.on { border-color: #5b9cf5; color: #7db2ff; }
+      #bar .sep { width: 1px; background: #343940; margin: 0 4px; }
+      #view { position: relative; min-height: 0; }
+      #status { display: flex; gap: 16px; padding: 4px 8px; border-top: 1px solid #262a30; background: #16181b; color: #9aa2ab; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; white-space: nowrap; overflow: hidden; }
+      input[type=range] { width: 140px; vertical-align: middle; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="bar"></div>
+      <div id="view"></div>
+      <div id="status"></div>
+    </div>
+    <script type="module" src="./harness.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+motioncheck 0.7.0rc1 (OCP 8.0.1.1, Python 3.13.9)
+== check (expected: exit 1, lift_lid PASS, insert_card FAIL)
+procedure demo: FAIL
+  assumed: every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation
+  first blocked: insert_card (move, state assembled), pair @1:card / @1:base, first violation at s = -5.16602 mm, smallest margin of this pair at the measured positions -0.1000 mm (between them it can be smaller)
+    lift_lid (lift_off, state assembled): PASS
+    insert_card (move, state assembled): FAIL
+  lift_lid checked against: base and card
+  insert_card checked against: base and lid
+== replay (every witness re-measured from the STEP file)
+agree          demo/insert_card/limiting: distance 0.100000 mm (expected 0.100000), volume 0.000000 mm3, margin -0.100000 mm
+7 witness(es): 7 agree, 0 disagree, 0 cannot be replayed
+== page: /opt/motioncheck/app/workbench/examples/quickstart/result.html
+== compare with expected.json
+  ok    project exit code   [1]
+  ok    lift_lid: PASS   [PASS]
+  ok    insert_card: FAIL   [FAIL]
+  ok    insert_card: first violation at s = -5.16741 +/- 0.002   [-5.166016]
+  ok    insert_card: lowest distance 0.1   [0.1]
+  ok    replay: every witness re-measured and agrees   [{'witnesses': 7, 'agree': 7, 'disagree': 0, 'not_replayable': 0}]
+quick example: as expected

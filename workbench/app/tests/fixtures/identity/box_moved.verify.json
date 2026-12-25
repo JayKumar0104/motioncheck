@@ -1,0 +1,43 @@
+{
+ "fixture": "box_moved.step",
+ "synthetic": true,
+ "source": "tests/fixtures/identity/box_base.step",
+ "source_sha256": "1ef71780dd9840bfc75309c3c27955519898a8eafae941aed23911a0fab65f39",
+ "variant_sha256": "8af868e1e659489562316715b6b5fd6bd1f59d3e4830be217424e315322ae170",
+ "intended_change": "Liner translated +0.5 mm in Z",
+ "observed": {
+  "identical": 11,
+  "path_changed": [],
+  "translated": [
+   [
+    "Liner",
+    [
+     0.0,
+     0.0,
+     0.5
+    ]
+   ]
+  ],
+  "changed": [],
+  "removed": [],
+  "added": [],
+  "solids": [
+   12,
+   12
+  ]
+ },
+ "expected": {
+  "translated": [
+   [
+    "Liner",
+    [
+     0.0,
+     0.0,
+     0.5
+    ]
+   ]
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

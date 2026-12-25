@@ -1,0 +1,4 @@
+agree          fit_module/lower_module/first_violation: distance 0.294922 mm (expected 0.294922), volume 0.000000 mm3, margin -0.005078 mm
+agree          fit_module/lower_module/interference: distance 0.000000 mm (expected 0.000000), volume 0.005859 mm3, margin -0.300000 mm
+agree          fit_module/lower_module/limiting: distance 0.000000 mm (expected 0.000000), volume 0.000000 mm3, margin -0.300000 mm
+3 witness(es): 3 agree, 0 disagree, 0 cannot be replayed

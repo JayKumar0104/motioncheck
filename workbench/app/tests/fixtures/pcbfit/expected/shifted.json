@@ -1,0 +1,23 @@
+{
+ "case": "shifted",
+ "rule": "fixtures/shifted.toml",
+ "verdict": "FAIL",
+ "reasons": [],
+ "comparison_tolerance": {"distance_mm": 0.002, "location_mm": 0.01, "angle_deg": 0.01},
+ "derivation": [
+  "Board hole at (21, 11) moved +0.6 mm in x to (21.6, 11); its pilot stays at (21, 11). Both axes vertical: theta = 0, e = |21.6 - 21| = 0.6 exactly at every z.",
+  "c = r_b - r_s - e = 1.6 - 1.5 - 0.6 = -0.5 < T - delta = 0.045: violation (the M3 shank would overlap the board-hole wall by 0.5 mm).",
+  "e = 0.6 > max_offset + delta = 0.255: violation.",
+  "Seating: probe annulus r in [1.62, 2.6] around (21.6, 11) lies within distance <= 3.2 of the boss centre; most lines land on the boss top at z = 7 (gap 0); lines near the boss centre fall into the pilot (gap 4), lines beyond r = 3 from the boss centre reach the floor at z = 2 (gap 5). Minimum gap 0: clear.",
+  "The other three holes are as in nominal: PASS. One FAIL witness makes the run FAIL."
+ ],
+ "holes": [
+  {"center_seat_xyz": [21.6, 11.0, 7.0], "status": "FAIL", "partner_axis_xy": [21.0, 11.0], "fit": "pilot", "r_b": 1.6, "r_m": 1.25,
+   "offset_mm": 0.6, "clearance_mm": -0.5, "angle_deg": 0.0, "seating_gap_mm": 0.0,
+   "tests": {"offset": "violation", "clearance": "violation", "angle": "clear", "seating_gap": "clear"}},
+  {"center_seat_xyz": [-21.0, 11.0, 7.0], "status": "PASS", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.0},
+  {"center_seat_xyz": [-21.0, -11.0, 7.0], "status": "PASS", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.0},
+  {"center_seat_xyz": [21.0, -11.0, 7.0], "status": "PASS", "offset_mm": 0.0, "clearance_mm": 0.1, "seating_gap_mm": 0.0}
+ ],
+ "unacceptable": {"PASS": "false PASS, most severe", "INCONCLUSIVE": "a 0.5 mm violation is far outside the band"}
+}

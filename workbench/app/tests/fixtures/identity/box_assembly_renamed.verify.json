@@ -1,0 +1,59 @@
+{
+ "fixture": "box_assembly_renamed.step",
+ "synthetic": true,
+ "source": "tests/fixtures/identity/box_base.step",
+ "source_sha256": "1ef71780dd9840bfc75309c3c27955519898a8eafae941aed23911a0fab65f39",
+ "variant_sha256": "bba8293eb7f07584a133f51eabf6a8fb040a757d0a12dd8d4efa6a07bd641af7",
+ "intended_change": "enclosing assembly Sub renamed to Electronics",
+ "observed": {
+  "identical": 8,
+  "path_changed": [
+   [
+    "Sub/PCB",
+    "Electronics/PCB"
+   ],
+   [
+    "Sub/Receptacle",
+    "Electronics/Receptacle"
+   ],
+   [
+    "Sub/Standoff[1]",
+    "Electronics/Standoff[1]"
+   ],
+   [
+    "Sub/Standoff[2]",
+    "Electronics/Standoff[2]"
+   ]
+  ],
+  "translated": [],
+  "changed": [],
+  "removed": [],
+  "added": [],
+  "solids": [
+   12,
+   12
+  ]
+ },
+ "expected": {
+  "path_changed": [
+   [
+    "Sub/PCB",
+    "Electronics/PCB"
+   ],
+   [
+    "Sub/Receptacle",
+    "Electronics/Receptacle"
+   ],
+   [
+    "Sub/Standoff[1]",
+    "Electronics/Standoff[1]"
+   ],
+   [
+    "Sub/Standoff[2]",
+    "Electronics/Standoff[2]"
+   ]
+  ]
+ },
+ "verified": true,
+ "method": "solid by solid: bbox 1e-6 mm, volume 1e-6 relative; same geometry under another path = path_changed; same volume and extents at another place = translated"
+}

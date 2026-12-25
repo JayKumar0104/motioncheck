@@ -1,0 +1,3873 @@
+{
+ "schema": "motioncheck.analytic17b/1",
+ "source": "exact fractions from cases17b.py; no engine",
+ "sheets": {
+  "swallow": {
+   "peg": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.506",
+      "5.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000444444444444444444444",
+      "6.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.506",
+       "5.506"
+      ]
+     }
+    }
+   },
+   "peg_wall": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "25"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.506",
+      "5.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000444444444444444444444",
+      "6.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "24",
+       "25"
+      ],
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.506",
+       "5.506"
+      ]
+     },
+     "a|c": {
+      "contact": [
+       "24",
+       "24"
+      ],
+      "below": [
+       "23.506",
+       "23.506"
+      ]
+     }
+    }
+   },
+   "peg_end": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "8.3"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.506",
+      "5.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000444444444444444444444",
+      "6.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "8.3"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.506",
+       "5.506"
+      ]
+     }
+    }
+   },
+   "peg_neg": {
+    "type": "move",
+    "fail_line": "-0.004",
+    "need": "0.00801",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": null,
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000444444444444444444444",
+      "6.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "volume",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.00801",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": null
+     }
+    }
+   },
+   "rev": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.506",
+      "9.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "10.000000000444444444444444444444",
+      "10.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "9.9999996",
+     "9.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "9.999999758",
+     "9.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "10",
+       "15.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "10",
+       "10"
+      ],
+      "below": [
+       "9.506",
+       "9.506"
+      ]
+     }
+    }
+   },
+   "off": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0.0000004",
+     "29.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.5060003",
+      "5.5060003"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000300444444444444444444444",
+      "6.000000300444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999999",
+     "5.9999999"
+    ],
+    "contact_low_end_at_most": [
+     "6.000000058",
+     "6.000000058"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6.0000003",
+       "11.5000003"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6.0000003",
+       "6.0000003"
+      ],
+      "below": [
+       "5.5060003",
+       "5.5060003"
+      ]
+     }
+    }
+   },
+   "off_n": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "-4.0000004",
+     "20.0000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.5060003",
+      "5.5060003"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000300444444444444444444444",
+      "6.000000300444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999999",
+     "5.9999999"
+    ],
+    "contact_low_end_at_most": [
+     "6.000000058",
+     "6.000000058"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6.0000003",
+       "11.5000003"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6.0000003",
+       "6.0000003"
+      ],
+      "below": [
+       "5.5060003",
+       "5.5060003"
+      ]
+     }
+    }
+   },
+   "group": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "29"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "m",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.506",
+      "5.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "m",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000444444444444444444444",
+      "6.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "27",
+       "29"
+      ],
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "c"
+      ],
+      [
+       "m",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     },
+     "a|c": {
+      "contact": [
+       "27",
+       "27"
+      ],
+      "below": [
+       "26.506",
+       "26.506"
+      ]
+     },
+     "m|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.506",
+       "5.506"
+      ]
+     },
+     "m|c": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "plate": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.466",
+      "9.466"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.960000000444444444444444444444",
+      "9.960000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "9.9599996",
+     "9.9599996"
+    ],
+    "contact_low_end_at_most": [
+     "9.959999758",
+     "9.959999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "9.96",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "9.96",
+       "9.96"
+      ],
+      "below": [
+       "9.466",
+       "9.466"
+      ]
+     }
+    }
+   },
+   "speck": {
+    "type": "move",
+    "fail_line": "-0.004",
+    "need": "0.00801",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": null,
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.960000625",
+      "9.960000625"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "9.9599996",
+     "9.9599996"
+    ],
+    "contact_low_end_at_most": [
+     "9.959999758",
+     "9.959999758"
+    ],
+    "first": "volume",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "9.96",
+       "10.04"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.00801",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "9.96",
+       "9.96"
+      ],
+      "below": null
+     }
+    }
+   },
+   "speck_low": {
+    "type": "move",
+    "fail_line": "0.0002",
+    "need": "0.01221",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.9598",
+      "9.9598"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.960000625",
+      "9.960000625"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "9.9599996",
+     "9.9599996"
+    ],
+    "contact_low_end_at_most": [
+     "9.959999758",
+     "9.959999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "9.96",
+       "10.04"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.01221",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "9.96",
+       "9.96"
+      ],
+      "below": [
+       "9.9598",
+       "9.9598"
+      ]
+     }
+    }
+   },
+   "flush": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.506",
+      "5.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000062531261722657471069",
+      "6.00000000006253126172265747107"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.506",
+       "5.506"
+      ]
+     }
+    }
+   },
+   "flush_low": {
+    "type": "move",
+    "fail_line": "0.0002",
+    "need": "0.01221",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.9998",
+      "5.9998"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000062531261722657471069",
+      "6.00000000006253126172265747107"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.01221",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.9998",
+       "5.9998"
+      ]
+     }
+    }
+   },
+   "bore": {
+    "type": "move",
+    "fail_line": "0.0002",
+    "need": "0.01221",
+    "min_distance": [
+     "0.0005",
+     "0.0005"
+    ],
+    "stroke": [
+     "0",
+     "2"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "0",
+       "2"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.01221",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "two": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b2"
+      ]
+     ],
+     "crossing": [
+      "5.506",
+      "5.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b2"
+      ]
+     ],
+     "crossing": [
+      "6.000000000444444444444444444444",
+      "6.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b2"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     },
+     "a|b2": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.506",
+       "5.506"
+      ]
+     }
+    }
+   },
+   "cup": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "8.506",
+      "8.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.000000001",
+      "9.000000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "8.9999996",
+     "8.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "8.999999758",
+     "8.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "9",
+       "11"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "9",
+       "9"
+      ],
+      "below": [
+       "8.506",
+       "8.506"
+      ]
+     }
+    }
+   },
+   "cup_ok": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1.4",
+     "1.4"
+    ],
+    "stroke": [
+     "0",
+     "6.9000004"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "6.9000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "tunnel": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1.4",
+     "1.4"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "tunnel_n": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1.4",
+     "1.4"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "29.9999996"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "void_ok": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.7",
+     "0.7"
+    ],
+    "stroke": [
+     "0",
+     "0.8"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.8",
+       "0.8"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "void_hit": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "4"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "1.006",
+      "1.006"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "1.500000001",
+      "1.500000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "1.4999996",
+     "1.4999996"
+    ],
+    "contact_low_end_at_most": [
+     "1.499999758",
+     "1.499999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "1.5",
+       "3.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "1.5",
+       "1.5"
+      ],
+      "below": [
+       "1.006",
+       "1.006"
+      ]
+     }
+    }
+   },
+   "into": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "8.506",
+      "8.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.000000001",
+      "9.000000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "8.9999996",
+     "8.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "8.999999758",
+     "8.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "9",
+       "16"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "9",
+       "9"
+      ],
+      "below": [
+       "8.506",
+       "8.506"
+      ]
+     }
+    }
+   },
+   "out_of": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "12"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0",
+      "0"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0",
+      "0"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "0",
+     "0"
+    ],
+    "contact_low_end_at_most": [
+     "0",
+     "0"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "0",
+       "4"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "0",
+       "0"
+      ],
+      "below": [
+       "0",
+       "0"
+      ]
+     }
+    }
+   },
+   "within": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1",
+     "1"
+    ],
+    "stroke": [
+     "0",
+     "4.9999996"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "beside": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.6",
+     "0.6"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   }
+  },
+  "swallow_r3": {
+   "peg": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.506",
+      "5.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000444444444444444444444",
+      "6.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.506",
+       "5.506"
+      ]
+     }
+    }
+   },
+   "peg_wall": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "25"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.506",
+      "5.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000444444444444444444444",
+      "6.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "24",
+       "25"
+      ],
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.506",
+       "5.506"
+      ]
+     },
+     "a|c": {
+      "contact": [
+       "24",
+       "24"
+      ],
+      "below": [
+       "23.506",
+       "23.506"
+      ]
+     }
+    }
+   },
+   "peg_end": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "8.3"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.506",
+      "5.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000444444444444444444444",
+      "6.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "8.3"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.506",
+       "5.506"
+      ]
+     }
+    }
+   },
+   "peg_neg": {
+    "type": "move",
+    "fail_line": "-0.004",
+    "need": "0.00801",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": null,
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000444444444444444444444",
+      "6.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "volume",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.00801",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": null
+     }
+    }
+   },
+   "rev": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.506",
+      "9.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "10.000000000444444444444444444444",
+      "10.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "9.9999996",
+     "9.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "9.999999758",
+     "9.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "10",
+       "15.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "10",
+       "10"
+      ],
+      "below": [
+       "9.506",
+       "9.506"
+      ]
+     }
+    }
+   },
+   "off": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0.0000004",
+     "29.9999996"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.5060003",
+      "5.5060003"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000300444444444444444444444",
+      "6.000000300444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999999",
+     "5.9999999"
+    ],
+    "contact_low_end_at_most": [
+     "6.000000058",
+     "6.000000058"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6.0000003",
+       "11.5000003"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6.0000003",
+       "6.0000003"
+      ],
+      "below": [
+       "5.5060003",
+       "5.5060003"
+      ]
+     }
+    }
+   },
+   "off_n": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "-4.0000004",
+     "20.0000004"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.5060003",
+      "5.5060003"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000300444444444444444444444",
+      "6.000000300444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999999",
+     "5.9999999"
+    ],
+    "contact_low_end_at_most": [
+     "6.000000058",
+     "6.000000058"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6.0000003",
+       "11.5000003"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6.0000003",
+       "6.0000003"
+      ],
+      "below": [
+       "5.5060003",
+       "5.5060003"
+      ]
+     }
+    }
+   },
+   "group": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "29"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "m",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.506",
+      "5.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "m",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000444444444444444444444",
+      "6.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "27",
+       "29"
+      ],
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "c"
+      ],
+      [
+       "m",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     },
+     "a|c": {
+      "contact": [
+       "27",
+       "27"
+      ],
+      "below": [
+       "26.506",
+       "26.506"
+      ]
+     },
+     "m|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.506",
+       "5.506"
+      ]
+     },
+     "m|c": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "plate": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.466",
+      "9.466"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.960000000444444444444444444444",
+      "9.960000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "9.9599996",
+     "9.9599996"
+    ],
+    "contact_low_end_at_most": [
+     "9.959999758",
+     "9.959999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "9.96",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "9.96",
+       "9.96"
+      ],
+      "below": [
+       "9.466",
+       "9.466"
+      ]
+     }
+    }
+   },
+   "speck": {
+    "type": "move",
+    "fail_line": "-0.004",
+    "need": "0.00801",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": null,
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.960000625",
+      "9.960000625"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "9.9599996",
+     "9.9599996"
+    ],
+    "contact_low_end_at_most": [
+     "9.959999758",
+     "9.959999758"
+    ],
+    "first": "volume",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "9.96",
+       "10.04"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.00801",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "9.96",
+       "9.96"
+      ],
+      "below": null
+     }
+    }
+   },
+   "speck_low": {
+    "type": "move",
+    "fail_line": "0.0002",
+    "need": "0.01221",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.9598",
+      "9.9598"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.960000625",
+      "9.960000625"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "9.9599996",
+     "9.9599996"
+    ],
+    "contact_low_end_at_most": [
+     "9.959999758",
+     "9.959999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "9.96",
+       "10.04"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.01221",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "9.96",
+       "9.96"
+      ],
+      "below": [
+       "9.9598",
+       "9.9598"
+      ]
+     }
+    }
+   },
+   "flush": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.506",
+      "5.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000062531261722657471069",
+      "6.00000000006253126172265747107"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.506",
+       "5.506"
+      ]
+     }
+    }
+   },
+   "flush_low": {
+    "type": "move",
+    "fail_line": "0.0002",
+    "need": "0.01221",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "5.9998",
+      "5.9998"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "6.000000000062531261722657471069",
+      "6.00000000006253126172265747107"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.01221",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.9998",
+       "5.9998"
+      ]
+     }
+    }
+   },
+   "bore": {
+    "type": "move",
+    "fail_line": "0.0002",
+    "need": "0.01221",
+    "min_distance": [
+     "0.0005",
+     "0.0005"
+    ],
+    "stroke": [
+     "0",
+     "2"
+    ],
+    "decision": "UNDECIDED",
+    "accept": [
+     "UNDECIDED"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "0",
+       "2"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.01221",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "two": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b2"
+      ]
+     ],
+     "crossing": [
+      "5.506",
+      "5.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b2"
+      ]
+     ],
+     "crossing": [
+      "6.000000000444444444444444444444",
+      "6.000000000444444444444444444445"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "5.9999996",
+     "5.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "5.999999758",
+     "5.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b2"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     },
+     "a|b2": {
+      "contact": [
+       "6",
+       "6"
+      ],
+      "below": [
+       "5.506",
+       "5.506"
+      ]
+     }
+    }
+   },
+   "cup": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "8.506",
+      "8.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.000000001",
+      "9.000000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "8.9999996",
+     "8.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "8.999999758",
+     "8.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "9",
+       "11"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "9",
+       "9"
+      ],
+      "below": [
+       "8.506",
+       "8.506"
+      ]
+     }
+    }
+   },
+   "cup_ok": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1.4",
+     "1.4"
+    ],
+    "stroke": [
+     "0",
+     "6.9000004"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "6.9000004"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "tunnel": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1.4",
+     "1.4"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "tunnel_n": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1.4",
+     "1.4"
+    ],
+    "stroke": [
+     "-0.0000004",
+     "29.9999996"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "void_ok": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.7",
+     "0.7"
+    ],
+    "stroke": [
+     "0",
+     "0.8"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0.8",
+       "0.8"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "void_hit": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "4"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "1.006",
+      "1.006"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "1.500000001",
+      "1.500000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "1.4999996",
+     "1.4999996"
+    ],
+    "contact_low_end_at_most": [
+     "1.499999758",
+     "1.499999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "1.5",
+       "3.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "1.5",
+       "1.5"
+      ],
+      "below": [
+       "1.006",
+       "1.006"
+      ]
+     }
+    }
+   },
+   "into": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "8.506",
+      "8.506"
+     ],
+     "at_start": false,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "9.000000001",
+      "9.000000001"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "8.9999996",
+     "8.9999996"
+    ],
+    "contact_low_end_at_most": [
+     "8.999999758",
+     "8.999999758"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "9",
+       "16"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "9",
+       "9"
+      ],
+      "below": [
+       "8.506",
+       "8.506"
+      ]
+     }
+    }
+   },
+   "out_of": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0",
+     "0"
+    ],
+    "stroke": [
+     "0",
+     "12"
+    ],
+    "decision": "FAIL",
+    "accept": [
+     "FAIL"
+    ],
+    "threshold": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0",
+      "0"
+     ],
+     "at_start": true,
+     "established": true
+    },
+    "volume": {
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "crossing": [
+      "0",
+      "0"
+     ]
+    },
+    "contact": "present",
+    "contact_not_before": [
+     "0",
+     "0"
+    ],
+    "contact_low_end_at_most": [
+     "0",
+     "0"
+    ],
+    "first": "threshold",
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "0",
+       "4"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": [
+       "0",
+       "0"
+      ],
+      "below": [
+       "0",
+       "0"
+      ]
+     }
+    }
+   },
+   "within": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "1",
+     "1"
+    ],
+    "stroke": [
+     "0",
+     "4.9999996"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": true,
+     "stations": [
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   },
+   "beside": {
+    "type": "move",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "min_distance": [
+     "0.6",
+     "0.6"
+    ],
+    "stroke": [
+     "0",
+     "30"
+    ],
+    "decision": "PASS",
+    "accept": [
+     "PASS"
+    ],
+    "threshold": null,
+    "volume": null,
+    "contact": "absent",
+    "contact_not_before": null,
+    "first": null,
+    "closest": {
+     "at_end": false,
+     "stations": [
+      [
+       "6",
+       "11.5"
+      ]
+     ],
+     "pairs": [
+      [
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "search_distance": "1.50601",
+    "above_search_distance": false,
+    "pairs": {
+     "a|b": {
+      "contact": null,
+      "below": null
+     }
+    }
+   }
+  },
+  "swallow_st": {
+   "in": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "3.375"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ]
+   },
+   "flush": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "63.952011999"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ]
+   },
+   "flush_low": {
+    "type": "static",
+    "fail_line": "0.0002",
+    "need": "0.01221",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "63.952011999"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ]
+   },
+   "bore": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.0005",
+       "0.0005"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": []
+   },
+   "bore_low": {
+    "type": "static",
+    "fail_line": "0.0002",
+    "need": "0.01221",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.0005",
+       "0.0005"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "UNDECIDED",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "void": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "1.4",
+       "1.4"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "PASS",
+    "threshold_pairs": null,
+    "interference_pairs": []
+   },
+   "void_near": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0.3",
+       "0.3"
+      ],
+      "volume": "0"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": []
+   },
+   "around": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "56"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ]
+   },
+   "shells": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "56"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "interference_pairs": [
+     [
+      "a",
+      "b"
+     ]
+    ]
+   },
+   "two": {
+    "type": "static",
+    "fail_line": "0.494",
+    "need": "0.50601",
+    "pairs": {
+     "a|b": {
+      "distance": [
+       "17.088007490635062335743296652479",
+       "17.08800749063506233574329665248"
+      ],
+      "volume": "0"
+     },
+     "a|b2": {
+      "distance": [
+       "0",
+       "0"
+      ],
+      "volume": "3.375"
+     }
+    },
+    "decision": "FAIL",
+    "threshold_pairs": [
+     [
+      "a",
+      "b2"
+     ]
+    ],
+    "interference_pairs": [
+     [
+      "a",
+      "b2"
+     ]
+    ]
+   }
+  }
+ }
+}

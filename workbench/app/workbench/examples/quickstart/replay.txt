@@ -1,0 +1,8 @@
+agree          demo/lift_lid/seated_volume: distance 0.0000000 mm (expected 0.0000000), volume 0.000000 mm3, claim no_penetration: holds
+agree          demo/lift_lid/local_gap: distance 2.0000000 mm (expected 2.0000000), claim value: holds
+agree          demo/lift_lid/seat_contact_pad_a: distance 0.0000000 mm (expected 0.0000000), claim contact: holds
+agree          demo/lift_lid/seat_contact_pad_b: distance 0.0000000 mm (expected 0.0000000), claim contact: holds
+agree          demo/lift_lid/limiting: distance 0.5000000 mm (expected 0.5000000), volume 0.000000 mm3, claim value: holds
+agree          demo/insert_card/first_violation: distance 0.193807 mm (expected 0.193807), volume 0.000000 mm3, margin -0.006193 mm
+agree          demo/insert_card/limiting: distance 0.100000 mm (expected 0.100000), volume 0.000000 mm3, margin -0.100000 mm
+7 witness(es): 7 agree, 0 disagree, 0 cannot be replayed

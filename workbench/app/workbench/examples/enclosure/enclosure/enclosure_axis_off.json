@@ -1,0 +1,2750 @@
+{
+ "kind": "motioncheck.project_result",
+ "schema": 1,
+ "tool": {
+  "name": "motioncheck",
+  "version": "0.7.0rc1",
+  "kernel": "OCP 8.0.1.1"
+ },
+ "project": {
+  "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_axis_off.toml",
+  "sha256": "829e0a43c63630ee35d4b46853294be9722a926cbdee01f21e30352115853546",
+  "name": "Hinged enclosure, control 5b: a declared axis 1 mm off the modelled hinge (synthetic)",
+  "units": "mm",
+  "compare": {
+   "reduced_margin_mm": 0.01
+  }
+ },
+ "inputs": [
+  {
+   "role": "a",
+   "slot": 1,
+   "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_source.step",
+   "sha256": "ddb6d60b9a18db12659f291a4ab9e93da8bba2c8c859fe0234c845b4c7996ffa",
+   "solids": 5,
+   "placement_check_ok": true,
+   "units_in_file": [
+    {
+     "unit": "millimetre",
+     "mm_per_unit": 1.0
+    }
+   ]
+  }
+ ],
+ "lock": {
+  "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_axis_off.lock.json",
+  "present": false
+ },
+ "parts": [
+  {
+   "alias": "enclosure",
+   "input": "a",
+   "select": [
+    "enclosure"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "enclosure",
+     "selector": "enclosure",
+     "path": "enclosure",
+     "label": "enclosure",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 113513.8876,
+    "bbox_mm": [
+     0.0,
+     -6.0,
+     0.0,
+     129.0,
+     60.0,
+     100.0
+    ],
+    "extents_mm": [
+     129.0,
+     66.0,
+     100.0
+    ],
+    "centroid_mm": [
+     62.426,
+     36.997,
+     50.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_axis_off.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "hinge_pin",
+   "input": "a",
+   "select": [
+    "hinge_pin"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "hinge_pin",
+     "selector": "hinge_pin",
+     "path": "hinge_pin",
+     "label": "hinge_pin",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 636.1725,
+    "bbox_mm": [
+     123.5,
+     -3.5,
+     5.0,
+     126.5,
+     -0.5,
+     95.0
+    ],
+    "extents_mm": [
+     3.0,
+     3.0,
+     90.0
+    ],
+    "centroid_mm": [
+     125.0,
+     -2.0,
+     50.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_axis_off.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "door",
+   "input": "a",
+   "select": [
+    "door"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "door",
+     "selector": "door",
+     "path": "door",
+     "label": "door",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 37859.5379,
+    "bbox_mm": [
+     0.0,
+     -6.0,
+     0.0,
+     129.0,
+     2.0,
+     100.0
+    ],
+    "extents_mm": [
+     129.0,
+     8.0,
+     100.0
+    ],
+    "centroid_mm": [
+     63.1771,
+     -1.9045,
+     50.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_axis_off.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "standoff",
+   "input": "a",
+   "select": [
+    "standoff"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "standoff",
+     "selector": "standoff",
+     "path": "standoff",
+     "label": "standoff",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 405.2655,
+    "bbox_mm": [
+     96.5,
+     45.0,
+     46.5,
+     103.5,
+     57.0,
+     53.5
+    ],
+    "extents_mm": [
+     7.0,
+     12.0,
+     7.0
+    ],
+    "centroid_mm": [
+     100.0,
+     51.2791,
+     50.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_axis_off.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  },
+  {
+   "alias": "screw",
+   "input": "a",
+   "select": [
+    "screw"
+   ],
+   "many": false,
+   "status": "matched",
+   "identity": "not_pinned",
+   "nodes": [
+    {
+     "slot": 1,
+     "node_path": "screw",
+     "selector": "screw",
+     "path": "screw",
+     "label": "screw",
+     "solids": 1
+    }
+   ],
+   "fingerprint": {
+    "solids": 1,
+    "volume_mm3": 113.5686,
+    "bbox_mm": [
+     97.25,
+     42.6,
+     47.25,
+     102.75,
+     53.0,
+     52.75
+    ],
+    "extents_mm": [
+     5.5,
+     10.4,
+     5.5
+    ],
+    "centroid_mm": [
+     100.0,
+     46.3892,
+     50.0
+    ]
+   },
+   "pinned": null,
+   "changes": null,
+   "candidates": [],
+   "message": null,
+   "next_step": "record the parts this project names with `motioncheck project pin /opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_axis_off.toml`, so that later re-exports are checked against them (renamed, moved, changed or re-ordered parts)",
+   "binding_source": "selector"
+  }
+ ],
+ "requirements": [],
+ "reasons": [],
+ "comparison": null,
+ "options": {
+  "tolerance": true
+ },
+ "design_revision": null,
+ "groups": [
+  {
+   "group": "frame",
+   "status": "matched",
+   "code": null,
+   "identity": "not_pinned",
+   "members": [
+    {
+     "alias": "enclosure",
+     "select": [
+      "enclosure"
+     ],
+     "status": "matched",
+     "identity": "not_pinned",
+     "solids": [
+      "@1:enclosure"
+     ]
+    },
+    {
+     "alias": "hinge_pin",
+     "select": [
+      "hinge_pin"
+     ],
+     "status": "matched",
+     "identity": "not_pinned",
+     "solids": [
+      "@1:hinge_pin"
+     ]
+    }
+   ],
+   "solids": [
+    "@1:enclosure",
+    "@1:hinge_pin"
+   ],
+   "problems": [],
+   "message": "group frame: 2 members, 2 solid(s)"
+  }
+ ],
+ "procedures": [
+  {
+   "id": "earth_screw_service",
+   "basis": "synthetic service task: open the door to its service angle (105 deg), then reach the earth screw on its standoff with a driver along the screw axis through the opening",
+   "verdict": "INCONCLUSIVE",
+   "first_blocked": null,
+   "first_unresolved": {
+    "operation": "swing_door",
+    "key": "earth_screw_service/swing_door",
+    "kind": "swing",
+    "state": "closed",
+    "required": true,
+    "effective_required": true,
+    "required_by": [
+     "reach_earth_screw"
+    ],
+    "pair": null,
+    "pose": {
+     "angle_deg": 0.0,
+     "frame": "assembly frame of input slot 1, mm; theta = right-hand rotation about the hinge axis from the CAD pose, degrees; angle intervals are written ascending [lo, hi] as sets, and 'first' means first in traversal order from from_deg towards to_deg (P10-E1 8)",
+     "rotation": {
+      "point_mm": [
+       125.0,
+       -2.0,
+       0.0
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "angle_deg": 0.0
+     }
+    },
+    "where": {
+     "kind": "hinge_not_coaxial",
+     "at_deg": 0.0,
+     "interval_deg": [
+      0.0,
+      105.0
+     ],
+     "interval_note": "theta = right-hand rotation about the hinge axis from the CAD pose, degrees"
+    },
+    "margin_mm": null,
+    "aspect": "nominal",
+    "source": "first unproved interval",
+    "margin_note": null,
+    "reasons": [
+     "hinge_not_coaxial"
+    ],
+    "dependents": [
+     "reach_earth_screw"
+    ]
+   },
+   "informational_failures": [],
+   "transitions": [
+    {
+     "key": "door_open/door",
+     "state": "door_open",
+     "from": "closed",
+     "alias": "door",
+     "change": "posed",
+     "pose": {
+      "hinge": "door_hinge",
+      "angle_deg": 105.0
+     },
+     "how": "checked",
+     "chain": [
+      "swing_door"
+     ],
+     "chain_keys": [
+      "earth_screw_service/swing_door"
+     ],
+     "cleared": null,
+     "credit": "unresolved",
+     "codes": [
+      "transition_segment_unresolved"
+     ],
+     "checks": {
+      "initial_pose": {
+       "ok": true,
+       "chain_start_deg": 0.0,
+       "uncovered": null
+      },
+      "continuity": {
+       "ok": true,
+       "joints": []
+      },
+      "segments": [
+       {
+        "operation": "swing_door",
+        "key": "earth_screw_service/swing_door",
+        "kind": "swing",
+        "state": "closed",
+        "overall": "INCONCLUSIVE",
+        "evaluated": true,
+        "from_deg": 0.0,
+        "to_deg": 105.0,
+        "reversed": false,
+        "missing_solids": [],
+        "unchecked_solids": []
+       }
+      ],
+      "destination": {
+       "ok": true,
+       "condition": "pose",
+       "end_deg": 105.0,
+       "declared_angle_deg": 105.0,
+       "detail": "the chain reaches the posed angle"
+      }
+     },
+     "evidence": "segment swing_door is INCONCLUSIVE",
+     "message": "state door_open: door posed at 105 deg, checked by swing_door: unresolved (segment swing_door is INCONCLUSIVE)"
+    }
+   ],
+   "states": [
+    {
+     "id": "closed",
+     "from": null,
+     "present_solids": 5,
+     "present": "*",
+     "removed": [],
+     "added": [],
+     "after": [],
+     "after_keys": [],
+     "chain": [
+      "closed"
+     ],
+     "actions": [],
+     "unresolved": []
+    },
+    {
+     "id": "door_open",
+     "from": "closed",
+     "present_solids": 5,
+     "present": null,
+     "removed": [],
+     "added": [],
+     "after": [],
+     "after_keys": [],
+     "chain": [
+      "closed",
+      "door_open"
+     ],
+     "actions": [],
+     "unresolved": [],
+     "posed": [
+      {
+       "state": "door_open",
+       "alias": "door",
+       "hinge": "door_hinge",
+       "angle_deg": 105.0,
+       "solids": [
+        "@1:door"
+       ],
+       "axis": null,
+       "status": "unresolved"
+      }
+     ]
+    }
+   ],
+   "operations": [
+    {
+     "id": "swing_door",
+     "key": "earth_screw_service/swing_door",
+     "kind": "swing",
+     "state": "closed",
+     "required": true,
+     "effective_required": true,
+     "required_by": [
+      "reach_earth_screw"
+     ],
+     "basis": "declared test values: the door swings from the closed CAD pose (0 deg) to the service angle 105 deg about the hinge axis; floor 0.200 mm and band 0.005 mm for everything that is not the declared bearing contact (the door's bore on the pin)",
+     "depends_on": [],
+     "blocked_by": [],
+     "prerequisites": [],
+     "prerequisite_status": "met",
+     "blocked_by_transitions": [],
+     "assumed_prerequisites": [],
+     "result_conditional": false,
+     "verdict": "INCONCLUSIVE",
+     "overall": "INCONCLUSIVE",
+     "evaluated": true,
+     "mover": {
+      "kind": "part",
+      "alias": "door",
+      "solids": [
+       "@1:door"
+      ],
+      "hinge": "door_hinge",
+      "base": "frame"
+     },
+     "frame": {
+      "axis": null,
+      "target": null,
+      "origin_mm": null,
+      "direction": null,
+      "frame": "assembly frame of input slot 1, mm",
+      "origin_note": "theta = 0 is the CAD pose; theta is the right-hand rotation about the hinge axis"
+     },
+     "path": {
+      "from_deg": 0.0,
+      "to_deg": 105.0,
+      "axis_point_mm": [
+       125.0,
+       -2.0,
+       0.0
+      ],
+      "axis_direction": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "condition": {
+      "min_clearance_mm": 0.2,
+      "band_mm": 0.005,
+      "stop": null,
+      "hinge": "door_hinge"
+     },
+     "datums": [],
+     "claims": [],
+     "claims_conditional_on": [],
+     "not_claimed": [
+      "tip engagement",
+      "hand/handle access",
+      "thread engagement",
+      "force",
+      "deformation",
+      "support, torque, friction or the hinge's own retention (the pin captured along the axis): the motion is prescribed",
+      "deflection, sag or play of the moving part or the hinge",
+      "the interface neighbourhood (faces that meet a separator only on the declared faces' closures, or lie over them) is held only to non-penetration",
+      "fit range of printed parts",
+      "fastening between members"
+     ],
+     "requirement": {
+      "id": "earth_screw_service/swing_door",
+      "kind": "swing",
+      "definition": {
+       "requirement": {
+        "band_mm": 0.005,
+        "base": "frame",
+        "basis": "declared test values: the door swings from the closed CAD pose (0 deg) to the service angle 105 deg about the hinge axis; floor 0.200 mm and band 0.005 mm for everything that is not the declared bearing contact (the door's bore on the pin)",
+        "from_deg": 0.0,
+        "hinge": "door_hinge",
+        "id": "earth_screw_service/swing_door",
+        "kind": "swing",
+        "min_clearance_mm": 0.2,
+        "moving": "door",
+        "obstacles": "*",
+        "to_deg": 105.0
+       },
+       "parts": {
+        "door": {
+         "input": "a",
+         "select": [
+          "door"
+         ],
+         "many": false
+        },
+        "frame": {
+         "members": [
+          {
+           "input": "a",
+           "select": [
+            "enclosure"
+           ],
+           "many": false
+          },
+          {
+           "input": "a",
+           "select": [
+            "hinge_pin"
+           ],
+           "many": false
+          }
+         ]
+        }
+       },
+       "tolerances": []
+      },
+      "definition_sha256": "9e9e5c2441eeb64af95ab050138639842abacc1cc7f90ecb3a1597a718a9917d",
+      "basis": "declared test values: the door swings from the closed CAD pose (0 deg) to the service angle 105 deg about the hinge axis; floor 0.200 mm and band 0.005 mm for everything that is not the declared bearing contact (the door's bore on the pin)",
+      "parts": {
+       "moving": [
+        "door"
+       ],
+       "base": [
+        "frame"
+       ],
+       "obstacles": "*"
+      },
+      "verdict": "INCONCLUSIVE",
+      "evaluated": true,
+      "reasons": [
+       {
+        "code": "hinge_not_coaxial",
+        "status": "INCONCLUSIVE",
+        "message": "hinge door_hinge: the declared axis_point_mm [126.0, -2.0, 0.0] is 1.000000 mm from the measured axis (limit 0.5 mm)",
+        "offset_mm": 1.0,
+        "next_step": "correct axis_point_mm to a point on the modelled hinge axis",
+        "stage": "hinge"
+       }
+      ],
+      "margin": {
+       "margin_mm": null,
+       "margin_proved_mm": null,
+       "item": null,
+       "requirement_mm": null
+      },
+      "items": [
+       {
+        "key": "swing:others_by_bound",
+        "kind": "pruned_obstacles",
+        "label": "2 other solid pair(s), left out by the checker",
+        "parts": [],
+        "status": "INCONCLUSIVE",
+        "value_mm": null,
+        "requirement_mm": 0.2,
+        "margin_mm": null,
+        "margin_proved_mm": null,
+        "margin_kind": "at_least",
+        "where": null,
+        "correction": null,
+        "stage": "others",
+        "solids": [
+         "@1:standoff",
+         "@1:screw"
+        ],
+        "checker_status": "PASS",
+        "checker_margin_proved_mm": 38.743146
+       },
+       {
+        "key": "@1:door | @1:enclosure",
+        "kind": "hinge",
+        "label": "door / enclosure (hinge door_hinge)",
+        "parts": [
+         "@1:door",
+         "@1:enclosure"
+        ],
+        "status": "INCONCLUSIVE",
+        "value_mm": null,
+        "requirement_mm": 0.2,
+        "margin_mm": null,
+        "margin_proved_mm": null,
+        "margin_kind": "evaluated",
+        "where": null,
+        "correction": null,
+        "stage": "hinge",
+        "floor_mm": 0.2,
+        "allowance": "withheld",
+        "note": "value: the smallest evaluated non-interface distance of the moving part to the base (c1, c2, d)",
+        "member": null,
+        "base_member": "enclosure",
+        "other_member": null
+       }
+      ],
+      "summary": {
+       "headline": "earth_screw_service/swing_door (swing): INCONCLUSIVE",
+       "lines": [
+        "earth_screw_service/swing_door (swing): INCONCLUSIVE",
+        "basis: declared test values: the door swings from the closed CAD pose (0 deg) to the service angle 105 deg about the hinge axis; floor 0.200 mm and band 0.005 mm for everything that is not the declared bearing contact (the door's bore on the pin)"
+       ]
+      },
+      "tolerance": null,
+      "result": {
+       "kind": "swing",
+       "verdict": "INCONCLUSIVE",
+       "reasons": [
+        {
+         "code": "hinge_not_coaxial",
+         "status": "INCONCLUSIVE",
+         "message": "hinge door_hinge: the declared axis_point_mm [126.0, -2.0, 0.0] is 1.000000 mm from the measured axis (limit 0.5 mm)",
+         "offset_mm": 1.0,
+         "next_step": "correct axis_point_mm to a point on the modelled hinge axis",
+         "stage": "hinge"
+        }
+       ],
+       "hinge": {
+        "id": "door_hinge",
+        "moving": "door",
+        "base": "frame",
+        "axis": {
+         "point_mm": [
+          125.0,
+          -2.0,
+          0.0
+         ],
+         "direction": [
+          0.0,
+          0.0,
+          1.0
+         ],
+         "source": "measured",
+         "from_face": {
+          "alias": "frame",
+          "solid": "@1:hinge_pin",
+          "face_index": 1,
+          "surface": "cylinder",
+          "normal": null,
+          "plane_offset_mm": null,
+          "area_mm2": 848.230016,
+          "bbox_mm": [
+           123.5,
+           -3.5,
+           5.0,
+           126.5,
+           -0.5,
+           95.0
+          ],
+          "distance_from_near_mm": 0.0,
+          "status": "resolved",
+          "message": "measured: cylinder @1:hinge_pin face 1, 0.000000 mm from base_near_mm [125.0, -3.5, 50.0]",
+          "radius_mm": 1.5,
+          "convex": true,
+          "face_axis": {
+           "point_mm": [
+            125.0,
+            -2.0,
+            5.0
+           ],
+           "direction": [
+            0.0,
+            0.0,
+            1.0
+           ]
+          },
+          "member": "hinge_pin"
+         },
+         "interface": "door_knuckle_on_pin",
+         "declared_point_offset_mm": 1.0,
+         "declared_direction_angle_deg": 0.0
+        },
+        "interfaces": [
+         {
+          "name": "door_knuckle_on_pin",
+          "kind": "cylinder",
+          "status": "seated",
+          "moving_face": {
+           "alias": "door",
+           "solid": "@1:door",
+           "face_index": 9,
+           "surface": "cylinder",
+           "normal": null,
+           "plane_offset_mm": null,
+           "area_mm2": 376.991118,
+           "bbox_mm": [
+            123.5,
+            -3.5,
+            30.0,
+            126.5,
+            -0.5,
+            70.0
+           ],
+           "distance_from_near_mm": 0.0,
+           "status": "resolved",
+           "message": "measured: cylinder @1:door face 9, 0.000000 mm from moving_near_mm [125.0, -3.5, 50.0]",
+           "radius_mm": 1.5,
+           "convex": false,
+           "face_axis": {
+            "point_mm": [
+             125.0,
+             -2.0,
+             29.0
+            ],
+            "direction": [
+             0.0,
+             0.0,
+             1.0
+            ]
+           },
+           "axis_offset_mm": 0.0,
+           "axis_angle_deg": 0.0
+          },
+          "base_face": {
+           "alias": "frame",
+           "solid": "@1:hinge_pin",
+           "face_index": 1,
+           "surface": "cylinder",
+           "normal": null,
+           "plane_offset_mm": null,
+           "area_mm2": 848.230016,
+           "bbox_mm": [
+            123.5,
+            -3.5,
+            5.0,
+            126.5,
+            -0.5,
+            95.0
+           ],
+           "distance_from_near_mm": 0.0,
+           "status": "resolved",
+           "message": "measured: cylinder @1:hinge_pin face 1, 0.000000 mm from base_near_mm [125.0, -3.5, 50.0]",
+           "radius_mm": 1.5,
+           "convex": true,
+           "face_axis": {
+            "point_mm": [
+             125.0,
+             -2.0,
+             5.0
+            ],
+            "direction": [
+             0.0,
+             0.0,
+             1.0
+            ]
+           },
+           "member": "hinge_pin",
+           "axis_offset_mm": 0.0,
+           "axis_angle_deg": 0.0
+          },
+          "radius_mm": 1.5,
+          "gap_mm": 0.0,
+          "area_start_mm2": 376.991118,
+          "contact_possible_deg": [
+           0.0,
+           105.0
+          ],
+          "message": null,
+          "exact": true,
+          "depth_mm": 0.0,
+          "moving_side": "outside",
+          "separator": 0,
+          "contact_possible_note": "a window that contains every angle of overlap (u-ranges are bounding ranges; the hull within the stroke, ascending)"
+         }
+        ],
+        "separators": [
+         {
+          "index": 0,
+          "kind": "cylinder",
+          "radius_mm": 1.5,
+          "moving_side": "outside",
+          "interfaces": [
+           "door_knuckle_on_pin"
+          ],
+          "exact": true,
+          "depth_mm": 0.0,
+          "verification": "analytic"
+         }
+        ],
+        "allowance": "withheld",
+        "withheld_because": [
+         "hinge_not_coaxial"
+        ],
+        "binding_complete": true
+       },
+       "path": {
+        "from_deg": 0.0,
+        "to_deg": 105.0,
+        "axis_point_mm": [
+         125.0,
+         -2.0,
+         0.0
+        ],
+        "axis_direction": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "frame": "assembly frame of input slot 1, mm; theta = right-hand rotation about the hinge axis from the CAD pose, degrees; angle intervals are written ascending [lo, hi] as sets, and 'first' means first in traversal order from from_deg towards to_deg (P10-E1 8)"
+       },
+       "requirement": {
+        "min_clearance_mm": 0.2,
+        "band_mm": 0.005,
+        "contact_floor_mm": 0.0001,
+        "basis": "declared test values: the door swings from the closed CAD pose (0 deg) to the service angle 105 deg about the hinge axis; floor 0.200 mm and band 0.005 mm for everything that is not the declared bearing contact (the door's bore on the pin)"
+       },
+       "solids": {
+        "moving": [
+         "@1:door"
+        ],
+        "base": [
+         "@1:enclosure",
+         "@1:hinge_pin"
+        ],
+        "obstacles": [
+         "@1:standoff",
+         "@1:screw"
+        ]
+       },
+       "start": {
+        "status": "INCONCLUSIVE",
+        "angle_deg": 0.0,
+        "common_volume_mm3": 0.0,
+        "boolean_ok": true,
+        "contacts": [
+         {
+          "moving_face": {
+           "solid": "@1:door",
+           "face_index": 8
+          },
+          "base_face": {
+           "solid": "@1:hinge_pin",
+           "face_index": 1,
+           "member": "hinge_pin"
+          },
+          "class": "patch_boundary",
+          "area_mm2": 0.0,
+          "witness_mm": [
+           126.5,
+           -2.0,
+           70.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:door",
+           "face_index": 9
+          },
+          "base_face": {
+           "solid": "@1:hinge_pin",
+           "face_index": 1,
+           "member": "hinge_pin"
+          },
+          "class": "interface",
+          "area_mm2": 376.991118,
+          "witness_mm": [
+           126.5,
+           -2.0,
+           70.0
+          ],
+          "distance_mm": 0.0
+         },
+         {
+          "moving_face": {
+           "solid": "@1:door",
+           "face_index": 11
+          },
+          "base_face": {
+           "solid": "@1:hinge_pin",
+           "face_index": 1,
+           "member": "hinge_pin"
+          },
+          "class": "patch_boundary",
+          "area_mm2": 0.0,
+          "witness_mm": [
+           126.5,
+           -2.0,
+           30.0
+          ],
+          "distance_mm": 0.0
+         }
+        ],
+        "penetration": null,
+        "contact_classes": {
+         "patch_boundary": 2,
+         "interface": 1
+        },
+        "note": "information only (phase10/SPEC.md 3.2 a): stages (c)-(e) decide",
+        "checker_status": "PASS"
+       },
+       "split": {
+        "status": "not_run",
+        "verified": null,
+        "separators": null,
+        "cells": {
+         "moving": [],
+         "base": []
+        },
+        "face_parts": null,
+        "note": "not run: hinge_not_coaxial (P10-E1 5)"
+       },
+       "separated": [],
+       "traces": [],
+       "non_separated": [],
+       "others": [
+        {
+         "obstacle": "@1:standoff",
+         "moving": "@1:door",
+         "status": "INCONCLUSIVE",
+         "certified_lower_bound_mm": null,
+         "pruned_bound_mm": null,
+         "poses": 0,
+         "closest": null,
+         "note": "proved clear by the swept box of the moving solid over the stroke",
+         "checker_status": "PASS",
+         "checker_certified_lower_bound_mm": 41.3431,
+         "checker_pruned_bound_mm": 41.3431
+        },
+        {
+         "obstacle": "@1:screw",
+         "moving": "@1:door",
+         "status": "INCONCLUSIVE",
+         "certified_lower_bound_mm": null,
+         "pruned_bound_mm": null,
+         "poses": 0,
+         "closest": null,
+         "note": "proved clear by the swept box of the moving solid over the stroke",
+         "checker_status": "PASS",
+         "checker_certified_lower_bound_mm": 38.9431,
+         "checker_pruned_bound_mm": 38.9431
+        }
+       ],
+       "travel_bounds": [],
+       "first_failure": null,
+       "first_unproved": {
+        "interval_deg": [
+         0.0,
+         105.0
+        ],
+        "pair": null,
+        "faces": null,
+        "code": "hinge_not_coaxial",
+        "stage": "hinge"
+       },
+       "limiting": null,
+       "reverse": {
+        "status": "INCONCLUSIVE",
+        "claim": "not certified: the reverse traversal (closing) is the same set of poses, so it has the same status (INCONCLUSIVE)"
+       },
+       "end_pose": {
+        "angle_deg": 105.0,
+        "rotation": {
+         "point_mm": [
+          125.0,
+          -2.0,
+          0.0
+         ],
+         "axis": [
+          0.0,
+          0.0,
+          1.0
+         ],
+         "angle_deg": 105.0
+        }
+       },
+       "search_budget": {
+        "max_evals": 1200,
+        "basis": "phase10/SPEC.md 3.2 (g), P10-E1 3: decision evaluations (angles) per search; the proof rules are unchanged",
+        "searches": []
+       },
+       "witnesses": [
+        "earth_screw_service/swing_door/start_volume",
+        "earth_screw_service/swing_door/interface_contact_door_knuckle_on_pin"
+       ],
+       "claims": [],
+       "not_claimed": [
+        "support, torque, friction or the hinge's own retention (the pin captured along the axis): the motion is prescribed",
+        "deflection, sag or play of the moving part or the hinge",
+        "the interface neighbourhood (faces that meet a separator only on the declared faces' closures, or lie over them) is held only to non-penetration",
+        "fit range of printed parts",
+        "fastening between members"
+       ],
+       "travel_bounds_pruned": {
+        "invariant": 0,
+        "swept_box": 0,
+        "interval_swept_box": 0
+       },
+       "coverage": {
+        "poses_evaluated": 0,
+        "searches": 0,
+        "band_pieces_upper_extent_unverified": 0,
+        "extremal_points_dropped": 0,
+        "extremal_points_note": "extremal solution pairs with a point more than 1e-6 mm off its own shape are never used to classify a witness (fail closed)",
+        "method": "distances of the geometry kernel, which can miss the closest place between curved parts",
+        "checker_method": "start pose by Boolean; cells by verified Boolean split at the separators (CAD pose); separated cell pairs by D/G/U/H classes and face-part searches (c1-c3); non-separated cell pairs and other obstacles with containment and Boolean; every search is the rotational 1-Lipschitz interval search with channels (P10-E1 3)"
+       },
+       "summary": {
+        "headline": "swing_door INCONCLUSIVE: hinge_not_coaxial; first unproved theta [0.0, 105.0] deg (hinge_not_coaxial)",
+        "lines": [
+         "swing_door INCONCLUSIVE: hinge_not_coaxial; first unproved theta [0.0, 105.0] deg (hinge_not_coaxial)"
+        ]
+       },
+       "seconds": 0.13,
+       "group": {
+        "moving": null,
+        "base": {
+         "group": "frame",
+         "members": [
+          {
+           "alias": "enclosure",
+           "solid": "@1:enclosure"
+          },
+          {
+           "alias": "hinge_pin",
+           "solid": "@1:hinge_pin"
+          }
+         ]
+        },
+        "internal_contacts": [
+         {
+          "group": "frame",
+          "members": [
+           "enclosure",
+           "hinge_pin"
+          ],
+          "solids": [
+           "@1:enclosure",
+           "@1:hinge_pin"
+          ],
+          "distance_mm": 0.0,
+          "common_volume_mm3": 0.0
+         }
+        ],
+        "start_contacts": []
+       }
+      },
+      "sections": [],
+      "seconds": 0.13,
+      "tolerance_skipped": false,
+      "record": {
+       "schema": 1,
+       "rule": "earth_screw_service/swing_door",
+       "frame": {
+        "units": "mm",
+        "inputs": [
+         {
+          "role": "a",
+          "slot": 1,
+          "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_source.step",
+          "sha256": "ddb6d60b9a18db12659f291a4ab9e93da8bba2c8c859fe0234c845b4c7996ffa"
+         }
+        ],
+        "datums": [],
+        "envelopes": [],
+        "state": {
+         "id": "closed",
+         "from": null,
+         "present_solids": 5,
+         "present": "*",
+         "removed": [],
+         "added": [],
+         "after": [],
+         "after_keys": [],
+         "chain": [
+          "closed"
+         ],
+         "actions": [],
+         "unresolved": []
+        }
+       },
+       "occurrences": [
+        {
+         "role": "moving",
+         "selection": "alias",
+         "aliases": [
+          "door"
+         ],
+         "solids": [
+          "@1:door"
+         ],
+         "count": 1,
+         "membership_sha256": "3983c7b5504a527ca737e1315212cb566af5e444c7de1f25cde9ef97bdedf434"
+        },
+        {
+         "role": "base",
+         "selection": "alias",
+         "aliases": [
+          "frame"
+         ],
+         "solids": [
+          "@1:enclosure",
+          "@1:hinge_pin"
+         ],
+         "count": 2,
+         "membership_sha256": "3da758c94d3dbada085fe7523a36903c9f85e33990fbcf8a4c2b9dd41f884e58"
+        },
+        {
+         "role": "obstacles",
+         "selection": "*",
+         "aliases": [],
+         "solids": [
+          "@1:standoff",
+          "@1:screw"
+         ],
+         "count": 2,
+         "membership_sha256": "d9608f21ba6524cd7fc23a375a2bc391154ab78bb4f40f82b360914fa87d6088"
+        }
+       ],
+       "dependencies": [
+        {
+         "alias": "door",
+         "roles": [
+          "moving"
+         ],
+         "via": [
+          "role moving"
+         ],
+         "required": true,
+         "status": "matched",
+         "identity": "not_pinned",
+         "state": "resolved",
+         "usable": true,
+         "irrelevant_because": null,
+         "candidate_rebind": null
+        },
+        {
+         "alias": "frame",
+         "roles": [
+          "base"
+         ],
+         "via": [
+          "role base"
+         ],
+         "required": true,
+         "status": "matched",
+         "identity": "not_pinned",
+         "state": "resolved",
+         "usable": true,
+         "irrelevant_because": null,
+         "candidate_rebind": null
+        }
+       ],
+       "tolerances": {
+        "declared": [],
+        "applicable": [],
+        "applied": [],
+        "not_applied": [],
+        "out_of_scope": []
+       },
+       "binding": {
+        "pinned": false,
+        "sha256": "bd44f37beaf76697621f03624b53f85d77fa711984426498666934c7bcbee277",
+        "pinned_sha256": null,
+        "changes": [],
+        "rebinds": [],
+        "accepted": [],
+        "current": {
+         "rule": "earth_screw_service/swing_door",
+         "roles": {
+          "moving": [
+           {
+            "key": "@1:door",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 37859.5379,
+             "extents_mm": [
+              129.0,
+              8.0,
+              100.0
+             ],
+             "centroid_mm": [
+              63.1771,
+              -1.9045,
+              50.0
+             ]
+            }
+           }
+          ],
+          "base": [
+           {
+            "key": "@1:enclosure",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 113513.8876,
+             "extents_mm": [
+              129.0,
+              66.0,
+              100.0
+             ],
+             "centroid_mm": [
+              62.426,
+              36.997,
+              50.0
+             ]
+            }
+           },
+           {
+            "key": "@1:hinge_pin",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 636.1725,
+             "extents_mm": [
+              3.0,
+              3.0,
+              90.0
+             ],
+             "centroid_mm": [
+              125.0,
+              -2.0,
+              50.0
+             ]
+            }
+           }
+          ],
+          "obstacles": [
+           {
+            "key": "@1:standoff",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 405.2655,
+             "extents_mm": [
+              7.0,
+              12.0,
+              7.0
+             ],
+             "centroid_mm": [
+              100.0,
+              51.2791,
+              50.0
+             ]
+            }
+           },
+           {
+            "key": "@1:screw",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 113.5686,
+             "extents_mm": [
+              5.5,
+              10.4,
+              5.5
+             ],
+             "centroid_mm": [
+              100.0,
+              46.3892,
+              50.0
+             ]
+            }
+           }
+          ]
+         },
+         "tolerances": [],
+         "datums": [],
+         "context": {
+          "datums": [],
+          "state": {
+           "id": "closed",
+           "present": [
+            "@1:enclosure",
+            "@1:hinge_pin",
+            "@1:door",
+            "@1:standoff",
+            "@1:screw"
+           ],
+           "removed": {},
+           "added": {}
+          },
+          "envelope": null,
+          "hinge": [
+           {
+            "interface": "door_knuckle_on_pin",
+            "side": "moving",
+            "kind": "cylinder",
+            "status": "resolved",
+            "solid": "@1:door",
+            "area_mm2": 376.9911,
+            "z_extent_mm": [
+             30.0,
+             70.0
+            ],
+            "radius_mm": 1.5,
+            "axis_point_mm": [
+             125.0,
+             -2.0,
+             0.0
+            ],
+            "axis_direction": [
+             0.0,
+             0.0,
+             1.0
+            ]
+           },
+           {
+            "interface": "door_knuckle_on_pin",
+            "side": "base",
+            "kind": "cylinder",
+            "status": "resolved",
+            "solid": "@1:hinge_pin",
+            "area_mm2": 848.23,
+            "member": "hinge_pin",
+            "z_extent_mm": [
+             5.0,
+             95.0
+            ],
+            "radius_mm": 1.5,
+            "axis_point_mm": [
+             125.0,
+             -2.0,
+             0.0
+            ],
+            "axis_direction": [
+             0.0,
+             0.0,
+             1.0
+            ]
+           }
+          ]
+         },
+         "rebinds": []
+        }
+       },
+       "proof": {
+        "required": "nominal",
+        "obtained": "none",
+        "complete": false
+       },
+       "gate": {
+        "pass_allowed": false,
+        "blocking": [],
+        "verified_failure": null,
+        "unverified_failure": null,
+        "checker_pass_allowed": true
+       },
+       "semantic_sha256": "54e46b41c6a205949d0937cc9f244b50467072387a808675b06b841f1b2a0075",
+       "binding_sha256": "bd44f37beaf76697621f03624b53f85d77fa711984426498666934c7bcbee277",
+       "definition_sha256": "9e9e5c2441eeb64af95ab050138639842abacc1cc7f90ecb3a1597a718a9917d"
+      },
+      "witnesses": [
+       {
+        "id": "earth_screw_service/swing_door/start_volume",
+        "kind": "start_volume",
+        "family": "swing",
+        "rule": "earth_screw_service/swing_door",
+        "item": "@1:door | @1:enclosure",
+        "source": "result.start.common_volume_mm3",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_source.step",
+          "sha256": "ddb6d60b9a18db12659f291a4ab9e93da8bba2c8c859fe0234c845b4c7996ffa",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:door"
+         ],
+         "parts": [
+          {
+           "solid": "@1:door",
+           "face_index": null,
+           "cell": null
+          }
+         ]
+        },
+        "obstacle": {
+         "solids": [
+          "@1:enclosure",
+          "@1:hinge_pin"
+         ],
+         "parts": [
+          {
+           "solid": "@1:enclosure",
+           "face_index": null,
+           "cell": null,
+           "member": "enclosure"
+          },
+          {
+           "solid": "@1:hinge_pin",
+           "face_index": null,
+           "cell": null,
+           "member": "hinge_pin"
+          }
+         ],
+         "member": null,
+         "base_member": null,
+         "other_member": null,
+         "members": [
+          "enclosure",
+          "hinge_pin"
+         ]
+        },
+        "separators": {
+         "separators": [],
+         "axis": {
+          "point_mm": [
+           125.0,
+           -2.0,
+           0.0
+          ],
+          "direction": [
+           0.0,
+           0.0,
+           1.0
+          ]
+         }
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm; theta = right-hand rotation about the hinge axis from the CAD pose, degrees; angle intervals are written ascending [lo, hi] as sets, and 'first' means first in traversal order from from_deg towards to_deg (P10-E1 8)",
+         "angle_deg": 0.0,
+         "rotations": [
+          {
+           "point_mm": [
+            125.0,
+            -2.0,
+            0.0
+           ],
+           "axis": [
+            0.0,
+            0.0,
+            1.0
+           ],
+           "angle_deg": 0.0,
+           "solids": [
+            "@1:door"
+           ],
+           "pose": "swing"
+          }
+         ]
+        },
+        "measure": [
+         "distance",
+         "common_volume"
+        ],
+        "expected": {
+         "distance_mm": 0.0,
+         "common_volume_mm3": 0.0,
+         "claim": "no_penetration",
+         "holds": true
+        },
+        "points": {
+         "mover_xyz_mm": [
+          126.5,
+          -2.0,
+          70.0
+         ],
+         "obstacle_xyz_mm": [
+          126.5,
+          -2.0,
+          70.0
+         ]
+        },
+        "replay": "motioncheck replay RESULT.json --witness earth_screw_service/swing_door/start_volume",
+        "member": null,
+        "base_member": "enclosure",
+        "other_member": null
+       },
+       {
+        "id": "earth_screw_service/swing_door/interface_contact_door_knuckle_on_pin",
+        "kind": "interface_contact",
+        "family": "swing",
+        "rule": "earth_screw_service/swing_door",
+        "item": "@1:door | @1:enclosure",
+        "source": "result.hinge.interfaces[door_knuckle_on_pin]",
+        "inputs": [
+         {
+          "slot": 1,
+          "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_source.step",
+          "sha256": "ddb6d60b9a18db12659f291a4ab9e93da8bba2c8c859fe0234c845b4c7996ffa",
+          "role": "a"
+         }
+        ],
+        "mover": {
+         "solids": [
+          "@1:door"
+         ],
+         "parts": [
+          {
+           "solid": "@1:door",
+           "face_index": 9,
+           "cell": null
+          }
+         ]
+        },
+        "obstacle": {
+         "solids": [
+          "@1:hinge_pin"
+         ],
+         "parts": [
+          {
+           "solid": "@1:hinge_pin",
+           "face_index": 1,
+           "cell": null,
+           "member": "hinge_pin"
+          }
+         ],
+         "member": null,
+         "base_member": "hinge_pin",
+         "other_member": null
+        },
+        "separators": {
+         "separators": [],
+         "axis": {
+          "point_mm": [
+           125.0,
+           -2.0,
+           0.0
+          ],
+          "direction": [
+           0.0,
+           0.0,
+           1.0
+          ]
+         }
+        },
+        "pose": {
+         "frame": "assembly frame of input slot 1, mm; theta = right-hand rotation about the hinge axis from the CAD pose, degrees; angle intervals are written ascending [lo, hi] as sets, and 'first' means first in traversal order from from_deg towards to_deg (P10-E1 8)",
+         "angle_deg": 0.0,
+         "rotations": [
+          {
+           "point_mm": [
+            125.0,
+            -2.0,
+            0.0
+           ],
+           "axis": [
+            0.0,
+            0.0,
+            1.0
+           ],
+           "angle_deg": 0.0,
+           "solids": [
+            "@1:door"
+           ],
+           "pose": "swing"
+          }
+         ]
+        },
+        "measure": [
+         "distance"
+        ],
+        "expected": {
+         "distance_mm": 0.0,
+         "claim": "contact",
+         "holds": true,
+         "contact_area_mm2": 376.991118
+        },
+        "points": {
+         "mover_xyz_mm": [
+          126.5,
+          -2.0,
+          70.0
+         ],
+         "obstacle_xyz_mm": [
+          126.5,
+          -2.0,
+          70.0
+         ]
+        },
+        "replay": "motioncheck replay RESULT.json --witness earth_screw_service/swing_door/interface_contact_door_knuckle_on_pin",
+        "member": null,
+        "base_member": "enclosure",
+        "other_member": null
+       }
+      ],
+      "overall": "INCONCLUSIVE",
+      "semantic_sha256": "54e46b41c6a205949d0937cc9f244b50467072387a808675b06b841f1b2a0075",
+      "binding_sha256": "bd44f37beaf76697621f03624b53f85d77fa711984426498666934c7bcbee277",
+      "semantic": {
+       "definition": {
+        "kind": "swing",
+        "values": {
+         "min_clearance_mm": 0.2,
+         "band_mm": 0.005
+        },
+        "roles": {
+         "moving": [
+          {
+           "input": "a",
+           "select": [
+            "door"
+           ],
+           "many": false
+          }
+         ],
+         "base": [
+          {
+           "members": [
+            {
+             "input": "a",
+             "select": [
+              "enclosure"
+             ],
+             "many": false
+            },
+            {
+             "input": "a",
+             "select": [
+              "hinge_pin"
+             ],
+             "many": false
+            }
+           ]
+          }
+         ],
+         "obstacles": "*"
+        },
+        "tolerances": [],
+        "context": {
+         "operation": {
+          "kind": "swing",
+          "min_clearance_mm": 0.2,
+          "band_mm": 0.005,
+          "roles": {
+           "moving": [
+            {
+             "input": "a",
+             "select": [
+              "door"
+             ],
+             "many": false
+            }
+           ],
+           "base": [
+            {
+             "members": [
+              {
+               "input": "a",
+               "select": [
+                "enclosure"
+               ],
+               "many": false
+              },
+              {
+               "input": "a",
+               "select": [
+                "hinge_pin"
+               ],
+               "many": false
+              }
+             ]
+            }
+           ],
+           "obstacles": "*"
+          },
+          "hinge": {
+           "moving": {
+            "input": "a",
+            "select": [
+             "door"
+            ],
+            "many": false
+           },
+           "base": {
+            "members": [
+             {
+              "input": "a",
+              "select": [
+               "enclosure"
+              ],
+              "many": false
+             },
+             {
+              "input": "a",
+              "select": [
+               "hinge_pin"
+              ],
+              "many": false
+             }
+            ]
+           },
+           "axis_direction": [
+            0.0,
+            0.0,
+            1.0
+           ],
+           "axis_point_mm": [
+            126.0,
+            -2.0,
+            0.0
+           ],
+           "interfaces": [
+            {
+             "name": "door_knuckle_on_pin",
+             "kind": "cylinder",
+             "moving_near_mm": [
+              125.0,
+              -3.5,
+              50.0
+             ],
+             "base_near_mm": [
+              125.0,
+              -3.5,
+              50.0
+             ]
+            }
+           ]
+          },
+          "from_deg": 0.0,
+          "to_deg": 105.0
+         },
+         "state": [
+          {
+           "present": "*",
+           "remove": [],
+           "add": [],
+           "after": [],
+           "checked_by": [],
+           "assumed": 0.0
+          }
+         ],
+         "datums": {},
+         "envelopes": {}
+        }
+       },
+       "tolerance_ids": []
+      }
+     }
+    },
+    {
+     "id": "reach_earth_screw",
+     "key": "earth_screw_service/reach_earth_screw",
+     "kind": "tool_approach",
+     "state": "door_open",
+     "required": true,
+     "effective_required": true,
+     "required_by": [],
+     "basis": "declared test values: the driver tip from 60 mm before the head's top face (y -17.4, in front of the closed door) to 0.5 mm shy of it (parked); floor 0.200 mm to every solid present in the operation's state (in door_open, the door posed at 105 deg)",
+     "depends_on": [
+      "swing_door"
+     ],
+     "blocked_by": [
+      "swing_door"
+     ],
+     "prerequisites": [
+      {
+       "kind": "transition",
+       "key": "door_open/door",
+       "state": "door_open",
+       "alias": "door",
+       "change": "posed",
+       "how": "checked",
+       "credit": "unresolved",
+       "chain": [
+        "swing_door"
+       ],
+       "codes": [
+        "transition_segment_unresolved"
+       ]
+      }
+     ],
+     "prerequisite_status": "unresolved",
+     "blocked_by_transitions": [
+      "door_open/door"
+     ],
+     "assumed_prerequisites": [],
+     "result_conditional": true,
+     "verdict": "INCONCLUSIVE",
+     "overall": "INCONCLUSIVE",
+     "evaluated": false,
+     "mover": {
+      "name": "driver",
+      "key": "@env:driver",
+      "kind": "envelope",
+      "diameter_mm": 6.0,
+      "length_mm": 100.0,
+      "tip_mm": [
+       100.0,
+       42.6,
+       50.0
+      ],
+      "direction": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "basis": "declared test value: a screwdriver shank, diameter 6.0 (an upper envelope of a #2 Phillips shank), 100 mm behind the tip; the handle is not modelled, so handle access is not claimed",
+      "frame": "assembly frame of input slot 1, mm",
+      "note": "tip = centre of the leading end face at the s = 0 pose; the body extends length_mm behind the tip, opposite to the direction",
+      "shape": "cylinder"
+     },
+     "frame": {
+      "axis": "screw_axis",
+      "target": "screw_head_top",
+      "origin_mm": [
+       100.0,
+       42.6,
+       50.0
+      ],
+      "direction": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "frame": "assembly frame of input slot 1, mm",
+      "origin_note": "tip position at s = 0: where the axis meets the target"
+     },
+     "path": {
+      "from_mm": -60.0,
+      "to_mm": -0.5,
+      "direction": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     "condition": {
+      "min_clearance_mm": 0.2,
+      "band_mm": 0.005,
+      "stop": null
+     },
+     "datums": [
+      {
+       "id": "screw_axis",
+       "kind": "axis",
+       "source": "measured",
+       "point_mm": [
+        100.0,
+        43.8,
+        50.0
+       ],
+       "status": "resolved",
+       "measured_on": {
+        "alias": "screw",
+        "solid": "@1:screw",
+        "face_index": 0,
+        "radius_mm": 2.75,
+        "distance_from_near_mm": 0.0,
+        "faces_on_axis": 1
+       },
+       "message": "measured: axis of the radius-2.7500 mm cylinder of @1:screw (face 0), 0.0000 mm from near_mm",
+       "basis": null,
+       "declared": {
+        "kind": "axis",
+        "source": "measured",
+        "part": "screw",
+        "feature": "cylinder",
+        "radius_mm": 2.75,
+        "near_mm": [
+         100.0,
+         43.8,
+         50.0
+        ],
+        "direction": [
+         0.0,
+         1.0,
+         0.0
+        ]
+       },
+       "direction": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "role": "axis"
+      },
+      {
+       "id": "screw_head_top",
+       "kind": "plane",
+       "source": "measured",
+       "point_mm": [
+        100.0,
+        42.6,
+        50.0
+       ],
+       "status": "resolved",
+       "measured_on": {
+        "alias": "screw",
+        "solid": "@1:screw",
+        "face_index": 2,
+        "radius_mm": null,
+        "distance_from_near_mm": 0.0,
+        "faces_on_plane": 1
+       },
+       "message": "measured: plane of face 2 of @1:screw, 0.0000 mm from near_mm",
+       "basis": null,
+       "declared": {
+        "kind": "plane",
+        "source": "measured",
+        "part": "screw",
+        "feature": "plane",
+        "near_mm": [
+         100.0,
+         42.6,
+         50.0
+        ],
+        "normal": [
+         0.0,
+         -1.0,
+         0.0
+        ]
+       },
+       "normal": [
+        0.0,
+        -1.0,
+        0.0
+       ],
+       "role": "target"
+      }
+     ],
+     "claims": [],
+     "claims_conditional_on": [
+      "swing_door"
+     ],
+     "not_claimed": [
+      "tip engagement",
+      "hand/handle access",
+      "thread engagement",
+      "force",
+      "deformation",
+      "any body beyond envelope driver (cylinder 6 x 100 mm): the rest of the tool, the handle and the hand"
+     ],
+     "requirement": {
+      "id": "earth_screw_service/reach_earth_screw",
+      "kind": "insertion",
+      "definition": {
+       "requirement": {
+        "band_mm": 0.005,
+        "basis": "declared test values: the driver tip from 60 mm before the head's top face (y -17.4, in front of the closed door) to 0.5 mm shy of it (parked); floor 0.200 mm to every solid present in the operation's state (in door_open, the door posed at 105 deg)",
+        "direction": [
+         0.0,
+         1.0,
+         0.0
+        ],
+        "id": "earth_screw_service/reach_earth_screw",
+        "kind": "insertion",
+        "min_clearance_mm": 0.2,
+        "moving": "driver",
+        "obstacles": "*",
+        "start_mm": -60.0,
+        "travel_mm": 59.5
+       },
+       "parts": {
+        "driver": {
+         "envelope": "driver"
+        }
+       },
+       "tolerances": []
+      },
+      "definition_sha256": "156cf96e70ce92a6b78e5e77ce5d7fea71297b94ccc791be80fa402223303c86",
+      "basis": "declared test values: the driver tip from 60 mm before the head's top face (y -17.4, in front of the closed door) to 0.5 mm shy of it (parked); floor 0.200 mm to every solid present in the operation's state (in door_open, the door posed at 105 deg)",
+      "parts": {
+       "moving": [
+        "driver"
+       ],
+       "obstacles": "*"
+      },
+      "verdict": "INCONCLUSIVE",
+      "evaluated": false,
+      "reasons": [
+       {
+        "code": "pose_unresolved",
+        "status": "INCONCLUSIVE",
+        "alias": "door",
+        "state": "door_open",
+        "hinge": "door_hinge",
+        "message": "state door_open poses door at 105 deg about hinge door_hinge, whose axis cannot be resolved on this revision: hinge_not_coaxial: hinge door_hinge: the declared axis_point_mm [126.0, -2.0, 0.0] is 1.000000 mm from the measured axis (limit 0.5 mm)",
+        "next_step": "fix the hinge's cylinder interface (near points, faces on the axis) or the declared axis point (P10-E1 10)",
+        "rule": "earth_screw_service/reach_earth_screw",
+        "blocks": [
+         "nominal",
+         "tolerance"
+        ]
+       }
+      ],
+      "margin": null,
+      "items": [],
+      "summary": {
+       "headline": "earth_screw_service/reach_earth_screw (insertion): INCONCLUSIVE",
+       "lines": [
+        "earth_screw_service/reach_earth_screw (insertion): INCONCLUSIVE",
+        "cannot PASS: pose_unresolved: state door_open poses door at 105 deg about hinge door_hinge, whose axis cannot be resolved on this revision: hinge_not_coaxial: hinge door_hinge: the declared axis_point_mm [126.0, -2.0, 0.0] is 1.000000 mm from the measured axis (limit 0.5 mm)",
+        "basis: declared test values: the driver tip from 60 mm before the head's top face (y -17.4, in front of the closed door) to 0.5 mm shy of it (parked); floor 0.200 mm to every solid present in the operation's state (in door_open, the door posed at 105 deg)"
+       ]
+      },
+      "tolerance": null,
+      "result": null,
+      "sections": [],
+      "seconds": 0.0,
+      "tolerance_skipped": false,
+      "witnesses": [],
+      "overall": "INCONCLUSIVE",
+      "semantic_sha256": "77296914680fb9ee7eece9afaf4950fb7313be65ef03e87bfedbc549adf339db",
+      "binding_sha256": "1be36d34d44a20ab06a55754ec01d1329cb2021649c1f8ea96649e35d1e48107",
+      "semantic": {
+       "definition": {
+        "kind": "insertion",
+        "values": {
+         "direction": [
+          0.0,
+          1.0,
+          0.0
+         ],
+         "start_mm": -60.0,
+         "travel_mm": 59.5,
+         "min_clearance_mm": 0.2,
+         "band_mm": 0.005
+        },
+        "roles": {
+         "tool": [
+          {
+           "envelope": "driver"
+          }
+         ],
+         "obstacles": "*"
+        },
+        "tolerances": [],
+        "context": {
+         "operation": {
+          "kind": "tool_approach",
+          "min_clearance_mm": 0.2,
+          "band_mm": 0.005,
+          "roles": {
+           "obstacles": "*"
+          },
+          "from_mm": -60.0,
+          "to_mm": -0.5,
+          "axis": "axis",
+          "target": "target"
+         },
+         "state": [
+          {
+           "present": "*",
+           "remove": [],
+           "add": [],
+           "after": [],
+           "checked_by": [],
+           "assumed": 0.0
+          },
+          {
+           "present": null,
+           "remove": [],
+           "add": [],
+           "after": [],
+           "checked_by": [
+            "earth_screw_service/swing_door"
+           ],
+           "assumed": 0.0,
+           "pose": {
+            "door": {
+             "hinge": {
+              "moving": {
+               "input": "a",
+               "select": [
+                "door"
+               ],
+               "many": false
+              },
+              "base": {
+               "members": [
+                {
+                 "input": "a",
+                 "select": [
+                  "enclosure"
+                 ],
+                 "many": false
+                },
+                {
+                 "input": "a",
+                 "select": [
+                  "hinge_pin"
+                 ],
+                 "many": false
+                }
+               ]
+              },
+              "axis_direction": [
+               0.0,
+               0.0,
+               1.0
+              ],
+              "axis_point_mm": [
+               126.0,
+               -2.0,
+               0.0
+              ],
+              "interfaces": [
+               {
+                "name": "door_knuckle_on_pin",
+                "kind": "cylinder",
+                "moving_near_mm": [
+                 125.0,
+                 -3.5,
+                 50.0
+                ],
+                "base_near_mm": [
+                 125.0,
+                 -3.5,
+                 50.0
+                ]
+               }
+              ]
+             },
+             "angle_deg": 105.0
+            }
+           }
+          }
+         ],
+         "datums": {
+          "axis": {
+           "kind": "axis",
+           "source": "measured",
+           "part": {
+            "input": "a",
+            "select": [
+             "screw"
+            ],
+            "many": false
+           },
+           "feature": "cylinder",
+           "radius_mm": 2.75,
+           "near_mm": [
+            100.0,
+            43.8,
+            50.0
+           ],
+           "direction": [
+            0.0,
+            1.0,
+            0.0
+           ]
+          },
+          "target": {
+           "kind": "plane",
+           "source": "measured",
+           "part": {
+            "input": "a",
+            "select": [
+             "screw"
+            ],
+            "many": false
+           },
+           "feature": "plane",
+           "near_mm": [
+            100.0,
+            42.6,
+            50.0
+           ],
+           "normal": [
+            0.0,
+            -1.0,
+            0.0
+           ]
+          }
+         },
+         "envelopes": {
+          "tool": {
+           "kind": "cylinder",
+           "diameter_mm": 6.0,
+           "length_mm": 100.0
+          }
+         }
+        }
+       },
+       "tolerance_ids": []
+      },
+      "record": {
+       "schema": 1,
+       "rule": "earth_screw_service/reach_earth_screw",
+       "frame": {
+        "units": "mm",
+        "inputs": [
+         {
+          "role": "a",
+          "slot": 1,
+          "file": "/opt/motioncheck/app/workbench/examples/enclosure/enclosure/enclosure_source.step",
+          "sha256": "ddb6d60b9a18db12659f291a4ab9e93da8bba2c8c859fe0234c845b4c7996ffa"
+         }
+        ],
+        "datums": [
+         {
+          "id": "screw_axis",
+          "kind": "axis",
+          "source": "measured",
+          "point_mm": [
+           100.0,
+           43.8,
+           50.0
+          ],
+          "status": "resolved",
+          "measured_on": {
+           "alias": "screw",
+           "solid": "@1:screw",
+           "face_index": 0,
+           "radius_mm": 2.75,
+           "distance_from_near_mm": 0.0,
+           "faces_on_axis": 1
+          },
+          "message": "measured: axis of the radius-2.7500 mm cylinder of @1:screw (face 0), 0.0000 mm from near_mm",
+          "basis": null,
+          "declared": {
+           "kind": "axis",
+           "source": "measured",
+           "part": "screw",
+           "feature": "cylinder",
+           "radius_mm": 2.75,
+           "near_mm": [
+            100.0,
+            43.8,
+            50.0
+           ],
+           "direction": [
+            0.0,
+            1.0,
+            0.0
+           ]
+          },
+          "direction": [
+           0.0,
+           1.0,
+           0.0
+          ],
+          "role": "axis"
+         },
+         {
+          "id": "screw_head_top",
+          "kind": "plane",
+          "source": "measured",
+          "point_mm": [
+           100.0,
+           42.6,
+           50.0
+          ],
+          "status": "resolved",
+          "measured_on": {
+           "alias": "screw",
+           "solid": "@1:screw",
+           "face_index": 2,
+           "radius_mm": null,
+           "distance_from_near_mm": 0.0,
+           "faces_on_plane": 1
+          },
+          "message": "measured: plane of face 2 of @1:screw, 0.0000 mm from near_mm",
+          "basis": null,
+          "declared": {
+           "kind": "plane",
+           "source": "measured",
+           "part": "screw",
+           "feature": "plane",
+           "near_mm": [
+            100.0,
+            42.6,
+            50.0
+           ],
+           "normal": [
+            0.0,
+            -1.0,
+            0.0
+           ]
+          },
+          "normal": [
+           0.0,
+           -1.0,
+           0.0
+          ],
+          "role": "target"
+         }
+        ],
+        "envelopes": [
+         {
+          "name": "driver",
+          "key": "@env:driver",
+          "kind": "cylinder",
+          "diameter_mm": 6.0,
+          "length_mm": 100.0,
+          "tip_mm": [
+           100.0,
+           42.6,
+           50.0
+          ],
+          "direction": [
+           0.0,
+           1.0,
+           0.0
+          ],
+          "basis": "declared test value: a screwdriver shank, diameter 6.0 (an upper envelope of a #2 Phillips shank), 100 mm behind the tip; the handle is not modelled, so handle access is not claimed",
+          "frame": "assembly frame of input slot 1, mm",
+          "note": "tip = centre of the leading end face at the s = 0 pose; the body extends length_mm behind the tip, opposite to the direction"
+         }
+        ],
+        "state": {
+         "id": "door_open",
+         "from": "closed",
+         "present_solids": 5,
+         "present": null,
+         "removed": [],
+         "added": [],
+         "after": [],
+         "after_keys": [],
+         "chain": [
+          "closed",
+          "door_open"
+         ],
+         "actions": [],
+         "unresolved": [],
+         "posed": [
+          {
+           "state": "door_open",
+           "alias": "door",
+           "hinge": "door_hinge",
+           "angle_deg": 105.0,
+           "solids": [
+            "@1:door"
+           ],
+           "axis": null,
+           "status": "unresolved"
+          }
+         ]
+        }
+       },
+       "occurrences": [
+        {
+         "role": "tool",
+         "selection": "alias",
+         "aliases": [
+          "driver"
+         ],
+         "solids": [
+          "@env:driver"
+         ],
+         "count": 1,
+         "membership_sha256": "f317fcbdbfd8eaff670956cb62fdbc97d79d04ceb166cc49bb28791c6da1327e"
+        },
+        {
+         "role": "obstacles",
+         "selection": "*",
+         "aliases": [],
+         "solids": [
+          "@1:enclosure",
+          "@1:hinge_pin",
+          "@1:door",
+          "@1:standoff",
+          "@1:screw"
+         ],
+         "count": 5,
+         "membership_sha256": "d6f80e154f8d555da35c1e8763dc41e9ec31dade37ff22b1278239b1975e9218"
+        }
+       ],
+       "dependencies": [
+        {
+         "alias": "driver",
+         "roles": [
+          "tool"
+         ],
+         "via": [
+          "role tool"
+         ],
+         "required": true,
+         "status": "matched",
+         "identity": "modeled",
+         "state": "resolved",
+         "usable": true,
+         "irrelevant_because": null,
+         "candidate_rebind": null
+        }
+       ],
+       "tolerances": {
+        "declared": [],
+        "applicable": [],
+        "applied": [],
+        "not_applied": [],
+        "out_of_scope": []
+       },
+       "binding": {
+        "pinned": false,
+        "sha256": "1be36d34d44a20ab06a55754ec01d1329cb2021649c1f8ea96649e35d1e48107",
+        "pinned_sha256": null,
+        "changes": [],
+        "rebinds": [],
+        "accepted": [],
+        "current": {
+         "rule": "earth_screw_service/reach_earth_screw",
+         "roles": {
+          "tool": [
+           {
+            "key": "@env:driver",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 2827.4334,
+             "extents_mm": [
+              6.0,
+              100.0,
+              6.0
+             ],
+             "centroid_mm": [
+              100.0,
+              -7.4,
+              50.0
+             ]
+            }
+           }
+          ],
+          "obstacles": [
+           {
+            "key": "@1:enclosure",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 113513.8876,
+             "extents_mm": [
+              129.0,
+              66.0,
+              100.0
+             ],
+             "centroid_mm": [
+              62.426,
+              36.997,
+              50.0
+             ]
+            }
+           },
+           {
+            "key": "@1:hinge_pin",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 636.1725,
+             "extents_mm": [
+              3.0,
+              3.0,
+              90.0
+             ],
+             "centroid_mm": [
+              125.0,
+              -2.0,
+              50.0
+             ]
+            }
+           },
+           {
+            "key": "@1:door",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 37859.5379,
+             "extents_mm": [
+              129.0,
+              8.0,
+              100.0
+             ],
+             "centroid_mm": [
+              63.1771,
+              -1.9045,
+              50.0
+             ]
+            }
+           },
+           {
+            "key": "@1:standoff",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 405.2655,
+             "extents_mm": [
+              7.0,
+              12.0,
+              7.0
+             ],
+             "centroid_mm": [
+              100.0,
+              51.2791,
+              50.0
+             ]
+            }
+           },
+           {
+            "key": "@1:screw",
+            "fingerprint": {
+             "solids": 1,
+             "volume_mm3": 113.5686,
+             "extents_mm": [
+              5.5,
+              10.4,
+              5.5
+             ],
+             "centroid_mm": [
+              100.0,
+              46.3892,
+              50.0
+             ]
+            }
+           }
+          ]
+         },
+         "tolerances": [],
+         "datums": [
+          {
+           "id": "screw_axis",
+           "kind": "axis",
+           "source": "measured",
+           "status": "resolved",
+           "point_mm": [
+            100.0,
+            43.8,
+            50.0
+           ],
+           "direction": [
+            0.0,
+            1.0,
+            0.0
+           ]
+          },
+          {
+           "id": "screw_head_top",
+           "kind": "plane",
+           "source": "measured",
+           "status": "resolved",
+           "point_mm": [
+            100.0,
+            42.6,
+            50.0
+           ],
+           "normal": [
+            0.0,
+            -1.0,
+            0.0
+           ]
+          }
+         ],
+         "context": {
+          "datums": [
+           {
+            "id": "screw_axis",
+            "role": "axis",
+            "status": "resolved",
+            "point_mm": [
+             100.0,
+             43.8,
+             50.0
+            ],
+            "direction": [
+             0.0,
+             1.0,
+             0.0
+            ]
+           },
+           {
+            "id": "screw_head_top",
+            "role": "target",
+            "status": "resolved",
+            "point_mm": [
+             100.0,
+             42.6,
+             50.0
+            ],
+            "normal": [
+             0.0,
+             -1.0,
+             0.0
+            ]
+           }
+          ],
+          "state": {
+           "id": "door_open",
+           "present": [
+            "@1:enclosure",
+            "@1:hinge_pin",
+            "@1:door",
+            "@1:standoff",
+            "@1:screw"
+           ],
+           "removed": {},
+           "added": {},
+           "posed": [
+            {
+             "state": "door_open",
+             "alias": "door",
+             "hinge": "door_hinge",
+             "angle_deg": 105.0,
+             "status": "unresolved",
+             "axis_point_mm": null,
+             "axis_direction": null,
+             "z_extent_mm": null
+            }
+           ]
+          },
+          "envelope": {
+           "name": "driver",
+           "tip_mm": [
+            100.0,
+            42.6,
+            50.0
+           ],
+           "direction": [
+            0.0,
+            1.0,
+            0.0
+           ]
+          }
+         },
+         "rebinds": []
+        }
+       },
+       "proof": {
+        "required": "nominal",
+        "obtained": "none",
+        "complete": false
+       },
+       "gate": {
+        "pass_allowed": false,
+        "blocking": [
+         {
+          "code": "pose_unresolved",
+          "status": "INCONCLUSIVE",
+          "alias": "door",
+          "state": "door_open",
+          "hinge": "door_hinge",
+          "message": "state door_open poses door at 105 deg about hinge door_hinge, whose axis cannot be resolved on this revision: hinge_not_coaxial: hinge door_hinge: the declared axis_point_mm [126.0, -2.0, 0.0] is 1.000000 mm from the measured axis (limit 0.5 mm)",
+          "next_step": "fix the hinge's cylinder interface (near points, faces on the axis) or the declared axis point (P10-E1 10)",
+          "rule": "earth_screw_service/reach_earth_screw",
+          "blocks": [
+           "nominal",
+           "tolerance"
+          ]
+         }
+        ],
+        "verified_failure": null,
+        "unverified_failure": null
+       },
+       "semantic_sha256": "77296914680fb9ee7eece9afaf4950fb7313be65ef03e87bfedbc549adf339db",
+       "binding_sha256": "1be36d34d44a20ab06a55754ec01d1329cb2021649c1f8ea96649e35d1e48107",
+       "definition_sha256": "156cf96e70ce92a6b78e5e77ce5d7fea71297b94ccc791be80fa402223303c86"
+      }
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "kind": "envelope",
+     "envelope": "driver",
+     "basis": "declared test value: a screwdriver shank, diameter 6.0 (an upper envelope of a #2 Phillips shank), 100 mm behind the tip; the handle is not modelled, so handle access is not claimed",
+     "text": "envelope driver: modeled cylinder 6 x 100 mm (declared value: declared test value: a screwdriver shank, diameter 6.0 (an upper envelope of a #2 Phillips shank), 100 mm behind the tip; the handle is not modelled, so handle access is not claimed)"
+    },
+    {
+     "kind": "pose",
+     "text": "every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation"
+    }
+   ],
+   "summary": {
+    "headline": "procedure earth_screw_service: INCONCLUSIVE",
+    "lines": [
+     "procedure earth_screw_service: INCONCLUSIVE",
+     "door_open: door posed, checked by swing_door: unresolved (segment swing_door is INCONCLUSIVE)",
+     "assumed: envelope driver: modeled cylinder 6 x 100 mm (declared value: declared test value: a screwdriver shank, diameter 6.0 (an upper envelope of a #2 Phillips shank), 100 mm behind the tip; the handle is not modelled, so handle access is not claimed)",
+     "assumed: every pose is the CAD pose of the input files unless an operation moves the part; motion is rigid, straight-line, without rotation",
+     "first unresolved: swing_door (swing, state closed): hinge_not_coaxial",
+     "  swing_door (swing, state closed): INCONCLUSIVE",
+     "  reach_earth_screw (tool_approach, state door_open): INCONCLUSIVE [blocked by swing_door] [prerequisites unresolved: door_open/door]"
+    ]
+   }
+  }
+ ],
+ "verdict": {
+  "nominal": null,
+  "tolerance": null,
+  "overall": "INCONCLUSIVE",
+  "procedures": "INCONCLUSIVE"
+ },
+ "summary": {
+  "headline": "Hinged enclosure, control 5b: a declared axis 1 mm off the modelled hinge (synthetic): INCONCLUSIVE (nominal n/a)",
+  "lines": [
+   "Hinged enclosure, control 5b: a declared axis 1 mm off the modelled hinge (synthetic): INCONCLUSIVE (nominal n/a)",
+   "procedure earth_screw_service: INCONCLUSIVE",
+   "part identities are not pinned: run `motioncheck project pin` once, so a re-export that renames or reorders parts is flagged"
+  ]
+ },
+ "seconds": 0.2
+}

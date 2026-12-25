@@ -1,0 +1,2 @@
+ca0d80083bba28130bc227a98e83890ba9f03a4e55518226c45b5ea9d6dbddd1  tests/expected/phase15_examples.json
+sealed 2026-12-20T19:59:09Z by the Phase 15 lead before the rewritten runner's first run (values from make_quickstart.py dimensions, not from any engine output)

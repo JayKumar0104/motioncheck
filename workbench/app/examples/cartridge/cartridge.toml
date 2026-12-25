@@ -1,0 +1,72 @@
+# MotionCheck sensor-cartridge example (examples/cartridge/README.md): a removable sensor cartridge pulled straight
+# out of its keyed enclosure. Every value is a declared test value. Expected outcomes were derived from the geometry
+# (motioncheck-core examples/cartridge/make_cartridge.py) and sealed before any run: expected.json.
+#
+# - keepout: the sensor window keeps 0.5 mm from the bezel at the installed pose (window 1.00 mm below it).
+#   Expected PASS in both revisions.
+# - extract: the whole cartridge is pulled 50 mm straight out along +X, against a declared 0.3 mm floor.
+#   Revision A (cartridge_revA.step): the latch boss hangs 3.20 mm below the bezel. The connector passes 0.20 mm under
+#   it (first violation, s = 1.783 mm) and the taller shield can runs into it (contact at s = 10.0 mm); both ends of
+#   the stroke are clear. Expected FAIL.
+#   Revision B (cartridge_revB.step): one edit, latch boss height 3.20 -> 2.40 mm; the shield can passes 0.50 mm under
+#   it. Expected PASS.
+# - The key rail is the cartridge's sliding support (its keyway roof rests on it): excluded from the move with that
+#   reason; it is not an obstacle the cartridge must clear.
+#
+#   bin/motioncheck project check cartridge.toml --out revA.json
+#   bin/motioncheck project check cartridge.toml --input a=cartridge_revB.step --out revB.json
+# The borderline rear-gap question is a separate project (cartridge_borderline.toml) so that revision B's headline
+# stays a clear PASS.
+[project]
+name = "MotionCheck sensor-cartridge example: extraction past the latch boss"
+units = "mm"
+
+[inputs]
+a = "cartridge_revA.step"
+
+[parts]
+housing    = { input = "a", select = "housing" }
+bezel      = { input = "a", select = "bezel" }
+latch_boss = { input = "a", select = "latch_boss" }
+key_rail   = { input = "a", select = "key_rail" }
+sled       = { input = "a", select = "sled" }
+sensor     = { input = "a", select = "sensor" }
+window     = { input = "a", select = "window" }
+connector  = { input = "a", select = "connector" }
+shield_can = { input = "a", select = "shield_can" }
+
+[groups.cartridge]
+members = ["sled", "sensor", "window", "connector", "shield_can"]
+basis = "the removable cartridge: these five solids move together"
+
+[[requirement]]
+id = "keepout"
+kind = "clearance"
+parts = ["window"]
+against = ["bezel"]
+min_clearance_mm = 0.5
+band_mm = 0.005
+basis = "declared test value: the sensor window keeps 0.5 mm from the bezel at the installed pose"
+
+[[state]]
+id = "assembled"
+present = "*"
+basis = "every part at its drawn (installed) pose"
+
+[[procedure]]
+id = "service"
+basis = "sensor-cartridge example: pull the cartridge straight out of its bay"
+
+[[procedure.operation]]
+id = "extract"
+state = "assembled"
+kind = "move"
+moving = "cartridge"
+direction = [1, 0, 0]
+from_mm = 0.0
+to_mm = 50.0
+min_clearance_mm = 0.3
+band_mm = 0.005
+obstacles = "*"
+exclude = ["key_rail"]
+basis = "declared test values: 50 mm along +X from the installed pose until the cartridge is clear of the bay; floor 0.300 mm; the key rail is the sliding support (excluded)"

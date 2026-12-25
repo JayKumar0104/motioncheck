@@ -1,0 +1,4 @@
+#!/bin/sh
+# motioncheck-ecad command line: bin/mcecad --help
+here="$(cd "$(dirname "$0")" && pwd)"
+exec "$here/py" -m mcecad "$@"
