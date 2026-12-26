@@ -54,9 +54,7 @@ def mcad_board(ctx: Ctx, parts: dict, cfg: dict) -> CheckResult:
         boxes = []
         for p, _ in hits:
             s = sol[p]
-            corners = [(x, y, z) for x in (s.bbox[0], s.bbox[3]) for y in (s.bbox[1], s.bbox[4]) for z in (s.bbox[2], s.bbox[5])]
-            loc = np.array([occ.apply(Tinv, c) for c in corners])
-            boxes.append((*loc.min(0), *loc.max(0)))
+            boxes.append(occ.bbox(occ.moved(s.shape, Tinv)))                 # (a box of a box would be too large when the board stands turned in the assembly)
         theirs = occ.box_union(boxes)
         dev = max(abs(mine[i] - theirs[i]) for i in (0, 1, 3, 4))
         dz = max(abs(mine[2] - theirs[2]), abs(mine[5] - theirs[5]))
@@ -213,8 +211,8 @@ def mates(ctx: Ctx, mates_cfg: list) -> CheckResult:
         Tinv = np.linalg.inv(ctx.T)
         corners = []
         for s in sol:
-            corners += [occ.apply(Tinv, (x, y, z)) for x in (s.bbox[0], s.bbox[3]) for y in (s.bbox[1], s.bbox[4])
-                        for z in (s.bbox[2], s.bbox[5])]
+            q = occ.bbox(occ.moved(s.shape, Tinv))
+            corners += [(x, y, z) for x in (q[0], q[3]) for y in (q[1], q[4]) for z in (q[2], q[5])]
         C = np.array(corners)
         mref = m.get("module_ref", {})
         m_axis = float(np.min(C @ a)) + float(mref.get("axis_offset_mm", 0.0))
@@ -235,13 +233,17 @@ def mates(ctx: Ctx, mates_cfg: list) -> CheckResult:
         lt = float(m.get("lateral_tolerance_mm", 0.25))
         f.requirement = {"engagement_mm": [lo, hi], "lateral_tolerance_mm": lt, "basis": m.get("basis", "declared")}
         f.evidence = {"class": "exact" if not bref and not mref else "declared"}
-        bad = []
-        if lo is not None and engage < lo - ctx.band:
+        bad, close = [], []
+        for what, v, a_, b_ in [("engagement", engage, lo, hi)] + [("lateral offset", e, -lt, lt) for e in lat_err]:
+            room = min(v - a_ if a_ is not None else math.inf, b_ - v if b_ is not None else math.inf)
+            if room < ctx.u_reg - 1e-6:                                  # outside its limits by less than the band, or by less than the registration may be off
+                close.append(f"{what} {v:+.4f} mm is not certain to be within [{a_}, {b_}] mm")
+        if lo is not None and engage < lo - ctx.band - ctx.u_reg:
             bad.append(f"engagement {engage:.3f} mm below {lo} mm")
-        if hi is not None and engage > hi + ctx.band:
+        if hi is not None and engage > hi + ctx.band + ctx.u_reg:
             bad.append(f"engagement {engage:.3f} mm above {hi} mm")
         for v, e in zip(lat_axes, lat_err):
-            if abs(e) > lt + ctx.band:
+            if abs(e) > lt + ctx.band + ctx.u_reg:
                 bad.append(f"lateral offset {e:+.3f} mm along board {list(map(int, v))} (tolerance {lt} mm)")
         if bad:
             f.verdict = "FAIL" if not m.get("unverified_datums") else "INCONCLUSIVE"
@@ -251,6 +253,16 @@ def mates(ctx: Ctx, mates_cfg: list) -> CheckResult:
                 f.reason("unverified_datums", m["unverified_datums"])
             f.action = f"move the module or the connector so that the {name} datums agree"
         else:
+            open_ = [(x, "near_threshold") for x in close]
+            if unmatched:
+                open_.append((f"no assembly solid matches {unmatched}", "selector_unmatched"))
+            if face_from == "model" and comp is not None and comp.bodies and comp.evidence != "exact":
+                open_.append((f"the mating face of {ref} is taken from geometry that is only {comp.evidence}", "approximate_geometry"))
+            for said, code in open_:
+                f.verdict = "INCONCLUSIVE"
+                f.reason(code, said)
+            if lo is None:
+                f.reason("no_minimum", "no engagement_mm is declared, so how deep the two engage is measured and not judged")
             f.reason("in_range", f"engagement {engage:.3f} mm, lateral offsets {', '.join(f'{e:+.3f}' for e in lat_err)} mm")
             if m.get("unverified_datums"):
                 f.verdict = "INCONCLUSIVE"

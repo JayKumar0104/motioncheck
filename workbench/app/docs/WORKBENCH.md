@@ -71,8 +71,9 @@ Sensor cartridge (`examples/cartridge`: rev A FAIL, rev B PASS), Sensor pod, Fie
 - **Unsaved edits.** An unsaved requirement edit (or stack draft) reads *unsaved changes* beside the project's name, from the
   first typed character; opening another project or example, or closing the project, asks first. An open form belongs to the project and to the check
   that it was opened for: it closes when another project opens, and is never saved into that one, also when both have a check of the same name. When
-  the project's file was changed in another window, a form that is open keeps its old values, also beside "Saved." (a known error), until you type or open the
-  check again. Then *Save* is refused, and *Reload the project* shows the new values and discards what you typed. Nothing is overwritten.
+  the project's file was changed in another window, a form in which nothing was typed takes the new
+  values by itself within two seconds. Otherwise the form says what the file has and what you typed, and asks: *Show the saved values*, or *Keep what I typed*. *Save* is
+  off until then. Nothing is overwritten.
 - **Keyboard.** Every control shows a focus ring; Tab follows the screen from the menus on. In the menus the arrow keys move, a letter goes to the
   next entry that begins with it, and an entry that cannot run says why. Escape leaves one thing at a time: the dialog (focus returns to what opened it), the
   tool, the cut, the selection, the finding. Cmd-Z brings back hidden, isolated and see-through parts, and takes back changes in an open check.
@@ -344,11 +345,11 @@ arrow keys for the movement, Cmd-Return run the checks, Cmd-S save, Cmd-K find a
    drawn as a dimension with what is needed. It is measured at that position when the parts have come to rest; the text says whether it is proven to be exact. Only a gap between two parts is measured like
    this: for a screw in its hole or the gap under a board the place is marked, and the numbers are the run's. At a place without a recorded number the limit is named only where it is known: a lift-off asks for less near its seat. **First violation** (or
    *First contact*, when the parts meet there) and **Smallest measured gap** (**No gap left**, when the parts overlap there) go to the two places worth looking at; a failed
-   movement opens at the place that decides: where the row of the result lies that has the verdict. A move that fails only with its tolerances can open at another pair (a known error; the list is in `KNOWN_ISSUES.md`). A gap that passes beside a failure, of other parts or at another place, is called **Smallest gap elsewhere**; **Section here** cuts through the gap.
+   movement opens at the place that decides: where the row of the result lies that has the verdict. For a move that fails only with its tolerances, that is the pair of the tolerance case. A gap that passes beside a failure, of other parts or at another place, is called **Smallest gap elsewhere**; **Section here** cuts through the gap.
    A distance that reads 0 is called an overlap only when the run has found a common volume, or one part inside the other. Otherwise it says "touching, or at most 0.0001 mm apart": up to that distance the
    checker speaks of a contact and writes 0. Where the parts overlap, no missing distance is given: how far two parts are inside each other is not a gap that was measured. What the run recorded is
    named: the common volume (sampled), what is missing over the whole stretch, and the amount that a PASS needs. **What would help** has a suggestion for each
-   pair that violates the requirement, and says which pair has none. After a failed lift-off, slide or hinge there is no such list, and nothing says so (a known error). The amount is worked out for a PASS, and its sentence says
+   pair that violates the requirement, and says which pair has none. After a failed lift-off, slide or hinge there is no such list, and the report says so. The amount is worked out for a PASS, and its sentence says
    what it is made of: what is missing, and what the proof costs. It is for the one face that is named: in a slot the other side can be just as close.
    Where that is not known, the amount only reaches the
    minimum, and the page says that a PASS needs more. Nobody has tried any of them. The checker's own, smaller amount is in the technical evidence.
@@ -357,7 +358,8 @@ arrow keys for the movement, Cmd-Return run the checks, Cmd-S save, Cmd-K find a
 11. **Check a revision.** **Check a revised STEP…** in the finding: choose the export. It is checked against the same requirements and compared with the result on
     screen. Such a run is a **trial**: a full calculation of that file, without guaranteed values until the file belongs to the project. **Make it the project's file and
     run** does all of it: the file is copied into `inputs/`, the requirements stay unchanged, and the checks run again, compared with the last result of another
-    file. When a project is opened again its own newest result comes first, and a later trial is named beside it. A STEP file that is opened with **Open…** while a
+    file. The project's page (click the
+    project's name) keeps a note, "Tried last", with **Make it the project's file**, which takes the file over without a run, and **Drop it**. *Run checks* uses the project's own file either way. When a project is opened again its own newest result comes first, and a later trial is named beside it. A STEP file that is opened with **Open…** while a
     project is open is asked about: by itself (the project is closed), or as a revised file of the project.
 12. **Compare.** The same requirement stands side by side, before and after, with the room on each side, as recorded: a requirement
     that now passes reads "Fail to pass, as recorded"; the program does not confirm repairs. Below it stands every pair that failed before or fails after,

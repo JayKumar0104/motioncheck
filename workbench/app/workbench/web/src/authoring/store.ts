@@ -8,7 +8,7 @@
  */
 import { create } from "zustand";
 import { api, ApiError } from "../api";
-import { afterChange, belongsTo, standsAs, type Belongs } from "./belongs";
+import { afterChange, belongsTo, type Belongs } from "./belongs";
 import type { Highlight, Mat4, Motion, PickEvent, Vec3 } from "../contract";
 import { rotation, translation } from "../poses";
 import {
@@ -33,7 +33,7 @@ import {
   revalidateOpen,
   runProjectCheck,
 } from "../store";
-import { basename } from "../format";
+import { basename, dirname } from "../format";
 import { FORMS, blankSpec, parseQuantity, type PartRoleDef } from "./forms";
 import { resolveSelectors } from "../store/logic";
 import { asMeasurement, atRest, closest, leftOut, NO_GAP, noPreview, positions, provenAll, type GapPreview } from "./sample";
@@ -136,17 +136,60 @@ useAuthoring.subscribe((s, before) => {
   if (what === "close") {
     cancelEdit();
     // the user was asked before a project is left. What was typed after that, while the other one was being read, is kept for its own project (mc.draft.v1)
-    if (ed.dirty) toast("warn", `The unsaved edit of ${ed.spec.id} belongs to ${basename(ed.on.path)}: it opens again with that project`);
+    if (ed.dirty && !ed.saving) toast("warn", `The unsaved edit of ${ed.spec.id} belongs to ${basename(ed.on.path)}: it opens again with that project`);
     return;
   }
-  if (what === "rebind") set({ editor: { ...ed, on: { ...ed.on, sha256: doc!.sha256 } } });
+  if (what === "rebind") {
+    const taken = doc!.checks.map((c) => c.id), id = ed.replace === null && taken.includes(ed.spec.id) ? freeName(ed.spec.id, taken) : ed.spec.id; // a new check whose name was given away meanwhile
+    set({ editor: { ...ed, on: { ...ed.on, sha256: doc!.sha256 }, spec: { ...ed.spec, id } } });
+  }
   if (what === "reopen") {
     const now = doc!.checks.find((c) => c.ref === ed.replace)!;
     if (!now.editable || !now.spec) return cancelEdit();
     set({ editor: blankEditor(JSON.parse(JSON.stringify(now.spec)) as Spec, ed.replace, false, belongsTo(doc!, ed.replace, ++forms)), past: [], future: [], gap: NO_GAP });
   }
-  schedulePreview(0); // what the checker said was about the other version ("hold": it says now that the file is another one, and the form offers to read it again)
+  if (what === "reopen") toast("info", `${basename(ed.on.path)} was changed: the form of ${ed.spec.id} shows the saved values now`);
+  schedulePreview(0); // what the checker said was about the other version
 });
+/** Does the open form stand against other values that another window saved for this very check, or against a check that is gone? Then nothing is sent until the user has said which count. */
+export function heldBack(ed: EditorState | null, doc: AuthoringDoc | null): { gone: boolean; now: CheckView | null } | null {
+  if (!ed || !doc || afterChange(ed, doc) !== "hold") return null;
+  const now = doc.checks.find((c) => c.ref === ed.replace) ?? null;
+  return { gone: !now, now };
+}
+/** The user's answer. "mine": the form goes on from the version that the file has now, and saving it writes over that one, knowingly (a check that is gone becomes a new one). "theirs": the typing is given up. */
+export function decideHeld(whose: "mine" | "theirs"): void {
+  const { doc, editor: ed } = get(), held = heldBack(ed, doc);
+  if (!ed || !doc || !held) return;
+  if (whose === "theirs") return held.now ? startEdit(held.now) : cancelEdit();
+  const replace = held.now ? ed.replace : null, id = held.now ? ed.spec.id : freeName(ed.spec.id, doc.checks.map((c) => c.id));
+  set({ editor: { ...ed, on: belongsTo(doc, replace, ed.on.form), replace, spec: { ...ed.spec, id }, error: null } });
+  schedulePreview(0);
+}
+
+// Browser review of rc5, documents, 7: a form that stays open reads its project's file again when that was changed by another window or an editor. Asked for when a form opens, when the window gets
+// the focus, after a save that was refused, and every two seconds while a form is open (Workbench.tsx). The folder says whether the file was written to; only then is it read.
+let looking: Promise<void> | null = null, reading: Promise<void> = Promise.resolve(), writing = 0, seen: { path: string; sha256: string; stamp: string } | null = null;
+export async function followFile(): Promise<void> {
+  const doc = get().doc;
+  if (!doc || looking || writing || useStore.getState().connection !== "ok") return;
+  looking = lookAt(doc).finally(() => (looking = null));
+  await looking;
+}
+async function lookAt(doc: AuthoringDoc): Promise<void> {
+  try {
+    const e = (await api.fsList(dirname(doc.path))).entries.find((x) => x.name === basename(doc.path)), stamp = e ? `${e.mtime} ${e.size}` : null;
+    if (stamp && seen?.path === doc.path && seen.sha256 === doc.sha256 && seen.stamp === stamp) return;
+    const { sha256 } = await api.project(doc.path);
+    if (!sha256 || writing || get().doc !== doc) return; // this page has written to it, or another project is open
+    if (sha256 !== doc.sha256) {
+      await openProject(doc.path, { again: true });
+      await reading; // the checks and the form have the new version, too
+    } else if (stamp) seen = { path: doc.path, sha256: doc.sha256, stamp };
+  } catch {
+    /* asked again at the next turn; a server that is gone is told by the connection itself */
+  }
+}
 
 // Phase 18: a closed project leaves its panel, too (it stayed there, "runnable", under a top bar that said "No files open")
 useStore.subscribe((s, before) => {
@@ -169,6 +212,15 @@ useAuthoring.subscribe((s, before) => {
     /* storage unavailable: the browser's own question before a reload remains */
   }
 });
+/** The draft of one form is not needed any more. */
+function dropDraft(project: string, replace: string | null): void {
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(SS_DRAFT) ?? "null") as KeptDraft | null;
+    if (kept?.project === project && kept.replace === replace) sessionStorage.removeItem(SS_DRAFT);
+  } catch {
+    /* no storage: no draft */
+  }
+}
 function reopenDraft(): void {
   if (get().editor) return;
   let kept: KeptDraft | null = null;
@@ -198,7 +250,7 @@ function reopenDraft(): void {
 let openSeq = 0; // Phase 17 (P7): of several projects opened in a row, the last one asked for stays
 projectOpenHooks.push((path) => {
   if (get().doc?.path === path && !get().loading) {
-    void reloadAuthoring();
+    reading = reloadAuthoring();
     return;
   }
   const seq = ++openSeq;
@@ -311,40 +363,27 @@ export async function reloadAuthoring(): Promise<void> {
   }
 }
 
-/** Phase 19 (B8): the open form refuses to save because the project was changed in another window. Reads the project again and goes on with the form. What was typed
- * stays where saving it overwrites nothing that the other window wrote: a new check, or one that is the same in the file as when it was opened here. Where the other
- * window changed this very check or took it out, the user is asked before anything typed is given up. */
+/** Phase 19 (B8): the open form refuses to save because the project was changed in another window, and offers to read it again. What was typed stays. Where the other window changed this very check,
+ * the form then asks whose values count (heldBack); elsewhere it goes on. */
 export async function reloadForm(): Promise<void> {
-  const { doc: before, editor } = get();
-  if (!before || !editor) return;
+  const before = get().doc;
+  if (!before || !get().editor) return;
   let doc: AuthoringDoc;
   try {
     doc = await api.authoringDoc(before.path);
   } catch (e) {
     return reportError("Could not reload the project", e);
   }
+  if (get().doc?.path !== before.path || !get().editor) return; // another project was opened meanwhile, or the form was closed
+  set({ doc });
   const ed = get().editor;
-  if (get().doc?.path !== before.path || !ed || ed.replace !== editor.replace) return; // another project or form was opened meanwhile
-  const now = doc.checks.find((c) => c.ref === ed.replace), same = !!now && standsAs(doc, ed.replace) === ed.on.was;
-  if (ed.replace !== null && !same) {
-    if (ed.dirty && !mayLeave("Show the check as the other window saved it")) return;
-    set({ doc });
-    if (now) startEdit(now);
-    else {
-      cancelEdit();
-      toast("warn", `${ed.spec.id} is no longer in the project: it was removed or renamed in the other window`);
-    }
-  } else {
-    const taken = doc.checks.map((c) => c.id), id = ed.replace === null && taken.includes(ed.spec.id) ? freeName(ed.spec.id, taken) : ed.spec.id;
-    set({ doc, editor: { ...ed, on: belongsTo(doc, ed.replace, ed.on.form), spec: { ...ed.spec, id }, error: null } });
-    toast("info", "The project was reloaded. What you typed is kept");
-  }
-  await openProject(doc.path); // its checks and its results elsewhere on the page
-  if (get().editor) schedulePreview(0);
+  if (ed) set({ editor: { ...ed, error: null } });
+  if (ed && !heldBack(ed, doc)) toast("info", "The project was reloaded. What you typed is kept");
+  await openProject(doc.path, { again: true }); // its checks and its results elsewhere on the page
 }
 
 export function closeAuthoring(): void {
-  cancelEdit();
+  if (!get().editor?.saving) cancelEdit(); // a save that is under way keeps the draft until it is answered
   set({ doc: null, error: null });
 }
 
@@ -406,6 +445,7 @@ function openEditor(spec: Spec, replace: string | null, dirty = replace === null
   set({ editor: blankEditor(spec, replace, dirty, { ...belongsTo(doc, replace, 0), ...on, form: ++forms }), past: [], future: [], gap: NO_GAP });
   setRightTab("editor");
   schedulePreview(0);
+  void followFile(); // its values are those of the file as it was read last
 }
 
 export function cancelEdit(): void {
@@ -545,6 +585,7 @@ async function runPreview(): Promise<void> {
   const { doc, editor } = get();
   if (!doc || !editor) return;
   const seq = ++previewSeq;
+  if (heldBack(editor, doc)) return set({ editor: { ...editor, busy: false, error: null } }); // first the user says whose values count
   set({ editor: { ...editor, busy: true } });
   try {
     const action: AuthoringAction = { op: "put", spec: stripUi(editor.spec), replace: editor.replace };
@@ -558,6 +599,12 @@ async function runPreview(): Promise<void> {
     if (seq !== previewSeq || !stillOpen(editor)) return;
     // the project was saved while this was on its way (a group, for example): the question about the project as it is now is under way already
     if (errMsg(e).code === "conflict" && get().editor!.on.sha256 !== editor.on.sha256) return;
+    if (errMsg(e).code === "conflict") {
+      // another window wrote to it: the file is read again by itself. Only where that brings nothing new does the form ask for it (the button "Reload the project" came up for a moment each time)
+      if (looking) await looking; // it may have begun before the file was written to
+      await followFile();
+      if (seq !== previewSeq || !stillOpen(editor) || get().doc?.sha256 !== editor.on.sha256) return;
+    }
     set({ editor: { ...get().editor!, error: errMsg(e), busy: false, preview: null } });
     applyPreviewToViewer();
   }
@@ -577,7 +624,12 @@ export async function saveEdit(): Promise<boolean> {
     toast("error", `Not saved: this form belongs to ${basename(editor.on.path)}, and ${basename(doc.path)} is open`);
     return false;
   }
+  if (heldBack(editor, doc)) {
+    toast("warn", "Not saved: this check was changed in another window. First say in the form whose values count");
+    return false;
+  }
   set({ editor: { ...editor, saving: true } });
+  ++writing;
   try {
     const action: AuthoringAction = { op: "put", spec: stripUi(editor.spec), replace: editor.replace };
     const res = await api.authoringApply({
@@ -588,8 +640,9 @@ export async function saveEdit(): Promise<boolean> {
       commit: true,
     });
     if (stillOpen(editor)) cancelEdit();
+    else dropDraft(editor.on.path, editor.replace); // its project was left while the save was under way: it is saved now, so there is no draft of it any more
     if (res.document && get().doc?.path === doc.path) set({ doc: res.document }); // another project may be open by now: it stays
-    toast("info", `Saved ${editor.spec.id} to ${basename(doc.path)}`, {
+    toast("info", get().doc?.path === doc.path ? `Saved ${editor.spec.id} to ${basename(doc.path)}` : `Saved ${editor.spec.id} to ${basename(doc.path)}, which is not open any more`, {
       detail: res.history ? `previous version kept in ${res.history}` : undefined,
     });
     log("info", `Saved ${editor.spec.id}`, res.diff);
@@ -598,8 +651,12 @@ export async function saveEdit(): Promise<boolean> {
   } catch (e) {
     const m = errMsg(e);
     if (stillOpen(editor)) set({ editor: { ...get().editor!, saving: false, error: m } });
-    toast("error", `Not saved: ${m.message}`);
+    if (stillOpen(editor) || get().doc?.path === doc.path) toast("error", `Not saved: ${m.message}`);
+    else toast("error", `${editor.spec.id} was not saved to ${basename(doc.path)}: ${m.message}`, { todo: "What you typed opens again with that project." });
+    if (m.code === "conflict") setTimeout(() => void followFile(), 0);
     return false;
+  } finally {
+    --writing;
   }
 }
 
@@ -612,6 +669,7 @@ async function commitAction(action: AuthoringAction, what: string | null, of = g
     toast("error", `Not changed: this belongs to ${basename(of)}, and ${basename(doc.path)} is open`);
     return null;
   }
+  ++writing;
   try {
     const res = await api.authoringApply({ path: doc.path, action, base_sha256: doc.sha256, model_id: modelId(), commit: true });
     if (get().doc?.path !== doc.path) {
@@ -627,6 +685,8 @@ async function commitAction(action: AuthoringAction, what: string | null, of = g
   } catch (e) {
     reportError(what ? `${what}: failed` : "Not changed", e);
     return null;
+  } finally {
+    --writing;
   }
 }
 
@@ -634,8 +694,9 @@ async function commitAction(action: AuthoringAction, what: string | null, of = g
 export async function adoptInput(role: string, path: string): Promise<boolean> {
   const res = await commitAction({ op: "set_input", role, path }, `${basename(path)} is the project's file now`);
   if (!res) return false;
-  const { setRunInput } = await import("../store");
+  const { forgetTried, setRunInput } = await import("../store");
   setRunInput(role, null);
+  forgetTried(role);
   useStore.setState({ laterTrial: null }); // what was tried later is the project's file now, or older than it
   await ensureProjectModel(res.document ?? get().doc);
   return true;
@@ -1271,7 +1332,10 @@ export async function runVerification(opts: { inputs?: Record<string, string>; b
 export async function saveAndRun(): Promise<void> {
   if (refused("project check")) return;
   const path = get().doc?.path;
-  if ((await saveEdit()) && get().doc?.path === path) await runVerification(); // another project may be open by now: its checks weren't asked for
+  if (!(await saveEdit())) return;
+  if (get().doc?.path === path) return runVerification();
+  // another project is open by now: its checks weren't asked for
+  toast("warn", `The checks of ${basename(path ?? "")} were not run: you left the project before the check was saved`, { todo: "Open it again and press Run checks." });
 }
 
 export function formTitle(form: FormId): string {

@@ -80,12 +80,12 @@ it("a value that the second run could not prove says so, once (lane reh, R3)", (
   expect(words(d).split(note).length).toBe(2);
 });
 
-it("a suggested correction that names only what is missing says that a PASS needs more, and that nobody tried it (lane reh, F9; critic's second look, B)", () => {
+it("a suggested correction whose record does not say how far its amount goes says so, and that nobody tried it (lane reh, F9; critic's second look, B)", () => {
   const d = doc(motion({ first: null }));
   Object.assign(d.findings[0], { change: { text: "open that gap by 0.150 mm" }, band_mm: 0.005 });
   const w = words(d);
-  expect(w).toMatch(/open that gap by 0\.150 mm\s+Such an amount only just reaches the minimum, and a PASS needs more\.\s+Nobody has tried this suggestion: check the revised part/);
-  expect(w).not.toMatch(/enough for a PASS/);
+  expect(w).toMatch(/open that gap by 0\.150 mm\s+Whether such an amount is enough for a PASS is not recorded\.\s+Nobody has tried this suggestion: check the revised part/);
+  expect(w).not.toMatch(/only just reaches|amount is enough for a PASS(?! is not recorded)/);
 });
 
 it("an amount that is enough for a PASS is told in the server's words; the checker's smaller one stands only in the evidence", () => {

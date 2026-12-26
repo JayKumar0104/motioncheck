@@ -7,6 +7,7 @@ from __future__ import annotations
 import html
 import os
 import re
+import shlex
 
 
 # What follows a folder in a page. A path ends at its file: "liste.pdf" of "<folder>/liste.pdf; page 3, and/or 3/4". A folder may be called "Meyer, Huber & Co (alt)", so a comma
@@ -94,3 +95,11 @@ def page(text, *holders, base=None):
         base = next((os.path.dirname(f) for f in files if isinstance(f, str) and os.path.isabs(f)), "")
     # (a file that is named otherwise than the result holds it is no longer that field of the result: words.html)
     return re.sub(r'<span data-mc-field="[^"]*\bfile" data-mc-value="[^"]*">', "<span>", private(text, [p for x in holders for p in paths_in(x)], base or os.sep))
+
+
+_PIN = re.compile(r"`motioncheck project pin (?!PROJECT\.toml`|['\"])([^`]+)`")
+
+
+def runs(text):
+    """A text in which the checker prints a command with a path, as it can be typed: the path in quotes (review of rc4, W4: it broke at the first space of a folder)."""
+    return _PIN.sub(lambda m: f"`motioncheck project pin {shlex.quote(m[1])}`", text) if isinstance(text, str) else text

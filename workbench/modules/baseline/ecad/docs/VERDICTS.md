@@ -63,7 +63,7 @@ Every finding lists what it rests on, in four classes:
   box is split into Lipschitz cells (exact distances at the cell centres) until the requirement is proved over the
   whole box, a shifted pose violates it (FAIL `fails_within_tolerance`), or the budget runs out (INCONCLUSIVE
   `tolerance_unresolved`).
-* `enclosure_profile_mm`, `component_profile_mm`, `board_outline_mm` - uniform surface offsets; each reduces a distance
+* `enclosure_profile_mm`, `component_profile_mm`, `board_outline_mm`, `board_thickness_mm` - uniform surface offsets; each reduces a distance
   by exactly its value (exact, no bound needed).
 * `hole_position_mm` (position zone diameter), `hole_diameter_mm` (±), `mount_position_mm` - mounting hole fit.
 
@@ -79,7 +79,7 @@ registered on an exact board solid or exact mount axes has `u = 0`.
 ## Reason codes
 
 `missing_model`, `approximate_geometry`, `not_proven`, `envelope_overlap`, `near_threshold`, `tolerance_unresolved`,
-`fails_within_tolerance`, `proved_with_cells`, `registration_uncertain`, `interference`, `contact`, `clear`,
+`fails_within_tolerance`, `enters_in_the_play`, `opening_not_located`, `selector_unmatched`, `no_minimum`, `proved_with_cells`, `registration_uncertain`, `interference`, `contact`, `clear`,
 `model_scale_suspect`, `hole_misaligned`, `not_seated`, `support_penetrates`, `no_support_face`, `no_partner`,
 `ambiguous_partner`, `screw_unknown`, `seating_unknown`, `unsupported`, `unstable`, `stable`, `no_wall`, `bad_profile`,
 `plug_geometry_missing`, `plug_blocked`, `certified`, `coverage_gap`, `blocked`, `keepout_violation`,

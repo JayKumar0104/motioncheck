@@ -155,6 +155,15 @@ def _free_name(stem, there):
     return out
 
 
+def _open_points(some):
+    """What a comparison leaves open, as recorded. A damaged file can hold anything there: that is said, and is no internal error."""
+    if some is None or some == []:
+        return ""
+    if not isinstance(some, list) or not all(isinstance(x, dict) and isinstance(x.get("text"), str) for x in some):
+        return "<li>what is not established cannot be read in this file: it is damaged</li>"
+    return "".join(f"<li>{_e(x['text'])}</li>" for x in some)
+
+
 def build(project, results=(), dfma_results=(), out=None, title=None, runtime=None, expect_sha256=None,
           historical=False, snapshot=None):
     """Write the report; returns {"path", "sha256", "claim"}. `results`: the MotionCheck result the caller selected (the
@@ -388,7 +397,7 @@ def build(project, results=(), dfma_results=(), out=None, title=None, runtime=No
                     ov2, moved = r.get("overall") or r.get("nominal") or {}, r.get("transition") or {}
                     vb, va = ((_v(ov2.get('before')), _v(ov2.get('after'))) if cur else
                               (_e(ov2.get('before')), _e(ov2.get('after'))))      # no verdict chips unless current
-                    open_ = "".join(f"<li>{_e(x.get('text'))}</li>" for x in moved.get("not_established") or [])
+                    open_ = _open_points(moved.get("not_established"))
                     parts.append(f"<tr><td class='mono'>{_e(r.get('id') or r.get('key'))}</td>"
                                  f"<td>{vb}</td><td>{va}</td>"
                                  f"<td>{f'<ul>{open_}</ul>' if open_ else ''}</td>"
@@ -426,7 +435,7 @@ def build(project, results=(), dfma_results=(), out=None, title=None, runtime=No
     cur_ = bool(cl and cl["current"])
     parts[parts.index(_PLAIN_SLOT)] = plainpage.render(
         main_doc, raw if main else None, cl or {}, _solid_names(main_doc, raw) if main_doc else _short, declared, bool(main) and not asked,
-        lambda f: _v(f.get("verdict")) if cur_ else _e(f.get("verdict")) + ("" if plainpage.is_trial(cl) else " as recorded"),
+        lambda f: _v(f.get("verdict")) if cur_ else "no verdict that can be read" if f.get("verdict") == "ERROR" and not isinstance(f.get("verdict_raw"), str) else _e(f.get("verdict")) + ("" if plainpage.is_trial(cl) else " as recorded"),
         lambda v: _v(v) if cur_ else f"<strong>{_e(v)}{' for this file' if plainpage.is_trial(cl) else ' as recorded'}.</strong>",
         _dt.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M (UTC%z)"), of, heading or os.path.basename(project))
     claim_stamp = dict(claim_stamp, written_at=now, wording=WORDING)

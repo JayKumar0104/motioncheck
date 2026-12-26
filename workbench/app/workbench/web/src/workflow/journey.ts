@@ -2,16 +2,17 @@
  * a run, the words for a running check, what to do about an error, and what of a page survives a reload. Pure functions
  * (tested in journey.test.ts); nothing here decides or changes a verdict. */
 import type { Finding, SolidMesh } from "../contract";
+import { isOptional } from "../store/logic";
 import type { Axis } from "./product";
 
 /** The finding to open when a check has finished: the first one that did not pass, the most severe verdict first, a single
- * check or operation before the procedure that only sums it up. null: every finding passed (or there is none). */
+ * check or operation before the procedure that only sums it up. A step that is not required decides nothing and is not opened by itself. null: every other finding passed (or there is none). */
 export function firstToOpen(findings: readonly Finding[]): Finding | null {
   const rank = (v: string) => ["ERROR", "FAIL", "INCONCLUSIVE"].indexOf(v);
   const sums = (f: Finding) => (f.kind === "procedure" || f.aspect === "procedure" ? 1 : 0);
   return (
     findings
-      .filter((f) => rank(f.verdict) >= 0)
+      .filter((f) => rank(f.verdict) >= 0 && !isOptional(f))
       .map((f, i) => ({ f, i }))
       .sort((a, b) => rank(a.f.verdict) - rank(b.f.verdict) || sums(a.f) - sums(b.f) || a.i - b.i)[0]?.f ?? null
   );
@@ -39,6 +40,8 @@ export function explain(message: string, code?: string): { what: string; todo: s
   if (/\bexport (the|every|these|that)\b/i.test(what)) return { what, todo: null }; // the message already says what to do
   const known: [RegExp, string][] = [
     [/no shape at all|no solid|not (a|readable as) STEP|cannot read STEP|STEP import failed/i, "Export the assembly from your CAD tool again as STEP (AP214 or AP242) with solid bodies, and open that file."],
+    [/(file|it) is empty|has 0 bytes/i, "Export the assembly from your CAD tool again as STEP, wait until it has finished writing, and open that file. If the file came by mail or download, get it once more."],
+    [/not complete|cut off|END-ISO-10303-21/i, "Copy or download the file again, or export it again from your CAD tool and wait until it has finished writing. Then open that file."],
     [/changed while it was loaded/i, "Wait until your CAD tool has finished writing the file, then open it again."],
     [/no such file/i, "The file was moved, renamed or deleted. Choose it again with Open."],
     [/hidden folders? (is|are) not served/i, "Move the file to a folder whose path has no name that starts with a dot, and open it there."],

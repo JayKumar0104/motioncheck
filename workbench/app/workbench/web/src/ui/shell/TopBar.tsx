@@ -36,7 +36,7 @@ function DocumentName() {
   const loading = useStore((s) => s.modelLoading);
   const project = useStore((s) => s.project);
   const doc = useStore(activeDoc);
-  const override = useStore((s) => Object.values(s.runOptions.inputs)[0]);
+  const trial = useStore(shownStanding) === "trial";
   const editDirty = useAuthoring((s) => !!s.editor?.dirty);
   const stackDirty = useStacks((s) => s.dirty);
   const ownSha = useAuthoring((s) => (s.doc?.path === project?.path ? s.doc?.sha256 : null));
@@ -54,7 +54,7 @@ function DocumentName() {
   const tip = [
     project ? `Project: ${homePath(project.path)}` : `Model: ${files.map(homePath).join(", ")}`,
     project ? `STEP file: ${project.inputs.map((i) => homePath(i.file)).join(", ")}` : "Create a project to add checks",
-    shown ? `In the view: ${shown}${override ? " (a revision; the project keeps its own file)" : ""}` : "",
+    shown ? `In the view: ${shown}${trial ? " (a revision; the project keeps its own file)" : ""}` : "",
     editDirty ? "A check is not saved (Save, or Cancel in the inspector)" : stackDirty ? "A tolerance stack is not saved" : "",
   ];
   return (

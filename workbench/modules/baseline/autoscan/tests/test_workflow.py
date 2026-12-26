@@ -148,6 +148,32 @@ class Workflow(unittest.TestCase):
         self.assertEqual(res2["run"]["status"], "partial")
         self.assertIn("Workbench", res2["run"]["stopped_because"])
 
+    def test_the_page_names_no_folder(self):
+        """A page is made to be mailed: the scanned file by its name alone."""
+        import html
+        from autoscan.report_html import render
+        real = self.res["inputs"][0]["path"]
+        self.assertTrue(any(real in (p.get("toml") or "") for p in self.res["proposals"]), "the drafts of this scan name the file, so the page has something to shorten")
+        for folder in (os.path.dirname(real), '/Some One/M\u00fcller & "Co"'):      # in a draft the second one is written with escapes
+            path = f"{folder}/{os.path.basename(real)}"
+            swap = lambda x: x.replace(json.dumps(real)[1:-1], json.dumps(path)[1:-1])
+            res = {**self.res, "inputs": [{**i, "path": path if i["path"] == real else i["path"]} for i in self.res["inputs"]],
+                   "proposals": [{**p, "toml": swap(p.get("toml") or "")} for p in self.res["proposals"]]}
+            page = render(res)
+            self.assertIn(os.path.basename(real), page)
+            for said in (folder, html.escape(folder), html.escape(json.dumps(folder)[1:-1])):
+                self.assertNotIn(said, page)
+
+    def test_the_printed_command_runs_in_a_folder_with_a_space(self):
+        import shlex
+        folder = self.tmp.file("my designs")
+        os.makedirs(folder, exist_ok=True)
+        out, pid = os.path.join(folder, "p.toml"), next(p["id"] for p in self.res["proposals"] if (p.get("construct") or {}).get("kind") != "acknowledge")
+        p = subprocess.run([BIN, "confirm", self.scan_path, "--accept", pid, "--project", out, "--reason", "own"], capture_output=True, text=True, env=dict(os.environ))
+        self.assertEqual(p.returncode, 0, p.stderr)
+        said = next(x for x in p.stdout.splitlines() if x.startswith("next: ")).split("   (")[0]
+        self.assertEqual(shlex.split(said[6:]), ["bin/motioncheck", "project", "check", os.path.realpath(out) if os.path.realpath(out) in said else out])
+
     def test_cli_exit_codes(self):
         env = dict(os.environ)
         p = subprocess.run([BIN, "scan", self.tmp.file("missing.step")], capture_output=True, text=True, env=env)

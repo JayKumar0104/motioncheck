@@ -249,7 +249,7 @@ export interface Statement {
   /** "first": the first violation on a way, a statement of its own with its own numbers */
   role: "deciding" | "first" | "other";
   status: string;
-  /** "gap" between two parts, which can be measured again on the model; every other one is a quantity of its own: screw_room, hole_offset, seating_gap, seating_overlap, hole_angle, hole_count, plug_room */
+  /** "gap" between two parts, which can be measured again on the model; every other one is a quantity of its own: screw_room, hole_offset, seating_gap, seating_overlap, hole_angle, hole_count, plug_room, stop_gap, stop_early (of a declared end stop: contact is asked for at the end of the way) */
   quantity: string;
   /** the quantity in words */
   says: string;
@@ -288,6 +288,11 @@ export interface Coverage {
   against: string[] | null;
   /** a `solid` can be a branch of the tree with several solids */
   left_out: { solid: string; why: string }[] | null;
+  /** the declared end stop of a move: no part that room was asked for. `state`: what was measured of it where the way ends; `says`: the server's words for that. A stop without a state is of an older
+   * server, whose words claim the touch that was only declared. Absent: there is none, if `subject` is there; else it is not recorded */
+  stops?: { solid: string; state?: "touches" | "not_reached" | "early" | "unknown"; says: string }[];
+  /** what the check is about: only a record whose list of roles is whole has it */
+  subject?: string[];
   /** how many more solids of the files the project does not name (an insertion or a plug outside of a procedure); absent: none */
   others?: number;
 }
@@ -313,6 +318,9 @@ export interface Finding extends JsonRef {
   statements?: Statement[];
   /** which parts the check looked at, and which it left out */
   coverage?: Coverage | null;
+  /** a step that its procedure does not require decides nothing: false. Read through isOptional (store/logic.ts) */
+  effective_required?: boolean | null;
+  required?: boolean | null;
   /** a check without an answer: what the reader can do next, in the server's words */
   next_steps?: string[];
   margin?: {
@@ -345,7 +353,8 @@ export interface Finding extends JsonRef {
     searched?: boolean;
     /** Phase 17: which of the two, and for what reason. */
     searched_note?: string;
-    /** Phase 17: where proved_mm holds, when that is not every pair over the whole stroke (a lift-off's seat, a hinge, a guide). */
+    /** Where proved_mm holds, when that is not between every pair over the whole stroke: "from 2 mm on; before that …", "not between … at the declared hinge h", "apart from 1 pair with a declared
+     * contact". Stands beside every proven number (provenWhere, workflow/coverage.ts) */
     proved_where?: string;
     /** Pairs behind proved_mm (rule results); declared contacts are judged by their own certificates. */
     proved_scope?: { pairs: number; evaluated: number; pruned: number; contact_pairs: number };
@@ -616,6 +625,8 @@ export interface Delivery {
 
 export interface ProjectSummary {
   path: string;
+  /** of the project file's bytes; absent: the server does not say it */
+  sha256?: string;
   name: string;
   inputs: { role: string; file: string; exists: boolean }[];
   /** per input, of the bytes now; null: unreadable */

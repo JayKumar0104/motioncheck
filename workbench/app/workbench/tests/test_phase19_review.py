@@ -919,26 +919,17 @@ class Answers(unittest.TestCase):
             for k, v in (x.items() if isinstance(x, dict) else list(enumerate(x))[:1] if isinstance(x, list) else ()):
                 yield from self.places(v, (*path, k))
 
-    #: The one place where a damaged file still ends in an internal error, and not in a sentence: a recorded comparison in which `not_established` is no list of objects. *Save report* iterates over it
-    #: (report.py, the table of the comparison) and raises; no page is written, and the window reads the same file. See KNOWN_ISSUES.md. Found on rc5, and in rc4 as well.
-    KNOWN = ("report", ("comparison", "requirements", 0, "transition", "not_established"))
-
-    def test_the_known_place_still_ends_in_the_internal_error(self):
-        """The entry above has to go when it is repaired: this test is then red."""
-        for value in (-1.5, 3, True, "x", [None]):
+    def test_a_damaged_list_of_what_is_not_established(self):
+        """A recorded comparison in which `not_established` is no list of objects: *Save report* ended in a TypeError (a known issue of rc6). It is said on the page."""
+        for value, damaged in ((-1.5, True), (3, True), (True, True), ("x", True), ([None], True), ([{"code": "a"}], True), ([], False), (None, False)):
             with self.subTest(value=value):
                 doc = json.loads((APP / "workbench" / "examples" / "designer" / "revB.json").read_text())
                 doc["project"].update(file=str(self.d / "p.toml"), name="P")
-                at = doc
-                for k in self.KNOWN[1][:-1]:
-                    at = at[k]
-                self.assertIsInstance(at["not_established"], list)                          # (undamaged it is a list)
-                at["not_established"] = value
+                doc["comparison"]["requirements"][0]["transition"]["not_established"] = value
                 (self.d / "k.json").write_text(json.dumps(doc))
-                with self.assertRaises((TypeError, AttributeError)):
-                    report.build(str(self.d / "p.toml"), [str(self.d / "k.json")], dfma_results=[], out=str(self.d / "k.html"), historical=True)
-                self.assertFalse((self.d / "k.html").exists())
-                evidence.load_evidence_bytes(str(self.d / "k.json"), (self.d / "k.json").read_bytes(), origin="run")
+                out = self.d / f"k{len(list(self.d.iterdir()))}.html"
+                report.build(str(self.d / "p.toml"), [str(self.d / "k.json")], dfma_results=[], out=str(out), historical=True)
+                self.assertEqual("what is not established cannot be read in this file: it is damaged" in out.read_text(), damaged)
 
     def test_a_value_of_another_kind_anywhere(self):
         base = json.loads((APP / "workbench" / "examples" / "designer" / "revB.json").read_text())
@@ -968,8 +959,7 @@ class Answers(unittest.TestCase):
                         if PYTHONS.search(str(e)):
                             odd.append((name, path, value, f"{type(e).__name__}: {e}"[:110]))
                     except Exception as e:  # noqa: BLE001 - that is what is looked for
-                        if (name, path) != self.KNOWN:
-                            odd.append((name, path, value, f"{type(e).__name__}: {e}"[:110]))
+                        odd.append((name, path, value, f"{type(e).__name__}: {e}"[:110]))
         self.assertGreater(tried, 400)
         self.assertEqual(odd, [], len(odd))
 
@@ -1165,8 +1155,8 @@ class OneSource(unittest.TestCase):
                     first, whole = flat(self.first_page(page)), flat(visible(page))
                     then = [r["then"] for r in claim["reasons"]]
                     self.assertTrue(all(isinstance(x, str) and x in everything for x in then), then)
-                    if {"input_redeclared", "revision_input"} & codes:                      # the first page gives the other STEP file, and not the change of the project file beside it
-                        then = [r["then"] for r in claim["reasons"] if r["code"] != "project_changed"]      # (plainpage.reasons; of a trial that is incomplete: see KNOWN_ISSUES.md). The record has both, below
+                    if "input_redeclared" in codes:                                       # (the change of the project file is that one: plainpage.reasons)
+                        then = [r["then"] for r in claim["reasons"] if r["code"] != "project_changed"]
                     of_another = claim["project"]["place"] is None
                     said = {x for x in everything if x in first}
                     if claim["current"] or claim["trial"] and historical or of_another:      # these have a box of their own, which gives no reasons (a trial: as a record only, see below)

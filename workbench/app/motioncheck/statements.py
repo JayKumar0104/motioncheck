@@ -34,24 +34,29 @@ QUANTITIES = {                                                      # code: (in 
     "hole_angle": ("tilt of the mount against the hole", "deg", "max"),
     "hole_count": ("mounting holes found", "count", "min"),
     "plug_room": ("room of the plug in its receptacle", "mm", "min"),
+    "stop_gap": ("gap that is left to the declared end stop at the end of the way", "mm", "max"),
+    "stop_early": ("how far before the end of the way the part runs into its end stop", "mm", "max"),
 }
 #: which quantities a kind of check can have
 OF_KIND = {
-    "clearance": ("gap",), "insertion": ("gap",), "move": ("gap",), "tool_approach": ("gap",), "swing": ("gap",), "slide": ("gap",), "lift_off": ("gap",), "usb_mating": ("gap", "plug_room"),
+    "clearance": ("gap",), "insertion": ("gap", "stop_gap", "stop_early"), "move": ("gap", "stop_gap", "stop_early"), "tool_approach": ("gap", "stop_gap", "stop_early"), "swing": ("gap",), "slide": ("gap",), "lift_off": ("gap",), "usb_mating": ("gap", "plug_room"),
     "pcb_mounting": ("screw_room", "hole_offset", "seating_gap", "seating_overlap", "hole_angle", "hole_count"), "procedure": (),
 }
-_overlaps = None
+_beside = {}
+
+
+def _file(name):
+    """A file of this package that stands beside this one."""
+    if name not in _beside:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), name + ".py")
+        _beside[name] = types.ModuleType("motioncheck_" + name)
+        with open(path, encoding="utf-8") as fh:
+            exec(compile(fh.read(), path, "exec"), _beside[name].__dict__)  # noqa: S102 - a file of this package
+    return _beside[name]
 
 
 def _over():
-    """overlaps.py, which stands beside this file."""
-    global _overlaps
-    if _overlaps is None:
-        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "overlaps.py")
-        _overlaps = types.ModuleType("motioncheck_overlaps")
-        with open(path, encoding="utf-8") as fh:
-            exec(compile(fh.read(), path, "exec"), _overlaps.__dict__)  # noqa: S102 - a file of this package
-    return _overlaps
+    return _file("overlaps")
 
 
 def _num(x):
@@ -147,15 +152,26 @@ def on_a_way(q, res, param="s", exact=None):
     keys, floor, band = _keys(q), _num(_d(res.get("requirement")).get("min_clearance_mm")), _num(_d(res.get("requirement")).get("band_mm"))
     name = lambda x: keys.get(x, x)  # noqa: E731
     out, item, rows = [], _d(q.get("margin")).get("item"), [p for p in _l(res.get("pairs")) if isinstance(p, dict)]
-    fv = _d(res.get("first_violation"))
+    fv, stopped = _d(res.get("first_violation")), set()
     start = next((x["travel_mm"] - x["stroke_mm"] for x in (*(_d(p.get("closest")) for p in rows), fv) if None not in (_num(x.get("travel_mm")), _num(x.get("stroke_mm")))), None)
     for k, p in enumerate(_l(res.get("pairs"))):
         c = _d(_d(p).get("closest"))
         value = _num(c.get("distance_mm"))
-        if not isinstance(p, dict) or p.get("allowed_contact") and p.get("status") != "FAIL":
+        if not isinstance(p, dict):
             continue
         pair, limit = [name(p.get("moving")), name(p.get("obstacle"))], _num(p.get("requirement_mm"))
         limit = floor if limit is None else limit
+        if p.get("allowed_contact") == "end_of_travel" and p.get("status") != "PASS":            # a declared end stop is asked to be touched where the way ends, and nowhere before. The required gap is not its limit
+            state, x = _file("scope").seat(p)
+            end = _num(_d(p.get("stop_certificate")).get("seat_travel_mm"))
+            if state in ("not_reached", "early"):
+                station = None if end is None else end if state == "not_reached" else round(end - x, 6) if x is not None else None
+                out.append(make(f"result.pairs[{k}].stop_certificate", "other", p.get("status"), "stop_gap" if state == "not_reached" else "stop_early", x, 0.0, between=pair,
+                                at=None if station is None else {"param": param, "value": station, "unit": "mm"}))
+                stopped.add((p.get("moving"), p.get("obstacle")))
+                continue
+        if p.get("allowed_contact") and p.get("status") != "FAIL":
+            continue
         over = _over().of([p], pair, value)
         depth = _d(p.get("dimension"))
         if over and (_num(depth.get("overlap_mm")) or 0) > 0:       # how far they overlap was measured at a station of its own, and not where they first touched: that measurement is the row
@@ -173,7 +189,7 @@ def on_a_way(q, res, param="s", exact=None):
                         at={"param": param, "value": c.get("travel_mm"), "unit": "mm"} if _num(c.get("travel_mm")) is not None else None, points=[c.get("point_on_moving"), c.get("point_on_obstacle")],
                         overlap=over, at_most=top is not None and value > top + 1e-9, sampled=True))
     s = _num(fv.get("travel_mm"))
-    if s is not None:
+    if s is not None and (fv.get("moving"), fv.get("obstacle")) not in stopped:
         p = next((p for p in rows if (p.get("moving"), p.get("obstacle")) == (fv.get("moving"), fv.get("obstacle"))), {})
         value = next((r[1] for r in _l(p.get("profile")) if isinstance(r, (list, tuple)) and len(r) == 2 and _num(r[0]) is not None and abs(r[0] - s) <= 1e-6), None)
         limit = _num(p.get("requirement_mm")) if _num(p.get("requirement_mm")) is not None else floor
@@ -318,6 +334,9 @@ def of_items(q):
     return _order(out, lambda s: (" | ".join(map(str, s["between"])) if s["between"] else f"hole:{s['of']}") == item)
 
 
+FIXED = "tolerance.worst_evaluated.lower_margin_not_affected_by_tolerances"
+
+
 def of_tolerance(q, tol):
     """The worst tolerance case that was checked: its row has a margin over the requirement, a place and a scenario."""
     we, out = _d(tol.get("worst_evaluated")), []
@@ -342,8 +361,16 @@ def of_tolerance(q, tol):
         over, depth, value = True, -value, 0.0
     else:
         depth = None
-    return [make("tolerance.worst_evaluated", "deciding", _status(value, limit, band, over), "gap", value, limit, between=pair, points=[w.get("mover_xyz_mm"), w.get("xyz_mm")], overlap=over, depth=depth,
-                 scenario=we.get("scenario") or {})]
+    out = [make("tolerance.worst_evaluated", "other", _status(value, limit, band, over), "gap", value, limit, between=pair, points=[w.get("mover_xyz_mm"), w.get("xyz_mm")], overlap=over, depth=depth,
+                scenario=we.get("scenario") or {})]
+    fixed = _d(we.get("lower_margin_not_affected_by_tolerances"))      # a pair that no tolerance moves, with less room than the worst case of those that one does: then it decides, in every case
+    two, less = str(fixed.get("item") or "").split(" | "), _num(fixed.get("margin_mm"))
+    if len(two) == 2 and less is not None and less < margin:
+        mine = next((s for s in of(q) if s["between"] and set(s["between"]) == set(two) and s["value"] is not None), None)
+        own_ = round(less + limit, 6)
+        out.append({**mine, "row": FIXED} if mine else make(FIXED, "other", _status(own_, limit, band, own_ < -1e-9), "gap", max(own_, 0.0), limit, between=two, overlap=own_ < -1e-9 or (False if own_ > 0 else None),
+                                                            depth=-own_ if own_ < -1e-9 else None))
+    return _order(out, lambda s: False)
 
 
 def of(q, kind=None, param=None, exact=None):
@@ -400,6 +427,42 @@ def own(q, it=None):
     return s if s and s["quantity"] != "screw_room" else None
 
 
+#: reasons for which the checker writes a code and no sentence
+REASONS = {
+    "tilted_hole": "a hole of the board is not at right angles to it, and this check cannot measure the room of a screw in such a hole",
+    "stepped_hole": "a hole of the board has more than one diameter on its way through, or a recess or a chamfer at both ends, or it does not go through, and this check cannot measure the room of a screw in such a hole",
+    "unsupported_hole_shape": "an opening of the board that can be one of the holes asked for is not a round hole, and this check cannot measure the room of a screw in it",
+    "non_cylindrical_wall": "a round opening of the board that can be one of the holes asked for has no straight round wall, and this check cannot measure the room of a screw in it",
+}
+
+
+def reason(r):
+    """The words of one recorded reason: the checker's own, or those for its code. A reason that is damaged is said to be so, and none is made up."""
+    if not isinstance(r, dict):
+        return "a reason is recorded here that can not be read"
+    code, msg = r.get("code"), r.get("message")
+    if msg and isinstance(msg, str):
+        return msg
+    if isinstance(code, str):
+        return REASONS.get(code, "")
+    return "" if code is None and msg is None else "a reason is recorded here that can not be read"
+
+
+def _finite(*xs):
+    return all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in xs)
+
+
+def seat_row(it):
+    """(value, requirement) that belong to the margin of the row of a seat. The row holds the numbers of the place at the seat, and the margin of the way beyond it when that one is smaller: 3.000
+    less 0.100 stood beside +0.700 (review of rc4, W6). There the room that was measured is the floor plus the margin. None when the row's own numbers belong together."""
+    it = _d(it)
+    low, floor, m = it.get("clear_segment_margin_mm"), it.get("floor_mm"), it.get("margin_mm")
+    v, need = it.get("value_mm"), it.get("requirement_mm")
+    if it.get("kind") != "seat_pair" or not _finite(low, floor, m) or abs(low - m) > 1e-9 or _finite(v, need) and abs(v - need - m) <= 1e-6:
+        return None
+    return round(floor + m, 6), floor
+
+
 def lines(q, some):
     """The checker's lines about one check, all of the pair or hole that decides: it says what limits the check of the one, and "change:" of the first in its list that fails."""
     q, items = _d(q), [_d(it) for it in _l(_d(q).get("items"))]
@@ -413,8 +476,16 @@ def lines(q, some):
         fix = next((x for x in (we.get("correction"), *(it.get("correction") for it in cases if it.get("key") == we.get("item"))) if isinstance(x, str)), None)
         others = {it["correction"] for it in cases if isinstance(it.get("correction"), str)}
 
+    seat = seat_row(named)
+    we = _d(tol.get("worst_evaluated"))
+    worst_of = next((it.get("label") for it in items if it.get("key") == we.get("item") and isinstance(it.get("label"), str)), None)
+
     def line(x):
         head, _, rest = x.partition("change: ")
+        if seat and x.strip().startswith("limiting: "):
+            return re.sub(r"\(value [^,()]* mm, requirement [^,()]* mm\)", lambda _m: f"(value {seat[0]:.4f} mm, requirement {seat[1]:g} mm)", x)
+        if worst_of and x.strip().startswith("worst within tolerance: margin "):            # it stands under the pair that has the least room as drawn, and can be of another
+            return x.replace("worst within tolerance: ", f"worst within tolerance, {worst_of}: ", 1)
         if s and x.strip().startswith("limiting: "):
             return x.split("limiting: ")[0] + "limiting: " + words(s)
         return f"{head}change: {fix}" if fix and not head.strip() and rest in others else x
@@ -422,11 +493,19 @@ def lines(q, some):
 
 
 def together(drawn, cases):
-    """The statements of a check that is made with tolerances: of the parts as drawn, and of the worst case that was checked. What fails already as drawn decides; else it is the worst case,
+    """The statements of a check that is made with tolerances: of the parts as drawn, and of the worst case that was checked. What fails already as drawn decides, unless the worst case lacks more; else it is the worst case,
     which has less room than the drawing (C-TO1, C-TO3: a check that fails only with its tolerances was headed by the 0.2 mm that the drawing has to spare)."""
     if not cases:
         return drawn
-    some = [*drawn, *cases] if any(s["status"] == "FAIL" for s in drawn) else [*cases, *drawn]
+    if cases[0].get("row") == FIXED:                                     # the pair that decides has no tolerance: it is one of the parts as drawn, and what it has is so in every case
+        mine = next((s for s in drawn if s["quantity"] == "gap" and set(s["between"] or []) == set(cases[0]["between"] or [])), cases[0])
+        some = [mine, *cases[1:], *(s for s in drawn if s is not mine)]
+        return [{**s, "role": "deciding" if k == 0 else "first" if s["role"] == "first" else "other"} for k, s in enumerate(some)]
+    short = lambda s: (s["difference"] if s["side"] != "spare" else -s["difference"]) if s.get("difference") is not None else None  # noqa: E731
+    a, b = short(drawn[0]) if drawn else None, short(cases[0])
+    # both fail: the one that lacks more decides, of the same quantity (review of rc4: 0.100 mm stood at the head where 0.150 are missing with the tolerances)
+    worse = cases[0]["status"] == "FAIL" and a is not None and b is not None and drawn[0]["quantity"] == cases[0]["quantity"] and b > a + 1e-9
+    some = [*drawn, *cases] if any(s["status"] == "FAIL" for s in drawn) and not worse else [*cases, *drawn]
     return [{**s, "role": "deciding" if k == 0 else "first" if s["role"] == "first" else "other"} for k, s in enumerate(some)]
 
 

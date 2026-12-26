@@ -7,9 +7,11 @@ import os
 import numpy as np
 
 from .. import occ
-from .base import CheckResult, Ctx, Finding, Pair, amount, decide, down, judge, proven, r6, scoped, tell
+from ..errors import SetupError
+from .base import CheckResult, Ctx, Finding, Pair, amount, asked, decide, down, first, judge, look, others, proven, r6, scoped, tell, toward, unsure
 from .sweep import sweep
 
+ON_BOARD = ["enclosure_profile", "board_thickness", "board_position"]           # what comes off the gap between the enclosure and something declared on the board
 AXES = {"+x": (1, 0, 0), "-x": (-1, 0, 0), "+y": (0, 1, 0), "-y": (0, -1, 0), "+z": (0, 0, 1), "-z": (0, 0, -1)}
 
 # Declared plug presets. Every preset is a declaration with its source; confirm against the real cable.
@@ -24,10 +26,22 @@ def _pt(p):
     return [round(float(x), 4) for x in p]
 
 
+def mating_axis(spec, where="axis"):
+    """The access prism and its height over the board are defined for an axis in the plane of the board. Any other one is refused: a frame that is made of it is none."""
+    if isinstance(spec, (list, tuple)):
+        ok = len(spec) == 3 and all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in spec) and math.hypot(*spec[:2]) > 0 and abs(spec[2]) <= 1e-9 * math.hypot(*spec[:2])
+    else:
+        ok = str(spec).removeprefix("fp:") in ("+x", "-x", "+y", "-y")
+    if not ok:
+        raise SetupError(f"{where} = {spec!r}: a connector's axis lies in the plane of the board: +x, -x, +y, -y, the same with fp: before it, or [x, y, 0]. Connectors that are plugged in from above are not "
+                         f"supported", "bad_axis")
+
+
 def axis_vector(ctx: Ctx, ref, spec):
     """A mating axis in the board frame from '+x'/'-y' (board frame) or 'fp:+x' (footprint frame)."""
+    mating_axis(spec)
     if isinstance(spec, (list, tuple)):
-        v = np.array(spec, float)
+        v = np.array([*spec[:2], 0.0], float)
         return v / np.linalg.norm(v), "declared (board frame vector)"
     s = str(spec)
     if s.startswith("fp:"):
@@ -93,7 +107,7 @@ def opening(name, w, h, gap, play):
 @scoped
 def connector(ctx: Ctx, c: dict) -> list:
     """Access path of one external connector through the enclosure, and plug insertion when a plug is declared."""
-    out = []
+    out, lost = [], []
     own_solids = set()
     if "module" in c:
         # a connector that belongs to a plug-in module (no footprint): its body is the selected assembly solids
@@ -111,8 +125,10 @@ def connector(ctx: Ctx, c: dict) -> list:
             b_.bbox = occ.bbox(b_.shape)
             bodies.append(b_)
             own_solids.add(s_.path)
-        for s_ in ctx.asm.select_all(c.get("module_body", []))[0]:
+        body, no_body = ctx.asm.select_all(c.get("module_body", []))
+        for s_ in body:
             own_solids.add(s_.path)
+        lost = [*unmatched, *no_body]
 
         class _FP:
             side = "top"
@@ -143,24 +159,25 @@ def connector(ctx: Ctx, c: dict) -> list:
     base_z = T if fp.side == "top" else 0.0
     exact_bodies = [b for b in comp.bodies if b.evidence in ("exact", "envelope")]
     info = []
-    sec_box = None
+    sec_box, declared = None, None
+    if "face_mm" in c:
+        declared = float(np.array([fp.x, fp.y, base_z]) @ a) + float(c["face_mm"])
     if exact_bodies:
         sh = occ.compound([b.shape for b in exact_bodies])
         local = occ.moved(sh, np.linalg.inv(M))
         lb = occ.bbox_tight(local)
-        face = lb[3]
+        face = lb[3] if declared is None else declared                                     # (the section is taken behind the face that the profile starts from)
         info.append(("measured", f"{ref} mating face from its {comp.evidence} geometry"))
         try:
             sec = occ.plane_section(local, (face - float(c.get("section_depth_mm", 0.3)), 0, 0), (1, 0, 0))
-            sec_box = occ.bbox_tight(sec)
+            sec_box = occ.bbox_tight(sec) if occ.edges(sec) else None
         except Exception:  # noqa: BLE001
             sec_box = None
     else:
         lb = None
         face = None
     if "face_mm" in c:
-        anchor = np.array([fp.x, fp.y, base_z])
-        face = float(anchor @ a) + float(c["face_mm"])
+        face = declared
         info.append(("declared", f"mating face {c['face_mm']} mm from {ref}'s anchor along the axis"))
     f = Finding(f"connector_access/{ref}", "connector_access", "PASS", f"{ref}: access through the enclosure",
                 subjects={"components": [ref]})
@@ -183,6 +200,11 @@ def connector(ctx: Ctx, c: dict) -> list:
             out.append(g_)
         return out
     kind = prof.get("kind")
+    # Where is the opening? The part's exact geometry says it. An outer envelope only holds the part, and a courtyard or a missing part says nothing: then every coordinate has to be declared.
+    # The same where the plane behind a declared face does not cut the part.
+    open_at = [] if comp.evidence == "exact" and (sec_box is not None or declared is None) else [k for k, there in (
+        ("face_mm (along the axis)", "face_mm" in c), ("profile (its size)", kind is not None), ("profile.lateral_mm or center_mm (beside the axis)", "lateral_mm" in prof or "center_mm" in prof),
+        ("profile.center_height_mm or center_mm (over the board)", "center_height_mm" in prof or "center_mm" in prof)) if not there]
     if kind is None and lb is not None:
         sb = sec_box if sec_box is not None else lb
         w, h = sb[4] - sb[1], sb[5] - sb[2]
@@ -193,9 +215,9 @@ def connector(ctx: Ctx, c: dict) -> list:
                f"access profile = {ref}'s body box {w:.3f} x {h:.3f} mm (no section; no profile declared)")
         prof_ev = comp.evidence
     else:
-        # a declared profile is exact as declared; where it sits along the axis comes from the part's geometry unless
-        # face_mm is declared, so the finding is no stronger than that geometry
-        prof_ev = "exact" if ("face_mm" in c or comp.evidence == "exact") else comp.evidence
+        # a declared profile is exact as declared; where it sits comes from the part's geometry unless it is declared, so the finding is no stronger than that geometry
+        kind = kind or "rect"
+        prof_ev = "exact" if not open_at else comp.evidence
         w = float(prof.get("width_mm", prof.get("diameter_mm", 0)))
         h = float(prof.get("height_mm", prof.get("diameter_mm", 0)))
         anchor = np.array([fp.x, fp.y, base_z])
@@ -220,7 +242,7 @@ def connector(ctx: Ctx, c: dict) -> list:
         else:
             ch = float(np.array([0, 0, base_z]) @ up) + h / 2
         f.info("declared", f"access profile {kind} {w} x {h} mm ({prof.get('basis', c.get('basis', 'declared'))})")
-    if kind == "rect" and (w <= 0 or h <= 0):
+    if w <= 0 or h <= 0:
         f.verdict = "INCONCLUSIVE"
         f.reason("bad_profile", "the access profile has no size")
         out.append(f)
@@ -236,12 +258,14 @@ def connector(ctx: Ctx, c: dict) -> list:
     obst = [o for o in ctx.obstacles(("enclosure", "fasteners", "modules"), c.get("state")) if o.path not in own_solids]
     ctx.seen.subject |= set(own_solids)
     req = float(c.get("min_mm", 0.0))
-    exact_red, pnorm, desc = ctx.stack(["enclosure_profile", "board_position"])
-    u_pass = exact_red + pnorm + ctx.u_reg
+    exact_red, pnorm, desc = ctx.stack(ON_BOARD)
+    far, beyond = look(ctx, req, exact_red, pnorm), math.inf
     pbb = occ.bbox(prism)
     rows = []
     for ob in obst:
-        if occ.box_distance(pbb, ob.bbox) > req + u_pass + 3:
+        away = occ.box_distance(pbb, ob.bbox)
+        if away > far:
+            beyond = min(beyond, away - exact_red - pnorm)
             continue
         d = occ.distance(prism, ob.shape)
         vol, common = 0.0, None
@@ -255,14 +279,15 @@ def connector(ctx: Ctx, c: dict) -> list:
                   "face_board_frame_mm": r6(face)}
     f.requirement = {"kind": "min_clearance", "value_mm": req, "basis": c.get("basis", "declared")}
     if not rows:
-        f.verdict = "INCONCLUSIVE" if c.get("expect_wall", True) else "PASS"
+        f.verdict = "INCONCLUSIVE" if c.get("expect_wall", True) or open_at else "PASS"
+        _not_located(f, ref, comp, open_at)
         f.reason("no_wall", f"no enclosure material within {reach} mm along {ref}'s axis: the connector is not behind "
                             f"an enclosure wall (check the axis)")
         out.append(f)
     else:
         # declared tolerances: the prism moves with the board (board float) and the enclosure surfaces may sit enclosure_profile closer
-        dec = decide(ctx, [Pair(o.name, o.path, prism, o.shape, d_, v_, exact_red, pnorm, prof_ev in ("exact", "envelope"), prof_ev == "exact", (f"{ref} profile ({prof_ev})",),
-                                (o, d_, v_, c_)) for o, d_, v_, c_ in rows], req)
+        dec = decide(ctx, [Pair(o.name, o.path, prism, o.shape, d_, v_, exact_red, pnorm, not open_at, not open_at, (f"{ref} profile ({prof_ev})",),
+                                (o, d_, v_, c_)) for o, d_, v_, c_ in rows], req, beyond)
         ob, d, vol, common = dec.pair.row
         dist = d.value
         f.subjects["assembly_solids"] = [ob.path]
@@ -277,6 +302,8 @@ def connector(ctx: Ctx, c: dict) -> list:
         for dd in desc:
             f.info("declared", f"tolerance {dd['tolerance']} {dd['value_mm']}")
         tell(f, dec, desc, ctx, (f"component:{ref}",))
+        _not_located(f, ref, comp, open_at)
+        hint = []
         # opening geometry: exact ray hits at the wall, along the profile's axes
         wall = _ray_hits([o.shape for o in obst], centre_a, ctx.board_dir(tuple(a)), reach + 5)
         if wall is not None:
@@ -293,18 +320,44 @@ def connector(ctx: Ctx, c: dict) -> list:
                                      "method": "exact ray intersections at 0.3 mm into the wall, along the profile axes "
                                                "(measurements on four lines, not a proof; the verdict uses the prism)"}
             if f.verdict != "PASS":
-                hint = []
                 if off_l and abs(off_l) > 0.01:
                     hint.append(f"the opening centre is {off_l:+.3f} mm off the connector along the board")
                 if off_u and abs(off_u) > 0.01:
                     hint.append(f"{off_u:+.3f} mm off normal to the board")
-                f.action = opening(ob.name, w, h, req + ctx.band + u_pass, pnorm) + ("; " + ", ".join(hint) if hint else "")
+        if f.verdict != "PASS":
+            f.action = opening(ob.name, w, h, asked(ctx, req, exact_red, pnorm), pnorm) + ("; " + ", ".join(hint) if hint else "")
+            lack = dec.lacks(ctx, req)
+            if lack and lack[0].seen is not None:
+                f.action += f". {first(lack[0])}{unsure(lack[0])}" + others(lack)
+            elif lack and lack[0].need is None:
+                f.action += f". {lack[0].who} touches or overlaps the profile near {_pt(lack[0].at)}" + others(lack)
+            elif lack:
+                f.action += f". {first(lack[0])}{lack[0].who} has to give way near {_pt(lack[0].at)} by {amount(lack[0].need, lack[0].least)} toward {toward(lack[0].way)}" + others(lack)
+        if open_at:                                                                       # (an amount from a place that is not known would be none)
+            f.action = f"declare {', '.join(open_at)} for {ref}, or give it an exact model, and check again"
         f.viewer = {"highlight": [f"component:{ref}", f"solid:{ob.path}"], "segments": [f.location["points"][-2:]],
                     "prism": {"profile": [r6(w), r6(h)], "face": r6(face), "reach": reach}}
         out.append(f)
+    if lost and f.verdict == "PASS":
+        f.verdict = "INCONCLUSIVE"
+    if lost:
+        f.reason("module_not_found", f"no assembly solid matches {', '.join(map(repr, lost))}: what was looked at is not all of the connector")
     if "plug" in c or c.get("require_plug"):
-        out.append(_plug(ctx, c, ref, a, M, face, cl, ch, obst))
+        plug = c.get("plug") or {}
+        if open_at and plug and plug.get("frame") != "assembly":                              # (a gauge that is drawn at its place in the assembly needs no opening to be placed by)
+            g_ = Finding(f"plug_insertion/{ref}", "plug_insertion", "INCONCLUSIVE", f"{ref}: plug insertion", subjects={"components": [ref]})
+            g_.evidence = {"class": comp.evidence}
+            _not_located(g_, ref, comp, open_at)
+            out.append(g_)
+        else:
+            out.append(_plug(ctx, c, ref, a, M, face, cl, ch, obst))
     return out
+
+
+def _not_located(f, ref, comp, open_at):
+    if open_at:
+        f.reason("opening_not_located", f"where the opening of {ref} is, is not known: its geometry is only {comp.evidence}, which does not say it. Declare {', '.join(open_at)}, or give the part an exact model")
+        f.info("missing", f"{ref}: {', '.join(open_at)}")
 
 
 def _plug(ctx, c, ref, a, M, face, cl, ch, obst):
@@ -371,7 +424,7 @@ def _plug_sweep(ctx, f, plug, obst, da, travel, req, c, ref):
     """Nominal sweep first (a violation there is a demonstrated FAIL); then, when tolerances are declared, a sweep at
     the requirement plus the tolerance stack (the plug follows the board's float; enclosure surfaces may sit closer)
     that must certify for PASS."""
-    exact_red, pnorm, desc = ctx.stack(["enclosure_profile", "board_position"])
+    exact_red, pnorm, desc = ctx.stack(ON_BOARD)
     u_pass = exact_red + pnorm + ctx.u_reg
     tb = float(c.get("time_budget_s", 300))
     sw = sweep([(f"{ref} plug", plug, "exact")], list(obst), da, 0.0, travel, req, band=ctx.band, time_budget=tb)
@@ -472,6 +525,7 @@ def install(ctx: Ctx, cfg: dict) -> CheckResult:
             if body.evidence != "exact":
                 approx.append(ref)
     mods, unmatched = ctx.asm.select_all(cfg.get("modules_ride", []))
+    guessed = sorted({m[0] for m in moving if m[2] not in ("exact", "envelope")})
     for m in mods:
         moving.append((f"module {m.name}", m.shape, "exact"))
     riding = {m.path for m in mods}
@@ -522,7 +576,15 @@ def install(ctx: Ctx, cfg: dict) -> CheckResult:
         f.reason("missing_model", f"{len(missing)} part(s) without geometry are not in the sweep: {', '.join(missing)}")
         for r in missing:
             f.info("missing", f"{r}: geometry")
+    if guessed:                                                                               # (a courtyard with a guessed height need not hold the part)
+        if f.verdict == "PASS":
+            f.verdict = "INCONCLUSIVE"
+        f.reason("approximate_geometry", f"{', '.join(guessed)}: only a courtyard, which proves no clearance")
+    if unmatched:
+        if f.verdict == "PASS":
+            f.verdict = "INCONCLUSIVE"
+        f.reason("selector_unmatched", f"modules_ride = {unmatched} match nothing in the assembly, so what they were to name is not in the sweep")
     if f.verdict == "PASS":
-        f.reason("certified", f"clearance >= {req} mm proved over the whole path ({sw.evaluations} exact evaluations)")
+        f.reason("certified", f"clearance >= {req} mm proved over the whole path as drawn ({sw.evaluations} exact evaluations; declared tolerances are not applied here)")
     res.findings.append(f)
     return res

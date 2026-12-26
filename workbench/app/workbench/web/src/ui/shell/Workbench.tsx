@@ -26,7 +26,7 @@ import { ErrorBoundary } from "./ErrorBoundary";
 import { NewProjectDialog } from "../authoring/NewProjectDialog";
 import { StacksWorkspace } from "../stacks/StacksWorkspace";
 import { refreshFromDisk, useStacks } from "../../stacks/store";
-import { cancelEdit, useAuthoring } from "../../authoring/store";
+import { cancelEdit, followFile, useAuthoring } from "../../authoring/store";
 import { viewerOnlyReason } from "../../workflow/viewerOnly";
 import { change, useFlow } from "../../workflow/modules";
 import { SegmentedControl } from "../controls/controls";
@@ -118,10 +118,11 @@ export function Workbench() {
     setLeaveGuard((what) => {
       const { editor: ed, groupTyped } = useAuthoring.getState();
       const stack = useStacks.getState().dirty;
-      if (!ed?.dirty && !groupTyped && !stack) return true;
-      const which = [ed?.dirty && "a requirement edit", groupTyped && "a group", stack && "a stack draft"].filter(Boolean).join(" and ");
+      const typed = ed?.dirty && !ed.saving; // a save that is under way goes through: there is nothing to discard, and it says how it ended
+      if (!typed && !groupTyped && !stack) return true;
+      const which = [typed && "a requirement edit", groupTyped && "a group", stack && "a stack draft"].filter(Boolean).join(" and ");
       if (!window.confirm(`Unsaved changes: ${which}.\n${what} and discard them?`)) return false;
-      if (ed?.dirty) cancelEdit();
+      if (typed) cancelEdit();
       return true;
     });
     return () => setLeaveGuard(() => true);
@@ -142,9 +143,14 @@ export function Workbench() {
   useEffect(() => {
     window.addEventListener("focus", refreshStale);
     window.addEventListener("focus", refreshFromDisk);
+    const follow = () => void followFile();
+    window.addEventListener("focus", follow);
+    const turn = setInterval(() => useAuthoring.getState().editor && !document.hidden && follow(), 2000);
     return () => {
       window.removeEventListener("focus", refreshStale);
       window.removeEventListener("focus", refreshFromDisk);
+      window.removeEventListener("focus", follow);
+      clearInterval(turn);
     };
   }, []);
 

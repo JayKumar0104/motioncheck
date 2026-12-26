@@ -72,6 +72,28 @@ class LeftOut(unittest.TestCase):
         self.assertEqual(left({"parts": ["wall"]}), {r: ["top/bar: not among the parts of [checks.lid]"] for r in ("U1", "U2")})
         self.assertEqual(left({}, allow=[("U1", "top/bar")]), {"U1": ["top/bar: its contact with U1 is declared as allowed ([[mate]] or allow_contact)"], "U2": None})
 
+    def test_the_state_of_a_check_of_the_parts(self):
+        """Independent review of the rc5 packages (N1): with `state = "open"` the finding said "not checked: wall_b, absent in state 'open'" beside "FAIL U1 to wall_b": the state was ignored. By hand: the
+        bar stands 6 mm over U1, 0.2 is asked for; a lid lies in it and is absent in the open state. And for every state and every part of the check: no solid is named as not checked by a
+        finding that names it as what decides, or measured a gap to it."""
+        lid, wall = solid("lid", occ.box((6, 6, 3), (9, 9, 5))), solid("side", occ.box((9.1, 6, 0), (12, 9, 5)))
+        ctx = self.scene(more=[lid, wall])
+        ctx.components = {"U1": part(occ.box((6, 6, 1.6), (9, 9, 4)))}
+        ctx.project = N(states={"open": {"absent_paths": ["lid"]}, "bare": {"absent_paths": ["lid", "side"]}})
+        seen = set()
+        for state, looked, verdict in ((None, "lid", "FAIL"), ("open", "side", "FAIL"), ("bare", None, "PASS")):
+            for side in (None, "above"):
+                with self.subTest(state=state, side=side):
+                    f, = static.component_clearance(ctx, {"min_mm": 0.2, **({"state": state} if state else {})}, static.component_pairs(ctx, 3.2), "lid", side_slice=side).findings
+                    left = [x.split(": ")[0] for x in f.information.get("not_checked") or []]
+                    self.assertEqual((f.verdict, left), (verdict, ctx.project.states[state]["absent_paths"] if state else []))
+                    named = [*(f.subjects.get("assembly_solids") or []), *(f.evidence.get("geometry") or [])]
+                    self.assertEqual([x for x in left if any(x in str(y) for y in named)], [])
+                    if looked:
+                        self.assertIn(looked, f.subjects["assembly_solids"])
+                    seen.add(f.verdict)
+        self.assertEqual(seen, {"FAIL", "PASS"})
+
     def test_the_result_and_the_terminal(self):
         import contextlib
         import io

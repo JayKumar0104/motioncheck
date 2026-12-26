@@ -15,7 +15,7 @@ from . import TOOL, __version__, geometry, occ
 from . import registration as R
 from .assembly import Assembly, identify_board_parts, infer_fasteners
 from .checks import consistency, motion, mounting, static
-from .checks.base import BAND, ORDER, CheckResult, Ctx, Finding
+from .checks.base import BAND, ORDER, SPARE, CheckResult, Ctx, Finding
 from .errors import EXIT, InputError, SetupError
 from .kicad import compat
 from .kicad.board import load_board
@@ -353,7 +353,7 @@ def _run(project_path, overrides, only, res, log):
     pairs = None
     need_pairs = want("components")
     if need_pairs:
-        cut = max([float(cc.get(n, {}).get("min_mm", 0.0)) for n in ("components", "lid", "underside")] + [0.0]) + 3.0
+        cut = max([float(cc.get(n, {}).get("min_mm", 0.0)) for n in ("components", "lid", "underside")] + [0.0]) + SPARE
         t = time.time()
         allow = [tuple(x) for x in cc.get("components", {}).get("allow_contact", [])]
         for m in p.data.get("mate", []):
@@ -377,9 +377,11 @@ def _run(project_path, overrides, only, res, log):
         if refs:
             timed("available_height", lambda: static.available_height(ctx, cc.get("available_height", {}), refs))
     mres = None
-    if want("mounting") and board.mounting_holes():
+    if want("mounting") and (board.mounting_holes() or "mounting" in cc):                 # (what the project asks for is answered, also on a board without such a hole)
         mres = timed("mounting", lambda: mounting.mounting(ctx, cc.get("mounting", {})))
-    if want("support") and mres is not None:
+    if want("support") and mres is None and "support" in cc:
+        mres = mounting.mounting(ctx, cc.get("mounting", {}))                             # (it rests on what is seated there; not a check of its own here)
+    if want("support") and mres is not None and (board.mounting_holes() or "support" in cc):
         timed("support", lambda: mounting.support(ctx, cc.get("support", {}), mres))
     if want("screw_access", False):
         sa = cc["screw_access"]
@@ -442,6 +444,13 @@ def _run(project_path, overrides, only, res, log):
                                for r, fp in board.footprints.items()]
     verdicts = [c.verdict for c in checks if c.verdict != "NOT_APPLICABLE"]
     res["verdict"] = max(verdicts, key=lambda v: ORDER[v]) if verdicts else "INCONCLUSIVE"
+    lost = [f"[components.{r}]: the board has no part {r}" for r in component_declarations(p) if r not in board.footprints] + [
+        f"[states.{s}] absent = {n!r}: no solid of the assembly has that name" for s in sorted(ctx.used_states) for n in p.states[s].get("unmatched", [])]
+    if lost:
+        res.setdefault("notes", []).extend(lost)
+        if res["verdict"] == "PASS":
+            res["verdict"] = "INCONCLUSIVE"
+            res["blocked"] = {"code": "unknown_name", "message": "a name in the project file matches nothing: " + "; ".join(lost)}
     if reg.problems and res["verdict"] == "PASS":
         res["verdict"] = "INCONCLUSIVE"
         res["blocked"] = {"code": "registration_problems", "message": "; ".join(x["message"] for x in reg.problems)}

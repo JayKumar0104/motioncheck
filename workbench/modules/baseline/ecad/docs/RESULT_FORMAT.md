@@ -31,7 +31,7 @@ A finding:
  "subjects": {"components": ["J1"], "assembly_solids": ["field_node_enclosure/base"]},
  "requirement": {"kind": "min_clearance", "value_mm": 0.25, "basis": "..."},
  "measured": {"clearance_mm": 0.291622, "limit": "field_node_enclosure/base", "opening": {"side_margins_mm": {"...": "..."}}},
- "margin_mm": 0.041622,
+ "margin_mm": -0.128332,
  "tolerance": {"stack": [{"tolerance": "enclosure_profile", "value_mm": 0.1}, {"tolerance": "board_position", "value_mm": [0.1, 0.1, 0.0]}],
                "proved_bound_mm": 0.0502, "worst_checked_mm": 0.121668, "registration_uncertainty_mm": 0.0},
  "evidence": {"class": "exact", "geometry": ["access prism of J1", "field_node_enclosure/base (STEP B-rep)"]},
@@ -42,4 +42,9 @@ A finding:
 ```
 
 `location.points` are in the assembly frame; `board_xy_frame` is the first point in the board frame (KiCad x, -y).
-`margin_mm` is the nominal clearance minus the requirement.
+`margin_mm` is a clearance minus the requirement: of a PASS the clearance as drawn; of a finding that is no PASS on a board with float, the
+one at the closest place that was found in the float, less the exact offsets. That place is `measured.at_shift` (`shift_mm` of the board in
+the assembly frame, `value_mm` there, `same_place_as_drawn_mm`) and `location.shift_mm`; `measured.value_mm` stays the closest place as drawn,
+which can be at another wall. `same_place_as_drawn_mm` is null where that is not known, and `measured.value_mm` of a `perimeter` finding is
+null when nothing is beside the edge as drawn and only the float brings it there. `tolerance.proved_bound_mm` is no more than what is proven of
+all obstacles, those that were too far away to be measured included, and null where nothing is proven. Nothing proves that no shift of the float brings the parts closer.

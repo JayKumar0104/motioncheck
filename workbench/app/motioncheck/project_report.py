@@ -14,13 +14,14 @@ optional as far as rendering goes: a missing value prints as "n/a", never as a g
 from __future__ import annotations
 
 import argparse
+import copy
 import html
 import json
 import math
 import os
 import sys
 
-from . import bounds, enough, overlaps, scope, statements, transitions, words
+from . import bounds, enough, overlaps, private, scope, statements, transitions, words
 
 PROJECT_KIND = "motioncheck.project_result"
 COMPARISON_KIND = "motioncheck.comparison"
@@ -187,7 +188,7 @@ def reasons_text(reasons, limit=None):
     out = []
     for r in reasons or []:
         if isinstance(r, dict):
-            code, msg = r.get("code"), r.get("message")
+            code, msg = r.get("code") if isinstance(r.get("code"), str) else None, statements.reason(r)
             item = r.get("item")
             out.append(": ".join(str(x) for x in (code, item, msg) if x))
         elif r is not None:
@@ -296,7 +297,7 @@ def _tolerance_lines(tol, brief):
         out.append(f"lowest margin overall: {fmt_mm(un.get('margin_mm'))} mm at {un.get('item')}, which no applied "
                    "tolerance changes (it holds in every scenario)")
     if we and pr and pr.get("complete") and num(we.get("margin_mm")) is not None and num(lb := pr.get("margin_lower_bound_mm")) is not None:
-        out.append(f"so the true worst margin lies between {fmt_mm(lb)} and {fmt_mm(we['margin_mm'])} mm "
+        out.append(f"so {'of the parts with a tolerance ' if un else ''}the true worst margin lies between {' and '.join(ends(lb, we['margin_mm'], touching=meeting(we)))} mm "
                    "(checked scenarios give the upper end, the proof the lower end)")
     if not brief:
         ns = _dict(tol.get("naive_sweeps"))
@@ -339,11 +340,88 @@ def _summary_lines(result, names):
     return lines
 
 
+def fmt_up(v, digits=4):
+    """An upper end, rounded up: "-0.0400" for -0.03996 said less than was found (review of rc4, W8)."""
+    from decimal import ROUND_CEILING, Decimal
+    return f"{Decimal(repr(float(v))).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_CEILING) + 0:.{digits}f}"
+
+
+def meeting(we):
+    """What a checked worst case can lie above its record: the checker takes parts that are closer than 0.0001 mm (contact_tol) for parts that touch. 0 where the recorded points are apart."""
+    w = _dict(we.get("where"))
+    a, b = w.get("xyz_mm"), w.get("mover_xyz_mm")
+    if all(isinstance(p, list) and len(p) == 3 and all(num(c) is not None for c in p) for p in (a, b)) and math.dist(a, b) > 3e-4:
+        return 0.0
+    return 1e-4
+
+
+def ends(low, high, digits=4, touching=0.0):
+    """(lower end, upper end) of an interval that a true value lies in, as texts: the two recorded numbers as far apart as their own rounding allows, and each rounded outward (1.0004 and 1.0004 of a record
+    is not "between 1.000 and 1.000"). `touching`: see meeting()."""
+    return bounds.lower_text(low, digits, True), bounds.upper_text(round(high + touching, 6), digits, True)
+
+
+def readable(result, render):
+    """(what `render` makes of a result, [what could not be read]). A file can hold anything in the place of a value: what cannot be read is left out, a check at a time, and named; the rest is
+    told as it is recorded. (A list in the place of a word ended the program: review before publication, 20.)"""
+    try:
+        return render(result), []
+    except Exception:  # noqa: BLE001 - whatever it is, it is looked for below
+        pass
+
+    def good(x):
+        try:
+            render(x)
+            return True
+        except Exception:  # noqa: BLE001 - as above
+            return False
+    lost, bare = [], {k: v for k, v in result.items() if k in ("kind", "schema")}
+    for k, v in result.items():
+        if k in bare or k in ("requirements", "procedures"):
+            continue
+        if good({**bare, k: v}):
+            bare[k] = v
+        else:
+            lost.append(f"`{k}`")
+    for k, one in (("requirements", "a check"), ("procedures", "a procedure")):
+        some = result.get(k)
+        if some is not None and not isinstance(some, list):
+            lost.append(f"`{k}`")
+        kept = []
+        for x in some if isinstance(some, list) else []:
+            if good({**bare, k: [x]}):
+                kept.append(x)
+            else:
+                name = x.get("id") if isinstance(x, dict) else None
+                lost.append(f"{one}, {name}" if isinstance(name, str) else one)
+        if kept and good({**bare, k: kept}):
+            bare[k] = kept
+        elif kept:
+            lost.append(f"`{k}`")
+    try:
+        return render(bare), lost
+    except Exception:  # noqa: BLE001 - nothing of it can be read
+        return None, lost or ["all of it"]
+
+
+DAMAGED = "This file is damaged. What could not be read, and about which nothing is said here: "
+
+
 def format_project_text(result, brief=False):
+    """The console text of a project result (_project_text); a damaged file does not end it."""
+    if not isinstance(result, dict):
+        return "not a project result"
+    text, lost = readable(result, lambda x: _project_text(x, brief))
+    return "\n".join(x for x in (DAMAGED + ", ".join(lost) + "." if lost else None, text) if x)
+
+
+def _project_text(result, brief=False):
     """Console text for a project result. brief: per requirement the nominal and tolerance verdicts,
     the limiting item and margin, the worst tolerance scenario, where and the correction (SPEC 6)."""
     if not isinstance(result, dict):
         return "not a project result"
+    marked = enough.Marked(result)                                    # (every correction by its own check and pair: two can have the same sentence)
+    result = scope.apart(marked.result)
     names = words.doubtful(result)
     out = [project_headline(result)] + ([f"  {words.note(names)}"] if names else [])
     if result.get("design_revision"):
@@ -456,7 +534,7 @@ def format_project_text(result, brief=False):
         if cmp.get("same_project") is not True:
             out.append(f"  The baseline is a result of another project, or does not say of which: nothing is counted as resolved. {transitions.ONE}")
         out += [f"  {words.fixes(str(ln))}" for ln in (csm.get("lines") or [])[: 5 if brief else None]]
-    return enough.told(statements.halves(statements.measured("\n".join(out))), result)                            # the checker's amounts reach the minimum: what a PASS takes, or that it is not known
+    return marked.text(statements.halves(statements.measured(private.runs("\n".join(out)))))      # the checker's amounts reach the minimum: what a PASS takes, or that it is not known
 
 
 # ---------------------------------------------------------------- HTML
@@ -894,8 +972,9 @@ def _limiting_block(req, rp):
     H = ['<div class="blk" data-mc-block="limiting"><h3>Limiting item</h3>'
          f'<p><b>{_e(short_label(it))}</b> <code class="muted">{F(_sub(ip, "key"), it.get("key"))}</code> '
          f'{_part_status(req, it.get("status"), _sub(ip, "status"))}</p><table class="kv">'
-         f'<tr><th>value</th><td>{_mm_f(_sub(ip, "value_mm"), it.get("value_mm"))}</td></tr>'
-         f'<tr><th>requirement</th><td>{_mm_f(_sub(ip, "requirement_mm"), it.get("requirement_mm"))}</td></tr>'
+         + "".join(f"<tr><th>{k}</th><td>{_e(fmt_mm(x, sign=False))} mm</td></tr>" for k, x in zip(("value", "requirement"), statements.seat_row(it) or ())) +
+         ("" if statements.seat_row(it) else f'<tr><th>value</th><td>{_mm_f(_sub(ip, "value_mm"), it.get("value_mm"))}</td></tr>'
+          f'<tr><th>requirement</th><td>{_mm_f(_sub(ip, "requirement_mm"), it.get("requirement_mm"))}</td></tr>') +
          f'<tr><th>margin</th><td>{"&le; " if at_most else ""}{_mm_f(_sub(mp, "margin_mm"), m.get("margin_mm")) if m.get("item") == it.get("key") and not at_most else _mm_f(_sub(ip, "margin_mm"), it.get("margin_mm"), at_most=at_most)}'
          + (' <span class="muted">(at most: a failure without a measured dimension)</span>' if at_most else "") + '</td></tr>'
          '<tr><th>proved margin</th><td>'
@@ -952,9 +1031,11 @@ def _between(tol, tp):
     we, pr = _dict(tol.get("worst_evaluated")), _dict(tol.get("proved"))
     lb, wm = num(pr.get("margin_lower_bound_mm")), num(we.get("margin_mm"))
     if pr.get("complete") and lb is not None and wm is not None:
+        low, high = ends(lb, wm, 3, meeting(we))
+        of = " of the parts with a tolerance" if we.get("lower_margin_not_affected_by_tolerances") else ""
         return (f'<p>Checked scenarios versus the proved bound: the checker found a combination with margin '
                 f'{F(_sub(tp, "worst_evaluated", "margin_mm"), wm)} mm and proved that no combination goes below '
-                f'{F(_sub(tp, "proved", "margin_lower_bound_mm"), lb)} mm, so the true worst margin lies between them.</p>')
+                f'{F(_sub(tp, "proved", "margin_lower_bound_mm"), lb)} mm. With the rounding of these numbers the true worst margin{of} is somewhere from {_e(low)} to {_e(high)} mm.</p>')
     if wm is not None:
         return (f'<p>Checked scenarios versus the proved bound: the worst checked combination has margin '
                 f'{F(_sub(tp, "worst_evaluated", "margin_mm"), wm)} mm; there is no complete proof over the whole range, '
@@ -981,12 +1062,29 @@ def _axial_failure_note(req, rp):
     return "".join(out)
 
 
-def _limits(said, req):
-    """Beside a correction for which the amount that is enough is not known."""
-    return f"<b>{_e(enough.ALONE)}</b>" if isinstance(said, str) and enough.with_limits(said, req.get("kind")) != said else ""
+def _advice_html(path, said, final):
+    """The checker's own correction where it holds, and what a PASS takes; or the sentence that stands in its place (enough.py)."""
+    entry = final["entry"]
+    if entry:
+        aside = enough.aside(said, entry)
+        return (F(path, said) + f"<br>{_e(aside)} " if aside else "") + f'<b>{_e(entry["text"])}.</b>'
+    for limit in (enough.ALONE, enough.DRAWN, enough.DEEPER):
+        if final["text"] == said + limit:
+            return F(path, said) + f"<b>{_e(limit)}</b>"
+    return F(path, said) if final["text"] == said else _e(final["text"])
 
 
-def _suggested_block(req, rp, result=None):
+def _table_advice(path, said, final):
+    text = enough.shown(final) if final else said
+    return F(path, said, "") if text == said else _e(text)
+
+
+def _short_of(final):
+    """Is a sentence in a table one whose amount reaches the minimum alone?"""
+    return bool(final) and (bool(final["entry"]) and enough.shown(final) == final["fit"] or any(x in final["text"] for x in (enough.ALONE, enough.DRAWN)))
+
+
+def _suggested_block(req, rp, result=None, opening=None):
     tol = req.get("tolerance")
     fails = [(k, i) for k, i in enumerate(req.get("items") or []) if isinstance(i, dict) and i.get("status") == "FAIL"]
     witness = isinstance(tol, dict) and tol.get("verdict") == "FAIL"
@@ -995,26 +1093,25 @@ def _suggested_block(req, rp, result=None):
     H = ['<div class="blk blk-change" data-mc-block="suggested-change"><h3>Candidate correction</h3>'
          '<p class="muted">Corrections are candidates: '
          'none is tried until the check runs again on the changed design.</p>']
-    known = enough.of_requirement(req)
+    finals = {x["at"]: x for x in enough._finals(req, opening=opening)}
     for k, it in fails:
         ip = _sub(rp, "items", k)
         H.append(f'<p><b>Candidate for the nominal geometry</b> (scenario: nominal, no tolerance applied), item '
                  f'<b>{_e(short_label(it))}</b>: '
-                 + (F(_sub(ip, "correction"), it["correction"]) if it.get("correction") else
+                 + (_advice_html(_sub(ip, "correction"), it["correction"], finals[("items", k)]) if ("items", k) in finals else
                     '<span class="muted">the result gives no correction text for this item</span>')
-                 + (f'<br>This reaches the minimum alone. <b>{_e(known[it["key"]]["text"])}.</b>' if it.get("key") in known else _limits(it.get("correction"), req))
                  + f'<br><span class="muted">where: {_item_where_f(req, rp, ip, it)}</span></p>')
     if witness:
         tp = _sub(rp, "tolerance")
         we = _dict(tol.get("worst_evaluated"))
-        corr, cpath = we.get("correction"), _sub(tp, "worst_evaluated", "correction")
+        corr, cpath, final = we.get("correction"), _sub(tp, "worst_evaluated", "correction"), finals.get(("worst",))
         if not corr:
             for n, ti in enumerate(tol.get("items") or []):
                 if isinstance(ti, dict) and ti.get("key") == we.get("item") and ti.get("correction"):
-                    corr, cpath = ti["correction"], _sub(tp, "items", n, "correction")
+                    corr, cpath, final = ti["correction"], _sub(tp, "items", n, "correction"), finals.get(("cases", n))
         H.append(f'<p><b>Candidate for the worst scenario</b> ({_scenario_f(_sub(tp, "worst_evaluated", "scenario"), we.get("scenario"))}), '
                  f'item <code>{F(_sub(tp, "worst_evaluated", "item"), we.get("item"))}</code>: '
-                 + (F(cpath, corr) + _limits(corr, req) if corr else '<span class="muted">the result gives no correction text for the worst scenario</span>')
+                 + (_advice_html(cpath, corr, final) if corr and final else '<span class="muted">the result gives no correction text for the worst scenario</span>')
                  + '</p><p class="muted">A tolerance tightening is not proven sufficient until the requirement is rerun.</p>')
     H.append(_axial_failure_note(req, rp))
     H.append('</div>')
@@ -1218,6 +1315,7 @@ def _details_html(req, rp):
     """Every item, then the tolerance detail (naive sweeps, per-item worst, assumptions, scenarios)."""
     H = []
     its = [(k, i) for k, i in enumerate(req.get("items") or []) if isinstance(i, dict)]
+    finals = {x["at"]: x for x in enough._finals(req)}
     if its:
         rows = []
         for k, i in its:
@@ -1225,15 +1323,16 @@ def _details_html(req, rp):
             mg = (("&le; " if i.get("margin_kind") == "at_most" else "") + _mm_f(_sub(ip, "margin_mm"), i.get("margin_mm"), "", at_most=i.get("margin_kind") == "at_most"))
             rows.append(f'<tr><td>{_e(short_label(i))}<br><code class="muted">{F(_sub(ip, "key"), i.get("key"))}</code></td>'
                         f'<td>{_part_status(req, i.get("status"), _sub(ip, "status"))}</td>'
-                        f'<td class="n">{_mm_f(_sub(ip, "value_mm"), i.get("value_mm"), "")}</td>'
-                        f'<td class="n">{_mm_f(_sub(ip, "requirement_mm"), i.get("requirement_mm"), "")}</td>'
+                        + "".join(f'<td class="n">{_e(fmt_mm(x, sign=False))}</td>' for x in statements.seat_row(i) or ()) +
+                        ("" if statements.seat_row(i) else f'<td class="n">{_mm_f(_sub(ip, "value_mm"), i.get("value_mm"), "")}</td>'
+                         f'<td class="n">{_mm_f(_sub(ip, "requirement_mm"), i.get("requirement_mm"), "")}</td>') +
                         f'<td class="n">{mg}</td><td class="n">{_mm_f(_sub(ip, "margin_proved_mm"), i.get("margin_proved_mm"), "")}</td>'
                         f'<td>{_item_where_f(req, rp, ip, i)}</td>'
-                        f'<td>{F(_sub(ip, "correction"), i.get("correction"), "")}</td></tr>')
+                        f'<td>{_table_advice(_sub(ip, "correction"), i.get("correction"), finals.get(("items", k)))}</td></tr>')
         H.append('<h3>Items</h3><table><tr><th>item</th><th>status</th><th>value, mm</th><th>required, mm</th>'
                  '<th>margin, mm</th><th>proved, mm</th><th>where</th><th>correction</th></tr>' + "".join(rows) + '</table>'
                  + ('<p class="muted">The corrections in this table reach the minimum alone. What a PASS takes is under "Candidate correction".</p>'
-                    if any(_limits(i.get("correction"), req) for _k, i in its) else ""))
+                    if any(_short_of(finals.get(("items", k))) for k, _i in its) else ""))
     elif req.get("verdict") != "PASS":
         H.append('<p class="muted">No items: the requirement was not evaluated (see the reasons).</p>')
     tol = req.get("tolerance")
@@ -1250,6 +1349,7 @@ def _details_html(req, rp):
                     '<td class="muted">every combination of range ends; information only, never a verdict</td></tr>')
     H.append('<h3>Within tolerance: detail</h3><table>' + "".join(rows) + '</table>')
     titems = [(k, i) for k, i in enumerate(tol.get("items") or []) if isinstance(i, dict)]
+    finals = {x["at"]: x for x in enough._finals(req)}
     if titems:
         H.append('<table><tr><th>item</th><th>status</th><th>worst, mm</th><th>proved, mm</th><th>scenario</th><th>correction</th></tr>'
                  + "".join(f'<tr><td><code>{F(_sub(tp, "items", k, "key"), i.get("key"))}</code></td>'
@@ -1257,9 +1357,9 @@ def _details_html(req, rp):
                            f'<td class="n">{_mm_f(_sub(tp, "items", k, "worst_margin_mm"), i.get("worst_margin_mm"), "")}</td>'
                            f'<td class="n">{_mm_f(_sub(tp, "items", k, "proved_margin_mm"), i.get("proved_margin_mm"), "")}</td>'
                            f'<td>{_scenario_f(_sub(tp, "items", k, "scenario"), i.get("scenario"))}</td>'
-                           f'<td>{F(_sub(tp, "items", k, "correction"), i.get("correction"), "")}</td></tr>' for k, i in titems)
+                           f'<td>{_table_advice(_sub(tp, "items", k, "correction"), i.get("correction"), finals.get(("cases", k)))}</td></tr>' for k, i in titems)
                  + '</table>' + ('<p class="muted">The corrections in this table reach the minimum alone. A PASS takes more, and how much is not known here.</p>'
-                                 if any(_limits(i.get("correction"), req) for _k, i in titems) else ""))
+                                 if any(_short_of(finals.get(("cases", k))) for k, _i in titems) else ""))
     if tol.get("assumptions"):
         H.append('<p class="muted">Assumptions:</p><ul class="muted">'
                  + "".join(f"<li>{_e(a)}</li>" for a in tol["assumptions"]) + '</ul>')
@@ -1435,8 +1535,8 @@ def _quantities_panel(req, rp):
     # proved bound
     rows = []
     if num(m.get("margin_proved_mm")) is not None:
-        rows.append(f'<li>nominal: margin &ge; {_mm_f(_sub(mp, "margin_proved_mm"), m.get("margin_proved_mm"))} over the whole '
-                    'stroke (certified lower bound)</li>')
+        rows.append(f'<li>nominal: margin &ge; {_mm_f(_sub(mp, "margin_proved_mm"), m.get("margin_proved_mm"))}'
+                    f' {_e(scope.holds(req) or "over the whole stroke")} (certified lower bound)</li>')
     elif m:
         rows.append('<li>nominal: none (no certified lower bound)</li>')
     pr = _dict(_dict(tol).get("proved"))
@@ -1472,7 +1572,7 @@ def _reason_html(r, path):
     if r.get("message"):
         H.append(f': {G(_sub(path, "message"), r.get("message"))}')
     if r.get("next_step"):
-        H.append(f'<br><span class="muted">next step:</span> {G(_sub(path, "next_step"), r.get("next_step"))}')
+        H.append(f'<br><span class="muted">next step:</span> {G(_sub(path, "next_step"), private.runs(r.get("next_step")))}')
     cr = r.get("candidate_rebind")
     if isinstance(cr, dict) and cr:
         H.append("<br>" + _candidate_html(cr, _sub(path, "candidate_rebind")))
@@ -2203,9 +2303,16 @@ def _procedures_html(result):
     return "".join(H)
 
 
+def _step_kind(req, result):
+    return next((o.get("kind") for p in result.get("procedures") or [] if isinstance(p, dict) for o in p.get("operations") or [] if isinstance(o, dict) and o.get("requirement") is req), None)
+
+
 def _requirement_html(req, result, rp=None, owner=None, head=None):
     """_requirement_card; of a check with curved parts it calls nothing proven (words.py)."""
     card = _requirement_card(req, result, rp, owner, head)
+    wrong = enough.on_page(req, _step_kind(req, result) if owner else None)
+    if wrong:                                                         # (a sentence that changes is no longer the field of the result that its span names: words.html)
+        card = words.html(card, lambda t: enough.replaced(t, wrong))
     return words.html(card) if words.doubtful(result, req) else card
 
 
@@ -2264,8 +2371,20 @@ def _two_projects_html(cmp):
 
 
 def render_project(result):
-    """The engineering page for a project result (phase4/SPEC.md 3.2): one offline HTML page."""
+    """The engineering page for a project result (phase4/SPEC.md 3.2): one offline HTML page. A damaged file does not end it."""
+    page, lost = readable(result, _whole_page)
+    if not lost:
+        return page
+    note = f'<div class="card"><p class="warnbox"><b>{_e(DAMAGED + ", ".join(lost) + ".")}</b></p></div>'
+    if page is None:
+        return _page("result", note)
+    head, tag, rest = page.partition('<div class="card">')
+    return head + note + tag + rest
+
+
+def _whole_page(result):
     from collections import Counter
+    result = scope.apart(enough.tell(scope.tell(copy.deepcopy(result))))
     ids = Counter(r.get("id") for r in result.get("requirements") or [] if isinstance(r, dict))
     _UNIQUE_IDS["ids"] = {k for k, c in ids.items() if c == 1}
     try:
@@ -2302,10 +2421,13 @@ def _render_project(result):
         said = statements.halves(sm["headline"])
         H.append(f'<p>{F("summary.headline", said) if said == sm["headline"] else _e(said)}</p>')
     if sm.get("lines"):
+        own = list(sm["lines"])
+        sm = {**sm, "lines": enough.summary_lines(result, enough.on_page)}
+        result["summary"] = sm
         shown = [statements.halves(x) for x in _summary_lines(result, names)]
-        H.append("<ul>" + "".join(f"<li>{F(_sub('summary', 'lines', k), x) if shown[k] == x else _e(shown[k]) if 'limiting: ' in x and 'margin' in x and 'margin' not in shown[k] or statements.halves(x) != x else words.html(F(_sub('summary', 'lines', k), x))}</li>"
+        H.append("<ul>" + "".join(f"<li>{F(_sub('summary', 'lines', k), x) if shown[k] == x == own[k] else _e(shown[k]) if x != own[k] else _e(shown[k]) if 'limiting: ' in x and 'margin' in x and 'margin' not in shown[k] or statements.halves(x) != x else words.html(F(_sub('summary', 'lines', k), x))}</li>"
                                   for k, x in enumerate(sm["lines"])) + "</ul>")
-        if any(str(x).strip().startswith("change: ") for x in sm["lines"]) and enough.told("\n".join(map(str, sm["lines"])), result) != "\n".join(map(str, sm["lines"])):
+        if any(str(x).strip().startswith("change: ") for x in sm["lines"]) and any(str(a) != str(b) for a, b in zip(own, enough.summary_lines({**result, "summary": {**sm, "lines": own}}))):
             H.append('<p class="muted">An amount after "change:" is the checker\'s own and reaches the minimum alone. What a PASS takes stands with the requirement, under "Candidate '
                      'correction", where it is known.</p>')
     H.append('<table><tr><th>requirement</th><th>as drawn</th><th>with tolerances</th><th>overall</th><th>margin, mm</th>'
@@ -2336,8 +2458,7 @@ def _render_project(result):
     H.append(_procedures_html(result))
     H.append(_parts_html(result.get("parts")))
     H.append(_inputs_html(result))
-    fixes = enough.corrected(result)                                  # (a sentence that changes is no longer the field of the result that its span names: words.html)
-    return _page(f"{name}: {v.get('overall') or 'n/a'}", words.html("".join(H), lambda t: enough.replaced(t, fixes)) if fixes else "".join(H))
+    return _page(f"{name}: {v.get('overall') or 'n/a'}", "".join(H))
 
 
 # ---------------------------------------------------------------- comparison HTML
@@ -2376,9 +2497,10 @@ def _cmp_item_html(r, two=False):
 
 def _cmp_change(row):
     """The correction of a comparison's row; with the amount that is enough for a PASS where the comparison has it."""
-    more = row.get("correction_for_pass")
-    return f'<b>Change:</b> {_e(enough.with_limits(row["correction"], row.get("correction_kind")) if not more else row["correction"])}' + (
-        f'<br>This reaches the minimum alone. <b>{_e(more)}.</b>' if more else "")
+    more, aside = row.get("correction_for_pass"), row.get("correction_reaches", "This reaches the minimum alone.")
+    if more:
+        return f'<b>Change:</b> {_e(row["correction"])}<br>{_e(aside)} <b>{_e(more)}.</b>' if aside else f'<b>Change:</b> <b>{_e(more)}.</b>'
+    return f'<b>Change:</b> {_e(enough.with_limits(row["correction"], row.get("correction_kind")))}'
 
 
 IMPORTANT = ("new_failure", "still_failing", "failure_now_inconclusive", "new_inconclusive", "reduced_margin",

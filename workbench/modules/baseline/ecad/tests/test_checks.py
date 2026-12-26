@@ -13,6 +13,9 @@ from mcecad.run import run
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 NODE = os.path.join(ROOT, "examples", "original_node", "node.toml")
+# The connectors of the example board are models of KiCad's library, which is not in this repository. What is expected with them can only be
+# tested where it is installed; WithoutTheLibrary says what has to happen where it isn't. (Looked for here, and not by the code under test.)
+needs_models = unittest.skipUnless(any(map(os.path.isdir, ("/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels", "/usr/share/kicad/3dmodels", "/usr/local/share/kicad/3dmodels"))), "KiCad 10 3D model library not installed")
 
 
 class _S:
@@ -97,6 +100,7 @@ class OriginalNode(unittest.TestCase):
         f = next(f for f in c["findings"] if f["id"] == fid)
         return f["verdict"], f["measured"][key]
 
+    @needs_models
     def test_overall_fails_only_on_the_usb_corner_within_tolerance(self):
         # QA lane finding (root cause A): with the declared 0.1 mm profile and +/-0.1 mm board float the USB opening's
         # rounded corner clears the declared 8.94 x 3.26 profile by 0.1217 mm in the worst case, against 0.25 mm
@@ -107,6 +111,7 @@ class OriginalNode(unittest.TestCase):
         T = np.array(self.r["registration"]["transform_board_to_assembly"])
         self.assertTrue(np.allclose(T, [[0, -1, 0, -23], [1, 0, 0, -36], [0, 0, 1, 6], [0, 0, 0, 1]], atol=1e-6))
 
+    @needs_models
     def test_known_values(self):
         v, x = self.value("connector_access", "connector_access/J1", "clearance_mm")
         self.assertEqual(v, "FAIL")
@@ -183,9 +188,24 @@ def _node_variant(tmp, replace=None, append=""):
     return p
 
 
+class WithoutTheLibrary(unittest.TestCase):
+    """The same board on a machine without KiCad's models, on every machine: the project names an empty folder in the library's place."""
+
+    def test_nothing_that_needs_a_model_passes_or_fails(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            empty = os.path.join(d, "no_models")
+            os.mkdir(empty)
+            r = run(_node_variant(d, append=f'[inputs.paths]\nKICAD10_3DMODEL_DIR = "{empty}"\n'), only={"connector_access", "components"}, log=lambda *a: None)
+        self.assertEqual(r["verdict"], "INCONCLUSIVE")
+        f = next(f for c in r["checks"] for f in c["findings"] if f["id"] == "connector_access/J1")
+        self.assertEqual((f["verdict"], [x["code"] for x in f["reasons"]]), ("INCONCLUSIVE", ["missing_model"]))
+
+
 class QALaneRegressions(unittest.TestCase):
     """Regressions for the three defects an independent test found."""
 
+    @needs_models
     def test_E18_access_is_judged_net_of_tolerances(self):
         # HX1 in small: 0.15 mm is met nominally (0.2916) and with the profile alone (0.1916), not with the board float
         import tempfile
@@ -203,6 +223,7 @@ class QALaneRegressions(unittest.TestCase):
         self.assertAlmostEqual(f["tolerance"]["worst_checked_mm"], 0.121668, places=4)
         self.assertAlmostEqual(f["margin_mm"], 0.121668 - 0.15, places=4)                                       # of the case that fails, not what the drawing has to spare
 
+    @needs_models
     def test_E18_rev_b_opening_passes(self):
         revb = os.path.join(ROOT, "examples", "original_node", "revB", "node_revB.toml")
         r = run(revb, only={"connector_access", "plug_insertion"}, log=lambda *a: None)

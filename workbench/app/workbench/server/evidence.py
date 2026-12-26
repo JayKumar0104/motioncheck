@@ -235,6 +235,10 @@ def _l(x):
     return x if isinstance(x, list) else []
 
 
+def _text(x):
+    return x if isinstance(x, str) else None
+
+
 def _num(x):
     if isinstance(x, bool) or not isinstance(x, (int, float)):
         return None
@@ -429,6 +433,7 @@ def by_text(name):
 enough = by_text("enough")
 overlaps = by_text("overlaps")                               # motioncheck/overlaps.py: what a distance of 0 says, and what it does not
 scope = by_text("scope")                                     # motioncheck/scope.py: what a check was made against, and what was there and was left out
+private = by_text("private")                                 # motioncheck/private.py: a printed command as it can be typed
 statements = by_text("statements")                           # motioncheck/statements.py: what is said of a check, each sentence from one row of the result
 transitions = by_text("transitions")                         # motioncheck/transitions.py: what a comparison may say
 
@@ -513,6 +518,10 @@ def _box_change(before, after):
 NEXT = {
     "coverage_gap": "Give the parts a little more room there and check again: a wider gap is proven with fewer positions. Or let the check try more positions: max_evals under [search] in the project "
                     "file (no form offers this setting).",
+    "tilted_hole": "Look at the hole in the CAD model: one that should be straight has to be corrected there. For one that is meant to be tilted this check has no answer.",
+    "stepped_hole": "Look at the hole in the CAD model and check it by hand: this check measures only a bore that goes through the board and is nowhere narrower.",
+    "unsupported_hole_shape": "Check this opening by hand. If it is no hole for a screw, name a range of diameters that leaves it out.",
+    "non_cylindrical_wall": "Look at the hole in the CAD model: it needs a straight round wall. For one that is meant to have another shape this check has no answer.",
     "near_threshold": "Make the gap there clearly wider than the required one and check again. A lower requirement is right only if the design allows it.",
 }
 
@@ -891,29 +900,13 @@ def _names_it(x, names):
     return any(_names_it(v, names) for v in x) if isinstance(x, list) else x in names if isinstance(x, str) else False
 
 
-def _margin_scope(op, kind, res):
-    """Where a certified margin holds, when that is not every pair over the whole stroke (lane reh, F3): the parts of a seat, a
-    hinge, a guide or a declared stop touch by design, and near a seat a lower floor is asked for."""
-    c = _d(op.get("condition"))
-    if kind == "lift_off":
-        near, floor = _num(c.get("near_seat_mm")), _num(c.get("near_seat_floor_mm"))
-        if near:
-            return f"from {bounds.plain(near)} mm on; before that the parts leave their seat" + (
-                f", with {bounds.plain(floor)} mm asked for beside its declared faces" if floor is not None else "")
-        return "apart from the declared faces of the seat"
-    if kind in ("slide", "swing"):
-        return f"apart from the declared contact of {'hinge' if kind == 'swing' else 'guide'} {c.get('hinge') or c.get('guide') or ''}".strip()
-    n = sum(1 for p in _l(_d(res).get("pairs")) if _d(p).get("allowed_contact"))
-    return f"apart from {n} pair{'s' if n > 1 else ''} with a declared contact" if n else None
-
-
 class _Builder:
     def __init__(self, obj, path=None, sha256=None, origin=None, proof=None, current=True):
         self.obj = obj
         self.current = current
         self.path = path
         self.sha = sha256
-        self.zeros = enough.corrected(obj)                   # {a sentence of the checker: the same without what is not true here (enough.py); and one that says "overlap" of a distance of 0: with what the record shows}
+        self.zeros, self.advice = {}, {}                    # of the check at hand (advise): {a sentence of the checker: the one that holds}, and {place of a sentence: what stands for it}
         self.own = origin == "run"                          # is it, byte for byte, what a run of this Workbench wrote?
         self.proof, self.searched, self.kernel = _d(proof), False, bounds.Kernel(proof)
         self.about(None)
@@ -971,6 +964,11 @@ class _Builder:
         for k in ("lines", "claims"):                                        # (a basis is the user's own text)
             if isinstance(f.get(k), list):
                 f[k] = [x if isinstance(x, str) and x.startswith("basis: ") else self.say(x) for x in f[k]]
+        if f.get("coverage"):                                                # (the same row of the record that the finding's `coverage` is made from)
+            f["headline"] = scope.claim(f["headline"], f["coverage"])
+            for k in ("lines", "claims"):
+                if isinstance(f.get(k), list):
+                    f[k] = [scope.claim(x, f["coverage"]) for x in f[k]]
         if self.searched and _num(_d(f.get("margin")).get("value_mm")) is not None:
             f["margin"] = dict(f["margin"], upper_bound=True, searched=True, searched_note=self.why)
         for k in ("reasons", "parts", "faces"):
@@ -1042,6 +1040,11 @@ class _Builder:
                                   else ""), "kind" if "kind" in o else "", kind=str(kind))
         self.scan_stages_and_nonsolid()
         _settle_stations(self.motions, self.findings)
+        cases = {f.get("requirement_id"): f for f in self.findings if f.get("aspect") == "tolerance" and _d(f.get("where")).get("scenario")}
+        for f in self.findings:                                              # the place of a check that only its tolerances break is that of its tolerance case, with the position on the way
+            t, w = cases.get(f.get("requirement_id")), _d(f.get("where"))
+            if t and f is not t and w.get("source") == "deciding row" and w.get("scenario") and set(_l(w.get("pair"))) == set(_l(t["where"].get("pair"))):
+                f["where"] = dict(t["where"])
 
     def doc(self):
         src = {"path": self.path, "sha256": self.sha, "kind": self.kind}
@@ -1075,7 +1078,9 @@ class _Builder:
             if not isinstance(r, dict):
                 self.unsupported_("reason_unreadable", f"reason is a {type(r).__name__}", rp)
                 continue
-            e = {"code": r.get("code"), "status": r.get("status"), "message": self.say(r.get("message") or ""),
+            if not isinstance(r.get("code"), (str, type(None))) or not isinstance(r.get("message"), (str, type(None))):
+                self.unsupported_("reason_unreadable", "the code or the message of this reason is no text", rp)
+            e = {"code": _text(r.get("code")), "status": _text(r.get("status")), "message": self.say(statements.reason(r)),
                  "json_path": rp}
             for k in ("next_step", "stage", "pair", "alias", "tolerance", "datum", "rule", "moving", "obstacle"):
                 if r.get(k) is not None:
@@ -1452,7 +1457,7 @@ class _Builder:
             out["mover_xyz_mm"] = w["mover_xyz_mm"]
         return _drop_none(out)
 
-    def items(self, its, path, res=None, kind=None):
+    def items(self, its, path, res=None, kind=None, half="items"):
         out, cert = [], self.certificate(res, kind) if res else None
         for i, it in enumerate(_l(its)):
             if not isinstance(it, dict):
@@ -1463,7 +1468,7 @@ class _Builder:
                  "value_mm": it.get("value_mm"), "requirement_mm": it.get("requirement_mm"),
                  "margin_mm": it.get("margin_mm"), "margin_proved_mm": it.get("margin_proved_mm"),
                  "margin_kind": it.get("margin_kind"), "json_path": ip,
-                 "correction": self.zeros.get(it["correction"], it["correction"]) if isinstance(it.get("correction"), str) else it.get("correction")}
+                 "correction": enough.shown(self.advice[half, i]) if (half, i) in self.advice else it.get("correction")}
             s = statements.hole({"kind": "pcb_mounting", "result": res, "items": its}, it)[0] if it.get("kind") == "hole" else None
             if s:                                                                          # its three numbers of one row, and which quantity they are
                 mm = s["unit"] == "mm" and s["difference"] is not None
@@ -1471,9 +1476,6 @@ class _Builder:
                          margin_mm=s["difference"] * (1 if s["side"] == "spare" else -1) if mm else None)
             if it.get("kind") != "hole" and _num(it.get("value_mm")) is not None:
                 e["overlap"] = overlaps.of(_d(res), it.get("parts"), it["value_mm"])
-                e["correction"] = overlaps.told(e["correction"], e["overlap"], _d(_d(res).get("requirement")).get("band_mm"))
-                if e["correction"] != it.get("correction"):
-                    self.zeros[it["correction"]] = e["correction"]                       # (its lines and its `change` hold the same sentence)
             if e["margin_proved_mm"] is not None:
                 why, low = (self.why, None) if not self.trusted else self._item_proof(it, _num(e["margin_proved_mm"]), _d(res), kind, cert)
                 e["margin_proved_mm"] = low
@@ -1561,7 +1563,7 @@ class _Builder:
             value, got, withheld = None, None, withheld or self.why
         pair, over = it.get("parts") if len(_l(it.get("parts"))) == 2 else None, {}
         if pair and _num(value) is not None and it.get("kind") != "hole":
-            depth = next((_num(_d(p.get("dimension")).get("overlap_mm")) for p in map(_d, _l(_d(res).get("pairs"))) if overlaps._pair(p) == frozenset(map(overlaps._solid, pair)) and _d(p.get("dimension"))), None)
+            depth = next((_num(_d(p.get("dimension")).get("overlap_mm")) for p in map(_d, _l(_d(res).get("pairs"))) if overlaps.same_pair(overlaps._pair(p), pair) and _d(p.get("dimension"))), None)
             over = {"overlap": overlaps.of(_d(res), pair, value), **({"overlap_mm": depth} if depth and depth > 0 else {})}
         return _drop_none({"value_mm": value, "requirement_mm": need, "margin_mm": got, **over, **({"quantity": board["quantity"], "sense": board["sense"]} if board else {}),
                            "proved_mm": proved, "proved_withheld": withheld, "kind": kind_, "item": m.get("item"),
@@ -1592,47 +1594,53 @@ class _Builder:
     @staticmethod
     def said_of_cases(q, tol):
         """The same for the worst tolerance case that was checked, with the case in words."""
-        return [{**s, "scenario": _d(_tolerance_case(s["scenario"] or {}, None)).get("text")} for s in statements.of_tolerance(q, _d(tol))] if tol else []
+        return [{**s, "scenario": None if s["scenario"] is None else _d(_tolerance_case(s["scenario"], None)).get("text")} for s in statements.of_tolerance(q, _d(tol))] if tol else []
+
+    def advise(self, q, step=None, rule=False):
+        """What the checker's sentences of one check become, each by its own pair (enough.py). Another check can have the same sentence and need another amount."""
+        finals = enough._finals(q, opening=step, rule=rule)
+        self.zeros = {a: enough.bare(b) for a, b in (enough.fixes(q, opening=step) if not rule else enough.all_of(q["result"])).items() if enough.bare(b) != a}
+        self.advice = {x["at"]: x for x in finals}
 
     def told_lines(self, lines):
         """The checker's lines, with what the record shows where they say "overlap" of a distance of 0."""
         out = [statements.halves(statements.measured(x)) for x in _l(lines) if isinstance(x, str)]
-        for old, new in self.zeros.items():
-            out = [x.replace(old, new) for x in out]
-        return out or None
+        return [enough.of_the_pair(enough.replaced(x, self.zeros), self.obj) for x in out] or None
 
-    def change_from_items(self, items, path, verdict, named=None):
+    def change_from_items(self, items, path, verdict, named=None, half="items"):
         """The correction of the pair that the finding names (`named`: the key of its margin's item); of another one only when that has none, and `item` says of which."""
         if verdict != "FAIL":
             return None
         for i, it in sorted(enumerate(_l(items)), key=lambda x: not (isinstance(x[1], dict) and named is not None and x[1].get("key") == named)):
             if isinstance(it, dict) and it.get("status") == "FAIL" and isinstance(it.get("correction"), str):
-                return {"text": self.zeros.get(it["correction"], it["correction"]), "item": it.get("key"), "json_path": P(path, i, "correction")}
+                return {"text": enough.bare(self.advice[half, i]["text"]) if (half, i) in self.advice else it["correction"], "item": it.get("key"), "json_path": P(path, i, "correction")}
         return None
 
-    def add_changes(self, f, path, res=None, motion=None, items=None, known=None, deeper=None):
+    def add_changes(self, f, path, res=None, motion=None, items=None, half="items"):
         """`changes`: what would help, for every place of the check that fails, in the order of the result, and `changes_note`, how
-        they relate (Phase 19, request of the interface: `change` is the first one alone, and who followed it still had the others). `known`: how much is
-        enough for a PASS (motioncheck/enough.py) by the key of the item. The checker's own amount reaches the minimum, which passes nothing: its
+        they relate (Phase 19, request of the interface: `change` is the first one alone, and who followed it still had the others). How much is
+        enough for a PASS says motioncheck/enough.py, for each pair by itself (`advise`). The checker's own amount reaches the minimum, which passes nothing: its
         sentence is `checker_text`, and `text` names the amount that is enough wherever that is known (critic, second look, B)."""
         if f.get("verdict") != "FAIL":
             return
         dims = [_d(p.get("dimension")) for p in map(_d, _l(_d(res).get("pairs"))) if _d(p.get("dimension")).get("text")]
-        out = []
+        out, finals = [], {x["key"]: x for x in self.advice.values() if x["at"][0] == half}
         for it in items or f.get("items") or []:
             if it.get("status") != "FAIL":
                 continue
-            text = it.get("correction") if isinstance(it.get("correction"), str) else None
-            parts = it.get("parts") or []
-            c = _correction(text, next((d for d in dims if text in (d["text"], self.zeros.get(d["text"]))), None) if text else None, parts)
-            e = (known or {}).get(it.get("key")) or {}
+            final = finals.get(it.get("key"))
+            text, said = (enough.shown(final), final["said"]) if final else (it.get("correction") if isinstance(it.get("correction"), str) else None,) * 2
+            parts, e = it.get("parts") or [], _d(final).get("entry") or {}
+            c = _correction(said, next((d for d in dims if said == d["text"]), None) if said else None, parts)
             if e:
-                c.update(direction=e["direction"])
-            elif text in (deeper or {}):                                    # an amount that may not even reach the minimum: it is no amount to follow, and the sentence says why
-                e = {"text": deeper[text]}
+                c.update(direction=e["direction"], **({} if text == final["fit"] else {"checker_mm": None}))
+                text = e["text"]
+            elif text and enough.NOT_KNOWN in text:                          # neither an amount nor a direction is known for this pair
+                c.update(checker_mm=None, direction=None)
+            elif text and enough.DEEPER in text:                             # an amount that may not even reach the minimum: it is no amount to follow, and the sentence says why
                 c.update(checker_mm=None)
-            out.append({"item": it.get("key"), "label": str(it.get("label") or it.get("key") or "a place"), "pair": parts, "text": e.get("text") or text, **c, "included_in": None,
-                        "amount_mm": e.get("amount_mm"), "contains": e.get("contains"), "only_if": e.get("only_if"), "direction_vector": e.get("direction_vector"), "checker_text": text,
+            out.append({"item": it.get("key"), "label": str(it.get("label") or it.get("key") or "a place"), "pair": parts, "text": text, **c, "included_in": None,
+                        "amount_mm": e.get("amount_mm"), "contains": e.get("contains"), "only_if": e.get("only_if"), "direction_vector": e.get("direction_vector"), "checker_text": enough.shown(final) if final else said,
                         "stretches": _stretches(motion, parts, it.get("requirement_mm"), f.get("band_mm")), **{k: it.get(k) for k in ("value_mm", "requirement_mm", "margin_mm", "overlap", "where")},
                         "json_path": it.get("json_path") or path})
         first = _d(_d(motion).get("first_failure"))
@@ -1675,7 +1683,7 @@ class _Builder:
             code = PART_PROBLEM.get(status) or IDENTITY_PROBLEM.get(ident)
             solids = _node_records(pt.get("nodes"))
             e = _drop_none({"alias": pt.get("alias"), "status": status, "identity": ident, "code": code,
-                            "message": pt.get("message"), "next_step": pt.get("next_step"),
+                            "message": private.runs(pt.get("message")), "next_step": private.runs(pt.get("next_step")),
                             "candidates": pt.get("candidates") or None, "nodes": solids or None,
                             "json_path": P("parts", i)})
             self.part_status.append(e)
@@ -1792,6 +1800,7 @@ class _Builder:
             return
         rid = q.get("id") if isinstance(q.get("id"), str) else qp
         kind = q.get("kind")
+        self.advise(q)
         evaluated = q.get("evaluated")
         res = _d(q.get("result"))
         summ = _d(q.get("summary"))
@@ -1825,15 +1834,19 @@ class _Builder:
              "items": items or None, "evaluated": evaluated, "overall": overall, "json_path": qp,
              "change": self.change_from_items(q.get("items"), P(qp, "items"), nominal_v,
                                                   _d(_l(q.get("items"))[k]).get("key") if (k := statements.hole(q)[1]) is not None and k < len(_l(q.get("items"))) else _d(q.get("margin")).get("item")),
-             "statements": self.said(q, kind, "travel" if motion else None), "coverage": self.coverage(q, None, motion), "band_mm": _band_of(q)}
+             "statements": self.said(q, kind, "travel" if motion else None), "coverage": self.coverage(q, None, motion), "band_mm": _band_of(q),
+             "floor_mm": _num(_d(_d(q.get("definition")).get("requirement")).get("min_clearance_mm"))}
         if kind in ("insertion", "usb_mating") and res and f.get("change") is None and nominal_v == "FAIL":
             dim = _d(_d(res.get("summary")).get("dimension"))
             if isinstance(dim.get("text"), str):
                 f["change"] = {"text": self.zeros.get(dim["text"], dim["text"]), "json_path": P(qp, "result", "summary", "dimension")}
+        where = scope.holds(q) if motion else None                            # (a plug, a declared stop: the bound is not one of the parts that are to touch)
+        if where and _d(f["margin"]).get("proved_mm") is not None:
+            f["margin"]["proved_where"] = where
         self.fill_where_parts(f, q, qp, items, motion)
         if f.get("state") is None:
             f["state"] = _whole_scene()
-        self.add_changes(f, qp, res, motion, known=enough.of_requirement(q))
+        self.add_changes(f, qp, res, motion)
         self.add_finding(f)
         tol = q.get("tolerance")
         if isinstance(tol, dict) or q.get("tolerance_skipped"):
@@ -1847,14 +1860,16 @@ class _Builder:
         v = self.verdict_of(raw, P(tp, "verdict"), not_run=skipped, what=f"requirement {rid} tolerance verdict") \
             if (tol or not skipped) else "NOT_RUN"
         we, pr = _d(tol.get("worst_evaluated")), _d(tol.get("proved"))
+        said = self.said_of_cases(q, tol)
+        fixed = _d(we.get("lower_margin_not_affected_by_tolerances")) if said and said[0]["row"] == statements.FIXED else {}      # the pair that decides in every case has no tolerance of its own
         margin = None
         if we.get("margin_mm") is not None or pr.get("margin_lower_bound_mm") is not None:
             proved, withheld = self.proved(_num(pr.get("margin_lower_bound_mm")), None, P(tp, "proved"))
             req = _d(_d(q.get("result")).get("requirement"))
             proved = self.least_in_tolerance(proved, tol, _num(req.get("min_clearance_mm")), _num(req.get("band_mm")), kind)
-            margin = _drop_none({"margin_mm": we.get("margin_mm"), "proved_mm": proved, "proved_withheld": withheld,
-                                 "kind": "worst_checked_scenario", "item": we.get("item"),
-                                 "proved_complete": pr.get("complete"), "json_path": P(tp, "worst_evaluated")})
+            margin = _drop_none({"margin_mm": (fixed or we).get("margin_mm"), "proved_mm": proved, "proved_withheld": withheld,
+                                 "kind": "worst_checked_scenario", "item": (fixed or we).get("item"),
+                                 "proved_complete": pr.get("complete"), "json_path": P(tp, *(["worst_evaluated"] if not fixed else statements.FIXED.split(".")[1:]))})
         reasons = self.reasons(tol.get("reasons"), P(tp, "reasons"))
         if skipped:
             reasons.append({"code": "tolerance_skipped", "status": None,
@@ -1865,14 +1880,14 @@ class _Builder:
              "aspect": "tolerance",
              "headline": f"{rid} ({kind}), with tolerances: {statements.half(raw) if raw is not None else 'not run'}",
              "reasons": reasons, "margin": margin, "overall": overall, "json_path": tp,
-             "items": self.items(tol.get("items"), P(tp, "items")) or None,
-             "change": self.change_from_items(tol.get("items"), P(tp, "items"), v, we.get("item")),
+             "items": self.items(tol.get("items"), P(tp, "items"), half="cases") or None,
+             "change": self.change_from_items(tol.get("items"), P(tp, "items"), v, we.get("item"), "cases"),
              "motion_id": motion["id"] if motion else None,
-             "statements": self.said_of_cases(q, tol), "coverage": self.coverage(q, None, motion),
-             "scenario": we.get("scenario"), "applied": [a.get("id") for a in _l(tol.get("applied"))
+             "statements": said, "coverage": self.coverage(q, None, motion),
+             "scenario": None if fixed else we.get("scenario"), "applied": [a.get("id") for a in _l(tol.get("applied"))
                                                          if isinstance(a, dict)] or None}
-        w = self.where_from(we.get("where"), P(tp, "worst_evaluated", "where"))
-        it = we.get("item")
+        w = None if fixed else self.where_from(we.get("where"), P(tp, "worst_evaluated", "where"))
+        it = (fixed or we).get("item")
         pair = [x.strip() for x in it.split(" | ", 1)] if isinstance(it, str) and " | " in it else None
         if pair:
             f["parts"] = list(pair)
@@ -1883,7 +1898,7 @@ class _Builder:
             f["where"] = _drop_none({**w, "pair": pair, "source": "tolerance scenario",
                                      "scenario": _tolerance_case(we.get("scenario"), P(tp, "worst_evaluated", "scenario")),
                                      "value": start + at if at is not None and start is not None else None})
-        self.add_changes(f, tp, deeper=enough.of_cases(q))
+        self.add_changes(f, tp, half="cases")
         self.add_finding(f)
 
     def record_role_solids(self, q, roles):
@@ -1905,7 +1920,7 @@ class _Builder:
             two = s["points_mm"] if len(_l(s["points_mm"])) == 2 else None
             f["where"] = _drop_none({"xyz_mm": s["point_mm"], "mover_xyz_mm": two[0] if two else None, "pair": s["between"], "value": at, "scenario": s["scenario"], "source": "deciding row",
                                      "json_path": P(qp, *s["row"].split("."))})
-        if s["scenario"] and _num(_d(f.get("margin")).get("margin_mm")) is not None and f["margin"]["margin_mm"] >= 0:
+        if s["scenario"] and _num(_d(f.get("margin")).get("margin_mm")) is not None and f["margin"]["margin_mm"] > -(s["difference"] or 0.0) + 1e-9:
             f["margin"] = {"value_mm": s["value"], "requirement_mm": s["limit"], "margin_mm": None if s["difference"] is None else -s["difference"], "overlap": s["overlap"],
                            "kind": "worst_checked_scenario", "item": _d(_d(tol).get("worst_evaluated")).get("item"), "pair": s["between"], "json_path": P(qp, "tolerance", "worst_evaluated")}
 
@@ -2191,6 +2206,7 @@ class _Builder:
         nominal_v = map_verdict(nominal_raw, not_run=evaluated is False)
         nominal_path = P(opp, "verdict") if op.get("verdict") is not None else P(qp, "verdict")
         state = self.state_of(pr, states, op, q, opp)
+        self.advise(q, kind)
         items = self.items(q.get("items"), P(qp, "items"), res, kind)
         keymap = _KeyMap()
         ks = set()
@@ -2240,9 +2256,9 @@ class _Builder:
             dim = _d(_d(res.get("summary")).get("dimension"))
             if isinstance(dim.get("text"), str):
                 f["change"] = {"text": self.zeros.get(dim["text"], dim["text"]), "json_path": P(rp, "summary", "dimension")}
-        scope = _margin_scope(op, kind, res)
-        if scope and _d(f["margin"]).get("proved_mm") is not None:
-            f["margin"]["proved_where"] = scope
+        where = scope.holds(q)
+        if where and _d(f["margin"]).get("proved_mm") is not None:
+            f["margin"]["proved_where"] = where
         cond = self.conditional_note(pr, op)
         if cond:
             f["conditional"] = True
@@ -2282,7 +2298,7 @@ class _Builder:
                                                        if isinstance(s, str)]
         if motion is not None:
             motion["finding_id"] = f["id"]
-        self.add_changes(f, qp, res, motion, known=enough.of_requirement(q))
+        self.add_changes(f, qp, res, motion)
         added = self.add_finding(f)
         if motion is not None:
             motion["finding_id"] = added["id"]
@@ -3170,6 +3186,8 @@ class _Builder:
                     keymap.add(f"@{x['slot']}:{x['path']}")
         if not moving:
             moving = [keymap(m) for m in _l(_d(o.get("motion")).get("moving"))]
+        self.advise(enough.as_check(o), rule=True)
+        self.advice = {k: {**x, "key": f"{keymap(o['pairs'][k[1]].get('moving'))} | {keymap(o['pairs'][k[1]].get('obstacle'))}"} for k, x in self.advice.items()}
         summ = _d(o.get("summary"))
         fid = f"rule:{name}"
         motion = None
@@ -3246,11 +3264,9 @@ class _Builder:
                                      "margin": {"item": f"{keymap(_d(o.get('closest_approach')).get('moving'))} | {keymap(_d(o.get('closest_approach')).get('obstacle'))}"}}, "move", "travel")
         self.add_changes(f, "pairs", o, motion, [
             {"key": f"{keymap(p.get('moving'))} | {keymap(p.get('obstacle'))}", "label": _names([p.get("moving"), p.get("obstacle")]), "status": "FAIL",
-             "parts": [keymap(p.get("moving")), keymap(p.get("obstacle"))], "correction": self.zeros.get(_d(p.get("dimension")).get("text"), _d(p.get("dimension")).get("text")), "json_path": P("pairs", k),
+             "parts": [keymap(p.get("moving")), keymap(p.get("obstacle"))], "correction": _d(p.get("dimension")).get("text"), "json_path": P("pairs", k),
              "value_mm": _num(_d(p.get("closest")).get("distance_mm")), "requirement_mm": _num(p.get("requirement_mm"))}
-            for k, p in enumerate(map(_d, _l(o.get("pairs")))) if p.get("status") == "FAIL"],
-            known={f"{keymap(p.get('moving'))} | {keymap(p.get('obstacle'))}": e for p in map(_d, _l(o.get("pairs")))
-                   for e in [enough.of_motion(p, _num(_d(o.get("requirement")).get("band_mm")), *(_pair2(_d(o.get("motion")).get("travel_mm")) or (None, None)))] if e})
+            for k, p in enumerate(map(_d, _l(o.get("pairs")))) if p.get("status") == "FAIL"])
         self.add_finding(f)
 
     def legacy_holes(self):

@@ -6,3 +6,6 @@ home-path | workbench/app/workbench/tests/test_phase15_product.py | ^~/Developer
 home-path | workbench/app/workbench/web/src/workflow/product.test.ts | ^/home/(someone2?|\.motioncheck-workbench-preview|Applications|x)$ | invented home folders of a unit test
 archive | workbench/app/workbench/tests_modules/fixtures/box_item_transform.3mf | ^box_item_transform\.3mf$ | a 3MF model is a zip file; this one is written by make_fixtures.py beside it
 step-author | workbench/modules/baseline/ecad/examples/original_node/node_kicad_export.step | ^(Pcbnew|Kicad)$ | the program that wrote the file, not a person
+home-path | workbench/modules/baseline/ecad/tests/test_walls_hard.py | ^/Users/alice$ | made-up folder: the page of a result must not name it
+home-path | workbench/modules/baseline/ecad/tests/test_astra.py | ^C:\\Users\\a$ | made-up folder: the page of a result must not name it
+home-path | workbench/app/workbench/web/src/workflow/product.test.ts | ^/home/(lamp|MotionCheck)$ | made-up project folder of a test

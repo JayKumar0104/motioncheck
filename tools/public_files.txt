@@ -687,7 +687,9 @@ x workbench/app/workbench/examples/make_examples.sh
 - workbench/app/workbench/tests/test_features.py
 - workbench/app/workbench/tests/test_geometry.py
 - workbench/app/workbench/tests/test_jobs.py
+- workbench/app/workbench/tests/test_known_issues.py
 - workbench/app/workbench/tests/test_measure.py
+- workbench/app/workbench/tests/test_open_points.py
 - workbench/app/workbench/tests/test_phase12.py
 - workbench/app/workbench/tests/test_phase13.py
 - workbench/app/workbench/tests/test_phase14.py
@@ -719,6 +721,7 @@ x workbench/app/workbench/examples/make_examples.sh
 - workbench/app/workbench/tests/test_phase19_ux.py
 - workbench/app/workbench/tests/test_projects.py
 - workbench/app/workbench/tests/test_read_only_folders.py
+- workbench/app/workbench/tests/test_review_findings.py
 - workbench/app/workbench/tests/test_stackcalc.py
 - workbench/app/workbench/tests_modules/fixtures/box_item_transform.3mf
 - workbench/app/workbench/tests_modules/fixtures/drawer_rotated.step
@@ -738,8 +741,8 @@ x workbench/app/workbench/tests_modules/run_tests.sh
 - workbench/app/workbench/tests_modules/test_printability.py
 - workbench/app/workbench/tests_modules/test_process_control.py
 - workbench/app/workbench/tests_modules/test_zz_no_orphans.py
-- workbench/app/workbench/web/dist/assets/index-B8dZhJxw.css
-- workbench/app/workbench/web/dist/assets/index-BT5Q0ObU.js
+- workbench/app/workbench/web/dist/assets/index-7DZ33fxe.js
+- workbench/app/workbench/web/dist/assets/index-DtMhiob7.css
 - workbench/app/workbench/web/dist/assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2
 - workbench/app/workbench/web/dist/assets/inter-cyrillic-wght-normal-2agz58b6.woff2
 - workbench/app/workbench/web/dist/assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2
@@ -803,6 +806,7 @@ x workbench/app/workbench/tests_modules/run_tests.sh
 - workbench/app/workbench/web/src/store/shownGap.test.ts
 - workbench/app/workbench/web/src/store/store.ts
 - workbench/app/workbench/web/src/store/tracks.ts
+- workbench/app/workbench/web/src/store/trialRun.test.ts
 - workbench/app/workbench/web/src/store/viewerHost.ts
 - workbench/app/workbench/web/src/store/viewerSync.ts
 - workbench/app/workbench/web/src/styles/authoring.css
@@ -877,8 +881,10 @@ x workbench/app/workbench/tests_modules/run_tests.sh
 - workbench/app/workbench/web/src/ui/right/TrialNote.tsx
 - workbench/app/workbench/web/src/ui/right/follow.test.ts
 - workbench/app/workbench/web/src/ui/right/follow.ts
+- workbench/app/workbench/web/src/ui/right/notrecorded.test.tsx
 - workbench/app/workbench/web/src/ui/right/phase17detail.test.tsx
 - workbench/app/workbench/web/src/ui/right/statementcard.test.tsx
+- workbench/app/workbench/web/src/ui/right/tried.test.tsx
 - workbench/app/workbench/web/src/ui/shell/CommandPalette.tsx
 - workbench/app/workbench/web/src/ui/shell/ErrorBoundary.tsx
 - workbench/app/workbench/web/src/ui/shell/HelpDialogs.tsx
@@ -931,6 +937,7 @@ x workbench/app/workbench/tests_modules/run_tests.sh
 - workbench/app/workbench/web/src/viewer/section.test.ts
 - workbench/app/workbench/web/src/viewer/section.ts
 - workbench/app/workbench/web/src/viewer/viewcube.ts
+- workbench/app/workbench/web/src/workflow/afterrc6.test.ts
 - workbench/app/workbench/web/src/workflow/api.ts
 - workbench/app/workbench/web/src/workflow/claims.ts
 - workbench/app/workbench/web/src/workflow/compared.test.ts
@@ -1034,6 +1041,7 @@ x workbench/modules/baseline/ecad/bin/py
 - workbench/modules/baseline/ecad/mcecad/checks/consistency.py
 - workbench/modules/baseline/ecad/mcecad/checks/motion.py
 - workbench/modules/baseline/ecad/mcecad/checks/mounting.py
+- workbench/modules/baseline/ecad/mcecad/checks/play.py
 - workbench/modules/baseline/ecad/mcecad/checks/static.py
 - workbench/modules/baseline/ecad/mcecad/checks/sweep.py
 - workbench/modules/baseline/ecad/mcecad/cli.py
@@ -1072,13 +1080,18 @@ x workbench/modules/baseline/ecad/bin/py
 - workbench/modules/baseline/ecad/tests/fixtures/zone/esp32_zone.kicad_pcb
 - workbench/modules/baseline/ecad/tests/kicad_versions.py
 - workbench/modules/baseline/ecad/tests/test_amounts.py
+- workbench/modules/baseline/ecad/tests/test_asked_for.py
+- workbench/modules/baseline/ecad/tests/test_astra.py
 - workbench/modules/baseline/ecad/tests/test_checks.py
 - workbench/modules/baseline/ecad/tests/test_interop_cli.py
+- workbench/modules/baseline/ecad/tests/test_keys.py
 - workbench/modules/baseline/ecad/tests/test_kicad_parse.py
 - workbench/modules/baseline/ecad/tests/test_models_registration.py
 - workbench/modules/baseline/ecad/tests/test_pairs.py
 - workbench/modules/baseline/ecad/tests/test_phase19_bounds.py
 - workbench/modules/baseline/ecad/tests/test_phase19_curved.py
+- workbench/modules/baseline/ecad/tests/test_walls.py
+- workbench/modules/baseline/ecad/tests/test_walls_hard.py
 - workbench/modules/baseline/ecad/tools/kicad_boardgen.py
 - workbench/modules/baseline/printability/README.md
 - workbench/modules/baseline/printability/THIRD_PARTY.md

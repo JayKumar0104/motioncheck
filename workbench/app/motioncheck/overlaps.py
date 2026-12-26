@@ -30,16 +30,41 @@ def _solid(x):
     return re.sub(r"^@[^:]*:", "", x).split("#")[0] if isinstance(x, str) else None
 
 
+def _slot(x):
+    """"@1:door" -> "@1": the input that a solid comes from, or None where the record names it without."""
+    return x.split(":", 1)[0] if isinstance(x, str) and x[:1] == "@" and ":" in x else None
+
+
+def same(a, b):
+    """The same solid? Two inputs can hold solids of one name: where both names say their input, it has to be the same one (a touch was called an overlap, which the other of the two had)."""
+    return _solid(a) is not None and _solid(a) == _solid(b) and (None in (_slot(a), _slot(b)) or _slot(a) == _slot(b))
+
+
+def same_pair(a, b):
+    """The same two solids, in any order?"""
+    return isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)) and len(a) == len(b) == 2 and (same(a[0], b[0]) and same(a[1], b[1]) or same(a[0], b[1]) and same(a[1], b[0]))
+
+
 def _pair(d):
     for k in ("pair", "parts"):
         if isinstance(d.get(k), list) and len(d[k]) == 2 and all(isinstance(x, str) for x in d[k]):
-            return frozenset(map(_solid, d[k]))
-    return next((frozenset((_solid(d[a]), _solid(d[b]))) for a, b in _NAMES if isinstance(d.get(a), str) and isinstance(d.get(b), str)), None)
+            return tuple(d[k])
+    return next(((d[a], d[b]) for a, b in _NAMES if isinstance(d.get(a), str) and isinstance(d.get(b), str)), None)
 
 
 def of(record, pair, value=None):
     """The answer for one pair, from the record of its check (`result` of a requirement, or the result of a rule). `value`: its smallest distance."""
-    want, seen = frozenset(map(_solid, pair or ())), {"overlap": False, "looked": False, "some": False}
+    want = tuple(pair or ())
+    rows = record.get("pairs") if isinstance(record, dict) else record
+    mine = [p for p in rows if isinstance(p, dict) and _pair(p) and same_pair(_pair(p), want)] if isinstance(rows, list) else []
+    if len(mine) > 1:                                                # solids of one name in two inputs, and a record that does not say which row is whose: an answer only where all of them agree
+        said = {_of(p, want, value) for p in mine}
+        return said.pop() if len(said) == 1 else None
+    return _of(record, want, value)
+
+
+def _of(record, want, value):
+    seen = {"overlap": False, "looked": False, "some": False}
 
     def walk(x, mine):
         if isinstance(x, list):
@@ -47,11 +72,11 @@ def of(record, pair, value=None):
                 walk(v, mine)
         elif isinstance(x, dict):
             named = _pair(x)
-            mine = mine if named is None else named == want
+            mine = mine if named is None else same_pair(named, want)
             if mine:
                 volumes = [v for v in (_num(x.get(k)) for k in _VOLUMES) if v is not None]
                 # (a lift-off records a stretch of interference by its `kind`, a slide and a swing by its `code`)
-                if x.get("contained") is True or "interference" in (x.get("kind"), x.get("code")) or any(v > VOLUME_MM3 for v in volumes):
+                if x.get("contained") is True or any(x.get(k) == "interference" for k in ("kind", "code")) or any(v > VOLUME_MM3 for v in volumes):
                     seen["overlap"] = True
                 elif volumes and "could not be computed" not in str(x.get("kind")):
                     seen["looked"], seen["some"] = True, seen["some"] or max(volumes) > NONE_MM3
@@ -68,9 +93,9 @@ def at(intervals, pair, station, value):
     """The answer for one station of a motion. `intervals`: [{"lo", "hi", "kind", "volume_mm3", "pair"}], the stretches of the record (the server's tracks.certified)."""
     if (_num(value) or 0) > 0:
         return False
-    want, looked = frozenset(map(_solid, pair or ())), False
+    want, looked = tuple(pair or ()), False
     for iv in intervals or []:
-        if not isinstance(iv, dict) or not (iv.get("lo", math.inf) - 1e-6 <= station <= iv.get("hi", -math.inf) + 1e-6) or iv.get("pair") and frozenset(map(_solid, iv["pair"])) != want:
+        if not isinstance(iv, dict) or not (iv.get("lo", math.inf) - 1e-6 <= station <= iv.get("hi", -math.inf) + 1e-6) or iv.get("pair") and not same_pair(iv["pair"], want):
             continue
         if iv.get("kind") == "interference":
             return True
@@ -81,17 +106,17 @@ def at(intervals, pair, station, value):
 _CHECKER = re.compile(r"^(?P<a>.+) and (?P<b>.+) overlap: separate them by the overlap plus (?P<need>\d+(?:\.\d+)?) mm; (?P<rest>section near .*)$")
 
 
-def told(text, overlap, band=None):
-    """The checker says "A and B overlap" of every distance of 0 (project._static_correction, which is pinned). That sentence, with what the record shows; and what gap a PASS takes."""
+def told(text, overlap, band=None, more=0.0, gap=None):
+    """The checker says "A and B overlap" of every distance of 0 (project._static_correction, which is pinned). That sentence, with what the record shows; and what gap has to remain for a PASS: the
+    requirement, the band, and `more`, what the tolerances can take of it. A gap, and not a move: a part that is pushed so far along its face makes no room, and one that sits in the other needs more.
+    `gap`: the one to name, when it is known."""
     m = _CHECKER.match(text) if isinstance(text, str) else None
     if not m or overlap is True:
         return text
-    gap = math.ceil(round((float(m["need"]) + (_num(band) or 0.0) + 2e-6) * 1000, 6)) / 1000
-    if overlap is False:
-        way = f"move them apart by at least {gap:.3f} mm" + (" for a PASS" if _num(band) is not None else "")
-    else:
-        way = f"separate them, so that a gap of at least {gap:.3f} mm remains" + (" for a PASS" if _num(band) is not None else "")
-    return f"{m['a']} and {m['b']} {SAID[overlap]}: {way}; {m['rest']}"
+    sure = gap is not None or _num(band) is not None
+    gap = math.ceil(round((float(m["need"]) + (_num(band) or 0.0) + (_num(more) or 0.0) + 2e-6) * 1000, 6)) / 1000 if gap is None else gap
+    return (f"{m['a']} and {m['b']} {SAID[overlap]}: separate them, so that a gap of at least {gap:.3f} mm remains{' as drawn' if _num(more) else ''}{' for a PASS' if sure else ''}"
+            f"{f', {more:.3f} mm of it for the tolerances' if _num(more) else ''}; {m['rest']}")
 
 
 def outward(lo, hi, digits=6, way=None):

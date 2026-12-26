@@ -67,6 +67,11 @@ results here rest on is the script, run on a Mac. Permissions are `contents: rea
 with `git ls-remote --tags https://github.com/actions/...` on 2026-12-23. To renew one: read the new tag's commit in the same way, look at the
 action's changes, and change the hash together with its comment.
 
+**A push checks only a part:** builds, the web client, the quick start, the application's start and the checker's own tests. The tests of the core, the
+application's server, AutoScan, ECAD, printability and the modules run by hand (*Actions > long checks*), or on your Mac with `sh tools/ci_local.sh core
+workbench modules ecad autoscan printability`. Run them before a release and after a change to any of these. GitHub's Macs have no KiCad, so ten ECAD tests
+that need KiCad's 3D models are skipped there and run only where KiCad 10 is installed.
+
 A step that cannot run is reported as NOT RUN and fails the job (exit 3); skipped tests are counted apart and listed with their reasons.
 
 ## Names in the sources

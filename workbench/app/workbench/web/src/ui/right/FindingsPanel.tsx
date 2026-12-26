@@ -16,9 +16,9 @@ import {
   setFindingFilter,
   useStore,
 } from "../../store";
-import { leftOutIn } from "../../workflow/coverage";
+import { leftOutIn, provenWhere } from "../../workflow/coverage";
 import { deciding, tellOne } from "../../workflow/statement";
-import { checksOnly, countByVerdict, designName, filterFindings, findingLabel, findingOf, flatFindingOrder, groupFindings, marginText, oneVerdict } from "../../store/logic";
+import { checksOnly, countByVerdict, designName, filterFindings, findingLabel, findingOf, flatFindingOrder, groupFindings, isOptional, marginText, oneVerdict, tally } from "../../store/logic";
 import { JobIconButton } from "../controls/JobButton";
 import { CATEGORY_INFO, ISSUE_CATEGORIES, findingCategory, type FindingCategory } from "../../store/findingCategory";
 import { isConditional } from "../../store/tracks";
@@ -94,7 +94,8 @@ function FindingsBody() {
 
   // the head of a sequence of steps repeats its steps: it is shown when there are several, and never counted as a check
   const checks = useMemo(() => checksOnly(doc.findings), [doc]);
-  const counts = useMemo(() => countByVerdict(checks), [checks]);
+  const sum = useMemo(() => tally(checks, doc.verdict?.overall), [checks, doc]);
+  const counts = useMemo(() => countByVerdict(sum.asked), [sum]);
   const without = useMemo(() => leftOutIn(checks, findingLabel, name), [checks, name]);
   const filtered = useMemo(() => filterFindings(oneVerdict(doc.findings), filter), [doc, filter]);
   const groups = useMemo(() => groupFindings(filtered), [filtered]);
@@ -166,9 +167,10 @@ function FindingsBody() {
           <FindingDetail f={active} doc={doc} />
         </div>
       )}
-      {!active && checks.length > 0 && counts.PASS === checks.length && (
+      {!active && sum.beside && <p className="small muted" data-testid="not-required">{sum.beside}</p>}
+      {!active && sum.passed && (
         <p className="mc-note" data-testid="covers">
-          {checks.length === 1 ? "The check passed" : `All ${checks.length} checks passed`}{recorded ? ", as recorded" : ""}. This covers {checks.length === 1 ? "this one check" : `these ${checks.length} checks`} and nothing else.{without && <> <b data-testid="covers-not">{without}</b></>} It is no approval to build or use the part.
+          {sum.head}{recorded ? ", as recorded" : ""}. This covers {sum.asked.length === 1 ? "this one check" : `these ${sum.asked.length} checks`} and nothing else.{without && <> <b data-testid="covers-not">{without}</b></>} It is no approval to build or use the part.
         </p>
       )}
       {!active && leftOutNote(project) && <p className="mc-note">{leftOutNote(project)}</p>}
@@ -196,10 +198,10 @@ function FindingsBody() {
               aria-pressed={filter.verdicts.length === 0 && !(filter.categories ?? []).length}
               onClick={() => setFindingFilter({ verdicts: [], categories: [] })}
             >
-              All <span className="num">{checks.length}</span>
+              All <span className="num">{sum.asked.length}</span>
             </button>
             {/* Phase 18: a verdict that no finding has is no filter; one that is set stays in sight */}
-            {CHIP_ORDER.filter((v) => counts[v] > 0 || filter.verdicts.includes(v)).map((v) => (
+            {CHIP_ORDER.filter((v) => counts[v] > 0 || sum.more.some((f) => f.verdict === v) || filter.verdicts.includes(v)).map((v) => (
               <button
                 key={v}
                 type="button"
@@ -339,7 +341,7 @@ const FindingRow = memo(function FindingRow({
         {margin && (
           <span
             className="mc-frow__margin num"
-            data-tip={told?.value != null ? tellOne(told, name) : m?.json_path ? `result JSON: ${m.json_path}` : undefined}
+            data-tip={told?.value != null ? tellOne(told, name) : provenWhere(f) ? `Proven, ${provenWhere(f)}` : m?.json_path ? `result JSON: ${m.json_path}` : undefined}
           >
             {margin}
           </span>
@@ -347,7 +349,7 @@ const FindingRow = memo(function FindingRow({
       </div>
       <div className="mc-frow__line2">
         <span className="ellipsis" data-tip={f.parts.length ? f.parts.map(name).join(", ") : undefined}>
-          {f.aspect === "procedure" ? "Steps in order" : kindText(f.kind)}
+          {f.aspect === "procedure" ? "Steps in order" : kindText(f.kind)}{isOptional(f) ? " · not required" : ""}
           {f.aspect && f.aspect !== "operation" && f.aspect !== "procedure" && f.aspect !== f.kind
             ? ({ nominal: "", tolerance: " · with tolerances" }[f.aspect] ?? ` · ${f.aspect}`)
             : ""}

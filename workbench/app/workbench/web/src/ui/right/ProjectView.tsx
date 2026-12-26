@@ -1,6 +1,6 @@
-/** The project itself (its files, the revision on trial, groups, run options) and one check that has no finding yet. */
+/** The project itself (its files, a file that was tried in place of one, groups, run options) and one check that has no finding yet. */
 import { Copy, FileText, Pencil, Play, Trash2 } from "lucide-react";
-import { setRunInput, setRunOptions, startRevision, useStore } from "../../store";
+import { forgetTried, setRunOptions, startRevision, useStore } from "../../store";
 import { adoptInput, deleteCheck, duplicateCheck, startEdit, useAuthoring } from "../../authoring/store";
 import { basename, dirname } from "../../format";
 import { homePath } from "../../workflow/product";
@@ -12,6 +12,7 @@ import { aboutCheck, CHECK_QUESTION } from "../lib/checks";
 export function ProjectView() {
   const doc = useAuthoring((s) => s.doc);
   const opts = useStore((s) => s.runOptions);
+  const tried = useStore((s) => s.tried);
   const revise = useCommand("revise"), report = useCommand("export-report");
   if (!doc) return <EmptyState title="No project is open" compact>Create one from a STEP file, or open one.</EmptyState>;
   const bad = doc.parse_error ?? (doc.validation && !["ok", "empty"].includes(doc.validation.status) ? doc.validation.message : null);
@@ -31,7 +32,7 @@ export function ProjectView() {
       <div className="mc-detail__sec">
         <h4>STEP file{doc.inputs.length > 1 ? "s" : ""}</h4>
         {doc.inputs.map((i) => {
-          const over = opts.inputs[i.role];
+          const other = tried[i.role], along = Object.fromEntries(doc.inputs.filter((x) => x.role !== i.role && tried[x.role]).map((x) => [x.role, tried[x.role]]));
           return (
             <div key={i.role} className="mc-stack">
               <span data-tip={homePath(i.file)}>
@@ -39,18 +40,21 @@ export function ProjectView() {
                 {basename(i.file)}
                 {!i.exists && <b className="mc-text-fail"> is missing</b>}
               </span>
-              {over && (
-                <div className="mc-note">
+              {other && (
+                <div className="mc-note" data-testid="tried">
                   <p>
-                    On trial: <b data-tip={homePath(over)}>{basename(over)}</b>. Runs use it; the project keeps {basename(i.file)} until you make this one its own.
+                    Tried last: <b data-tip={homePath(other)}>{basename(other)}</b>. The project keeps {basename(i.file)}, and <i>Run checks</i> checks that one.
                   </p>
                   <div className="row">
-                    <Button size="sm" onClick={() => void adoptInput(i.role, over)} disabledReason={doc.read_only ? "This project is read-only" : null}>Make it the project's file</Button>
-                    <Button size="sm" variant="ghost" onClick={() => (setRunInput(i.role, null), setRunOptions({ baseline: null }))}>Drop it</Button>
+                    <Button size="sm" onClick={() => void adoptInput(i.role, other)} disabledReason={doc.read_only ? "This project is read-only" : null} tip="The file is copied into the project; the requirements stay as they are. Nothing is run">Make it the project's file</Button>
+                    <Button size="sm" variant="ghost" onClick={() => forgetTried(i.role)} tip="Only this note goes away; the result of the trial stays">Drop it</Button>
                   </div>
                 </div>
               )}
-              <Button size="sm" disabledReason={revise.disabledReason} onClick={() => startRevision(i.role)}>{over ? "Check the next revision…" : "Check a revised STEP…"}</Button>
+              <Button size="sm" disabledReason={revise.disabledReason} onClick={() => startRevision(i.role)}>{other ? "Check the next revision…" : "Check a revised STEP…"}</Button>
+              {Object.keys(along).length > 0 && (
+                <Button size="sm" disabledReason={revise.disabledReason} onClick={() => startRevision(i.role, along)}>{`Check a revised STEP together with ${Object.values(along).map(basename).join(" and ")}…`}</Button>
+              )}
             </div>
           );
         })}

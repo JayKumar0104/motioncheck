@@ -58,10 +58,11 @@ export type Measure = { name: string; value: unknown; unit?: string | null; boun
 /** The numbers of a finding's margin block as evidence: what was measured, and by name and rounding apart from it what is proven. */
 export function marginMeasures(margin: object | null | undefined): Measure[] {
   const bound = marginIsBound((margin ?? undefined) as Finding["margin"]);
+  const at = (margin as Finding["margin"])?.proved_where, where = typeof at === "string" ? at : "";
   return Object.entries(margin ?? {}).flatMap(([name, value]): Measure[] => {
     if (!name.endsWith("_mm") || typeof value !== "number") return [];
-    if (name === "proved_mm") return [{ name: "certified margin ≥", value, unit: "mm", bound: "lower" }];
-    if (name === "margin_mm" && bound) return [{ name: "margin ≥", value, unit: "mm", bound: "lower" }];
+    if (name === "proved_mm") return [{ name: `certified margin${where ? ` (${where})` : ""} ≥`, value, unit: "mm", bound: "lower" }];
+    if (name === "margin_mm" && bound) return [{ name: `margin${where ? ` (${where})` : ""} ≥`, value, unit: "mm", bound: "lower" }];
     return [{ name: name.slice(0, -3), value, unit: "mm" }];
   });
 }
@@ -350,6 +351,12 @@ export function homeText(text: string | null | undefined): string {
   if (!serverHome || serverHome.length < 2) return text;
   const h = serverHome.replace(/\/+$/, "");
   return text.split(h + "/").join("~/").replace(new RegExp(h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=$|[\\s\"'])", "g"), "~");
+}
+
+/** A path as it can be typed into a shell: quoted only where it has to be, and "~/" always outside of the quotes, where the shell knows it. */
+export function shellPath(path: string): string {
+  const p = homeText(path), head = p.startsWith("~/") ? "~/" : "", rest = p.slice(head.length);
+  return /^[\w@%+=:,./-]+$/.test(rest) ? p : `${head}'${rest.replace(/'/g, "'\\''")}'`;
 }
 
 /** The preview never claims a verified fix (contract B; QA F10): checker wording such as "1 verified fix(es)" or

@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shlex
 import sys
 import textwrap
 
@@ -413,7 +414,7 @@ def cmd_confirm(a):
     for w in written:
         print(f"wrote {w}")
     if a.project and any(w == os.path.abspath(a.project) for w in written):
-        print(f"next: bin/motioncheck project check {a.project}   (verdicts come only from the checker)")
+        print(f"next: bin/motioncheck project check {shlex.quote(os.path.abspath(a.project))}   (verdicts come only from the checker)")
     return EXIT_OK
 
 

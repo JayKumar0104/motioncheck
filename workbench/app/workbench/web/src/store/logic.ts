@@ -125,7 +125,21 @@ export function groupFindings(findings: Finding[]): FindingGroup[] {
  * steps in the result stands for itself. */
 export function checksOnly(findings: Finding[]): Finding[] {
   const steps = new Set(findings.filter((f) => f.operation).map((f) => f.procedure));
-  return oneVerdict(findings).filter((f) => !(f.aspect === "procedure" && !f.operation && steps.has(f.procedure)));
+  return oneVerdict(findings).filter((f) => !isSetup(f) && !(f.aspect === "procedure" && !f.operation && steps.has(f.procedure)));
+}
+/** It stands for a result that holds no check at all, and is none. */
+export const isSetup = (f: Pick<Finding, "kind">): boolean => f.kind === "project_setup";
+/** A step that its procedure does not require decides nothing. A record without `effective_required` has only what was declared of the step. */
+export const isOptional = (f: Pick<Finding, "effective_required" | "required">): boolean => f.effective_required === false || (f.effective_required == null && f.required === false);
+/** What may be said of all checks of a result together. `passed`: every required one passed, and so did the whole. */
+export interface Tally { asked: Finding[]; more: Finding[]; bad: number; passed: boolean; head: string | null; beside: string | null }
+export function tally(checks: Finding[], overall: unknown): Tally {
+  const asked = checks.filter((f) => !isOptional(f)), more = checks.filter(isOptional), n = asked.length, bad = asked.filter((f) => f.verdict !== "PASS").length, lost = more.filter((f) => f.verdict !== "PASS").length;
+  const passed = n > 0 && !bad && (overall == null || overall === "PASS");
+  const head = !checks.length ? null : !n ? "No check of this result is required" : bad ? (n === 1 ? "The check did not pass" : `${bad} of ${n} checks did not pass`)
+    : passed ? (n === 1 ? "The check passed" : `All ${n} checks passed`) : `${n === 1 ? "The check passed by itself" : `Each of the ${n} checks passed by itself`}, but the result as a whole did not`;
+  const one = more.length === 1, beside = more.length ? `${more.length}${n ? " more" : ""} ${one ? "is" : "are"} not required and ${one ? "decides" : "decide"} nothing${lost ? `; ${one ? "it" : lost} did not pass` : ""}.` : null;
+  return { asked, more, bad, passed, head, beside };
 }
 /** One half of a check that is asked for with tolerances: how it stands as drawn, and with them. */
 export interface Half { text: string; verdict: string; finding: Finding }
@@ -169,7 +183,7 @@ export function statedFinding(findings: readonly Finding[], f: Finding): Finding
 export const oneVerdict = (findings: Finding[]): Finding[] => findings.filter((f) => statedFinding(findings, f) === f);
 /** The checks in the order in which they are gone through: what did not pass first. */
 export const checkOrder = (findings: Finding[]): Finding[] =>
-  flatFindingOrder(groupFindings(checksOnly(findings))).map((f, i) => ({ f, i })).sort((a, b) => verdictRank(a.f.verdict) - verdictRank(b.f.verdict) || a.i - b.i).map((x) => x.f);
+  flatFindingOrder(groupFindings(checksOnly(findings))).map((f, i) => ({ f, i })).sort((a, b) => Number(isOptional(a.f)) - Number(isOptional(b.f)) || verdictRank(a.f.verdict) - verdictRank(b.f.verdict) || a.i - b.i).map((x) => x.f);
 
 export function flatFindingOrder(groups: FindingGroup[]): Finding[] {
   const out: Finding[] = [];
@@ -350,13 +364,25 @@ const clampTo = (m: Motion, v: number) => (m.param ? Math.min(m.param.max, Math.
 
 /** The events of a finding on its motion, in the order that breaks ties: a tolerance finding's own case comes first. */
 const CASES = new WeakMap<object, PoseMark>();
+/** A step that only its tolerances break has the place of the case, but not every server gives it the position on the way there. The step's own tolerance half has it: the same case, the same two parts. */
+export function withCasePlaces<T extends { findings?: Finding[] }>(doc: T): T {
+  for (const f of doc.findings ?? []) {
+    const own = f.where;
+    if (f.aspect === "tolerance" || !own?.scenario || own.value !== undefined || !deciding(f)?.scenario) continue;
+    const text = (s: unknown) => (typeof s === "string" ? s : (s as { text?: string } | null)?.text);
+    const half = doc.findings!.find((g) => g.aspect === "tolerance" && g.requirement_id === f.requirement_id && g.where?.value !== undefined && text(g.where.scenario) === text(own.scenario) && g.where.pair?.join("|") === own.pair?.join("|"));
+    if (half) f.where = half.where;
+  }
+  return doc;
+}
 export function motionEvents(f: Finding | null, m: Motion | null): Omit<EventView, "exact">[] {
   if (!m) return [];
   const out: Omit<EventView, "exact">[] = [];
   const add = (kind: EventKind, mark: PoseMark | undefined) => {
     if (mark && Number.isFinite(mark.value) && (mark.pair?.length ?? 0) >= 2) out.push({ kind, mark, pair: mark.pair! });
   };
-  const w = f?.aspect === "tolerance" ? f.where : undefined;
+  // the case that decides is the place of a step that only its tolerances break, too: it opened at another pair, that passes (browser review of rc4, N3)
+  const w = f?.aspect === "tolerance" || deciding(f)?.scenario ? f!.where : undefined;
   if (w?.scenario && w.value !== undefined) {
     // one place, one object: a view that compares what it is given would else draw itself without end (test set C, 18: React error #185 in the inspector)
     const mark = CASES.get(w) ?? { value: w.value, pair: w.pair, near: w, scenario: w.scenario, json_path: w.json_path };

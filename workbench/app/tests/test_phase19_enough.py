@@ -118,9 +118,9 @@ class Applied(unittest.TestCase):
     def test_the_cartridge(self):
         """examples/cartridge: the shield can's top is 0.3 above the tip of the boss, 0.3 are required, and it slides 8 mm past it. The minimum is 0.600, with the
         band 0.605: neither passes. The connector lies 0.2 below the tip: 0.1 are missing."""
-        boss, square = box(34, 7, 10.3, 36, 10, 14), "the face is flat and at right angles to Z"
+        boss = box(34, 7, 10.3, 36, 10, 14)
         can, connector, rule = box(18, 6.5, 8, 24, 10.5, 10.6), box(28, 6.5, 8, 32, 10.5, 10.1), MOVE.format(way=50.0, need=0.3)
-        e = self.applied(can, boss, rule, {"overlap_mm": 0.3, "required_mm": 0.3, "band_mm": 0.005}, square)
+        e = self.applied(can, boss, rule, {"overlap_mm": 0.3, "required_mm": 0.3, "band_mm": 0.005})                 # (no condition on the face: the boxes around the two say how deep they are)
         self.assertEqual((e["amount_mm"], e["direction"], e["contains"]["missing_mm"]), (0.630, "+Z", None))
         for less in (0.600, 0.605, 0.606):
             self.assertEqual(self.check(can, moved(boss, (0, 0, less)), rule)[0], "INCONCLUSIVE", less)
@@ -180,10 +180,11 @@ class Applied(unittest.TestCase):
         self.assertIn("(0.000, 0.940, 0.342)", e["text"])
 
     def test_tilted_across_the_motion(self):
-        """Faces that lean by 25 degrees, 0.2 apart, 0.5 required. Straight up the gap grows by the cosine alone: (0.3 + 0.005) / cos 25 = 0.3365 and the proof."""
+        """Faces that lean by 25 degrees, 0.2 apart, 0.5 required. The amount is for the way that the gap runs, (0, -sin 25, cos 25), and the sentence gives it in numbers: 0.305 and the proof.
+        (It said "+Z" before, with 0.305 / cos 25.)"""
         a, b = turned(box(0, 0, 0, 6, 10, 5), 25), turned(box(20, 2, 5.2, 24, 8, 9), 25)
-        e = self.applied(a, b, MOVE.format(way=40.0, need=0.5), {"missing_mm": 0.3, "tilt_mm": 0.305 * (1 / math.cos(math.radians(25)) - 1)})
-        self.assertIn("because the faces are tilted", e["text"])
+        e = self.applied(a, b, MOVE.format(way=40.0, need=0.5), {"missing_mm": 0.3})
+        self.assertIn("toward (0.000, -0.423, 0.906) for a PASS", e["text"])
 
     def test_curved(self):
         """A rod of 3 mm radius rolls nothing, it is pushed under a wall: 0.15 between them, 0.4 required. And two rods at rest."""
@@ -198,13 +199,13 @@ class Applied(unittest.TestCase):
         self.assertLess(e["contains"]["proof_mm"], 0.01)
 
     def test_overlap_of_a_tilted_face(self):
-        """The record of an overlap has its size, not how the face stands. With a leaning face the amount need not be enough: so it is said with its condition."""
+        """The record of an overlap has its size, not how the face stands. With a leaning face the amount need not be enough: so none is said "for a PASS"."""
         a, b = turned(box(0, 0, 0, 6, 10, 5), 25), turned(box(20, 2, 4.8, 24, 8, 9), 25)
         verdict, q = self.check(a, b, MOVE.format(way=40.0, need=0.3))
         self.assertEqual(verdict, "FAIL")
-        for e in enough.of_requirement(q).values():
-            self.assertRegex(e["only_if"], "^the face is flat and at right angles to [YZ], and no other face of o is too close to m as well$")
-            self.assertIn(f"This is enough if {e['only_if']}", e["text"])
+        self.assertEqual(enough.of_requirement(q), {})                            # (the boxes around the two are deeper in each other than what was measured)
+        (x,) = enough._finals(q)
+        self.assertNotIn("for a PASS", x["text"])
 
 
 class Rule(unittest.TestCase):
@@ -260,11 +261,11 @@ class Told(unittest.TestCase):
     def project(self):
         def req(rid, kind, said, tolerance=None, items=True):
             it = {"key": f"a | {rid}", "label": f"a / {rid}", "parts": ["@1:a", f"@1:{rid}"], "status": "FAIL", "value_mm": 0.1, "requirement_mm": 0.3, "margin_mm": -0.2, "margin_kind": "evaluated",
-                  "where": None, "correction": said}
+                  "where": {"mover_xyz_mm": [0.9, 2.0, 3.0], "xyz_mm": [1.0, 2.0, 3.0]}, "correction": said}
             return {"id": rid, "kind": kind, "verdict": "FAIL", "items": [it] if items else [], "margin": {"item": it["key"], "margin_mm": -0.2, "requirement_mm": 0.3}, "reasons": [],
-                    "result": {"requirement": {"band_mm": 0.005}}, "tolerance": tolerance, "summary": {"headline": f"{rid}: FAIL", "lines": [f"{rid}: FAIL", f"change: {said}"]}}
-        tol = {"verdict": "FAIL", "items": [{"key": "a | rib", "status": "FAIL", "worst_margin_mm": -0.077, "correction": self.CASE}],
-               "worst_evaluated": {"margin_mm": -0.077, "item": "a | rib", "correction": self.CASE, "scenario": {}, "where": None}}
+                    "result": {"requirement": {}}, "tolerance": tolerance, "summary": {"headline": f"{rid}: FAIL", "lines": [f"{rid}: FAIL", f"change: {said}"]}}
+        tol = {"verdict": "FAIL", "items": [{"key": "a | rib", "status": "FAIL", "worst_margin_mm": -0.077, "where": {"mover_xyz_mm": [4.0, 5.0, 6.2], "xyz_mm": [4.0, 5.0, 6.0]}, "correction": self.CASE}],
+               "worst_evaluated": {"margin_mm": -0.077, "item": "a | rib", "correction": self.CASE, "scenario": {}, "where": {"mover_xyz_mm": [4.0, 5.0, 6.2], "xyz_mm": [4.0, 5.0, 6.0]}}}
         rs = [req("wall", "clearance", self.BARE), req("plug", "connector_mating", self.PLUG), req("holes", "pcb_mounting", self.HOLE), req("rib", "clearance", None, tol, False)]
         rs[3]["summary"]["lines"] = ["rib: FAIL", f"change: {self.CASE}"]
         return {"kind": "motioncheck.project_result", "schema": 1, "project": {"name": "p", "file": "p.toml"}, "verdict": {"overall": "FAIL", "nominal": "FAIL", "tolerance": "FAIL"}, "requirements": rs,

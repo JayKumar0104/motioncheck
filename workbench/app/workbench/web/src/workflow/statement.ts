@@ -60,6 +60,7 @@ export function marginFits(f: Finding): boolean {
 export function limitAt(m: Motion | null | undefined, pair: Pair, v: number): number | null {
   if (!pair?.length) return null;
   const rows = (m?.pairs ?? []).filter((r) => samePair(r.pair, pair));
+  if (rows.some((r) => r.contact === "end_of_travel")) return null; // it is asked to be touched, not to keep a gap
   const here = rows.length ? rows.map((r) => r.requirement_mm) : (m?.limits ?? []).filter((l) => v >= l.lo - 1e-9 && v <= l.hi + 1e-9).map((l) => l.mm);
   return isNum(here[0]) && here.every((x) => x === here[0]) ? here[0] : null;
 }
@@ -105,6 +106,10 @@ export function spotOf(f: Finding, m: Motion | null): Located | undefined {
   if (w && p.every((x, i) => Math.abs(x - w[i]) <= 2e-6)) return f.where;
   return { xyz_mm: p as Vec3, json_path: s.row, ...(m && s.between ? { pair: s.between } : {}), ...(m && s.at ? { value: s.at.value } : {}) };
 }
+/** A declared end stop: contact is asked for where the way ends, and nowhere before. Its limit of 0 is no gap that has to be kept. */
+export const isStop = (s: Pick<Statement, "quantity"> | null | undefined): boolean => s?.quantity === "stop_gap" || s?.quantity === "stop_early";
+/** The row of a pair that no stated tolerance touches, and that has less room than the worst case of those that one does: it decides, and it is so in every case. */
+export const isFixed = (s: Pick<Statement, "row"> | null | undefined): boolean => !!s?.row?.endsWith(".lower_margin_not_affected_by_tolerances");
 /** "Room for the screw in its hole": what is stated, when it is not simply the gap between two parts. */
 export const whatOf = (s: Statement): string | null => (s.quantity === "gap" ? null : cap(s.says));
 
@@ -129,7 +134,7 @@ function numbersOf(s: Statement | null): Card | null {
   if (!s || (!isNum(s.value) && !(gap && s.overlap) && !isNum(s.at_least_mm))) return null;
   const none = gap && s.limit === 0; // an overlap is all that is asked about
   const [a, l, d] = written(s, [s.value, s.limit, s.difference]);
-  const required = s.limit === null ? null : none ? "no overlap" : gap ? l : `${s.sense === "max" ? "at most" : "at least"} ${l}`;
+  const required = isStop(s) ? "contact at the end of the way" : s.limit === null ? null : none ? "no overlap" : gap ? l : `${s.sense === "max" ? "at most" : "at least"} ${l}`;
   const short = s.side === null ? (s.status === "FAIL" ? true : null) : s.side === "missing";
   if (gap && s.overlap) return { what: null, actual: "overlap", required, rest: null, restName: null, short: s.limit === null && s.status !== "FAIL" ? null : true };
   if (!isNum(s.value)) {
@@ -160,6 +165,10 @@ const bigger = (limit: string, s: Statement) => `at ${s.sense === "max" ? "most"
 /** One statement as a sentence without its full stop. */
 export function tellOne(s: Statement, name: Name): string | null {
   const c = cardOf(s);
+  if (isStop(s)) {
+    const [a, b] = s.between?.length === 2 ? s.between.map(name) : ["the part", null], to = `its end stop${b ? ` ${b}` : ""}`, ask = "contact is asked for at the end of the way";
+    return s.quantity === "stop_gap" ? `${a} does not reach ${to}: ${c ? `${c.actual} is left` : "how much is left is not recorded"}; ${ask}` : `${a} runs into ${to} ${c ? `${c.actual} before the end of the way` : "before the end of the way; how far before is not recorded"}; ${ask}`;
+  }
   if (!c) return null;
   const [, l] = written(s, [s.value, s.limit, s.difference]), of = s.scenario ? ` (${s.scenario})` : "";
   if (isGap(s)) {
@@ -180,11 +189,11 @@ export const agrees = (s: Statement, verdict: string | null | undefined): boolea
 export function sideText(s: Statement | null | undefined, verdict: string | null | undefined): string | null {
   const c = cardOf(s ?? null);
   if (!s || !c || verdict == null) return null;
-  if (verdict !== "PASS" && verdict !== "FAIL") return `${c.what ? `${c.what}: ` : ""}${c.actual} measured, no answer`;
+  if (verdict !== "PASS" && verdict !== "FAIL") return `${c.what ? `${c.what}${s.of ? `, ${ofText(s)}` : ""}: ` : ""}${c.actual} measured, no answer`;
   if (!agrees(s, verdict)) return null;
   const rest = c.rest && c.restName ? `${c.rest} ${c.restName.toLowerCase()}` : null;
   if (s.quantity === "gap") return rest ?? c.actual;
-  return `${c.what}: ${c.actual}${c.required ? `, ${c.required}` : ""}`;
+  return `${c.what}${s.of ? `, ${ofText(s)}` : ""}: ${c.actual}${c.required ? `, ${c.required}` : ""}`; // of a board: which hole it is
 }
 /** What was asked for on the two sides of a comparison: one number when both ask for the same, both by name when not. */
 export function requiredText(before: Statement | null | undefined, after: Statement | null | undefined): string | null {

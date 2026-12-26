@@ -16,7 +16,7 @@ import {
   setRightTab,
   useStore,
 } from "../../store";
-import { findingLabel, groupFindings, halvesOf, oneVerdict, resolveSelectors, statedFinding, verdictRank } from "../../store/logic";
+import { findingLabel, groupFindings, halvesOf, isOptional, oneVerdict, resolveSelectors, statedFinding, verdictRank } from "../../store/logic";
 import { isConditional } from "../../store/tracks";
 import { FORMS, NEW_FORMS } from "../../authoring/forms";
 import { deleteCheck, openGroupForm, deleteGroup, duplicateCheck, focusCheck, startEdit, startNew, useAuthoring } from "../../authoring/store";
@@ -253,7 +253,7 @@ function Checks({ doc }: { doc: AuthoringDoc | null }) {
             {I && <I size={15} strokeWidth={1.75} aria-hidden className="mc-node__icon" />}
             <span className="mc-node__text">
               <span className="ellipsis" data-tip={r.label}>{r.label}</span>
-              {(r.about || (recorded && r.finding)) && <small className="ellipsis" data-tip={r.about || undefined}>{recorded && r.finding ? "as recorded" : r.about}</small>}
+              {(r.about || (r.finding && (recorded || isOptional(r.finding)))) && <small className="ellipsis" data-tip={r.about || undefined}>{r.finding && isOptional(r.finding) ? "not required" : ""}{r.finding && isOptional(r.finding) && (recorded || r.about) ? ", " : ""}{recorded && r.finding ? "as recorded" : r.about}</small>}
             </span>
             {r.finding && !r.half ? (
               <span data-testid="tree-verdict"><VerdictBadge verdict={r.finding.verdict} size="xs" short conditional={isConditional(r.finding)} recorded={recorded ? "stated" : false} tip={verdictTip(r.finding)} /></span>

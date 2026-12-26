@@ -197,7 +197,7 @@ def render_lift_off(op_json) -> str:
          f"<p>Straight lift along the seat normal {_e(_xyz(path.get('direction')))} from t = 0 (the CAD-seated pose) "
          f"to t = {_e(path.get('to_mm'))} mm; near-seat interval [0, {_e(path.get('near_seat_mm'))}] mm with local "
          f"floor {_e(_mm(req.get('near_seat_floor_mm'), 3))}, floor {_e(_mm(req.get('min_clearance_mm'), 3))} beyond "
-         f"it and to every other present solid (band {_e(_mm(req.get('band_mm'), 3))}). "
+         f"it and to every other solid that this check was made against (band {_e(_mm(req.get('band_mm'), 3))}). "
          f"<span class=\"muted\">{_e(path.get('frame'))}</span></p>"]
     if path.get("requested_direction") is not None:
         H.append(f"<p>requested direction: {_e(_xyz(path.get('requested_direction')))}</p>")

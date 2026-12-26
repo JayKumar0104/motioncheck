@@ -103,7 +103,7 @@ code.mc-path { font: var(--fs-small)/1.5 var(--font-mono); user-select: all; }
 .mc-editor legend { font-weight: 600; padding: 0 8px 0 0; }
 .mc-editor__foot { flex: none; padding: 9px 14px 11px; border-top: 1px solid var(--c-border); background: var(--c-surface2); display: flex; flex-direction: column; gap: 7px; }
 .mc-editor__foot .row { flex-wrap: wrap; }
-.mc-editor__state { overflow-wrap: anywhere; max-height: 54px; overflow: auto; }
+.mc-editor__state { overflow-wrap: anywhere; max-height: 76px; overflow: auto; } /* four lines: the question whose values count, whole, in a window of 720 x 450 */
 .mc-editor__advanced > summary { cursor: pointer; padding: 6px 0; color: var(--c-text-muted); }
 .mc-previewbox { border: 1px solid var(--c-border-strong); border-radius: var(--r-pop); background: var(--c-surface2); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
 .mc-previewbox .mc-range { flex: 1; }
@@ -168,7 +168,8 @@ code.mc-path { font: var(--fs-small)/1.5 var(--font-mono); user-select: all; }
 .mc-room__facts { display: block; margin-top: 4px; }
 .mc-change h4 { font-size: var(--fs-ui); font-weight: 600; margin-top: 6px; }
 .mc-change__left { color: var(--c-fail-text); }
-.mc-node--check .mc-node__text small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* what a check asks stands there whole: "not against key_rail" was cut off after "not" */
+.mc-node--check .mc-node__text > * { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 .mc-previewbox { border-style: dashed; }
 .mc-previewbox__what { font-size: var(--fs-small); color: var(--c-text-muted); }
 .mc-compare__where { display: block; color: var(--c-text-muted); font-size: var(--fs-small); }

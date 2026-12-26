@@ -9,6 +9,8 @@ import support as S
 from workbench.server.modules.base import contains_key, provenance_of, read_result_once
 
 NODE = S.ECAD / "examples" / "original_node"
+# without KiCad's own 3D models (not in this repository) the example is rightly INCONCLUSIVE: tests/test_checks.py of the module, WithoutTheLibrary
+needs_models = unittest.skipUnless(any(Path(d).is_dir() for d in ("/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels", "/usr/share/kicad/3dmodels", "/usr/local/share/kicad/3dmodels")), "KiCad 10 3D model library not installed")
 SCOPE_WORDS = "module-specific (motioncheck-ecad): not an assembly or project verdict"
 
 
@@ -37,6 +39,7 @@ class OriginalNodeRevA(unittest.TestCase):
         cls.job = rev_a()
         cls.rv = cls.job["review"]
 
+    @needs_models
     def test_outcome_is_module_specific_never_a_verdict(self):
         self.assertEqual(self.job["status"], "complete", self.job["reason"])
         self.assertEqual(self.job["exit_code"], 1)                      # the module's FAIL exit
@@ -68,6 +71,7 @@ class OriginalNodeRevA(unittest.TestCase):
         self.assertTrue(any(u and u[0]["unit"] == "mm" for u in units["enclosure"].values()))
         self.assertTrue(all(i["units"] for i in self.rv["inputs"]))
 
+    @needs_models
     def test_coverage_lists_components_and_missing(self):
         cov = self.rv["coverage"]
         self.assertIn("missing_components", cov)
@@ -78,6 +82,7 @@ class OriginalNodeRevA(unittest.TestCase):
         self.assertTrue(any("envelope" in n for n in cov["notes"]))
         self.assertEqual(cov["checked"], len(self.rv["findings"]))
 
+    @needs_models
     def test_usb_opening_fails_within_tolerance(self):
         f = j1(self.rv)
         self.assertEqual(f["module_outcome"]["value"], "FAIL")
@@ -105,6 +110,7 @@ class OriginalNodeRevA(unittest.TestCase):
         self.assertEqual(len(mounting), 4)
         self.assertTrue(all(f["module_outcome"]["value"] == "PASS" for f in mounting))
 
+    @needs_models
     def test_scene_bound_to_the_result(self):
         out = S.api.ecad_scene(str(NODE / "node.toml"), result=self.job["result"]["path"])
         self.assertEqual(out["job"]["status"], "complete", out["job"]["reason"])
@@ -131,6 +137,7 @@ class OriginalNodeRevA(unittest.TestCase):
 
 
 class OriginalNodeRevB(unittest.TestCase):
+    @needs_models
     def test_enclosure_rev_b_clears_the_usb_opening(self):
         job = rev_b()
         self.assertEqual(job["status"], "complete", job["reason"])
@@ -185,6 +192,7 @@ class LeftOut(unittest.TestCase):
 
 
 class Interchange(unittest.TestCase):
+    @needs_models
     def test_circuitique_interchange_round_trip_offline(self):
         board = str(NODE / "node.kicad_pcb")
         ex = S.api.ecad_interchange("export", board)

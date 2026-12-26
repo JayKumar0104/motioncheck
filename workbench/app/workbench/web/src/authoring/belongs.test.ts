@@ -2,12 +2,12 @@
  * name. For every way in which the open project is replaced, with a form that was only looked at and with one in which something was typed: nothing of the first project
  * is shown in or written into the second, and nothing brings it back. */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { api } from "../api";
+import { api, ApiError } from "../api";
 import { closeProject, openExampleCopy, openPaths, openProject, setLeaveGuard, useStore } from "../store/store";
-import { afterChange, belongsTo } from "./belongs";
+import { afterChange, belongsTo, differences } from "./belongs";
 import { useDfma } from "./dfma";
 import {
-  adoptInput, answerSecond, cancelEdit, createProject, openAuthoring, putGroup, redoEdit, reloadAuthoring, saveAndRun, saveEdit, startEdit, undoEdit, updateSpec, useAuthoring,
+  adoptInput, answerSecond, cancelEdit, createProject, decideHeld, followFile, heldBack, openAuthoring, putGroup, redoEdit, reloadAuthoring, saveAndRun, saveEdit, startEdit, undoEdit, updateSpec, useAuthoring,
 } from "./store";
 import type { AuthoringDoc } from "./types";
 
@@ -31,7 +31,7 @@ let asked = vi.fn<(what: string) => boolean>();
 const guard = (yes: boolean) => {
   asked = vi.fn<(what: string) => boolean>(() => yes);
   setLeaveGuard((what) => {
-    if (!S().editor?.dirty) return true;
+    if (!S().editor?.dirty || S().editor!.saving) return true;
     if (!asked(what)) return false;
     cancelEdit();
     return true;
@@ -48,7 +48,7 @@ beforeEach(async () => {
   vi.spyOn(api, "exampleCopy").mockResolvedValue({ folder: "/work", files: { project: TWO, step: [] } } as never);
   vi.spyOn(api, "authoringApply").mockImplementation((async (x: (typeof sent)[number]) => {
     sent.push(JSON.parse(JSON.stringify(x)));
-    if (x.base_sha256 !== disk[x.path].sha256) throw Object.assign(new Error("the project file changed on disk"), { code: "conflict" });
+    if (x.base_sha256 !== disk[x.path].sha256) throw new ApiError("conflict", "the project file changed on disk", 409);
     if (x.commit && x.action.op !== "put") disk[x.path] = { ...disk[x.path], sha256: disk[x.path].sha256 + "+" };
     return { ok: true, removed: [], problems: [], roles: {}, notes: [], anchors: [], diff: "", document: x.commit ? disk[x.path] : undefined };
   }) as never);
@@ -192,6 +192,127 @@ describe("what comes back late", () => {
   });
 });
 
+describe("a save that is under way when another project is opened (browser review of rc5, documents, 11 and 12)", () => {
+  const under = async (run: () => Promise<unknown>) => {
+    const kept = new Map<string, string>();
+    vi.stubGlobal("sessionStorage", { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v), removeItem: (k: string) => void kept.delete(k) });
+    updateSpec((s) => void (s.values.min_clearance_mm = 0.35));
+    let end!: { ok: (x: unknown) => void; no: (x: unknown) => void };
+    vi.spyOn(api, "authoringApply").mockImplementation((() => new Promise((ok, no) => (end = { ok, no }))) as never);
+    const doing = run();
+    await openProject(TWO);
+    await settle();
+    expect(asked).not.toHaveBeenCalled(); // it goes through: nothing is there to discard
+    expect([S().doc?.path, S().editor]).toEqual([TWO, null]);
+    return { end, doing, kept };
+  };
+  const done = { ok: true, removed: [], problems: [], roles: {}, notes: [], anchors: [], diff: "", document: file(ONE, "a2", check(0.35, "reason of One")) };
+  afterEach(() => vi.unstubAllGlobals());
+  it("Save and run: it says that the check was saved, where, and that nothing was run", async () => {
+    const { end, doing, kept } = await under(saveAndRun);
+    end.ok(done);
+    await doing;
+    expect(said()).toMatch(/Saved clearance to one\.toml, which is not open any more/);
+    expect(said()).toMatch(/The checks of one\.toml were not run: you left the project before the check was saved/);
+    expect(kept.size).toBe(0); // saved, so no draft of it comes back
+  });
+  it("a save that fails then says so, and what was typed opens again with its project", async () => {
+    const { end, doing } = await under(saveEdit);
+    end.no(new Error("the disk is full"));
+    expect(await doing).toBe(false);
+    expect(said()).toMatch(/clearance was not saved to one\.toml: the disk is full/);
+    vi.mocked(api.authoringApply).mockRejectedValue(new Error("offline"));
+    await openProject(ONE);
+    await later();
+    expect(S().editor).toMatchObject({ dirty: true, saving: false, spec: { values: { min_clearance_mm: 0.35 } } });
+  });
+});
+
+describe("the file is changed while a form is open (browser review of rc5, documents, 7 and 8)", () => {
+  const folder = (mtime: number) => vi.spyOn(api, "fsList").mockResolvedValue({ path: "/work", parent: "/", entries: [{ name: "one.toml", path: ONE, kind: "toml", size: 9, mtime }] } as never);
+  const outside = (gap: number) => {
+    disk[ONE] = file(ONE, "a7", check(gap, "of the other window"));
+    vi.mocked(api.project).mockImplementation(async (path) => ({ path, name: path, inputs: [], requirements: [], sha256: disk[path].sha256 }) as never);
+  };
+  beforeEach(() => void vi.mocked(api.project).mockImplementation(async (path) => ({ path, name: path, inputs: [], requirements: [], sha256: disk[path].sha256 }) as never));
+  it("an untouched form shows the new values, by itself", async () => {
+    folder(1);
+    await followFile();
+    const read = vi.mocked(api.project).mock.calls.length;
+    await followFile();
+    expect(vi.mocked(api.project).mock.calls.length).toBe(read); // the folder says that nothing was written: the file isn't read
+    folder(2);
+    outside(0.35);
+    await followFile();
+    await later();
+    expect(S().editor).toMatchObject({ dirty: false, on: { sha256: "a7" }, spec: { values: { min_clearance_mm: 0.35 } } });
+  });
+  it("a typed one keeps the typing, says so, and saves over the file only after the user has said that it counts", async () => {
+    updateSpec((s) => void (s.values.min_clearance_mm = 0.2));
+    folder(2);
+    outside(0.35);
+    await followFile();
+    await later();
+    expect(S().editor).toMatchObject({ dirty: true, spec: { values: { min_clearance_mm: 0.2 } } });
+    expect(differences(S().editor!.spec, heldBack(S().editor, S().doc)!.now!.spec!, [{ key: "min_clearance_mm", label: "Required gap", unit: "mm" }])).toEqual(["Required gap 0.35 mm, here 0.2 mm", "another reason"]);
+    expect(await saveEdit()).toBe(false);
+    expect(written()).toEqual([]);
+    decideHeld("mine");
+    expect(await saveEdit()).toBe(true);
+    expect(written()).toMatchObject([{ path: ONE, base_sha256: "a7", action: { spec: { values: { min_clearance_mm: 0.2 } } } }]);
+  });
+  it("another line of the file was changed: the form reads it again by itself and never shows an error or a question on the way", async () => {
+    folder(2);
+    disk[ONE] = file(ONE, "a8", check(0.3, "reason of One"));
+    const wrong: unknown[] = [], stop = useAuthoring.subscribe((s) => void ((s.editor?.error || heldBack(s.editor, s.doc)) && wrong.push(s.editor?.error ?? "held")));
+    vi.mocked(api.project).mockImplementation(async (path) => ({ path, name: path, inputs: [], requirements: [], sha256: disk[path].sha256 }) as never);
+    updateSpec((s) => void (s.values.min_clearance_mm = 0.2)); // the checker is asked about it, and answers that the file is another one
+    await later();
+    await later();
+    stop();
+    expect(wrong).toEqual([]);
+    expect(sent.map((x) => x.base_sha256)).toEqual(["a1", "a8"]);
+    expect(S().editor).toMatchObject({ dirty: true, busy: false, error: null, on: { sha256: "a8" }, spec: { values: { min_clearance_mm: 0.2 } } });
+  });
+  it("where reading it again brings nothing new, the form says so and offers the button", async () => {
+    folder(2);
+    disk[ONE] = file(ONE, "a8", check(0.3, "reason of One"));
+    vi.mocked(api.project).mockImplementation(async (path) => ({ path, name: path, inputs: [], requirements: [] }) as never); // a server that doesn't say the version
+    updateSpec((s) => void (s.values.min_clearance_mm = 0.2));
+    await later();
+    await later();
+    expect(S().editor).toMatchObject({ dirty: true, busy: false, error: { code: "conflict" }, on: { sha256: "a1" } });
+  });
+  it("a form that is opened on an old reading of the file shows what the file has", async () => {
+    cancelEdit();
+    folder(2);
+    outside(0.35);
+    startEdit(S().doc!.checks[0]);
+    await later();
+    expect(S().editor?.spec.values.min_clearance_mm).toBe(0.35);
+  });
+  it("a server that doesn't say which version of the file it read: the form stays, and the project isn't opened again and again", async () => {
+    folder(2);
+    outside(0.35);
+    vi.mocked(api.project).mockImplementation(async (path) => ({ path, name: path, inputs: [], requirements: [] }) as never);
+    const reads = vi.mocked(api.authoringDoc).mock.calls.length;
+    await followFile();
+    await later();
+    expect(vi.mocked(api.authoringDoc).mock.calls.length).toBe(reads);
+    expect(S().editor).toMatchObject({ dirty: false, on: { sha256: "a1" } });
+  });
+  it("nothing is read again while this page itself is writing", async () => {
+    folder(2);
+    let end!: (x: unknown) => void;
+    vi.mocked(api.authoringApply).mockImplementation((() => new Promise((ok) => (end = ok))) as never);
+    const saving = saveEdit(), looks = vi.mocked(api.fsList).mock.calls.length;
+    await followFile();
+    expect(vi.mocked(api.fsList).mock.calls.length).toBe(looks);
+    end({ ok: true, removed: [], document: disk[ONE] });
+    await saving;
+  });
+});
+
 describe("another version of the same project", () => {
   const other = async (d: AuthoringDoc) => ((disk[ONE] = d), await reloadAuthoring(), await later());
   it("this check is as it was: the form goes on, typed or not, and saves over the new version only", async () => {
@@ -213,9 +334,9 @@ describe("another version of the same project", () => {
     updateSpec((s) => void (s.values.min_clearance_mm = 0.35));
     await other(file(ONE, "a2", check(0.8, "of the other window")));
     expect(S().editor).toMatchObject({ dirty: true, on: { sha256: "a1" }, spec: { values: { min_clearance_mm: 0.35 } } });
-    expect(S().editor?.error?.message).toMatch(/changed on disk/);
+    expect(heldBack(S().editor, S().doc)).toMatchObject({ gone: false });
     expect(await saveEdit()).toBe(false);
-    expect(written().map((x) => x.base_sha256)).toEqual(["a1"]); // the server refuses it: the file is "a2"
+    expect(written()).toEqual([]); // not even sent, until the user has said whose values count
   });
   it("this check is gone and nothing was typed: the form closes", async () => {
     await other(file(ONE, "a2"));

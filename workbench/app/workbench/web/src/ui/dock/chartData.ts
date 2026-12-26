@@ -223,6 +223,7 @@ export function motionFloors(m: Motion): Floor[] {
   const { id, pair } = limitingView(m), whole = (mm: number) => [{ lo: m.param.min, hi: m.param.max, mm }];
   const row = m.pairs?.find((r) => (id ? r.id === id : samePair(r.pair, pair)));
   if (!row && m.limits?.length) return limitPieces(m).map((l) => ({ lo: Math.max(l.lo, m.param.min), hi: Math.min(l.hi, m.param.max), mm: l.mm })).filter((l) => l.hi > l.lo);
+  if (row?.contact === "end_of_travel") return []; // it is asked to be touched
   if (typeof row?.requirement_mm === "number") return whole(row.requirement_mm);
   const own = m.floor;
   return own && Number.isFinite(own.mm) && !own.stage && (!own.pair?.length || samePair(own.pair, pair)) ? whole(own.mm) : [];

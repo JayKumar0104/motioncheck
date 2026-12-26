@@ -98,8 +98,8 @@ describe("two results side by side, on the page", () => {
   it("a board: each side by what decided there, no pair of parts and no difference of two quantities", () => {
     const w = compare({ kind: "pcb_mounting", margin: { nominal: { before: 0.25, after: 0.25, item_before: "hole:1", item_after: "hole:1" } }, margin_delta_mm: 0.4, statements: { before: real.board_ok.statements[0], after: real.board_high.statements[0] },
       pairs: [{ item: "hole:1", pair: KEYS, requirement_mm: 0.1, before: { value_mm: 0.35, margin_mm: 0.25, status: "PASS" }, after: { value_mm: 0.35, margin_mm: 0.25, status: "FAIL" }, roles: ["fails_now", "limiting_before", "limiting_after"] }] });
-    expect(w).toContain("Room for the screw in its hole: 0.350 mm, at least 0.100 mm");
-    expect(w).toContain("Gap between the board and its mount: 0.300 mm, at most 0.100 mm");
+    expect(w).toContain("Room for the screw in its hole, hole at (−15.00, 0.00): 0.350 mm, at least 0.100 mm");
+    expect(w).toContain("Gap between the board and its mount, hole at (−15.00, 0.00): 0.300 mm, at most 0.100 mm");
     expect(w).not.toMatch(/to spare|smallest gap|0\.400|0\.250/i);
   });
   it("a changed requirement: both values, and no difference (B12)", () => {

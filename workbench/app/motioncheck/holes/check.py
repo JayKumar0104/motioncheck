@@ -250,38 +250,30 @@ def run_rule(rule, progress=lambda m: None, asm=None):
     cands = []
     for lf in boards:
         try:
-            n, openings = G.board_openings(lf.shape)
-            bfeats = [f for f in G.cylinder_features(lf.shape, lf.path) if f["internal"] and f["full"]]
+            n, openings, left = G.board_bores(lf.shape, [f for f in G.cylinder_features(lf.shape, lf.path) if f["internal"]], *rule.hole_range)
         except Exception as e:
             res["board_error"] = f"{lf.path}: {e}"
             return finish("INCONCLUSIVE", ["evaluation_failure"], res["board_error"])
-        for op in openings:
-            if rule.hole_range[0] - 1e-9 <= op["size"] <= rule.hole_range[1] + 1e-9:
-                cands.append((lf, n, op, bfeats))
-            else:
-                res["ignored_openings"].append({"board_part": lf.path, "shape": op["shape"],
-                                                "size_mm": _r(op["size"]),
-                                                "center_xyz": _xyz(op["openings"][0])})
+        cands += [(lf, n, op) for op in openings]
+        res["ignored_openings"] += [{"board_part": lf.path, "shape": op["shape"], "size_mm": _r(op["size"]), "center_xyz": _xyz(op["openings"][0])} for op in left]
     cands.sort(key=lambda c: tuple(round(float(x), 3) for x in c[2]["center"]))
 
     used_groups = set()
     holes = []
-    for k, (lf, n, op, bfeats) in enumerate(cands, 1):
+    for k, (lf, n, op) in enumerate(cands, 1):
         hole = {"id": f"H{k}", "board_part": lf.path, "shape": op["shape"], "size_mm": _r(op["size"]),
                 "opening_centers_xyz": [_xyz(c) for c in op["openings"]]}
         holes.append(hole)
         reasons = []
         try:
-            if op["shape"] != "round":
-                hole.update(status="INCONCLUSIVE", reasons=["unsupported_hole_shape"], tests={})
+            if op.get("reason"):                             # geometry.board_bores: a place where such a hole can be, and that is not measured
+                hole.update(status="INCONCLUSIVE", reasons=[op["reason"]], tests={})
+                if op["shape"] == "tilted":
+                    hole["tilt_deg"] = _r(math.degrees(op["tilt"]))
                 if op["shape"] == "slot":
                     hole["slot_length_mm"] = _r(op["length"])
                 continue
-            feat = next((f for f in bfeats if abs(f["r"] - op["r"]) <= G.COAX_TOL
-                         and G.line_dist(op["center"], f["point"], f["dir"]) <= G.COAX_TOL), None)
-            if feat is None:
-                hole.update(status="INCONCLUSIVE", reasons=["non_cylindrical_wall"], tests={})
-                continue
+            feat = op["feat"]
             hole["board_hole"] = {"axis": _xyz(feat["dir"]), "radius": _r(feat["r"]),
                                   "span_end_xyz": [_xyz(p) for p in feat["end_pts"]],
                                   "thickness_mm": _r(feat["t"][1] - feat["t"][0])}

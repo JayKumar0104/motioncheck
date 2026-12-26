@@ -81,8 +81,8 @@ describe("what is known without a measurement, and between two of them", () => {
     expect(cardOf({ ...s, at_least_mm: 0.415 })).toMatchObject({ rest: "at least 0.115 mm" }); // 0.415 - 0.3 is 0.11499999999999999 in a computer
     expect(cardOf({ ...s, at_least_mm: 0.3 })).toMatchObject({ rest: null });
     const sw2 = F({ kind: "swing", verdict: "PASS", statements: [s] });
-    expect(sentence(sw2, way("sw2", 0, 90, { param: { name: "a", unit: "deg", min: 0, max: 90, convention: "" } }), name)).toBe("lid keeps the room that is needed all the way: at least 0.416 mm to base, proven everywhere on the way; nothing had to be measured; 0.300 mm is needed.");
-    expect(sourceOf(s)).toBe("proven everywhere on the way; nothing had to be measured");
+    expect(sentence(sw2, way("sw2", 0, 90, { param: { name: "a", unit: "deg", min: 0, max: 90, convention: "" } }), name)).toBe("lid keeps the room that is needed: at least 0.416 mm to base, proven by the checker; nothing had to be measured; 0.300 mm is needed.");
+    expect(sourceOf(s)).toBe("proven by the checker; nothing had to be measured");
     expect(tellOne(s, name)).toBe("lid and base are at least 0.416 mm apart; 0.300 mm is needed");
     expect(cardOf({ ...s, at_least_mm: null })).toBeNull();
   });

@@ -7,7 +7,7 @@ import { activeDoc, cancelJob, openDialog, selectFinding, setDockTab, setRightTa
 import { requirementsOf } from "../../workflow/trial";
 import { startNew, useAuthoring } from "../../authoring/store";
 import { FORMS, NEW_FORMS } from "../../authoring/forms";
-import { designName, findingLabel, verdictRank } from "../../store/logic";
+import { designName, findingLabel, isOptional, isSetup, tally, verdictRank } from "../../store/logic";
 import { leftOutIn } from "../../workflow/coverage";
 import { useResultNames } from "../lib/names";
 import { basename, plural, fmtVerdict } from "../../format";
@@ -145,14 +145,14 @@ function Outcome() {
   const { rows } = useCheckRows(own), nameOf = useResultNames();
   const holds = (project?.inputs ?? []).map((i) => basename(i.file)).join(" + ");
   const other = holds && holds !== designName(doc) ? holds : null;
-  const all = rows.filter((r) => r.finding && r.kind !== "procedure" && !r.half).sort((a, b) => verdictRank(a.finding!.verdict) - verdictRank(b.finding!.verdict));
-  const bad = all.filter((r) => r.finding!.verdict !== "PASS"), whose = requirementsOf(doc, project && { path: project.path, sha256: own?.sha256 });
+  const all = rows.filter((r) => r.finding && r.kind !== "procedure" && !r.half && !isSetup(r.finding)).sort((a, b) => Number(isOptional(a.finding!)) - Number(isOptional(b.finding!)) || verdictRank(a.finding!.verdict) - verdictRank(b.finding!.verdict));
+  const sum = tally(all.map((r) => r.finding!), doc.verdict.overall), none = doc.findings.some(isSetup), whose = requirementsOf(doc, project && { path: project.path, sha256: own?.sha256 });
   const without = leftOutIn(all.map((r) => r.finding!), findingLabel, nameOf);
   const state = info?.assessment?.status;
   return (
     <>
       <h3>
-        {!all.length ? `${designName(doc)}: ${fmtVerdict(String(doc.verdict.overall))}${recorded ? ", as recorded" : ""}` : bad.length ? (all.length === 1 ? "The check did not pass" : `${bad.length} of ${plural(all.length, "check")} did not pass`) : all.length === 1 ? "The check passed" : `All ${all.length} checks passed`}
+        {sum.head ?? (none ? "This result holds no check" : `${designName(doc)}: ${fmtVerdict(String(doc.verdict.overall))}${recorded ? ", as recorded" : ""}`)}
         {recorded && all.length ? (trial ? ", in a trial" : ", as recorded") : ""}
       </h3>
       <LaterTrial />
@@ -167,13 +167,14 @@ function Outcome() {
       </p>}
       <p className="muted" data-testid="design">Checked was {designName(doc)}, {whose.name ? `with the requirements of project ${whose.name}` : "and the result names no project"}{whose.moved ? ", when its project file was in another place" : ""}{whose.other && whose.name ? `. That is another project file than the open one, ${projectName(project!)}` : ""}.</p>
       {leftOutNote(project?.path) && <p className="mc-note">{leftOutNote(project?.path)}</p>}
-      {!bad.length && all.length > 0 && <p className="mc-note" data-testid="covers">This covers {all.length === 1 ? "this one check" : `these ${all.length} checks`} and nothing else.{without && <> <b data-testid="covers-not">{without}</b></>} It is no approval to build or use the part.</p>}
+      {sum.beside && <p className="muted" data-testid="not-required">{sum.beside}</p>}
+      {sum.passed && <p className="mc-note" data-testid="covers">This covers {sum.asked.length === 1 ? "this one check" : `these ${sum.asked.length} checks`} and nothing else.{without && <> <b data-testid="covers-not">{without}</b></>} It is no approval to build or use the part.</p>}
       <ul className="mc-outcome">
         {all.map((r) => (
           <li key={r.key}>
             <button type="button" onClick={() => (setRightTab("findings"), selectFinding(r.finding!.id))}>
               <VerdictBadge verdict={r.finding!.verdict} size="xs" short recorded={recorded} />
-              <span className="ellipsis">{r.label}</span>
+              <span className="ellipsis">{r.label}{isOptional(r.finding!) ? ", not required" : ""}</span>
               <ArrowRight size={14} aria-hidden />
             </button>
           </li>

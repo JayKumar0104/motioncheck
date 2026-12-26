@@ -30,7 +30,7 @@ from OCP.Bnd import Bnd_Box
 from OCP.GC import GC_MakeArcOfCircle
 from OCP.GProp import GProp_GProps
 from OCP.Geom import Geom_BezierCurve
-from OCP.GeomAbs import GeomAbs_Circle, GeomAbs_Cylinder, GeomAbs_Plane
+from OCP.GeomAbs import GeomAbs_Circle, GeomAbs_Cylinder, GeomAbs_Line, GeomAbs_Plane
 from OCP.IFSelect import IFSelect_RetDone
 from OCP.STEPCAFControl import STEPCAFControl_Reader
 from OCP.STEPControl import STEPControl_Reader
@@ -398,6 +398,13 @@ def prim_wire(prim, z=0.0):
 
 def vertex(p):
     return BRepBuilderAPI_MakeVertex(gp_Pnt(*[float(v) for v in p])).Vertex()
+
+
+def flat(face):
+    """Is it a flat face with straight edges alone?"""
+    if BRepAdaptor_Surface(face, False).GetType() != GeomAbs_Plane:
+        return False
+    return all(not BRep_Tool.Degenerated_s(e) and BRepAdaptor_Curve(e).GetType() == GeomAbs_Line for e in edges(face))
 
 
 def circle_wire(cx, cy, r, z=0.0):

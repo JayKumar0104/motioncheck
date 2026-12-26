@@ -42,6 +42,15 @@ def _val(m):
     return f"{v} {m.get('unit', '')}"
 
 
+def _names_only(page, inputs):
+    """The page is made to be passed on: wherever a scanned file stands with its folder (the drafts are TOML, so quoted there), its name stands alone. The result file keeps the path."""
+    for path in sorted({i["path"] for i in inputs}, key=len, reverse=True):
+        name = path.rsplit("/", 1)[-1]
+        for long, short in ((json.dumps(path)[1:-1], json.dumps(name)[1:-1]), (path, name)):
+            page = page.replace(e(long), e(short))
+    return page
+
+
 def render(res):
     run, cov, prof, sm = res["run"], res["coverage"], res["profile"], res["summary"]
     names = ", ".join(i["path"].rsplit("/", 1)[-1] for i in res["inputs"])
@@ -90,7 +99,8 @@ def render(res):
     props = res.get("proposals", [])
     if props:
         out.append(f"<div class='card'><b>Proposals ({len(props)})</b>: drafts only. Nothing here is a requirement "
-                   "until confirmed with <code>autoscan confirm SCAN.json --accept ID --reason ...</code>.<table>"
+                   "until confirmed with <code>autoscan confirm SCAN.json --accept ID --reason ...</code>. A draft names the STEP file without its folder here; the confirmed project says "
+                   "where the file is.<table>"
                    "<tr><th>id</th><th>kind</th><th>title</th><th>validated</th></tr>")
         for p in props:
             v = (p.get("validation") or {}).get("validated")
@@ -112,11 +122,11 @@ def render(res):
                    f"<p>Not removed: {e(', '.join(mo['not_removed']) or 'none')}</p></div>")
     out.append("<div class='card'><b>Never covered</b><ul>" + "".join(f"<li>{e(x)}</li>" for x in
                                                                        res.get("never_covered", [])) + "</ul></div>")
-    out.append(f"<div class='card muted'>Inputs: " + "; ".join(f"{e(i['path'])} (sha256 {e(i['sha256'][:16])}...)"
+    out.append(f"<div class='card muted'>Inputs: " + "; ".join(f"{e(i['path'].rsplit('/', 1)[-1])} (sha256 {e(i['sha256'][:16])}...)"
                                                            for i in res["inputs"])
                + f"<br>Tool source sha256 {e(res['tool']['source_sha256'])}</div>")
     out.append(f"</main><script>{JS}</script></body></html>")
-    return "\n".join(out)
+    return _names_only("\n".join(out), res["inputs"])
 
 
 def _finding(f):

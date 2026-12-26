@@ -1,7 +1,14 @@
 # Project file (TOML)
 
-All lengths in millimetres. Relative paths are relative to the project file. Unknown top-level keys, unknown `[checks]`
-entries, unknown `[tolerances]` keys and negative requirements are setup errors (exit 3), never ignored.
+All lengths in millimetres. Relative paths are relative to the project file. A key or a table that is not known, wherever it stands, is a setup
+error (exit 3) that names the table, the key and the nearest known one; so is a state that is not declared, and an impossible number: every
+`_mm`, `_deg` and `_s` value is a finite number, tolerances, minimums and the band are not negative, and sizes, lengths and reaches are more than
+zero. Only coordinates and offsets have a sign (`face_mm`, `lateral_mm`, `center_mm`, `center_height_mm`, `seat_gap_mm`, `engagement_mm`, the
+datums of a `[[mate]]`). "All keys" below is the whole list.
+
+A check without a `min_mm` asks for 0 mm (`screw_access`: 0.1 mm): what passes only does not overlap. Every finding of it says so (`no_minimum`).
+`perimeter` and `components` also run when the project has no table for them.
+
 A worked example: `examples/original_node/node.toml`.
 
 ```toml
@@ -74,8 +81,9 @@ band_mm = 0.005
 
 [[connector]]
 ref = "J1"
-axis = "-x"                            # board frame (+x/-x/+y/-y), or "fp:+y" in the footprint frame
+axis = "-x"                            # board frame (+x/-x/+y/-y, or [x, y, 0]), or "fp:+y" in the footprint frame; connectors plugged from above are not supported
 profile = {kind = "rect", width_mm = 8.94, height_mm = 3.26, center_height_mm = 1.63}   # or kind = "circle", diameter_mm
+face_mm = 3.7                          # the mating face from the footprint origin along the axis; needed, like lateral_mm and center_height_mm, without an exact model
 min_mm = 0.25
 reach_mm = 12.0
 plug = {kind = "rect", width_mm = 12.35, height_mm = 6.5, length_mm = 25, seat_gap_mm = 2.9, travel_mm = 20, min_mm = 0.2}
@@ -91,3 +99,49 @@ board_ref = {face = "model" | "pads", axis_offset_mm = 0.0, height_mm = 2.54}
 module_ref = {axis_offset_mm = 0.0, height_mm = 2.72}
 unverified_datums = "why the datums are unverified (makes the mate INCONCLUSIVE at best)"
 ```
+
+## All keys
+
+`*` stands for a name of your own; `connector`, `mate`, `adjust`, `registration.pairs`, `components.*.envelope` and `checks.keepouts.regions` are
+lists of tables. Notes for people are allowed in every table and no result rests on them: `basis` (copied into the result), `name`, `title`,
+`description`, `note`, `notes`, `source`, `provenance`, and `kind` in a `[[connector]]`.
+
+| Table | Keys |
+|---|---|
+| `(top level)` | `adjust` `board` `checks` `components` `connector` `inputs` `mate` `project` `registration` `roles` `states` `tolerances` |
+| `project` | `design_revision` `name` |
+| `inputs` | `board` `enclosure` `paths` |
+| `board` | `courtyard_height_mm` `hole_kinds` `seat` `thickness_mm` |
+| `registration` | `board_solid` `choose` `expect` `holes` `method` `mount_side` `normal` `pairs` `tolerance_mm` `transform` |
+| `registration.pairs` | `assembly` `board` |
+| `registration.transform` | `kicad_frame` `matrix` `order` `rotate_deg` `translate` |
+| `registration.expect` | `kicad_frame` `matrix` `order` `rotate_deg` `translate` |
+| `roles` | `board` `board_parts` `enclosure` `fasteners` `ignore` `modules` |
+| `states.*` | `absent` |
+| `components.*` | `envelope` `exclude_models` `height_mm` `model` `no_body` `placement` `step` |
+| `components.*.placement` | `rotate_deg` `translate` |
+| `components.*.envelope` | `axis` `base` `diameter` `height` `kind` `max` `min` |
+| `tolerances` | `board_outline_mm` `board_position_mm` `board_thickness_mm` `component_profile_mm` `enclosure_profile_mm` `hole_diameter_mm` `hole_position_mm` `mount_position_mm` |
+| `checks` | `available_height` `band_mm` `board_interference` `components` `install` `keepouts` `lid` `mcad_board` `mounting` `perimeter` `revision` `screw_access` `support` `underside` |
+| `checks.board_interference` | `state` |
+| `checks.perimeter` | `min_mm` `search_mm` `state` |
+| `checks.components` | `allow_contact` `min_mm` `parts` `state` |
+| `checks.lid` | `min_mm` `parts` `state` |
+| `checks.underside` | `min_mm` `parts` `state` `tht_protrusion_mm` |
+| `checks.available_height` | `max_mm` `refs` `state` |
+| `checks.mounting` | `axis_angle_tol_deg` `head_diameter_mm` `holes` `min_radial_mm` `require_seat` `required` `screw_diameter_mm` `search_radius_mm` `seat_tolerance_mm` `state` |
+| `checks.support` | `connectors` `extra_supports` `min_supports` `seat_tolerance_mm` |
+| `checks.screw_access` | `entry` `head_diameter_mm` `head_height_mm` `holes` `min_mm` `state` `states` `tool_diameter_mm` `tool_length_mm` |
+| `checks.install` | `board_direction` `direction` `ignore` `min_mm` `modules_ride` `seat_free_mm` `state` `time_budget_s` `travel_mm` |
+| `checks.keepouts` | `regions` |
+| `checks.keepouts.regions` | `allow` `circle` `max_height_mm` `polygon` `side` |
+| `checks.keepouts.regions.circle` | `around` `radius_mm` `x` `y` |
+| `checks.mcad_board` | `position_tolerance_mm` |
+| `checks.revision` | none |
+| `connector` | `axis` `expect_wall` `face_mm` `inset_mm` `min_mm` `module` `module_body` `plug` `plug_min_mm` `profile` `reach_mm` `ref` `require_plug` `section_depth_mm` `state` `time_budget_s` `wall_probe_mm` |
+| `connector.profile` | `center_height_mm` `center_mm` `diameter_mm` `height_mm` `kind` `lateral_mm` `width_mm` |
+| `connector.plug` | `diameter_mm` `frame` `height_mm` `kind` `length_mm` `min_mm` `preset` `rotate_deg` `seat_gap_mm` `select` `step` `translate` `travel_mm` `width_mm` |
+| `mate` | `axis` `board` `board_ref` `engagement_mm` `lateral_tolerance_mm` `module` `module_ref` `unverified_datums` |
+| `mate.board_ref` | `axis_offset_mm` `face` `height_mm` `lateral` `lateral_offset_mm` |
+| `mate.module_ref` | `axis_offset_mm` `height_mm` `lateral_offset_mm` |
+| `adjust` | `parts` `translate` |

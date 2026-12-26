@@ -15,10 +15,7 @@
   font-weight: 500;
   white-space: nowrap;
   flex: none;
-  transition:
-    background-color 80ms,
-    border-color 80ms,
-    color 80ms;
+  /* no fade of colours: text and ground change at different speeds, and half-way the text can stand on its own colour */
 }
 .mc-btn svg {
   color: var(--c-text-muted);
@@ -102,9 +99,6 @@
   border-radius: var(--r-ctl);
   color: var(--c-text-muted);
   flex: none;
-  transition:
-    background-color 80ms,
-    color 80ms;
 }
 .mc-ibtn:hover {
   background: var(--c-surface3);

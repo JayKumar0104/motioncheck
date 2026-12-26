@@ -8,8 +8,12 @@ import numpy as np
 
 from .. import geom2d as g
 from .. import occ
+from ..errors import SetupError
 from ..geometry import Body
-from .base import BAND, CheckResult, Ctx, Finding, Pair, amount, decide, down, judge, min_distance, others, r6, scoped, settle, tell, toward, up
+from .base import BAND, CheckResult, Ctx, Finding, Pair, amount, asked, decide, down, first, judge, look, near, others, r6, scoped, settle, tell, toward, unsure, up
+
+
+ON_PARTS = ["enclosure_profile", "component_profile", "board_thickness", "board_position"]      # what comes off the gap between a part on the board and the enclosure
 
 
 def _pt(p):
@@ -32,7 +36,7 @@ def board_interference(ctx: Ctx, cfg: dict) -> CheckResult:
         if occ.box_distance(bb, ob.bbox) > 0.01:
             continue
         d = occ.distance(ctx.board_solid, ob.shape)
-        if d.value > 1e-4 and d.least is not None:
+        if d.value > 1e-4 and d.least:                       # (that nothing is closer than 0 says nothing)
             continue
         vol, common = occ.common_volume(ctx.board_solid, ob.shape)
         f = Finding(f"board_interference/{ob.path}", res.check, "PASS", f"board vs {ob.name}",
@@ -78,7 +82,7 @@ def board_interference(ctx: Ctx, cfg: dict) -> CheckResult:
     if not res.findings:
         f = Finding("board_interference/none", res.check, "PASS", "board clear of every enclosure part")
         f.evidence = {"class": "exact", "geometry": ["board solid (exact)", f"{len(obst)} enclosure solids"]}
-        f.reason("clear", "no enclosure solid touches or overlaps the board")
+        f.reason("clear", "no enclosure solid touches or overlaps the board as drawn (this check does not move the board through its play)")
         res.findings.append(f)
     res.summary = {"contacts": contacts, "obstacles_considered": len(obst)}
     return res
@@ -94,44 +98,82 @@ def perimeter(ctx: Ctx, cfg: dict) -> CheckResult:
     if not b.outline.usable:
         res.error = "board outline unusable"
         return res
-    eps = 0.02
+    eps, skin = 0.02, 1e-3
     T = b.thickness
     # material of every obstacle inside the board's thickness band (board frame slab, moved to the assembly)
     bb = b.outline.outer.bbox()
-    margin = float(cfg.get("search_mm", 15.0))
-    slab = occ.moved(occ.box((bb[0] - margin, bb[1] - margin, eps), (bb[2] + margin, bb[3] + margin, T - eps)), ctx.T)
-    sbb = occ.bbox(slab)
+    exact_red, pnorm, desc = ctx.stack(["board_outline", "enclosure_profile", "board_position"])
+    u_pass = exact_red + pnorm + ctx.u_reg
+    margin = max(float(cfg.get("search_mm", 15.0)), look(ctx, req, exact_red, pnorm))
+    # The band goes up and down with the board. A PASS rests on everything that can come into it: the play across the board, the registration, and what the profile and the thickness may be off.
+    tz = ctx.placement_vec()[1][2]
+    grow = tz + ctx.u_reg + ctx.stack(["enclosure_profile", "board_thickness"])[0]
+
+    def slab(lo, hi):
+        return occ.moved(occ.box((bb[0] - margin, bb[1] - margin, lo), (bb[2] + margin, bb[3] + margin, hi)), ctx.T)
+    plan = occ.moved(occ.prism(occ.planar_face(occ.wire_from_loop(b.outline.outer.ccw())), (0, 0, T + 2 * grow + 2)), ctx.T @ occ.mat_translate((0.0, 0.0, -grow - 1)))
+
+    def in_band(shape, z=0.0, more=0.0):
+        """What of a shape is beside the board, from one of its faces to the other. In the outermost 0.02 mm at each face what reaches under or over the board does not count: that is what it rests on,
+        or what lies on it, a hair off its place (board_interference looks at that)."""
+        some = [occ.common_volume(shape, slab(eps - more + z, T - eps + more + z))]
+        for lo, hi in ((skin - more + z, eps - more + z), (T - eps + more + z, T - skin + more + z)):
+            vol, sh = occ.common_volume(shape, slab(lo, hi))
+            if vol > 1e-6:
+                some += [(occ.volume(x), x) for x in occ.solids(sh) if occ.common_volume(x, plan)[0] <= 1e-9]
+        some = [x for v, x in some if v > 1e-6]
+        return None if not some else some[0] if len(some) == 1 else occ.compound(some)
+    sbb = occ.bbox(slab(skin - grow, T - skin + grow))
     obst = ctx.obstacles(("enclosure", "modules"), cfg.get("state"))
+    seats = _seats(ctx, obst, grow) if grow else {}
     sliced = []
     for ob in obst:
         if occ.box_distance(sbb, ob.bbox) > 0:
             continue
-        vol, sh = occ.common_volume(ob.shape, slab)
-        if vol > 1e-6:
+        shape = ob.shape
+        for seat in seats.get(ob.path, ()):
+            shape = occ.cut(shape, seat)
+        sh = in_band(shape, more=grow)
+        if sh is not None:
             sliced.append((ob, sh))
-    exact_red, pnorm, desc = ctx.stack(["board_outline", "enclosure_profile", "board_position"])
-    u_pass = exact_red + pnorm + ctx.u_reg
+    parts = {}
+
+    def there(face, k, sh):
+        """shift -> the distance to what is in the band at that shift (None: nothing)."""
+        def at(s):
+            z = round(float(np.array(s) @ np.array(ctx.normal)), 9)
+            if (k, z) not in parts:
+                parts[k, z] = in_band(sh, z)
+            return None if parts[k, z] is None else occ.distance(occ.moved(face, occ.mat_translate(s)), parts[k, z])
+        return at
     loops = [("outline", b.outline.outer)] + [(f"cutout {i + 1}", c) for i, c in enumerate(b.outline.cutouts)]
     worst = None
+
+    def upright(more):
+        return {(lname, k): occ.moved(occ.prism(occ.prim_wire(prim, skin - more), (0, 0, T - 2 * skin + 2 * more)), ctx.T) for lname, lp in loops for k, prim in enumerate(lp.prims)}
+    edges = upright(0.0)
+    tall = upright(grow) if grow else edges                                               # as high as the edge can be at all: what comes beside it anywhere is as far as it is to the side
+    whole = occ.compound(list(tall.values()))
     for lname, lp in loops:
         for k, prim in enumerate(lp.prims):
-            w = occ.prim_wire(prim, eps)
-            face_shell = occ.prism(w, (0, 0, T - 2 * eps))
-            face = occ.moved(face_shell, ctx.T)
+            face = edges[lname, k]
             rows = []
             for _ob, sh in sliced:
-                rows.append((occ.distance(face, sh, prove=False), face, sh))
+                rows.append((occ.distance(tall[lname, k], sh, prove=False), tall[lname, k], sh))
             if not rows:
                 continue
-            rows = settle(rows, req + ctx.band + u_pass + 1e-9)
-            dec = decide(ctx, [Pair(o.name, o.path, face, sh_, r_[0], red=exact_red, play=pnorm, row=o) for (o, sh_), r_ in zip(sliced, rows)], req)
+            rows = settle(rows, asked(ctx, req, exact_red, pnorm) + 1e-9)
+            dec = decide(ctx, [Pair(o.name, o.path, tall[lname, k], sh_, r_[0], red=exact_red, play=pnorm, row=o, whole=whole, check=there(face, n_, sh_) if grow else None)
+                               for n_, ((o, sh_), r_) in enumerate(zip(sliced, rows))], req, margin - exact_red - pnorm)
             ob, d = dec.pair.row, dec.pair.d
-            gap = d.value
+            if grow:                                                                      # (what is in the band as drawn)
+                d = dec.pair.check((0.0, 0.0, 0.0))
+            gap = math.inf if d is None else d.value
             mid = prim.sample(0.05)[len(prim.sample(0.05)) // 2]
             f = Finding(f"perimeter/{lname}/{k + 1}", res.check, "PASS",
                         f"{lname} edge {k + 1} ({prim.kind}) to {ob.name}",
                         subjects={"board_edge": f"{lname} #{k + 1}", "assembly_solids": [ob.path]})
-            f.measured = {"kind": "exact_distance_in_thickness_band", "value_mm": r6(gap), "overlap": None if gap <= 1e-6 else False}      # (a face has no volume to share)
+            f.measured = {"kind": "exact_distance_in_thickness_band", "value_mm": r6(gap), "overlap": None if gap <= 1e-6 else False}      # (a face has no volume to share; null: nothing is in the band as drawn)
             f.location = {"board_xy": [round(mid[0], 4), round(mid[1], 4)]}
             f.evidence = {"class": "exact", "geometry": ["board edge face from the KiCad outline", f"{ob.path} sliced to the "
                                                          f"board thickness band"]}
@@ -143,13 +185,15 @@ def perimeter(ctx: Ctx, cfg: dict) -> CheckResult:
             tell(f, dec, desc, ctx)
             if f.verdict != "PASS":
                 lack = dec.lacks(ctx, req)
-                if lack and lack[0].need is None:
+                if lack and lack[0].seen is not None:
+                    f.action = first(lack[0]) + unsure(lack[0]) + others(lack)
+                elif lack and lack[0].need is None:
                     x = lack[0]
                     f.action = (f"the enclosure reaches the board edge at {_pt(x.at)}, and how far it reaches over it is not measured here: take it back, so that a gap of "
                                 f"{amount(x.gap, x.least)} remains") + others(lack)
                 elif lack:
                     x = lack[0]
-                    f.action = (f"open the enclosure at {_pt(x.at)} by {amount(x.need, x.least)} toward {toward(x.way)} (away from the board edge), or pull the board outline in "
+                    f.action = (first(x) + f"open the enclosure at {_pt(x.at)} by {amount(x.need, x.least)} toward {toward(x.way)} (away from the board edge), or pull the board outline in "
                                 f"by as much there") + others(lack)
             f.viewer = {"highlight": [f"solid:{ob.path}"], "segments": [f.location["points"][-2:]]}
             res.findings.append(f)
@@ -159,17 +203,53 @@ def perimeter(ctx: Ctx, cfg: dict) -> CheckResult:
                    "obstacles_in_band": [ob.path for ob, _ in sliced]}
     if not res.findings:
         f = Finding("perimeter/none", res.check, "PASS", "no enclosure material in the board's thickness band within "
-                                                          f"{margin} mm of the outline")
+                                                          f"{down(margin, 1)} mm of the outline")
         f.evidence = {"class": "exact"}
-        f.reason("clear", "nothing beside the board edge")
+        f.reason("clear", "nothing beside the board edge" + (", and nothing that the board's play or a tolerance could bring there" if grow else ""))
         res.findings.append(f)
     return res
 
 
+def _seats(ctx, obst, grow):
+    """{path: [solid]} of what is behind the faces that the board stands on, or that lie on it, as drawn. Where the two touch the board goes no farther, so what is behind such a face does not come
+    into the band at the board's edge, whatever the play says (supports under the board do not count)."""
+    b, T, n = ctx.board, ctx.board.thickness, np.array(ctx.normal)
+    plate = ctx.board_solid if ctx.board_solid is not None else occ.moved(occ.prism(occ.planar_face(occ.wire_from_loop(b.outline.outer.ccw())), (0, 0, T)), ctx.T)
+    box, low = occ.bbox(plate), float(np.array(ctx.to_asm((0.0, 0.0, 0.0))) @ n)
+    out = {}
+    for ob in obst:
+        if occ.box_distance(box, ob.bbox) > 1e-4:
+            continue
+        for f, c, way, _area in occ.planar_faces(ob.shape):
+            side = float(np.array(way) @ n)
+            if abs(side) < 1 - 1e-9 or abs(float(np.array(c) @ n) - low - (0.0 if side > 0 else T)) > 1e-4:
+                continue
+            into = np.sign(side) * n
+            if occ.common_volume(occ.prism(f, tuple(0.01 * into)), plate)[0] > 1e-9:        # (over an area, and not at an edge alone)
+                out.setdefault(ob.path, []).append(occ.prism(f, tuple(-(grow + 0.01) * into)))
+    return out
+
+
 # --------------------------------------------------------------------------------------------- component clearance
+class Rows(list):
+    """The pairs of one part that were measured, and `left`: {path: a rigorous lower bound} of the obstacles that were not."""
+
+    def __init__(self):
+        super().__init__()
+        self.left = {}
+
+    def leave(self, path, bound):
+        self.left[path] = min(bound, self.left.get(path, math.inf))
+
+
+class Pairs(dict):
+    cutoff = 0.0
+
+
 def component_pairs(ctx: Ctx, cutoff: float, roles=("enclosure", "fasteners", "modules"), state=None, refs=None,
                     allow=()):
-    """Exact distance from every component body to every obstacle within the cutoff. Returns {ref: [pair]}.
+    """Exact distance from every component body to every obstacle within the cutoff. Returns {ref: [pair]}. ``cutoff``: a
+    requirement and what is looked at beyond it; everything that can come off a gap (base.asked) is added to it here.
     Pairs are skipped only on a rigorous lower bound (face boxes, with a containment test); ``allow`` lists declared
     (ref glob, solid selector) contacts that are not evaluated (mated modules)."""
     import fnmatch
@@ -179,22 +259,26 @@ def component_pairs(ctx: Ctx, cutoff: float, roles=("enclosure", "fasteners", "m
         for s in ctx.asm.select(sel):
             allowed.append((ref_glob, s.path))
     ctx.allowed = allowed
-    out = {}
+    exact, play, _ = ctx.stack(ON_PARTS)
+    cutoff = look(ctx, cutoff, exact, play, 0.0)
+    out = Pairs()
+    out.cutoff = cutoff
     for ref, comp in sorted(ctx.components.items()):
         if refs is not None and ref not in refs:
             continue
         if not comp.bodies:
             continue
-        rows = []
+        rows = Rows()
         for body, shp in ctx.bodies(ref):
             probe = ((body.abox[0] + body.abox[3]) / 2, (body.abox[1] + body.abox[4]) / 2, (body.abox[2] + body.abox[5]) / 2)
             for ob in obst:
                 if any(fnmatch.fnmatchcase(ref, rg) and ob.path == sp for rg, sp in allowed):
                     continue
                 bd = occ.box_distance(body.abox, ob.bbox)
+                if bd <= cutoff:
+                    bd = max(bd, occ.lower_bound(body.abox, ob.shape, ob.shape, probe))
                 if bd > cutoff:
-                    continue
-                if occ.lower_bound(body.abox, ob.shape, ob.shape, probe) > cutoff:
+                    rows.leave(ob.path, bd)
                     continue
                 d = occ.distance(shp, ob.shape, prove=False)                 # a first look: component_clearance settles it
                 vol = 0.0
@@ -218,7 +302,7 @@ def _classify(ctx, d):
 def _slice_rows(ctx: Ctx, ref, side_slice, obst, cutoff):
     """Rows for the part of each body above the board top ('above') or below the bottom face ('below')."""
     T = ctx.board.thickness
-    rows = []
+    rows = Rows()
     for body, shp in ctx.bodies(ref):
         bb = body.bbox                       # board frame
         if side_slice == "above" and bb[5] <= T + 1e-6:
@@ -236,7 +320,9 @@ def _slice_rows(ctx: Ctx, ref, side_slice, obst, cutoff):
         pb = occ.bbox(part_a)
         probe = ((pb[0] + pb[3]) / 2, (pb[1] + pb[4]) / 2, (pb[2] + pb[5]) / 2)
         for ob in obst:
-            if occ.box_distance(pb, ob.bbox) > cutoff or occ.lower_bound(pb, ob.shape, ob.shape, probe) > cutoff:
+            far = max(occ.box_distance(pb, ob.bbox), occ.lower_bound(pb, ob.shape, ob.shape, probe))
+            if far > cutoff:
+                rows.leave(ob.path, far)
                 continue
             d = occ.distance(part_a, ob.shape, prove=False)
             v = 0.0
@@ -253,11 +339,13 @@ def _clear(ctx, f, ref, lack):
     if not lack:
         return ""
     x = lack[0]
-    if x.need is None:
+    if x.seen is not None:
+        said = unsure(x)
+    elif x.need is None:
         thin = (f.measured or {}).get("overlap_extent_mm") if x.overlap else None
         said = (f"{x.who} and {ref} " + ("overlap" if x.overlap else "touch")
                 + (f" (their shared volume is {thin:.3f} mm at its thinnest, which is not how far one has to move)" if thin is not None else "")
-                + f": separate them, so that a gap of {amount(x.gap, x.least)} remains")
+                + (f" near {near(x.at)}" if sum(y.path == x.path for y in lack) > 1 else "") + f": separate them, so that a gap of {amount(x.gap, x.least)} remains")
     else:
         c, by = float(np.array(x.way) @ np.array(ctx.normal)), amount(x.need, x.least)
         if c > 1 - 1e-6:
@@ -267,9 +355,7 @@ def _clear(ctx, f, ref, lack):
         else:
             # (the place, not the solid: an enclosure of one solid carries the board, which would move along)
             said = f"{x.who} has to give way near {_pt(x.at)} by {by} toward {toward(x.way)}, or {ref} as much the other way"
-        if x.unproven:
-            said += f". That this is the closest place is not proven: {x.unproven}"
-    return said + others(lack)
+    return first(x) + said + others(lack)
 
 
 @scoped
@@ -286,14 +372,22 @@ def component_clearance(ctx: Ctx, cfg: dict, pairs: dict, name="component_cleara
         sel, unmatched = ctx.asm.select_all(parts)
         sel_solids = {s.path for s in sel}
         if unmatched:
-            res.notes.append(f"selectors that matched nothing: {unmatched}")
-    exact_red, pnorm, desc = ctx.stack(["enclosure_profile", "component_profile", "board_position"])
-    u_pass = exact_red + pnorm + ctx.u_reg
+            f = Finding(f"{name}/parts", name, "INCONCLUSIVE", "parts that are not in the assembly")
+            f.reason("selector_unmatched", f"parts = {unmatched} of [checks.{name}] match nothing in the assembly: what they were to name was not looked at")
+            f.evidence, f.action = {"class": "missing"}, "correct the names in the project file"
+            res.findings.append(f)
+    exact_red, pnorm, desc = ctx.stack(ON_PARTS)
     obst_all = ctx.obstacles(("enclosure", "fasteners", "modules"), cfg.get("state"))
     if sel_solids is not None:
         ctx.leave_out([o.path for o in obst_all if o.path not in sel_solids], f"not among the parts of [checks.{name}]")
         obst_all = [o for o in obst_all if o.path in sel_solids]
-    cutoff = req + 3.0
+    # what this check looks at, and what its record names, is one list. The pairs were measured for all solids once: a state was ignored here, unlike in `lid` and `underside` (_slice_rows), and the
+    # finding said "not checked: wall_b, absent in state 'open'" beside "FAIL U1 to wall_b" (independent review of the rc5 packages, N1)
+    here = {o.path for o in obst_all}
+    reach = asked(ctx, req, exact_red, pnorm)
+    cutoff = look(ctx, req, exact_red, pnorm) if side_slice else pairs.cutoff
+    if cutoff < reach:
+        raise ValueError(f"the pairs were measured up to {cutoff} mm, and this check asks for {reach} mm")
     for ref, comp in sorted(ctx.components.items()):
         if select and not select(comp):
             continue
@@ -315,27 +409,29 @@ def component_clearance(ctx: Ctx, cfg: dict, pairs: dict, name="component_cleara
                                     for b in comp.bodies):
                 continue
         else:
-            rows = [r for r in pairs.get(ref, []) if sel_solids is None or r["obstacle"].path in sel_solids]
+            rows = pairs.get(ref, Rows())
+        left = min((v for k, v in rows.left.items() if k in here), default=math.inf)
+        rows = [r for r in rows if r["obstacle"].path in here]
         if not rows:
-            f = Finding(f"{name}/{ref}", name, "PASS", f"{ref}: nothing within {cutoff:.1f} mm",
+            f = Finding(f"{name}/{ref}", name, "PASS", f"{ref}: nothing within {down(cutoff, 1)} mm",
                         subjects={"components": [ref]})
             f.evidence = {"class": comp.evidence, "geometry": [comp.basis]}
-            f.measured = {"kind": "exact_distance", "value_mm": None, "note": f"no obstacle within {cutoff:.1f} mm"}
+            f.measured = {"kind": "exact_distance", "value_mm": None, "note": f"no obstacle within {down(cutoff, 1)} mm as drawn"}
             if comp.proves:
-                f.reason("clear", f"no obstacle within {cutoff:.1f} mm (exact lower bound)")
+                f.reason("clear", f"no obstacle within {down(cutoff, 1)} mm as drawn (exact lower bound), and {down(reach, 4):.4f} mm are asked for with the declared tolerances")
             else:
                 f.verdict = "INCONCLUSIVE"
                 f.reason("approximate_geometry", f"{ref}: {comp.basis}")
             res.findings.append(f)
             continue
-        reach = req + ctx.band + u_pass + 1e-9
-        for r, (d, _a, _b) in zip(rows, settle([(r["d"], r["shape"], r["obstacle"].shape) for r in rows], reach)):
+        whole = None if len(comp.bodies) == 1 and not side_slice else occ.compound([s for _b, s in ctx.bodies(ref)])
+        for r, (d, _a, _b) in zip(rows, settle([(r["d"], r["shape"], r["obstacle"].shape) for r in rows], reach + 1e-9)):
             r["d"] = d
             if d.value <= 1e-6 and not r["volume"]:                          # a contact that the first look had missed
                 r["volume"], _ = occ.common_volume(r["shape"], r["obstacle"].shape)
         dec = decide(ctx, [Pair(r["obstacle"].name, r["obstacle"].path, r["shape"], r["obstacle"].shape, r["d"], r["volume"], exact_red, pnorm,
                                 r["body"].evidence in ("exact", "envelope") and comp.proves,          # (a courtyard or a guessed height proves no distance)
-                                r["body"].evidence == "exact", (f"{ref} ({r['body'].evidence})",), r) for r in rows], req)
+                                r["body"].evidence == "exact", (f"{ref} ({r['body'].evidence})",), r, whole=whole) for r in rows], req, left - exact_red - pnorm)
         best = dec.pair.row
         d, ob, body, proves = best["d"], best["obstacle"], best["body"], dec.pair.proves
         overlap = best["volume"] > occ.VOLUME_EPS
@@ -505,7 +601,7 @@ def keepouts(ctx: Ctx, cfg: dict) -> CheckResult:
             poly = [(cx + r * math.cos(t * math.pi / 32), cy + r * math.sin(t * math.pi / 32)) for t in range(64)]
             poly = [(cx + (px - cx) / math.cos(math.pi / 64), cy + (py - cy) / math.cos(math.pi / 64)) for px, py in poly]
         else:
-            continue
+            raise SetupError(f"[checks.keepouts] {name}: a region needs a polygon or a circle", "bad_project")
         zlo, zhi = (T + hmax, T + 200) if side == "top" else (-200, -hmax)
         region = occ.moved(occ.polygon_prism(poly, zlo, zhi), ctx.T)
         rbb = occ.bbox(region)
@@ -528,9 +624,11 @@ def keepouts(ctx: Ctx, cfg: dict) -> CheckResult:
                 if tallest[0] is None or hgt > tallest[0]:
                     tallest = (hgt, ref_)
         for ref, comp in sorted(ctx.components.items()):
-            if comp.side != side or comp.evidence == "none" or ref in kd.get("allow", []):
+            if comp.evidence == "none" or ref in kd.get("allow", []):
                 continue
             if comp.evidence == "missing":
+                if comp.side != side:
+                    continue
                 rp = comp.region_polygon()
                 if rp and g.polygons_intersect(rp, poly):
                     f = Finding(f"keepouts/{name}/{ref}", res.check, "INCONCLUSIVE", f"{ref} (no geometry) in {name}",
@@ -561,6 +659,12 @@ def keepouts(ctx: Ctx, cfg: dict) -> CheckResult:
                              f"{ref}'s {body.evidence} geometry enters {name}; not a demonstrated violation")
                 res.findings.append(f)
                 break
+            else:
+                if comp.side == side and any(body.evidence == "courtyard" for body in comp.bodies) and g.polygons_intersect(comp.region_polygon(), poly):
+                    f = Finding(f"keepouts/{name}/{ref}", res.check, "INCONCLUSIVE", f"{ref} (courtyard only) in {name}", subjects={"components": [ref], "keepout": name})
+                    f.reason("approximate_geometry", f"{ref}: {comp.basis}: how high it is in {name} is not known (max height {hmax} mm)")
+                    f.evidence = {"class": "courtyard"}
+                    res.findings.append(f)
         for x in res.findings:
             if x.id.startswith(f"keepouts/{name}/") and tallest[0] is not None:
                 x.measured = {**(x.measured or {}), "tallest_in_region_mm": r6(tallest[0]), "tallest_ref": tallest[1]}

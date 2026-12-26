@@ -330,6 +330,8 @@ export interface WorkbenchState {
   recent: RecentItem[];
   /** a file that was tried after the newest result of the project's own file: named when the project is opened again */
   laterTrial: { project: string; path: string; file: string; verdict: string } | null;
+  /** by role: the file that was tried last in place of the project's own, whether a result came of it or not. "Run checks" doesn't use it; the project's page offers to take it over or to forget it */
+  tried: Record<string, string>;
   /** STEP files that were opened while a project with another file is open: the user says what they are */
   stepChoice: string[] | null;
   /** the report of a trial was asked for */
@@ -621,6 +623,7 @@ export const useStore = create<WorkbenchState>()(() => ({
   unreadErrors: 0,
   recent: readLS<RecentItem[]>(LS_RECENT, []),
   laterTrial: null,
+  tried: {},
   stepChoice: null,
   trialExport: false,
   findingFilter: { verdicts: [], query: "" },
@@ -667,8 +670,7 @@ export function dismissToast(id: number): void {
 export function reportError(context: string, e: unknown): void {
   const { message, detail } = errText(e);
   const { what, todo } = explain(message, e instanceof ApiError ? e.code : undefined);
-  if (!todo) return toast("error", `${context}: ${what}`, { detail });
-  toast("error", `${context}: ${what}`, { todo });
+  toast("error", `${context}: ${what}`, todo ? { todo } : undefined); // a code like "bad_request (HTTP 400)" tells the user nothing: it is in the Log
   if (what !== message || detail) log("info", `The server's own words: ${message}`, detail);
 }
 
@@ -978,7 +980,7 @@ export function clearDocument(project: string | null = null, files: string[] = [
   set((n) => ({
     docs, activeDocPath: active, docLoading: null, stale: Object.fromEntries(Object.entries(n.stale).filter(([p]) => docs.some((d) => d.source.path === p))),
     ...(active ? {} : { hidden: {}, opacity: {}, isolated: null, viewUndo: [], viewRedo: [], selection: EMPTY_SEL, overlay: null, compareRowId: null, revisionView: "after" as const, comparedIn: null, probes: {}, dockTab: "motion" as const, inspector: { kind: "none" as const } }),
-    laterTrial: null, stepChoice: null, trialExport: false,
+    laterTrial: null, tried: {}, stepChoice: null, trialExport: false,
     preview: null, pickRequest: null, measureMode: false, measurePicks: [], checkError: null, contextMenu: null, selectMode: "part", ghostOthers: true,
     section: { ...n.section, enabled: false }, findingFilter: { verdicts: [], categories: [], query: "" },
     runOptions: { inputs: {}, baseline: null, no_tolerance: false },
@@ -1672,7 +1674,7 @@ export async function comparedWith(role: string, sha: string | null | undefined)
 
 /** Check a file in place of the project's own, against the same requirements, and compare it with the result on screen; when that is of the very same file, with
  * the last one of another. */
-export async function checkRevision(role: string, path: string): Promise<void> {
+export async function checkRevision(role: string, path: string, along: Record<string, string> = {}): Promise<void> {
   if (refused("project check")) return;
   const doc = activeDoc(get()), project = get().project;
   if (!project) return;
@@ -1680,26 +1682,36 @@ export async function checkRevision(role: string, path: string): Promise<void> {
   const shown = mine ? (doc!.inputs.find((i) => i.role === role) ?? doc!.inputs[0]) : null;
   const baseline = !mine ? null : shown && samePath(shown.file, path) ? await comparedWith(role, shown.sha256) : doc!.source.path;
   if (get().project !== project) return;
-  setRunInput(role, path);
-  setRunOptions({ baseline });
-  await runProjectCheck();
+  const inputs = { ...along, [role]: path };
+  set((s) => ({ tried: { ...s.tried, ...inputs } }));
+  setRunOptions({ inputs, baseline });
+  try {
+    await runProjectCheck();
+  } finally {
+    if (get().project?.path === project.path) setRunOptions({ inputs: {}, baseline: null }); // also when it never came to a run
+  }
 }
 
-/** Take a revised export of one input, check it against the same requirements, and compare. */
-export function startRevision(role?: string): void {
+/** The project's page has nothing more to say of a file that was tried. */
+export function forgetTried(role: string): void {
+  set((s) => ({ tried: Object.fromEntries(Object.entries(s.tried).filter(([r]) => r !== role)) }));
+}
+
+/** Take a revised export of one input, check it against the same requirements, and compare. `along`: files of other inputs that are tried in the same run; the chooser names them. */
+export function startRevision(role?: string, along: Record<string, string> = {}): void {
   if (refused("project check")) return;
   const s = get();
   const input = s.project?.inputs.find((i) => i.role === role) ?? s.project?.inputs[0];
   if (!input) return;
-  const now = s.runOptions.inputs[input.role] ?? input.file;
+  const beside = Object.values(along).map(basename).join(" and ");
   openFileDialog({
-    title: `Revised STEP file in place of ${basename(now)}`,
+    title: `Revised STEP file in place of ${basename(input.file)}${beside ? `, tried together with ${beside}` : ""}`,
     kinds: ["step"],
     multi: false,
     confirmLabel: "Check this revision",
     onPick: (paths) => {
       if (!paths[0]) return;
-      void checkRevision(input.role, paths[0]);
+      void checkRevision(input.role, paths[0], along);
     },
   });
 }
@@ -2174,7 +2186,7 @@ export function selectCompareRow(id: string): void {
 /** Phase 12: called with the path whenever a project opens (the authoring module keeps its document in step). */
 export const projectOpenHooks: ((path: string) => void)[] = [];
 
-export async function openProject(path: string, opts: { fromResult?: boolean } = {}): Promise<void> {
+export async function openProject(path: string, opts: { fromResult?: boolean; again?: boolean } = {}): Promise<void> {
   if (get().project && get().project?.path !== path && !mayLeave("Open another project")) return;
   const seq = ++projectSeq;
   set({ projectLoading: true });
@@ -2183,9 +2195,10 @@ export async function openProject(path: string, opts: { fromResult?: boolean } =
     if (seq !== projectSeq) return; // P7: another project was opened (or this one closed) meanwhile
     const same = get().project?.path === path;
     if (!same && !opts.fromResult) clearDocument(path, project.inputs.map((i) => i.file));
-    set({ project, stale: {}, projectLoading: false, ...(same ? {} : { runOptions: { inputs: {}, baseline: null, no_tolerance: false } }) });
+    set({ project, stale: {}, projectLoading: false, ...(same ? {} : { tried: {}, runOptions: { inputs: {}, baseline: null, no_tolerance: false } }) });
     refreshStaleNow();
     for (const h of projectOpenHooks) h(path);
+    if (opts.again && same) return void log("info", `Read ${basename(path)} again: it was changed outside of this window`, path);
     if (opts.fromResult) {
       log("info", `Opened project ${project.name || basename(path)} (named by the open result)`, path);
       return;
@@ -2212,7 +2225,7 @@ export async function openProject(path: string, opts: { fromResult?: boolean } =
 export function closeProject(): boolean {
   if (!mayLeave("Close the project")) return false;
   ++projectSeq;
-  set({ project: null, projectLoading: false, stale: {}, laterTrial: null, runOptions: { inputs: {}, baseline: null, no_tolerance: false } });
+  set({ project: null, projectLoading: false, stale: {}, laterTrial: null, tried: {}, runOptions: { inputs: {}, baseline: null, no_tolerance: false } });
   refreshStaleNow();
   return true;
 }
@@ -2336,9 +2349,9 @@ export function refused(what: string): boolean {
 }
 
 async function submitJob(req: JobRequest, autoOpen = true, showJobs = true): Promise<Job | null> {
-  if (refused(req.kind.replace("_", " "))) return null;
   const home = ("project" in req ? req.project : undefined) ?? get().project?.path ?? null; // asked now: another project may be open once the job is accepted
   try {
+    if (refused(req.kind.replace("_", " "))) return null;
     if (req.kind === "project_check") set({ checkError: null });
     if (req.kind === "project_check" && !(await previewRun(req))) return null;
     const job = await api.runJob(req);
@@ -2357,6 +2370,9 @@ async function submitJob(req: JobRequest, autoOpen = true, showJobs = true): Pro
       set({ checkError: { project: req.project, message: e instanceof Error ? e.message : String(e) } });
     reportError(`Could not start ${req.kind.replace("_", " ")}`, e);
     return null;
+  } finally {
+    // a trial is one run. After it, "Run checks" is about the project's own file again: it went on with the other one, and nothing on the button said so
+    if (req.kind === "project_check" && req.inputs && Object.keys(req.inputs).length && get().project?.path === home) setRunOptions({ inputs: {}, baseline: null });
   }
 }
 

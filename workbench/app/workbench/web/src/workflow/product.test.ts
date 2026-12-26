@@ -203,7 +203,7 @@ describe("Phase 16 (W2): the live view's claim is dated", () => {
   });
 });
 
-import { asRecordedDoc, asRecordedText, homeText, RECORDED_FIX, setServerHome } from "./product";
+import { asRecordedDoc, asRecordedText, homeText, RECORDED_FIX, setServerHome, shellPath } from "./product";
 
 describe("no verified-fix claim on screen (QA F10)", () => {
   it("rewrites checker wording, keeps negations and identifiers", () => {
@@ -240,6 +240,15 @@ describe("home-relative text on screen (QA F8)", () => {
     expect(homeText("/scratch/homework/x")).toBe("/scratch/homework/x");
     setServerHome(null);
     expect(homeText("/scratch/home/x")).toBe("/scratch/home/x");
+  });
+  it("a path in a command can be typed as it stands: ~ outside of the quotes, quotes only where they are needed", () => {
+    setServerHome("/scratch/home");
+    expect(shellPath("/scratch/home/lamp/results/a-1.json")).toBe("~/lamp/results/a-1.json");
+    expect(shellPath("/scratch/home/MotionCheck Projects/one/a.json")).toBe("~/'MotionCheck Projects/one/a.json'");
+    expect(shellPath("/work/it's $HOME/a.json")).toBe("'/work/it'\\''s $HOME/a.json'");
+    expect(shellPath("/work/a.json")).toBe("/work/a.json");
+    for (const odd of ["/w/a;b", "/w/a(1)", "/w/é", "/w/a*b", "/w/#a", "/w/a&b"]) expect(shellPath(odd)).toBe(`'${odd}'`);
+    setServerHome(null);
   });
 });
 

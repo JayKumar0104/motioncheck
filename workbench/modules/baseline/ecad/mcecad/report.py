@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import html
 import json
+import os
+import re
 
 COL = {"PASS": "#1b7f3b", "FAIL": "#b3261e", "INCONCLUSIVE": "#9a6700", "NOT_APPLICABLE": "#666", "ERROR": "#6a1b9a"}
 EVC = {"exact": "#3d7ea6", "envelope": "#8fb8d0", "courtyard": "#d9b44a", "none": "#bbbbbb", "missing": "#d9534f"}
@@ -12,6 +14,52 @@ EVC = {"exact": "#3d7ea6", "envelope": "#8fb8d0", "courtyard": "#d9b44a", "none"
 
 def e(x):
     return html.escape(str(x))
+
+
+# Where a path begins: /, ~/, ../, ./, ${NAME}/, $NAME/, C:\\ or C:/, \\\\server. Not inside a word (shell/lid is a part of an assembly, mm/s a unit).
+_BEGIN = r"(?:(?:\$\{[^}/\\\n]*\}|\$\w+|~\w*|\.\.?|[A-Za-z]:)[/\\]|/(?=[^\s/])|\\\\(?=\w))"
+_START = r"(?<![\w.)\]}/\\:])" + _BEGIN
+_FILE = r"\.(?:step|stp|iges|igs|brep|brp|stl|obj|3mf|wrl|x3d|glb|gltf|kicad_\w+|toml|json|html?|md|txt|csv|log|py|pdf|zip|dxf|svg|png)(?![\w/\\]|\.\w)"
+_PATH = re.compile(rf"{_START}(?:(?:(?!\s{_BEGIN})(?:[^\n'\"<>]|(?<=\w)'(?=\w)))*?{_FILE}|[^\s'\"<>,]*)", re.I)
+
+
+def _name(p):
+    return re.split(r"[/\\]", p.rstrip("/\\"))[-1]
+
+
+def without_folders(res):
+    """The result with file names in place of paths, wherever they stand (inputs, models, messages): a page is made to be sent, and a folder names its owner. Of a message only the path itself gets shorter.
+    A path ends at the first known file ending, so its folders can hold spaces and dots; one without such an ending ends at the next space."""
+    whole = set()
+
+    def look(o, key=""):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                look(v, k)
+        elif isinstance(o, (list, tuple)):
+            for v in o:
+                look(v, key)
+        elif isinstance(o, str) and key in ("path", "file") and re.match(_START, o):
+            whole.add(o)
+    look(res)
+    folders = sorted({os.path.dirname(p) + "/" for p in whole if p.startswith("/") and len(os.path.dirname(p)) > 1}, key=len, reverse=True)
+
+    def text(s):
+        if s in whole:
+            return _name(s)
+        for p in sorted(whole, key=len, reverse=True):
+            s = s.replace(p, _name(p))
+        for p in folders:
+            s = s.replace(p, "/")
+        return _PATH.sub(lambda m: _name(m[0]), s)
+
+    def go(o):
+        if isinstance(o, dict):
+            return {k: go(v) for k, v in o.items()}
+        if isinstance(o, (list, tuple)):
+            return [go(v) for v in o]
+        return text(o) if isinstance(o, str) else o
+    return go(res)
 
 
 def _svg(res) -> str:
@@ -72,6 +120,7 @@ def _svg(res) -> str:
 
 
 def render(res) -> str:
+    res = without_folders(res)
     v = res.get("verdict", "?")
     reg = res.get("registration") or {}
     cov = res.get("coverage") or {}

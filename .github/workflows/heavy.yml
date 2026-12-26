@@ -3,12 +3,19 @@ name: long checks
 
 on:
   workflow_dispatch:
+    inputs:
+      which:
+        description: What to run
+        type: choice
+        default: tests
+        options: [tests, core-full, install, all]
 
 permissions:
   contents: read
 
 jobs:
   tests:
+    if: inputs.which == 'tests' || inputs.which == 'all'
     name: core, application and module tests
     runs-on: macos-15
     timeout-minutes: 120
@@ -23,8 +30,17 @@ jobs:
       - run: sh tools/ci_local.sh core workbench modules ecad autoscan printability
         env:
           MC_JOBS: "3"
+          MC_CI_OUT: ${{ runner.temp }}/ci
+      - name: Keep the logs of a failure
+        if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f   # v6.0.0
+        with:
+          name: logs-long
+          path: ${{ runner.temp }}/ci/tests-*
+          retention-days: 7
 
   core-full:
+    if: inputs.which == 'core-full' || inputs.which == 'all'
     name: numerical controls and sealed analytic suites of the core
     runs-on: macos-15
     timeout-minutes: 300
@@ -39,6 +55,7 @@ jobs:
       - run: sh tools/ci_local.sh core-full
 
   install:
+    if: inputs.which == 'install' || inputs.which == 'all'
     name: installer with the real packages, then removed again
     runs-on: macos-15
     timeout-minutes: 30

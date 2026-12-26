@@ -23,6 +23,7 @@ version credits a fix: `verified_fixes` is 0. `fail_before_pass_after_count` cou
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import math
 import os
@@ -771,6 +772,21 @@ def _vtxt(v, state):
     return v if v else {"not_evaluated": "not evaluated", "none": "none", "absent": "absent"}.get(state, "n/a")
 
 
+def _of_each(r, m):
+    """(the place that the margin before is of, the one after) when they, or the one that the row names, are not the same; None when every number of the row is of one place (review of rc4, W6:
+    "margin -0.0500 -> +0.0055 mm; hole at (0, 440)", and that hole had +0.25 both times)."""
+    names = {i.get("key"): i.get("label") for i in r.get("items") or [] if isinstance(i, dict)}
+    names |= {i.get(k): i.get("label") for i in r.get("items") or [] if isinstance(i, dict) for k in ("before_key", "after_key") if i.get(k)}
+    a, b = (names.get(m.get(k)) or m.get(k) for k in ("item_before", "item_after"))
+    label = next((_d(r.get(x)).get("label") for x in ("nominal", "tolerance") if m is _d(r.get("margin")).get("tolerance_worst" if x == "tolerance" else "nominal")), None)
+    return (a, b) if a and b and (a != b or label and label != b) else None
+
+
+def _margins(m, of):
+    x, y = fmt_mm(m.get("before")), fmt_mm(m.get("after"))
+    return f"{x} mm at {of[0]} -> {y} mm at {of[1]}" if of else f"{x} -> {y} mm"
+
+
 def _summarize(rows, parts, before, after, thr):
     lines, new_f, resolved, other, reduced, not_compared = [], set(), set(), set(), 0, []
     counts = {}
@@ -799,7 +815,9 @@ def _summarize(rows, parts, before, after, thr):
             counts[ch] = counts.get(ch, 0) + 1
             m = _d(_d(r.get("margin")).get(mkey))
             label = a.get("label") or a.get("item")
-            mtxt = (f"; {'worst checked ' if asp == 'tolerance' else ''}margin {fmt_mm(m.get('before'))} -> {fmt_mm(m.get('after'))} mm"
+            of = _of_each(r, m)
+            label = None if of and of[0] == of[1] == label else f"limiting: {label}" if of and label else label
+            mtxt = (f"; {'worst checked ' if asp == 'tolerance' else ''}margin {_margins(m, of)}"
                     + (f" ({fmt_mm(m.get('delta'))})" if m.get("delta") is not None else "")) if m else ""
             head = f"{rid} ({asp}): {_vtxt(a.get('before'), a.get('before_state'))} -> {_vtxt(a.get('after'), a.get('after_state'))}"
             if ch == "new_failure":
@@ -1097,6 +1115,26 @@ def _compare_procedures(before, after):
 
 def compare(before: dict, after: dict, reduced_margin_mm: float | None = None, *,
             before_file: str | None = None, after_file: str | None = None) -> dict:
+    """The comparison of two project results (_compare). Of a damaged file nothing is compared: NotAProjectResult."""
+    def told(*a, **k):
+        cmp = _compare(*a, **k)
+        format_comparison_text(copy.deepcopy(cmp))                            # (what is only copied is read here for the first time)
+        return cmp
+    try:
+        return told(before, after, reduced_margin_mm, before_file=before_file, after_file=after_file)
+    except NotAProjectResult:
+        raise
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError) as e:
+        for name, x in (("BEFORE", before), ("AFTER", after)):
+            try:
+                told(x, x)
+            except Exception:  # noqa: BLE001 - this is the one that cannot be read
+                raise NotAProjectResult(f"{name} is damaged: a value in it is not of the kind that belongs there ({type(e).__name__}: {e}). Nothing is compared") from e
+        raise
+
+
+def _compare(before: dict, after: dict, reduced_margin_mm: float | None = None, *,
+             before_file: str | None = None, after_file: str | None = None) -> dict:
     """SPEC 5 comparison of two project results; returns the SPEC 7 comparison JSON.
 
     reduced_margin_mm: None reads the `[compare] reduced_margin_mm` echoed in the results' `project`
@@ -1150,7 +1188,7 @@ def compare(before: dict, after: dict, reduced_margin_mm: float | None = None, *
             row.setdefault("notes", []).append(f"fix verification could not be computed: {type(e).__name__}: {e}")
         rows.append(row)
     try:
-        _add_enough(rows, enough.sentences(after))
+        _add_enough(rows, [aq.get(aid) if aid else None for _bid, aid, _how in pairs])
     except Exception as e:  # noqa: BLE001 - same rule: the checker's corrections stand; say why the rest is missing
         notes.append(f"how much is enough for a PASS could not be worked out: {type(e).__name__}: {e}")
     try:
@@ -1163,8 +1201,6 @@ def compare(before: dict, after: dict, reduced_margin_mm: float | None = None, *
     _moves(summary, rows)
     vb, va = _d(before.get("verdict")), _d(after.get("verdict"))
     one = transitions.same_project(_header(before, None), _header(after, None))
-    fixes = {**enough.corrected(before), **enough.corrected(after)}       # the checker's advice without what is not true here
-    rows, summary = enough.replaced(rows, fixes) if fixes else rows, enough.replaced(summary, fixes) if fixes else summary
     return {"kind": COMPARISON_KIND, "schema": 1,
             "before": _header(before, before_file), "after": _header(after, after_file),
             "settings": {"reduced_margin_mm": thr, "reduced_margin_source": src, "hole_match_mm": HOLE_MATCH_MM},
@@ -1177,14 +1213,25 @@ def compare(before: dict, after: dict, reduced_margin_mm: float | None = None, *
             "summary": summary}
 
 
-def _add_enough(rows, known):
-    """`correction_for_pass` beside each `correction` (always the AFTER result's): the checker's amount reaches the minimum, this one a PASS (enough.py)."""
-    for r in rows:
-        for x in (r.get("nominal"), r.get("tolerance"), *(r.get("items") or [])):
-            if isinstance(x, dict) and x.get("correction") in known:
-                x["correction_for_pass"] = known[x["correction"]]
-            elif isinstance(x, dict) and x.get("correction") and r.get("kind"):
-                x["correction_kind"] = r["kind"]                             # (the advice for board holes is enough by itself: enough.with_limits)
+def _add_enough(rows, checks):
+    """`correction_for_pass` beside each `correction` (always the AFTER result's): the checker's amount reaches the minimum, this one a PASS (enough.py). Where none is known, or the checker's sentence
+    says what is not true of this pair, `correction` is the sentence that holds. Each by its own check and pair: another one can have the same sentence."""
+    for r, q in zip(rows, checks):
+        if not isinstance(q, dict):
+            continue
+        op = enough._d(q.get("_operation")).get("kind")
+        finals, every = enough._finals(q, opening=op), enough.fixes(q, opening=op)
+        for x, key, half in ((r.get("nominal"), _d(q.get("margin")).get("item"), "nominal"), (r.get("tolerance"), _d(_d(q.get("tolerance")).get("worst_evaluated")).get("item"), "tolerance"),
+                             *((i, i.get("key"), i.get("aspect")) for i in r.get("items") or [] if isinstance(i, dict))):
+            if not isinstance(x, dict) or not isinstance(x.get("correction"), str):
+                continue
+            mine = [f for f in finals if f["said"] == x["correction"] and f["key"] == key and (f["at"][0] == "items") == (half != "tolerance")]
+            x["correction_kind"] = r.get("kind")                            # (the advice for board holes is enough by itself: enough.with_limits)
+            if mine and mine[0]["entry"]:
+                x["correction_for_pass"], x["correction_reaches"] = mine[0]["entry"]["text"], enough.aside(x["correction"], mine[0]["entry"])
+                x["correction"] = mine[0]["fit"]
+            else:
+                x["correction"] = mine[0]["text"] if mine else every.get(x["correction"], x["correction"])
 
 
 def _change(x):
@@ -1264,7 +1311,7 @@ def _comparison_text(cmp: dict) -> str:
             out.append(f"  {({'nominal': 'as drawn:', 'tolerance': 'with tolerances:'}[asp] if two else f'{asp:<9}')} {told[0]} -> {told[1]}: "
                        f"{CHANGE_LABEL.get(x.get('change'), x.get('change'))}"
                        + (f", {CHANGE_LABEL[m['change']]}" if m.get("change") else "")
-                       + (f"; {'worst checked ' if asp == 'tolerance' else ''}margin {fmt_mm(m.get('before'))} -> {fmt_mm(m.get('after'))} mm"
+                       + (f"; {'worst checked ' if asp == 'tolerance' else ''}margin {_margins(m, _of_each(r, m))}"
                           + (f" ({fmt_mm(m.get('delta'))})" if m.get("delta") is not None else "")
                           if m.get("before") is not None or m.get("after") is not None else ""))     # (what either result proves is in that result alone)
             if x.get("change") in ("new_failure", "still_failing", "fail_before_pass_after", transitions.OTHER, "failure_now_inconclusive", "new_inconclusive") \

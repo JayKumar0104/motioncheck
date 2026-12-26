@@ -90,6 +90,30 @@ class CommandLine(unittest.TestCase):
             r = self.run_cli("check", p, "--out", os.path.join(d, "r.json"))
             self.assertEqual(r.returncode, 3)
 
+    def test_the_page_names_no_folder(self):
+        """The page is made to be sent. A project in a folder with a space and a quote; the result file keeps the full paths, the page has the names of the files alone; so has that of a project that cannot be read."""
+        import shutil
+        with tempfile.TemporaryDirectory() as d:
+            box = os.path.join(os.path.realpath(d), "Bob's own box")
+            os.mkdir(box)
+            for n in ("node.kicad_pcb", "enclosure.step", "node.toml"):
+                shutil.copy(os.path.join(NODE, n), box)
+            page, out = os.path.join(box, "r.html"), os.path.join(box, "r.json")
+            r = self.run_cli("check", os.path.join(box, "node.toml"), "--only", "perimeter", "--out", out, "--html", page)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            with open(out) as fh:
+                self.assertIn("own box/node.kicad_pcb", fh.read())
+            os.remove(os.path.join(box, "enclosure.step"))
+            lost = os.path.join(box, "lost.html")
+            self.assertEqual(self.run_cli("check", os.path.join(box, "node.toml"), "--html", lost).returncode, 3)
+            for p, names in ((page, ("node.kicad_pcb", "enclosure.step")), (lost, ("enclosure.step",))):
+                with open(p, encoding="utf-8") as fh:
+                    text = fh.read()
+                for n in names:
+                    self.assertIn(n, text)
+                for word in ("own box", os.path.expanduser("~"), "/Applications/", "/private/", "/var/", ROOT):
+                    self.assertNotIn(word, text)
+
     def test_compat(self):
         r = self.run_cli("compat", "--markdown")
         self.assertEqual(r.returncode, 0)

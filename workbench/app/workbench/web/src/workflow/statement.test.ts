@@ -185,8 +185,8 @@ describe("a lift-off whose first violation is not its smallest gap", () => {
   it("a passing one tells the smallest gap with its own parts and place", () => {
     const pass = { ...LIFT, verdict: "PASS", statements: [{ ...s2, status: "PASS", limit: 0.05, difference: 0.05, side: "spare" }] } as Finding;
     const clear = { ...lift, first_failure: undefined, tracks: { certified: [], sampled: [] } } as unknown as Motion;
-    expect(sentence(pass, clear, name)).toBe("block keeps the room that is needed all the way. The smallest measured gap is 0.100 mm, block to guard_2 at 15.00 mm; 0.050 mm is needed.");
-    expect(sentence({ ...pass, statements: [] }, clear, name)).toBe("Every position of the way has the room that is needed.");
+    expect(sentence(pass, clear, name)).toBe("block keeps the room that is needed. The smallest measured gap is 0.100 mm, block to guard_2 at 15.00 mm; 0.050 mm is needed.");
+    expect(sentence({ ...pass, statements: [] }, clear, name)).toBe("The requirement is met.");
   });
 });
 
@@ -198,7 +198,7 @@ it("an amount without the depth of the overlap is not said to reach the minimum"
 describe("two results side by side", () => {
   const [ok, high] = [deciding(OK)!, deciding(HIGH)!];
   it("each side has its own quantity and its own limit", () => {
-    expect([sideText(ok, "PASS"), sideText(high, "FAIL")]).toEqual(["Room for the screw in its hole: 0.350 mm, at least 0.100 mm", "Gap between the board and its mount: 0.300 mm, at most 0.100 mm"]);
+    expect([sideText(ok, "PASS"), sideText(high, "FAIL")]).toEqual(["Room for the screw in its hole, hole at (−15.00, 0.00): 0.350 mm, at least 0.100 mm", "Gap between the board and its mount, hole at (−15.00, 0.00): 0.300 mm, at most 0.100 mm"]);
     expect([sameThing(ok, high), requiredText(ok, high)]).toEqual([false, null]);
   });
   it("a changed requirement names both values", () => {

@@ -25,10 +25,11 @@ from __future__ import annotations
 import os
 import re
 
-from . import bounds, transitions
+from . import bounds, enough, scope, transitions
 
 RUN_TWICE = "MOTIONCHECK_RUN_TWICE"
 _solids = {}                                    # SHA-256 of a STEP file -> {path of the solid: is it curved?}
+_slots = {}                                     # the same by "@INPUT:path", as the lines of a run name a solid
 _watching = False
 _bare = False                                   # does this process print for the bare command line? (print_low; with or without `watch`)
 _last = None                                    # the result of this run, for the exit code
@@ -66,6 +67,8 @@ def watch():
     load, run = step_loader.load_step, project.run_project
 
     def run_project(prj, *, baseline=None, **more):
+        if more.get("progress"):
+            more["progress"] = progress(more["progress"])
         return record(run(prj, baseline=baseline, **more), baseline, more.get("baseline_file"))
     project.run_project = run_project
     write = project._write
@@ -74,6 +77,7 @@ def watch():
     def load_step(path, slot=1):
         asm = load(path, slot)
         _solids[asm.sha256] = {lf.path: curved(lf.shape) for lf in asm.leaves}
+        _slots.update({f"@{slot}:{p}": c for p, c in _solids[asm.sha256].items()})
         return asm
     step_loader.load_step, _watching = load_step, True
 
@@ -293,9 +297,13 @@ def _claims(d):
         _aside(d, "claims", [])
 
 
+#: check.py writes the reason that the designer gave into a line of its own: "requirement 0.2 mm: REASON"
+_WITH_A_REASON = re.compile(r"\s*requirement \S+ mm: ")
+
+
 def _own_words(x):
     """A sentence of the checker that promises, with the label that it is one."""
-    if not isinstance(x, str) or not _PROMISE.search(x) or OWN_WORDS in x or "not proven" in x or x.lstrip().startswith((*_THE_USERS, "change: ")) or x in _typed:
+    if not isinstance(x, str) or _WITH_A_REASON.match(x) or not _PROMISE.search(x) or OWN_WORDS in x or "not proven" in x or x.lstrip().startswith((*_THE_USERS, "change: ")) or x in _typed:
         return x
     if _BOX.search(x):                                                   # `said` names that in the sentence itself
         return _BOX.sub(_BY_BOX, x)
@@ -348,11 +356,18 @@ def _qualify_summary(sm, told, only=None):
             sm[k] = new[0] if isinstance(some, str) else new
 
 
+def _halves_of(line, v):
+    """The first line of a project names its halves too: "FAIL (nominal PASS, within tolerance FAIL)". Each as the verdict has it now."""
+    return re.sub(r"\b(nominal|within tolerance) PASS\b", lambda m: f"{m[1]} {v.get('nominal' if m[1] == 'nominal' else 'tolerance') or 'PASS'}", line)
+
+
 def qualify(result):
     """The result of a check as this command line may state it (see above). In place, once; nothing changes for a run that the Workbench started, or when every part is flat."""
     if not _watching or not isinstance(result, dict) or result.get("kind") == "motioncheck.comparison":
         return result
     keep(result)
+    enough.tell(result)                                                      # parts that touch are not called an overlap
+    scope.tell(result)                                                       # a claim names what the check was made against, whether its parts are curved or not
     said_so = result.get("not_proven")
     if isinstance(said_so, dict) and any("checker_verdict" in x for x in said_so.get("checks") or [] if isinstance(x, dict)):
         ids = {x.get("id") for x in said_so["checks"] if isinstance(x, dict) and "checker_verdict" in x}
@@ -364,23 +379,35 @@ def qualify(result):
                 if isinstance(o, dict) and f"{p.get('id')}/{o.get('id')}" in ids:
                     _claims(o)
                     _promises(p.get("transitions"))
+        # what its fields still promise (rc5 and rc6: "proven >= ..." in the lines of a check that collides). Its STEP files need not be there: which parts are curved, the file says itself
+        curved = {str(n) for x in said_so["checks"] if isinstance(x, dict) for n in x.get("parts") or []}
+
+        def rests(it):
+            solids = [x for k in ("parts", "pair") if isinstance(it.get(k), list) for x in it[k]] or [it[k] for k in _NAMED if isinstance(it.get(k), str)]
+            solids = [x.split("#")[0].split(":", 1)[-1] for x in solids if isinstance(x, str)]
+            return not solids or any(x in curved for x in solids) or not any(x[:1] == "@" for k in ("parts", "pair") if isinstance(it.get(k), list) for x in it[k] if isinstance(x, str))
+        every = {str(x.get("id")) for x in said_so["checks"] if isinstance(x, dict)}
+        sm, v = result.get("summary"), result.get("verdict")
+        if isinstance(sm, dict) and isinstance(v, dict) and isinstance(sm.get("headline"), str):
+            _qualify_summary(sm, {sm["headline"].strip(): _halves_of(sm["headline"], v).strip()}, only=lambda x: False)
+        _last_pass(result, every, {i: q for i, q in _checks(result) if str(i) in every}, rests)
         return result
     checks = [(i, q, doubtful(result, q)) for i, q in _checks(result)]
     checks = [x for x in checks if x[2]]
     if not checks:
         return result
     known, rows, told = _known(result), [], {}
+
+    def pair(it):
+        solids = [x for k in ("parts", "pair") if isinstance(it.get(k), list) for x in it[k]] or [it[k] for k in _NAMED if isinstance(it.get(k), str)]
+        solids = [x.split("#")[0] for x in solids if isinstance(x, str) and (x[:1] == "@" or x in known)]               # ("@1:door#o": a piece of the door)
+        return not solids or any(known.get(x, True) for x in solids)
     for i, q, parts in checks:
         before = q.get("overall") or q.get("verdict")
         before = before if isinstance(before, str) else None
-
-        def pair(it):
-            solids = [x for k in ("parts", "pair") if isinstance(it.get(k), list) for x in it[k]] or [it[k] for k in _NAMED if isinstance(it.get(k), str)]
-            solids = [x.split("#")[0] for x in solids if isinstance(x, str) and (x[:1] == "@" or x in known)]               # ("@1:door#o": a piece of the door)
-            return not solids or any(known.get(x, True) for x in solids)
-        _qualify_check(q, parts, pair, told)
+        lowered = _qualify_check(q, parts, pair, told)
         now = q.get("overall") or q.get("verdict")
-        if before in ("PASS", "FAIL"):
+        if before in ("PASS", "FAIL") or lowered:                            # (one that had no answer as a whole, and of which a half had passed)
             rows.append({"id": i, "verdict": now, **({"checker_verdict": before} if now != before else {}), "parts": parts})
     procedures = [p for p in result.get("procedures") or [] if isinstance(p, dict)]
     for p in procedures:
@@ -398,12 +425,12 @@ def qualify(result):
     sm = result.get("summary")
     if isinstance(sm, dict) and isinstance(v, dict):                      # (of a single rule: _qualify_check)
         first = sm.get("headline")
-        if "checker_verdict" in v and isinstance(first, str):
-            now = _its_line(first)
-            told[first.strip()] = re.sub(r"\b(nominal|within tolerance) PASS\b", lambda m: f"{m[1]} {v.get('nominal' if m[1] == 'nominal' else 'tolerance') or 'PASS'}", now).strip()
+        if isinstance(first, str):
+            told[first.strip()] = _halves_of(_its_line(first) if "checker_verdict" in v else first, v).strip()
         _qualify_summary(sm, told, only=lambda x: False)
     if rows:
         result["not_proven"] = {"why": WHY, "checks": rows}
+    _last_pass(result, {i for i, _q, _p in checks}, {i: q for i, q, _p in checks}, pair)
     c = result.get("comparison")
     if isinstance(c, dict) and isinstance(c.get("not_proven"), dict):
         of_comparison(c)
@@ -413,6 +440,117 @@ def qualify(result):
         c["not_proven"] = {side: {"why": WHY, "checks": [dict(x) for x in passed]} for side in ("before", "after")}
         of_comparison(c)
     return result
+
+
+#: what still promises a PASS or a proof in a sentence, after the phrases that name it as the checker's word, as not proven, or as what is to be reached
+_STILL = re.compile(r"\bPASS\b|(?i:(?<!not )(?<!not yet )(?<!un)\b(?:proven|proved|certified|guaranteed)\b)")          # (a part can "pass" another)
+_NAMES_IT = re.compile(r"the checker's own word(?:: | was )PASS|cannot PASS|(?:obtain|for|than) a PASS|a PASS (?:takes|needs)|(?:can|could|to) be (?:proven|proved)|'PASS': \d+", re.I)
+_ID_PASS = re.compile(r"^(\s*[\w./#-]+ )PASS(?=: )")
+_LEFT = "not proven: what the checker says of it stands beside this, under the name checker_"
+
+
+def promises(x):
+    """Does this sentence still promise a PASS, or a proof?"""
+    if not isinstance(x, str) or x.lstrip().startswith(_THE_USERS) or _WITH_A_REASON.match(x):
+        return False
+    for t in _typed:                                                         # (what a user typed promises nothing for the checker)
+        x = x.replace(t, "")
+    return bool(_STILL.search(_NAMES_IT.sub("", x)))
+
+
+def _speak(x):
+    """A sentence of the checker about a check that is not proven, without its promise."""
+    return _around(x, lambda t: _said(_ID_PASS.sub(lambda m: f"{m[1]}{OPEN} (not proven; {_WORD}: PASS)", _its_line(t)))) if promises(x) else x
+
+
+def _last_words(x, curved_pair, key=None):
+    """Every sentence of one such check, all the way down (external review of rc6, A: eleven fields still said "proven >= +1.05 mm" of parts that collide, or "PASS", each in a place that no page
+    prints, and nobody had listed them). What is about flat parts alone keeps its words; a witness is what a replay reads. Nothing that promises is left: what cannot be said otherwise goes to
+    `checker_...`, and a sentence says that."""
+    if isinstance(x, list):
+        for k, v in enumerate(x):
+            if isinstance(v, str):
+                x[k] = _speak(v) if not promises(_speak(v)) or v in _typed else f"{_LEFT}{key or 'lines'}"
+            else:
+                _last_words(v, curved_pair, key)
+    if not isinstance(x, dict) or not curved_pair(x):
+        return
+    for k in [k for k in x if isinstance(k, str) and not k.startswith("checker_") and k not in _OWN and k not in ("definition", "semantic", "witnesses", "witness", "next_step", "next_steps")]:
+        v = x[k]
+        if not isinstance(v, str):
+            if isinstance(v, list) and any(promises(_speak(y)) and y not in _typed for y in v if isinstance(y, str)):
+                x.setdefault("checker_" + k, list(v))
+            _last_words(v, curved_pair, k)
+        elif " " in v and v not in _typed and promises(v):
+            now = _speak(v)
+            x.setdefault("checker_" + k, v)
+            x[k] = _LEFT + k if promises(now) else now
+
+
+def _last_pass(result, low, checks, curved_pair):
+    """`_last_words` for every check that is not proven, and for the lines of the project and of its procedures that belong to one."""
+    for q in checks.values():
+        _last_words(q, curved_pair)
+    for p in (p for p in result.get("procedures") or [] if isinstance(p, dict)):
+        for o in (o for o in p.get("operations") or [] if isinstance(o, dict) and f"{p.get('id')}/{o.get('id')}" in low):
+            _last_words(o, curved_pair)
+        _their_lines(p.get("summary"), low, str(p.get("id")))
+    _their_lines(result.get("summary"), low)
+
+
+_ITS_HEAD = re.compile(r"\s*(?:procedure ([^:]+)|([^\s:]+) \([^)]*\)): ")
+
+
+def _their_lines(sm, low, procedure=None):
+    """The lines of a project stand below one another, each under the head of its check: those of a check that is not proven promise nothing."""
+    if not isinstance(sm, dict) or not isinstance(sm.get("lines"), list):
+        return
+    mine, depth = False, 0
+    for k, x in enumerate(sm["lines"]):
+        if not isinstance(x, str):
+            continue
+        m, at = _ITS_HEAD.match(x), len(x) - len(x.lstrip())
+        if m and m[1]:
+            procedure, mine = m[1], False
+        elif m and (m[2] if procedure is None else f"{procedure}/{m[2]}") in low:
+            mine, depth = True, at
+        elif m and re.search(r"\): (?:PASS|FAIL|INCONCLUSIVE|ERROR)\b", x) or at <= depth:
+            mine = False
+        if mine and x not in _typed:
+            now = _speak(x)
+            if promises(now):
+                sm.setdefault("checker_lines", list(sm["lines"]))
+            sm["lines"][k] = " " * at + _LEFT + "lines" if promises(now) else now
+
+
+def progress(say):
+    """What is printed while a check runs, before anybody knows what is proven of it: a pair with a curved part has no PASS there, and neither has a whole check of a file with such a part (its verdict
+    follows below, `qualify`). Files of flat parts alone keep their lines."""
+    if not _watching or say is None:
+        return say
+    pair = re.compile(r"\s*(\S.*?) vs (.+?)(?: \[[^\]]*\])?: (?=\w)")
+    stage = re.compile(r"^(?:[\w-]+: )?(?:clear segment |others )?")
+
+    def told(m):
+        known = dict(_slots)
+        for some in _solids.values():
+            for p, c in some.items():
+                known[p] = known.get(p, False) or c                             # (two files can each have a "Body": a flat one hides no curved one)
+
+        def round_(x):
+            """Is it curved, or not known? By its input and path where the line has them, else by its path, with or without the stage before it."""
+            names = {x, stage.sub("", x)}
+            names |= {n.split(":", 1)[1] for n in names if n[:1] == "@" and ":" in n and n not in known}
+            some = [known[n] for n in names if n in known]
+            return any(some) or not some
+        two = pair.match(m) if isinstance(m, str) else None
+        if isinstance(m, str) and any(known.values()):
+            if not two:                                                     # whose line it is nobody can tell here: neither a proof nor a doubt is said
+                m = _PROVEN.sub("found", _BOUND.sub("its bound follows below", re.sub(r"\bPASS\b", "done, its verdict follows below", m)))
+            elif any(map(round_, two.groups())):
+                m = _said(re.sub(r"\bPASS\b", "no violation found, not proven", m))
+        say(m)
+    return told
 
 
 def _qualify_procedure(p, told):
@@ -514,15 +652,23 @@ def _checks(result):
     return some or ([((result.get("rule") or {}).get("name") or "check", result)] if result.get("pairs") else [])
 
 
+def _whole(s):
+    """"@1:ring#2" -> "ring": the solid that a record names, with or without its input, whole or a piece of it."""
+    return str(s).split("#")[0].split(":", 1)[-1]
+
+
 def _of(check):
     """The solids of one check, as its record names them; none of a hole pattern, which asks for no closest place."""
     if check.get("kind") == "pcb_mounting":
         return []
     rec = check.get("record") if isinstance(check.get("record"), dict) else {}
-    if rec.get("occurrences"):
-        return [s for o in rec["occurrences"] if isinstance(o, dict) for s in o.get("solids") or []]
     res = check.get("result") if isinstance(check.get("result"), dict) else {}
     named = [p[k] for p in [*(check.get("pairs") or []), *(res.get("pairs") or [])] if isinstance(p, dict) for k in ("moving", "obstacle", "a", "b") if isinstance(p.get(k), str)]
+    if rec.get("occurrences"):
+        # a part that the check was told to leave out carries no part of its proof, whatever its shape (it stands under "not checked"); unless its record measured it all the same
+        rows = [(o.get("role"), o.get("solids") or []) for o in rec["occurrences"] if isinstance(o, dict)]
+        used = {_whole(x) for x in named} | {_whole(x) for it in check.get("items") or [] if isinstance(it, dict) for x in it.get("parts") or [] if isinstance(x, str)}
+        return [s for role, solids in rows for s in solids if role not in scope.OUT or _whole(s) in used]
     named = named or [x for it in check.get("items") or [] if isinstance(it, dict) for x in it.get("parts") or [] if isinstance(x, str)]
     said = "FAIL" in (check.get("verdict"), check.get("overall")) or "PASS" in (check.get("verdict"), check.get("overall"))
     return named or (["a part that its record does not name"] if said else [])         # (an older record: what is not known is not proven)
@@ -540,7 +686,7 @@ def keep(result):
         elif isinstance(x, list):
             for v in x:
                 walk(v, key, theirs)
-        elif isinstance(x, str) and (theirs or key in _TYPED) and x.strip() and x not in _typed and (_said(x) != x or _low(x) != x):
+        elif isinstance(x, str) and (theirs or key in _TYPED) and x.strip() and x not in _typed and (_said(x) != x or _low(x) != x or " " in x.strip() and _STILL.search(x)):
             _typed[x] = True
     walk(result, None, False)
 
@@ -612,8 +758,9 @@ _TYPED = {"basis", "name", "design_revision", "confirmed_by", "source"}         
 _OWN = {"basis", "name", "file", "label", "id", "key", "design_revision", "confirmed_by", "source", "project", "selector", "path"}
 _BOX = re.compile(r"\bis proven clear by its bounding box\b")
 # a bound of a pair that was measured alone is none: the number goes, not only the word
-_BOUND = re.compile(r"\b(?:prove[nd])(?P<over> over the whole (?:range|stroke))?:? (?:margin )?(?:>=|≥) (?:n/a|[+-]?(?:inf|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?))(?: -> (?:n/a|[+-]?(?:inf|\d+(?:\.\d+)?)))?(?: mm)?", re.I)
-_PROVEN = re.compile(r"(?<!not )(?<!not yet )\b(proven|proved|certified)\b(?!-)", re.I)
+_BOUND = re.compile(r"(?<!not )\b(?:prove[nd])(?P<over> over the whole (?:range|stroke))?:? (?:margin )?(?:>=|≥) (?:n/a|[+-]?(?:inf|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?))(?: -> (?:n/a|[+-]?(?:inf|\d+(?:\.\d+)?)))?(?: mm)?", re.I)
+_PROVEN = re.compile(r"(?<!not )(?<!not yet )(?<!can be )(?<!could be )(?<!to be )\b(proven|proved|certified)\b(?!-)", re.I)          # ("so that it can be proven" says what a PASS takes)
+_DONE = re.compile(r"(?<!not )(?<!not yet )(?<!be )\b(?:proven|proved) (?=(?:clear|over|for|in|between|by|without)\b)", re.I)
 _TOKEN = re.compile(r"\b(?:nominal|tolerance)_proved\b")
 _THE_USERS = ("basis: ", "required: ", "assumed: ")
 
@@ -629,6 +776,7 @@ def _said(text):
     text = _TOKEN.sub("not proven", text)
     text = _BOX.sub(_BY_BOX, text)
     text = _BOUND.sub(lambda m: "not proven" + (m["over"] or ""), text)
+    text = _DONE.sub("not proven ", text)
     return _PROVEN.sub(lambda m: ("Un" if m[0][0].isupper() else "un") + m[0].lower(), text)
 
 

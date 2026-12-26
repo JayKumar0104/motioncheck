@@ -13,7 +13,7 @@ const f = (id: string, coverage: unknown) => ({ id, coverage }) as unknown as Fi
 it("names what was looked at, and what was not", () => {
   for (const c of [LIP, BUT, { ...BUT, left_out: [{ solid: "@1:beam", why: "a_new_word" }] }]) expect(coverageText(c, name)).toEqual({ against: "Against lbase and lip.", left: "Not checked: beam, left out in the check." });
   expect(coverageText(ALL, name)).toEqual({ against: "Against lbase, lip and beam.", left: null });
-  expect(coverageText({ against: ["@1:lip"], left_out: null }, name)).toEqual({ against: "Against lip. Only these parts were looked at.", left: null }); // a gap at rest: its own parts
+  expect(coverageText({ against: ["@1:lip"], left_out: null }, name)).toEqual({ against: "Against lip. Which other parts were there is not recorded.", left: null }); // a gap at rest: its own parts
 });
 it("counts the solids that the project does not name (an insertion or a plug outside of a procedure)", () => {
   const c = (solids: string[] | null, others?: number) => coverageText({ against: ["@1:wall"], left_out: solids && solids.map((solid) => ({ solid, why: "not_named" })), others }, name).left;
@@ -30,7 +30,8 @@ it("claims nothing when the record does not say it, and never takes the list of 
 it("the note of a result that passed names each left-out part with its checks", () => {
   expect(leftOutIn([f("only_lip", LIP), f("but_beam", BUT)], (x) => x.id, name)).toBe("Not checked: beam in only_lip and but_beam.");
   expect(leftOutIn([f("a", BUT), f("b", { ...BUT, left_out: [{ solid: "@1:cap", why: "excluded" }] })], (x) => x.id, name)).toBe("Not checked: beam in a; cap in b.");
-  expect(leftOutIn([f("a", ALL), f("b", undefined)], (x) => x.id, name)).toBeNull();
+  expect(leftOutIn([f("a", ALL)], (x) => x.id, name)).toBeNull();
+  for (const c of [undefined, null, { against: null, left_out: null }]) expect(leftOutIn([f("a", ALL), f("b", c)], (x) => x.id, name)).toBe("Which parts were looked at is not recorded for b.");
 });
 it("two results that did not look at the same parts say so", () => {
   expect(coverageCompared(ALL, BUT, name)).toBe("The two results did not look at the same parts. Before: Against lbase, lip and beam. After: Against lbase and lip. Not checked: beam, left out in the check.");

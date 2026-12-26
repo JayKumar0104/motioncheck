@@ -173,7 +173,7 @@ def cmd_check(a):
         print(_fmt_brief(res) if a.brief else _fmt(res))
         return EXIT["INCONCLUSIVE"]
     log = (lambda *_: None) if (a.quiet or a.brief) else (lambda m: print(m, file=sys.stderr))
-    res = words.record(run_rule(rule, uniform_step=a.uniform_step, progress=log))
+    res = words.record(run_rule(rule, uniform_step=a.uniform_step, progress=words.progress(log)))
     _write(a.out, res)
     print(_fmt_brief(res) if a.brief else _fmt(res))
     return words.code(EXIT[res["verdict"]])

@@ -271,11 +271,11 @@ def after():
     q["tolerance"] = tolerance("FAIL", LINER_APPLIED[:2], -0.08, -0.38, PICO_LINER, {"liner_position": {"x_mm": -0.2, "z_mm": 0.0},
                                                                                   "liner_profile": {"offset_mm": 0.1}},
                                -0.39, True, [tol_item(PICO_LINER, "FAIL", -0.38, -0.39, {"liner_position": {"x_mm": -0.2}},
-                                                      where((66.0, -64.0, 12.5), "X = 66.00"),
+                                                      {**where((66.0, -64.0, 12.5), "X = 66.00"), "mover_xyz_mm": [65.88, -64.0, 12.5]},
                                                       "move the usb-liner surface near (66.00, -64.00, 12.50) at least 0.380 mm toward +X "
                                                       "(opens the gap at the worst case), or tighten liner_position, liner_profile by 0.380 mm in total")],
                                reasons=[{"code": "fails_within_tolerance", "status": "FAIL", "item": PICO_LINER, "message": "liner at -X"}],
-                               w=where((66.0, -64.0, 12.5), "X = 66.00"))
+                               w={**where((66.0, -64.0, 12.5), "X = 66.00"), "mover_xyz_mm": [65.88, -64.0, 12.5]})
     # knob_push: still failing, margin worse, definition changed
     k = R["knob_push"]
     k["definition"]["min_clearance_mm"] = 0.3

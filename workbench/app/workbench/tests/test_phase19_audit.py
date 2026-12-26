@@ -68,7 +68,7 @@ class Zeros(Scenes):
                     self.assertNotIn("overlap", said)
                     self.assertNotIn("more than 0.500", said)
                     self.assertIn("0.500 mm", said)
-                    self.assertIn("move them apart by at least 0.506 mm for a PASS", said)
+                    self.assertIn("separate them, so that a gap of at least 0.506 mm remains for a PASS", said)
         self.assertEqual(self.evidence(self.result(0.506))["findings"][0]["verdict"], "PASS")                  # and it is one
 
     def test_one_inside_the_other(self):
@@ -478,7 +478,10 @@ class Statements(Scenes):
         self.assertIn("+0.800 mm", f["statements"][0]["scenario"])
         self.have(f["statements"][1], role="other", status="PASS", value=1.0, scenario=None)
         self.assertEqual((f["margin"]["value_mm"], round(f["margin"]["margin_mm"], 6), f["margin"]["kind"]), (0.2, -0.3, "worst_checked_scenario"))
-        self.assertIn("+0.800 mm", f["where"]["scenario"])
+        tol = next(t for t in doc["findings"] if t.get("aspect") == "tolerance")
+        self.assertEqual(f["where"], tol["where"])                                             # the place of the case that decides, with the position on the way
+        self.assertIn("+0.800 mm", f["where"]["scenario"]["text"])
+        self.assertIsInstance(f["where"]["value"], float)
 
     def test_a_contact_that_is_no_seat(self):
         """C-LO4: the block stands on a second pad that the seat does not name. That contact decides, at the start, and no gap with something to spare stands beside the FAIL."""
@@ -882,13 +885,69 @@ class Coverage(Scenes):
                         self.assertRegex(text, r"(?i)not checked:? [^.;]*beam[^.;]*, left out in the check")
                         self.assertNotRegex(text, r"(?i)checked against:? [^;.]*beam")
 
+    CLAIM = r"every other present solid"
+
+    def test_the_claim_covers_no_more_than_the_check(self):
+        """Independent review of the rc5 packages (N2): a lift-off without its beam was a PASS, and its claim said "... and to every other present solid". On every surface the claim names what the line of
+        the check names; and where nothing was left out it is the checker's own. The result object is not changed by a page: a run of the Workbench keeps the checker's record."""
+        from motioncheck import project_report, scope
+        text = lambda x: " ".join(html.unescape(re.sub(r"<[^>]*>", " ", x)).split())  # noqa: E731
+        one = re.compile(r"every other solid that this check was made against \(([^;()]*); not checked: ([^()]*), left out in the check\)")
+        names = lambda x: set(re.split(r", | and ", x))  # noqa: E731
+        for how, looked, left in (('exclude = ["beam"]', {"wall", "loose"}, {"beam"}), ('obstacles = ["wall"]', {"wall"}, {"beam", "loose"})):
+            with self.subTest(how=how):
+                r = self.run_it(how, True)
+                self.assertEqual(r["verdict"]["overall"], "PASS")
+                self.assertRegex(json.dumps(r), self.CLAIM)                                 # the checker's own words
+                before, page = json.dumps(r), text(project_report.render_project(r))
+                self.assertEqual(json.dumps(r), before)
+                f = next(f for f in self.evidence(r)["findings"] if f.get("aspect") == "operation")
+                told = scope.tell(json.loads(before))
+                for where in (page, json.dumps(f["claims"]), json.dumps({k: v for k, v in f.items() if k in ("headline", "lines")}), json.dumps(told)):
+                    self.assertNotRegex(where, self.CLAIM)
+                for where in (page, " ".join(f["claims"]), " ".join(told["procedures"][0]["operations"][0]["claims"]), told["procedures"][0]["operations"][0]["requirement"]["result"]["summary"]["headline"]):
+                    said = [(names(a), names(b)) for a, b in one.findall(where)]
+                    self.assertTrue(said, where[:200])
+                    self.assertEqual([x for x in said if x != (looked, left)], [])
+                self.assertEqual(json.dumps(scope.tell(json.loads(json.dumps(told)))), json.dumps(told))       # once is enough
+                self.assertEqual(told["procedures"][0]["operations"][0]["requirement"].get("witnesses"), r["procedures"][0]["operations"][0]["requirement"].get("witnesses"))
+        whole = {"subject": ["@1:a"], "against": ["@1:b"], "left_out": [], "others": 0}
+        x = "no penetration, and to every other present solid over [0, 6]"
+        self.assertEqual(scope.claim(x, whole), x)
+        self.assertIn("(which ones is not recorded)", scope.claim(x, scope.of({})))
+        swing = "no interpenetration at any angle; and every other present solid \u2265 floor, over the whole range"      # (swing.py; every recorded swing is a FAIL, and claims nothing)
+        self.assertEqual(scope.claim(swing, {**whole, "left_out": [{"solid": "@1:c", "why": "excluded"}]}),
+                         "no interpenetration at any angle; and every other solid that this check was made against (b; not checked: c, left out in the check) \u2265 floor, over the whole range")
+
+    def test_the_claim_of_every_kind(self):
+        """Recorded lifts, slides and swings, with one more part in their state that they did not look at: their page, their document and the file of the bare command line."""
+        from motioncheck import project_report, scope
+        kinds = set()
+        for p in sorted((Path(__file__).parent / "fixtures" / "results").glob("*.json")) + sorted((Path(__file__).parents[1] / "examples").rglob("*.json")):
+            r = json.loads(p.read_text())
+            if not isinstance(r, dict) or r.get("kind") != "motioncheck.project_result":
+                continue
+            for q in r.get("procedures") or []:
+                for o in q["operations"]:
+                    if re.search(self.CLAIM, json.dumps(o.get("claims"))):
+                        o["requirement"]["record"]["binding"]["current"]["context"]["state"]["present"].append("@1:left_out_beam")
+                        kinds.add(o["kind"])
+            if re.search(self.CLAIM, json.dumps([o.get("claims") for q in r.get("procedures") or [] for o in q["operations"]])):
+                with self.subTest(p.name):
+                    page = html.unescape(project_report.render_project(r))
+                    self.assertNotRegex(page, self.CLAIM)
+                    self.assertRegex(page, r"every other solid that this check was made against \([^)]*left_out_beam, left out in the check\)")
+                    self.assertNotRegex(json.dumps(self.evidence(r)["findings"]), self.CLAIM)
+                    self.assertNotRegex(json.dumps(scope.tell(r)["procedures"]), self.CLAIM)
+        self.assertEqual(kinds, {"slide", "lift_off"})
+
     def test_nothing_is_assumed(self):
         """A record that does not say it: every surface says that, and none falls back on the parts that are there. A role that nobody knows counts as nothing."""
         from motioncheck import scope
         self.assertEqual(scope.view({}, ["@1:a", "@1:b"]), {"against": None, "left_out": None})
         self.assertIn("is not recorded", scope.line(scope.of({})))
         q = {"record": {"occurrences": [{"role": "moving", "solids": ["@1:a"]}, {"role": "obstacles", "solids": ["@1:b"]}, {"role": "witness", "solids": ["@1:c"]}]}}
-        self.assertEqual(scope.view(q), {"against": ["@1:b"], "left_out": None})
+        self.assertEqual(scope.view(q), {"against": ["@1:b"], "left_out": None, "subject": ["@1:a"]})
         self.assertEqual(scope.view(q, ["@1:a", "@1:b", "@1:c"])["left_out"], [{"solid": "@1:c", "why": "not_named"}])
         f = {"verdict": "PASS", "kind": "lift_off", "state": {"present": ["@1:a", "@1:b"]}, "coverage": {"against": None, "left_out": None}, "statements": []}
         text = plainpage._check("c", f, None, {"moving": ["@1:a"], "translation": {"from_mm": 0, "to_mm": 1, "direction": [0, 0, 1]}}, str, {}, lambda f: "x")

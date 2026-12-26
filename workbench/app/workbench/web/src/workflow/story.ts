@@ -3,9 +3,10 @@
  * statement of it (statement.ts), or a distance measured at the pose on screen, and what is not known is said to be not known. */
 import type { Correction, EvidenceDoc, Finding, Interval, Measurement, Motion, Statement } from "../contract";
 import { fmtLowerMm, fmtParam, noGap, unitLabel, zeroPhrase } from "../format";
+import { kept, provenText } from "./coverage";
 import { homeEvent, motionEvents, pairText, type EventView } from "../store/logic";
 import { fmtTogether } from "./product";
-import { answers, cardOf, deciding, inView, isGap, limitAt, liveCard, samePair as same, tellOne } from "./statement";
+import { answers, cardOf, deciding, inView, isFixed, isGap, limitAt, liveCard, samePair as same, tellOne } from "./statement";
 
 type Name = (key: string) => string;
 
@@ -232,10 +233,10 @@ export function markText(f: Finding | null, m: Motion, view: EventView | null, v
 }
 
 /** What stands below a smallest measured gap: only positions were measured. A proven value is shown when there is one (rounded down), else what is missing. */
-export function betweenText(least: number | null, recorded: boolean, missing: string | null = null): string {
+export function betweenText(least: number | null, recorded: boolean, missing: string | null = null, where: string | null = null): string {
   // `missing`: what is missing at the measured position; who opens the gap by just that can fail again between two of them (test set C, 21)
   const more = missing ? ` So more than ${missing} can be missing.` : "";
-  if (least !== null && least >= 0.001) return `Between the measured positions at least ${fmtLowerMm(least, { decimals: 3 })} is certain.${more}`;
+  if (least !== null && least >= 0.001) return `Between the measured positions${where ? ` ${where}` : ""} at least ${fmtLowerMm(least, { decimals: 3 })} is certain${where ? "; elsewhere on the way the gap can be smaller" : ""}.${more}`;
   return `Between the measured positions the gap can be smaller.${more}${recorded ? " How small it can be is said only for a current result." : ""}`;
 }
 
@@ -245,7 +246,8 @@ export function sentence(f: Finding, m: Motion | null, name: Name): string {
     const first = (f.first as { operation?: string } | undefined)?.operation;
     return f.verdict === "PASS" ? "Every step of this sequence passes." : first ? `The sequence stops at the step ${first}.` : "This sequence does not pass.";
   }
-  if (f.verdict === "ERROR") return `The check did not finish: ${f.reasons[0]?.message ?? "no reason was recorded"}.`;
+  if (f.kind === "project_setup") return `This result holds no check${f.reasons[0]?.message ? `: ${f.reasons[0].message.replace(/\.$/, "")}` : ""}. Nothing was checked.`; // it stands for a result without any
+  if (f.verdict === "ERROR") return `The check did not finish: ${f.reasons[0]?.message || "no reason was recorded"}.`;
   if (f.verdict === "NOT_RUN") return "This was not checked in this run.";
   if (f.verdict === "INCONCLUSIVE") {
     const why = f.reasons.find((r) => r.status !== "PASS")?.message ?? f.reasons[0]?.message;
@@ -263,18 +265,20 @@ export function sentence(f: Finding, m: Motion | null, name: Name): string {
     if (!told && own?.nominal === "PASS" && own.tolerance === "FAIL") return "As drawn the requirement is met; with the stated tolerances it is not.";
     return told ? `${told}.` : cap(`${f.reasons[0]?.message || "The requirement is not met"}.`);
   }
-  // PASS
+  // PASS: for how much of the way it holds is said only as far as the record says it (coverage.ts, kept)
+  const k = kept(f, m), far = k === "all" ? " all the way" : k === "stop" ? " up to the end stop" : k ? `, ${k.where}` : "";
   if (m && told && isGap(s) && !s.scenario) {
     const [a, b] = s.between.map(name), c = cardOf(s)!;
-    if (s.value === null) return `${m.group ? `${m.group.name}, all ${m.group.members.length} parts of it, keeps` : `${a} keeps`} the room that is needed all the way: ${c.actual} to ${b}, proven everywhere on the way; nothing had to be measured${s.limit ? `; ${c.required} is needed` : ""}.`;
-    return `${m.group ? `${m.group.name}, all ${m.group.members.length} parts of it, keeps` : `${a} keeps`} the room that is needed all the way. The smallest measured gap is ${c.actual}, ${a} to ${b}${s.at ? ` at ${wayText(m, s.at.value)}` : ""}${s.limit ? `; ${c.required} is needed` : ""}.`;
+    if (s.value === null) return `${m.group ? `${m.group.name}, all ${m.group.members.length} parts of it, keeps` : `${a} keeps`} the room that is needed${far}${k && typeof k === "object" ? `. It is ${c.actual} to ${b}, proven there` : `: ${c.actual} to ${b}, ${provenText(f, m)}`}; nothing had to be measured${s.limit ? `; ${c.required} is needed` : ""}.`;
+    return `${m.group ? `${m.group.name}, all ${m.group.members.length} parts of it, keeps` : `${a} keeps`} the room that is needed${far}. The smallest measured gap is ${c.actual}, ${a} to ${b}${s.at ? ` at ${wayText(m, s.at.value)}` : ""}${s.limit ? `; ${c.required} is needed` : ""}.`;
   }
-  return told ? `${told}.` : m ? "Every position of the way has the room that is needed." : "The requirement is met.";
+  return told ? `${told}.` : m && k ? (typeof k === "object" ? `The room that is needed is there, ${k.where}.` : `Every position of the way ${k === "stop" ? "up to the end stop " : ""}has the room that is needed.`) : "The requirement is met.";
 }
 
 /** Where the number of a card comes from. */
-export function sourceOf(s: Statement): string {
-  if (s.value === null && !s.overlap) return "proven everywhere on the way; nothing had to be measured";
+export function sourceOf(s: Statement, f: Finding | null = null, m: Motion | null = null): string {
+  if (s.value === null && !s.overlap) return `${f ? provenText(f, m) : "proven by the checker"}; nothing had to be measured`;
+  if (isFixed(s)) return "recorded by the checker as drawn; no stated tolerance touches these two parts, so it is the same in every case";
   if (s.scenario) return `recorded by the checker for this tolerance case: ${s.scenario.replace(/^tolerance case:\s*/, "")}. The parts are drawn without it`;
   if (s.overlap) return s.at ? "recorded by the checker: on this way the two parts are in the same place" : "recorded by the checker: the two parts are in the same place";
   return s.at_most ? "recorded by the checker as an upper bound: the real gap can be smaller" : "recorded by the checker";
@@ -285,10 +289,11 @@ export function sourceNow(m: Measurement, live = true): string {
   return m.exact ? "measured now, exact at this position" : "closest place found at this position, not proven to be the closest";
 }
 
-/** The two places a user can go to: the first violation (or contact) and the smallest gap. */
-export function places(f: Finding, m: Motion | null): { first: EventView | null; smallest: EventView | null } {
-  const ev = motionEvents(f, m).map((e) => ({ ...e, exact: true }) as EventView);
-  return { first: ev.find((e) => e.kind === "first") ?? null, smallest: ev.find((e) => e.kind === "worst") ?? ev.find((e) => e.kind === "limiting" || e.kind === "scenario") ?? null };
+/** The places a user can go to: the first violation (or contact), the smallest gap that was measured on the way, and the tolerance case that decides. The last one is never called the
+ * smallest gap as drawn: that has a place of its own (browser review of rc5, documents, 10). */
+export function places(f: Finding, m: Motion | null): { first: EventView | null; smallest: EventView | null; scenario: EventView | null } {
+  const ev = motionEvents(f, m).map((e) => ({ ...e, exact: true }) as EventView), of = (kind: EventView["kind"]) => ev.find((e) => e.kind === kind) ?? null;
+  return { first: of("first"), smallest: of("worst") ?? of("limiting"), scenario: of("scenario") };
 }
 
 /** What the verdict covers of the sizes: the drawn ones only, or the stated tolerances, too. It never says more than the result does. */
@@ -305,8 +310,8 @@ export interface Help {
   pair: string[] | null;
   /** the checker's words; null: it gives none for this pair */
   text: string | null;
-  /** the amount in the text: enough for a PASS, or only what is missing ("minimum"); null: the text names no such amount (a shift that aligns holes), or says itself what comes on top of it (an overlap of unknown depth) */
-  amount: "pass" | "minimum" | null;
+  /** the amount in the text: enough for a PASS, or only what is missing ("minimum"); null: the text names no such amount (a shift that aligns holes), or says itself what comes on top of it (an overlap of unknown depth); "unknown": the record does not say how far the amount goes */
+  amount: "pass" | "minimum" | "unknown" | null;
   /** another entry covers this one (the checker's own statement, never worked out here) */
   included: boolean;
   /** what happens between the two parts as long as nothing is changed for them */
@@ -318,8 +323,8 @@ const pairOf = (item: unknown): string[] | null => (typeof item === "string" && 
  * a pair for which the checker gives none is named with what still happens to it. */
 export function helps(f: Finding, m: Motion | null, name: Name, shown: readonly string[] | null = null): Help[] {
   const told: Omit<Help, "still">[] = f.changes?.length
-    ? f.changes.map((c) => ({ item: c.item, pair: c.pair ?? pairOf(c.item), text: c.text, included: !!c.included_in, amount: !c.text ? null : enough(c) ? ("pass" as const) : f.kind === "pcb_mounting" || c.checker_mm === null ? null : ("minimum" as const) }))
-    : f.change ? [{ item: (f.change.item as string | undefined) ?? null, pair: pairOf(f.change.item), text: f.change.text, included: false, amount: "minimum" as const }] : [];
+    ? f.changes.map((c) => ({ item: c.item, pair: c.pair ?? pairOf(c.item), text: c.text, included: !!c.included_in, amount: !c.text ? null : enough(c) ? ("pass" as const) : f.kind === "pcb_mounting" || c.checker_mm === null ? null : typeof c.checker_mm === "number" ? ("minimum" as const) : ("unknown" as const) }))
+    : f.change ? [{ item: (f.change.item as string | undefined) ?? null, pair: pairOf(f.change.item), text: f.change.text, included: false, amount: "unknown" as const }] : [];
   if (!told.some((t) => t.text)) return [];
   const bad = worstFirst(stretches(m, f).filter((x) => x.kind !== "open" && x.pair));
   const still = (pair: string[] | null) => {

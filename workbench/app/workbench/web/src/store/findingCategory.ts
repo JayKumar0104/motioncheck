@@ -103,6 +103,11 @@ const UNSUPPORTED = new Set([
   "unsupported",
   "units_not_mm",
   "result_kind_unsupported",
+  // holes of a board that this check cannot measure
+  "tilted_hole",
+  "stepped_hole",
+  "unsupported_hole_shape",
+  "non_cylindrical_wall",
 ]);
 
 const ERRORS = new Set(["setup_error", "evaluation_error", "adapter_error", "internal_error"]);

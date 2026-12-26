@@ -15,6 +15,7 @@ import {
   setMotionValue,
   setRightTab,
   setSection,
+  showEvent,
   shownStanding,
   useStore,
   viewedEvent,
@@ -25,13 +26,13 @@ import { useRecorded } from "../lib/recorded";
 import { CATEGORY_INFO, findingCategory } from "../../store/findingCategory";
 import { eventText, findingSolids, locationText, marginIsBound, motionForFinding, pairText, poseOwner } from "../../store/logic";
 import { isConditional } from "../../store/tracks";
-import { agrees, alsoFailing, answers, askedFor, cardOf, deciding, inView, isGap, liveCard, marginFits, NO_ANSWER, ofText, samePair, sameThing, spotOf, statementsOf, tellOne, type Card } from "../../workflow/statement";
-import { betweenText, coverText, firstWord, foundText, headline, helps, kindText, openText, overlapFacts, places, sentence, smallWord, sourceNow, sourceOf, stretches, stretchText, wayText, wholeWay, worstFirst } from "../../workflow/story";
+import { agrees, alsoFailing, answers, askedFor, cardOf, deciding, inView, isFixed, isGap, liveCard, marginFits, NO_ANSWER, ofText, samePair, sameThing, spotOf, statementsOf, tellOne, type Card } from "../../workflow/statement";
+import { betweenText, coverText, firstWord, foundText, headline, helps, kindText, openText, overlapFacts, places, sentence, smallWord, sourceNow, sourceOf, spanText, stretches, stretchText, wayText, wholeWay, worstFirst } from "../../workflow/story";
 import { whyNone } from "../../workflow/trial";
-import { coverageText } from "../../workflow/coverage";
+import { coverageText, kept, provenWhere } from "../../workflow/coverage";
 import { limitingView } from "../dock/chartData";
-import { homeText } from "../../workflow/product";
-import { checkOrder, comparisonFiles, designName, findingLabel, halfWords, halvesOf, homeEvent, statedFinding } from "../../store/logic";
+import { homeText, shellPath } from "../../workflow/product";
+import { checkOrder, comparisonFiles, designName, findingLabel, halfWords, halvesOf, homeEvent, isOptional, isSetup, statedFinding } from "../../store/logic";
 import { limitingItems } from "../../workflow/pairs";
 import { common, rowMeaning, rowOpen, sameCheckIn, sidesOf } from "../../workflow/compared";
 import { startEdit, useAuthoring } from "../../authoring/store";
@@ -94,7 +95,8 @@ export function FindingDetail({ f, doc }: { f: Finding; doc: EvidenceDoc }) {
           </p>
         )}
         <Say f={f} motion={motion} labelOf={labelOf} />
-        {f.aspect !== "procedure" && <Covered f={f} labelOf={labelOf} />}
+        {f.aspect !== "procedure" && !isSetup(f) && <Covered f={f} labelOf={labelOf} />}
+        {isOptional(f) && <p className="mc-note" data-testid="optional">This step is not required: it decides nothing for the whole.</p>}
         {isConditional(f) && (
           <p className="mc-note">
             {f.conditional_note ?? "This verdict depends on a step before it that is not met."} It is still the checker's {f.verdict}.
@@ -148,7 +150,7 @@ export function FindingDetail({ f, doc }: { f: Finding; doc: EvidenceDoc }) {
           <dt>file</dt>
           <dd><code className="mc-path">{homeText(doc.source.path)}</code></dd>
           <dt>measure again</dt>
-          <dd><code className="mc-path">bin/motioncheck replay "{homeText(doc.source.path)}"</code></dd>
+          <dd><code className="mc-path">bin/motioncheck replay {shellPath(doc.source.path)}</code></dd>
         </dl>
       </div>
       <Witnesses doc={doc} f={f} />
@@ -354,7 +356,7 @@ function Covered({ f, labelOf }: { f: Finding; labelOf: (k: string) => string })
   const c = coverageText(f.coverage, labelOf);
   return (
     <div className="small muted" data-testid="coverage">
-      {c.against}{c.left && <> <b data-testid="not-checked">{c.left}</b></>}
+      {c.against}{c.stop && <> <span data-testid="end-stop">{c.stop}</span></>}{c.left && <> <b data-testid="not-checked">{c.left}</b></>}
       {c.all && (
         <details className="mc-settled">
           <summary>All of these parts</summary>
@@ -406,6 +408,7 @@ function Helps({ f, motion, labelOf }: { f: Finding; motion: ReturnType<typeof m
       <small>
         {told.length > 1 ? "Every one of these has to be settled. " : ""}
         {told.some((h) => h.amount === "minimum") && `${told.some((h) => h.amount === "pass") ? "An amount without the words for a PASS" : "Such an amount"} only just reaches the minimum, and a PASS needs more. `}
+        {told.some((h) => h.amount === "unknown") && "Whether such an amount is enough for a PASS is not recorded. "}
         Nobody has tried this suggestion: check the revised part.
       </small>
     </div>
@@ -465,22 +468,22 @@ function Room({ f, labelOf, cover, recorded }: { f: Finding; labelOf: (k: string
   const now = !quiet && pm?.status === "done" && pm.measurement && samePair(pm.pair, pair) && !s?.scenario && view?.kind !== "scenario" && (motion || isGap(s)) ? pm.measurement : null;
   const told = cardOf(s, ok), g = told ?? (now ? liveCard(now, askedFor(f, motion, pair, view, value), ok) : null);
   const open = ok ? null : <p className="mc-room__facts" data-testid="no-answer">{NO_ANSWER}</p>;
-  const source = told ? sourceOf(s!) : now ? sourceNow(now, live) : "";
+  const source = told ? sourceOf(s!, f, motion) : now ? sourceNow(now, live) : "";
   const again = told && now && isGap(s) ? `${sourceNow(now, live)}: ${fmtGap(now.distance_mm, now.overlap)}` : null;
-  const { first, smallest } = places(f, motion);
+  const { first, smallest, scenario } = places(f, motion);
   const facts = g?.actual === "overlap" ? overlapFacts(f, motion, pair) : null;
   // at the smallest measured gap: what is certain between the measured positions, or that nothing is
   const atSmall = !!motion && !!g && !facts && !!view?.exact && view.kind !== "first";
   const env = atSmall ? limitingView(motion!) : null;
   const least = env?.envelope && pair && env.pair?.join() === pair.join() ? Math.min(...env.envelope.map((p) => p[1])) : null;
-  const here = (kind: string) => !!view?.exact && (view.kind === kind || (kind === "limiting" && (view.kind === "worst" || view.kind === "scenario")));
+  const here = (kind: string) => !!view?.exact && (view.kind === kind || (kind === "limiting" && view.kind === "worst"));
   return (
     <div className="mc-detail__sec mc-stack">
       {first_ && (
-        <div className={first_.short ? "mc-room is-short" : "mc-room"} data-testid="room" data-tip={sourceOf(lead!)}>
+        <div className={first_.short ? "mc-room is-short" : "mc-room"} data-testid="room" data-tip={sourceOf(lead!, f, motion)}>
           <Numbers s={lead!} c={first_} pair={lead!.between} labelOf={labelOf} />
           {open}
-          <small>{cap(sourceOf(lead!))}</small>
+          <small>{cap(sourceOf(lead!, f, motion))}</small>
           {cover && <small className="mc-room__facts" data-testid="cover">{cover}</small>}
         </div>
       )}
@@ -495,7 +498,7 @@ function Room({ f, labelOf, cover, recorded }: { f: Finding; labelOf: (k: string
               Recorded by the run for the whole stretch{facts.volume ? `: ${facts.volume}` : ""}.{facts.clear ? ` ${facts.clear}.` : ""}
             </small>
           )}
-          {atSmall && <small className="mc-room__facts" data-testid="between">{betweenText(recorded ? null : least, recorded, g!.restName === "Missing" ? g!.rest : null)}</small>}
+          {atSmall && <small className="mc-room__facts" data-testid="between">{betweenText(recorded ? null : least, recorded, g!.restName === "Missing" ? g!.rest : null, motion!.curve?.partial && motion!.curve.covers ? spanText(motion!, ...motion!.curve.covers) : null)}</small>}
           {cover && !first_ && <small className="mc-room__facts" data-testid="cover">{cover}</small>}
         </div>
       ) : pm?.status === "running" ? (
@@ -503,8 +506,13 @@ function Room({ f, labelOf, cover, recorded }: { f: Finding; labelOf: (k: string
       ) : !bound ? (
         <p className="mc-note">The view shows other geometry than this result's, so no gap is measured on it.</p>
       ) : null}
-      {motion && (first || smallest) && (
+      {motion && (first || smallest || scenario) && (
         <div className="mc-places" role="group" aria-label="Go to">
+          {scenario && (
+            <Button active={here("scenario")} onClick={() => showEvent("scenario", scenario.mark.value)} tip={`${pairText(scenario.pair, labelOf)}, the tolerance case that decides. The parts are drawn without it`}>
+              With tolerances <small>at {wayText(motion, scenario.mark.value)}</small>
+            </Button>
+          )}
           {first && (
             <Button active={here("first")} {...toFirst} kbd="J" tip={`${pairText(first.pair, labelOf)}, the first place where the requirement is not met`}>
               {firstWord(motion)} <small>at {wayText(motion, first.mark.value)}</small>
@@ -655,6 +663,7 @@ function InView({ f, labelOf }: { f: Finding; labelOf: (k: string) => string }) 
 /** Phase 17: a second run, with every answer of the kernel proven, has another number, or could not prove one. */
 export const SEARCHED_TIP =
   "What the checker's kernel found: an upper bound. Measured again, the parts come closer than this somewhere in this check, or how close they come could not be proven";
+const FIXED_TIP = "Of a pair that no stated tolerance touches: it has less room than the worst case of the others, and is the same in every case";
 const WITHHELD_TIP =
   "The result states a certified margin. It is shown only for an unaltered run of this Workbench whose own record supports it. The verdict above is what the checker wrote";
 const withheldText = (why: string) => (
@@ -675,7 +684,7 @@ function EngineeringMargin({ f, doc, labelOf }: { f: Finding; doc: EvidenceDoc; 
   const tol = f.aspect === "nominal" ? doc.findings.find((x) => x.requirement_id === f.requirement_id && x.aspect === "tolerance") : undefined;
   const tm = f.aspect === "tolerance" ? f.margin : tol?.margin;
   const kind = (m.kind as string | undefined) ?? "";
-  const sampledWorst = kind === "worst_checked_scenario";
+  const fixed = isFixed(deciding(f)), sampledWorst = kind === "worst_checked_scenario" && !fixed;
   // only faces of the pair the numbers belong to; a datum face limits nothing
   const lim = (f.faces ?? []).filter(
     (x) => (x.role as string) !== "moving" && !/^datum /.test(x.label ?? "") && (!m.pair || m.pair[1] === x.solid),
@@ -690,6 +699,8 @@ function EngineeringMargin({ f, doc, labelOf }: { f: Finding; doc: EvidenceDoc; 
         {lower ? fmtLowerMm(v, { signed }) : fmtMm(v, { signed })}
       </JsonNum>
     );
+  const where = provenWhere(f), motion = motionForFinding(doc, f), whole = !motion || kept(f, motion) === "all";
+  const held = (n: React.ReactNode, at: unknown) => (typeof at === "string" && at ? <>{n} <span className="small muted">({at})</span></> : n);
   const bounded = marginIsBound(m), fits = marginFits(f); // else its numbers are of several rows: what was compared stands above, row by row
   if (fits && m.requirement_mm != null) rows.push(["required", num(m.requirement_mm), "The declared floor or limit"]);
   if (fits && m.value_mm != null)
@@ -715,11 +726,13 @@ function EngineeringMargin({ f, doc, labelOf }: { f: Finding; doc: EvidenceDoc; 
         ? ["remaining", <>{num(m.margin_mm, true)} <span className="faint small">overlap + requirement</span></>, "The change the checker computed for this pair: its overlap plus the requirement, as a negative margin (not measured minus required)"]
         : [
             m.searched ? "remaining, at most" : bounded ? "remaining, at least" : "remaining",
-            m.overlap && typeof m.overlap_mm !== "number" ? <span data-testid="depth">not known: the depth of the overlap is not recorded</span> : num(m.margin_mm, true, bounded),
+            m.overlap && typeof m.overlap_mm !== "number" ? <span data-testid="depth">not known: the depth of the overlap is not recorded</span> : bounded ? held(num(m.margin_mm, true, bounded), where) : num(m.margin_mm, true, bounded),
             m.overlap
               ? "Measured value minus the requirement says nothing about parts that are inside each other"
               : bounded
               ? "The least gap of the boxes around the parts, minus the requirement: no distance was measured"
+              : fixed
+              ? FIXED_TIP
               : m.role
                 ? "Worst evaluated margin of the pair named below, over the operation: another pair may have a smaller one"
                 : sampledWorst
@@ -733,15 +746,11 @@ function EngineeringMargin({ f, doc, labelOf }: { f: Finding; doc: EvidenceDoc; 
     const n = m.proved_scope;
     rows.push([
       "certified margin ≥",
-      m.proved_where ? (
-        <>
-          {num(m.proved_mm, true, true)} <span className="small muted">({m.proved_where})</span>
-        </>
-      ) : (
-        num(m.proved_mm, true, true)
-      ),
-      (m.proved_where
-        ? `A lower bound on the remaining margin that the checker proved (from the result JSON), ${m.proved_where}; there clearance ≥ requirement + this value, before the declared numerical allowance`
+      held(num(m.proved_mm, true, true), where),
+      (where
+        ? `A lower bound on the remaining margin that the checker proved (from the result JSON), ${where}; there clearance ≥ requirement + this value, before the declared numerical allowance`
+        : !whole
+        ? "A lower bound on the remaining margin that the checker proved (from the result JSON), before the declared numerical allowance. For which part of the way it holds is not recorded"
         : "A lower bound on the remaining margin that the checker proved over the whole stroke or range (from the result JSON); clearance ≥ requirement + this value, for every pair of the check, before the declared numerical allowance") +
         (n
           ? ` (the least over ${n.pairs} pairs: ${n.evaluated} evaluated, ${n.pruned} clear by bounding box${n.contact_pairs ? `; ${n.contact_pairs} declared contact(s) have their own certificates` : ""})`
@@ -760,14 +769,14 @@ function EngineeringMargin({ f, doc, labelOf }: { f: Finding; doc: EvidenceDoc; 
       "A distance, not a margin: proven for this one pair over the whole stroke, after the declared numerical allowance" + rounded,
     ]);
   if (tm && f.aspect === "nominal") {
-    if (tm.margin_mm != null) rows.push(["worst tolerance case", <span className="num">{fmtMm(tm.margin_mm as number, { signed: true })}</span>, "Worst checked scenario of the tolerance analysis (sampled: not a bound)"]);
-    if (tm.proved_mm != null) rows.push(["tolerance margin ≥", <span className="num">{fmtLowerMm(tm.proved_mm as number, { signed: true })}</span>, "Proved lower bound on the margin over every tolerance combination" + rounded]);
+    if (tm.margin_mm != null) rows.push(isFixed(tol && deciding(tol)) ? ["least with tolerances", <span className="num">{fmtMm(tm.margin_mm as number, { signed: true })}</span>, FIXED_TIP] : ["worst tolerance case", <span className="num">{fmtMm(tm.margin_mm as number, { signed: true })}</span>, "Worst checked scenario of the tolerance analysis (sampled: not a bound)"]);
+    if (tm.proved_mm != null) rows.push(["tolerance margin ≥", held(<span className="num">{fmtLowerMm(tm.proved_mm as number, { signed: true })}</span>, tm.proved_where), "Proved lower bound on the margin over every tolerance combination" + rounded]);
     else if (tm.proved_withheld) rows.push(["tolerance margin", withheldText(why ?? tm.proved_withheld), WITHHELD_TIP]);
   }
   if (f.band_mm != null) rows.push(["uncertainty", <span className="num">± {fmtMm(f.band_mm)}</span>, "The requirement's band: values within it of the floor are INCONCLUSIVE, never PASS"]);
   return (
     <div className="mc-detail__sec">
-      <SectionLabel right={kind && (kind !== "at_least" || bounded) ? <span className="faint small">{kind.replace(/_/g, " ")}</span> : undefined}>Engineering margin</SectionLabel>
+      <SectionLabel right={kind && (kind !== "at_least" || bounded) ? <span className="faint small">{(fixed ? "in every tolerance case" : kind.replace(/_/g, " "))}</span> : undefined}>Engineering margin</SectionLabel>
       <dl className="mc-kv">
         {rows.map(([k, v, tip]) => (
           <span key={k} style={{ display: "contents" }}>

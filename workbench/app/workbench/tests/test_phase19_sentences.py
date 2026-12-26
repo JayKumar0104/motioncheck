@@ -42,6 +42,8 @@ NO_PROOF = [
     ("certificate, engagement ", "a measured length"), ("certificate), engagement ", "a measured length"),
     ("so it is no bound for the whole range (", "a method"),
     ("Proven for the whole way: at least ", "text of the exported page (plainpage._between), given only of a current result; rounded down, test_phase19_report.py"),
+    ("Proven: at least ", "the same text for what lifts, slides or turns, under the same condition, with where it holds; test_known_issues.py"),
+    ("Proven for the whole way, the end stop apart: at least ", "the same text for a check with a declared end stop, under the same condition; test_known_issues.py"),
     ("measured, and not proven, says the command line that wrote this result: ", "names of checks, and that they are not proven"),
 ]
 # pages that only the bare command line writes (motioncheck/words.py decides there): the Workbench writes its own (server/report.py)

@@ -327,6 +327,12 @@ def hole_advice(h, rule):
         problems.append(f"{name}: the board opening is a {h['shape']} ({h.get('size_mm')} mm), not analysed")
         changes.append(f"check {_where(h)} by hand, or exclude it with hole_diameter_range only if it is not a "
                        "mounting hole")
+    if "tilted_hole" in rs:
+        problems.append(f"{name}: the hole ({h.get('size_mm')} mm) is tilted by {h.get('tilt_deg')} deg against the board normal, not analysed")
+        changes.append(f"look at {_where(h)} in CAD: a hole that should be at right angles to the board has to be corrected there")
+    if "stepped_hole" in rs:
+        problems.append(f"{name}: the hole ({h.get('size_mm')} mm) has more than one diameter on its way through the board, or a recess or a chamfer at both ends, or does not go through; not analysed")
+        changes.append(f"look at {_where(h)} in CAD and check it by hand: this check measures a bore that goes through the board and is nowhere narrower")
     if "non_cylindrical_wall" in rs:
         problems.append(f"{name}: round opening without a cylindrical wall in the board")
         changes.append("re-export the board with true cylindrical hole walls")

@@ -390,7 +390,7 @@ def _claim(path, *, project, expect_sha256, generation, with_document, runtime, 
         for code, message in contradictions(doc, _toml(pdata), declared):
             why("malformed", code, f"{os.path.basename(src)} contradicts itself: {message}")
     elif not {"altered", "malformed", "unavailable"} & set(statuses):      # of an imported one, or one that is out of date: what it says about itself (an altered one is called that)
-        for code, message in verdicts_disagree(doc, complete=False):
+        for code, message in [*verdicts_disagree(doc, complete=False), *not_whole(doc)]:
             why("malformed", code, f"{os.path.basename(src)} contradicts itself: {message}")
 
     # ---- embedded revision comparison: credit only from owned, unchanged parents
@@ -542,6 +542,42 @@ def _all_pass(part, margin):
     if isinstance(own, dict) and own.get("verdict") in ("FAIL", "INCONCLUSIVE"):                 # (a verdict is only ever lowered after that)
         return False
     return not any(s["status"] == "FAIL" or s["side"] == "missing" and s["difference"] > 1e-5 for s in evidence.statements.of(part)) if isinstance(own, dict) else True
+
+
+_LINE_OF = re.compile(r"\s*([^\s:()]+) \([a-z_]+(?:, state [^)]*)?\): ")
+
+
+_PROCEDURE_LINE = re.compile(r"\s*procedure ([^\s:]+): ")
+
+
+def not_whole(doc):
+    """[(code, message)]: a check that stands twice in a result, or that the result's own summary names and does not hold (known issue of rc6: an imported file with either was called imported, and no
+    more). Told from the file alone: whoever imports it need not have its project."""
+    out = []
+
+    def one(rows, sm, what):
+        ids = [str(x.get("id")) for x in rows if isinstance(x, dict)] if isinstance(rows, list) else []
+        for i in dict.fromkeys(i for i in ids if ids.count(i) > 1):
+            out.append(("check_twice", f"{what}{i} stands in it {ids.count(i)} times"))
+        lines = sm.get("lines") if isinstance(sm, dict) and isinstance(sm.get("lines"), list) else []
+        return ids, [m[1] for x in lines if isinstance(x, str) and (m := _LINE_OF.match(x))]
+    ids, named = one(doc.get("requirements"), doc.get("summary"), "the check ")
+    steps, procs = set(), _objects(doc.get("procedures"))
+    said = doc["summary"]["lines"] if isinstance(doc.get("summary"), dict) and isinstance(doc["summary"].get("lines"), list) else []
+    mine = [str(p.get("id")) for p in procs]
+    out += [("check_twice", f"the procedure {i} stands in it {mine.count(i)} times") for i in dict.fromkeys(mine) if mine.count(i) > 1]
+    lines = [_PROCEDURE_LINE.match(x) for x in said if isinstance(x, str)]
+    out += [("check_missing", f"its summary names the procedure {i}, and the procedure is not in it") for i in dict.fromkeys(m[1] for m in lines if m) if i not in mine]
+    every = [f"{p.get('id')}/{o.get('id')}" for p in procs for o in _objects(p.get("operations"))] + ids          # (a step is found by its whole name, on every surface: one of another list hides it too)
+    out += [("check_twice", f"the step {i} stands in it {every.count(i)} times") for i in dict.fromkeys(every) if every.count(i) > 1 and i not in ids and mine.count(i.split("/", 1)[0]) > 1]
+    out += [("check_twice", f"{i} is a check and a step of it") for i in dict.fromkeys(ids) if every.count(i) > ids.count(i)]
+    for p in doc.get("procedures") if isinstance(doc.get("procedures"), list) else []:
+        if isinstance(p, dict):
+            mine, theirs = one(p.get("operations"), p.get("summary"), f"the step {p.get('id')}/")
+            steps |= {*mine, *theirs}
+            out += [("check_missing", f"its summary names the step {p.get('id')}/{i}, and the step is not in it") for i in dict.fromkeys(theirs) if i not in mine]
+    out += [("check_missing", f"its summary names the check {i}, and the check is not in it") for i in dict.fromkeys(named) if i not in ids and i not in steps]
+    return out
 
 
 def contradictions(doc, project, declared):

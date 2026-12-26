@@ -75,8 +75,8 @@ class Recorded(unittest.TestCase):
                            ("Required", "0.300 mm"), ("Missing", "0.800 mm (the overlap and the required gap together)"),
                            ("Where", "module / cable_clip: less than required from about 1.70 to 14.30 mm after the start of the motion"),
                            ("What would help", "module / cable_clip: The face of cable_clip has to give way by at least 0.837 mm toward +Y for a PASS: 0.500 mm into the path, 0.300 mm "
-                                               "required, 0.037 mm so that it can be proven between the measured positions. This is enough if the face is "
-                                               "flat and at right angles to Y, and no other face of cable_clip is too close to module as well. Or module is made smaller there by the same 0.837 mm."),
+                                               "required, 0.037 mm so that it can be proven between the measured positions. This is enough if "
+                                               "no other face of cable_clip is too close to module as well. Or module is made smaller there by the same 0.837 mm."),
                            ("Tolerances", "none: the dimensions of the drawing alone were checked")):
             self.assertEqual(row(some, name), want, name)
         self.assertTrue(row(some, "Reason given").startswith("“declared test values: start 27 mm"))

@@ -199,8 +199,11 @@ def headline(v):
                    + (f" (same sampled value from {_f(v['closest_plateau'][0], 3)} to {_f(v['closest_plateau'][1], 3)} mm)."
                       if len(v["closest_plateau"]) == 2 and v["closest_plateau"][1] - v["closest_plateau"][0] > 1e-3 else "."))
         if v["closest_lower_bound"] is not None:
-            out.append(f"Proven over the whole stroke: >= {_f(v['closest_lower_bound'])} mm, so the continuous "
-                       f"minimum lies in [{_f(v['closest_lower_bound'])}, {_f(c['distance'])}] mm "
+            # of all pairs that keep the floor: another one than the closest at the measured positions can come closer between them
+            least = min([v["closest_lower_bound"], *(x for p in v["pairs"] if not p["allowed_contact"] for x in (p["lower_bound"], p["pruned_bound"]) if x is not None)])
+            apart = ", apart from the declared contact" if any(p["allowed_contact"] for p in v["pairs"]) else ""
+            out.append(f"Proven over the whole stroke: >= {_f(least)} mm{apart}, so the continuous "
+                       f"minimum lies in [{_f(least)}, {bounds.upper_text(c['distance'])}] mm "
                        f"(floor {v['floor']} mm).")
     else:
         out.append(f"INCONCLUSIVE: {pair}: {lim['reason']}")

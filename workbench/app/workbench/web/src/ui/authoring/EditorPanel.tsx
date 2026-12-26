@@ -32,6 +32,8 @@ import {
   refName,
   beginPick,
   cancelEdit,
+  decideHeld,
+  heldBack,
   endPick,
   resolveStar,
   setFocusMode,
@@ -49,6 +51,7 @@ import {
   useAuthoring,
   type EditorState,
 } from "../../authoring/store";
+import { differences } from "../../authoring/belongs";
 import { closest, POSITIONS, previewText } from "../../authoring/sample";
 import type { AuthoringDoc, FacePair, FaceRef, PartRef, Spec } from "../../authoring/types";
 import { CHECK_QUESTION } from "../lib/checks";
@@ -78,8 +81,11 @@ function Editor({ ed, doc }: { ed: EditorState; doc: AuthoringDoc }) {
   const blocking = (ed.preview?.problems ?? []).filter(
     (p) => p.code === "binding_mismatch" || p.code === "binding_unresolved" || p.code.startsWith("part_"),
   );
+  const held = heldBack(ed, doc);
   const saveReason = doc.read_only
     ? "Read-only example: make a working copy to save changes"
+    : held
+    ? "This check was changed in another window: first say whose values count"
     : ed.busy
     ? "The checker is still validating the latest change"
     : ed.error
@@ -155,10 +161,16 @@ function Editor({ ed, doc }: { ed: EditorState; doc: AuthoringDoc }) {
         </details>
       </div>
       <div className="mc-editor__foot">
-        <div className="mc-editor__state small" role="status"><CheckerStatus ed={ed} /></div>
-        {ed.error?.code === "conflict" && (
+        <div className="mc-editor__state small" role="status">{held ? <HeldBack ed={ed} file={held.now?.spec ?? null} gone={held.gone} /> : <CheckerStatus ed={ed} />}</div>
+        {held && (
+          <div className="row" data-testid="whose-values">
+            <Button size="sm" onClick={() => decideHeld("theirs")} tip="What you typed here is given up">{held.gone ? "Close the form" : "Show the saved values"}</Button>
+            <Button size="sm" onClick={() => decideHeld("mine")} tip={held.gone ? "Save adds it to the project again" : "Save writes them over the other window's values"}>{held.gone ? "Keep it as a new check" : "Keep what I typed"}</Button>
+          </div>
+        )}
+        {!held && ed.error?.code === "conflict" && (
           <div className="row">
-            <Button size="sm" icon={RefreshCw} onClick={() => void reloadForm()} tip="Read the project again. What you typed is kept, unless the other window changed this very check: then you are asked">Reload the project</Button>
+            <Button size="sm" icon={RefreshCw} onClick={() => void reloadForm()} tip="Read the project again. What you typed is kept; if the other window changed this very check, the form asks whose values count">Reload the project</Button>
           </div>
         )}
         <div className="row">
@@ -173,6 +185,13 @@ function Editor({ ed, doc }: { ed: EditorState; doc: AuthoringDoc }) {
 }
 
 // ------------------------------------------------------------------------------------------------ header pieces
+
+/** The check in the file is not the one that this form was opened on, and something was typed here: both are told, and nothing is saved until the user has chosen. */
+function HeldBack({ ed, file, gone }: { ed: EditorState; file: Spec | null; gone: boolean }) {
+  if (gone) return <span className="mc-text-warn">This check was removed or renamed in another window. What you typed is in this form only.</span>;
+  const other = file ? differences(ed.spec, file, FORMS[ed.spec.form].values.map((f) => ({ ...f, unit: { length: "mm", angle: "°" }[f.kind as string] }))) : [];
+  return <span className="mc-text-warn">This check was changed in another window. {other.length ? `The file has: ${other.slice(0, 4).join("; ")}${other.length > 4 ? "; and more" : ""}.` : "It is the same as this form now."} Nothing was overwritten.</span>;
+}
 
 /** Is the form complete? The checker's own loader decides, on every change; it gives no verdict. */
 function CheckerStatus({ ed }: { ed: EditorState }) {

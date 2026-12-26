@@ -114,6 +114,24 @@ class CommandLine(unittest.TestCase):
         said = [x for x in self.mc("project", "check", "p.toml", "--quiet", code=3).splitlines() if CLAIM.search(x.replace("proven by hand", ""))]
         self.assertEqual([x for x in said if not re.search(r"prove[nd] >= \+0\.6998\d* mm|proof", x)], [], said)           # only the flat check claims a number: the same one
 
+    def test_touching_is_no_overlap(self):
+        """External review of rc6, B: two cubes 4e-7 mm apart (3.0000004 less 3) touch in the terminal, and the file and the page said "overlap". Two that share 1 mm (2 to 3) do overlap, everywhere."""
+        from workbench.tests.test_phase17_prove import box, write_step
+        for name, x, says, never in (("touch", 3.0000004, "part and wall touch, or are at most 0.0001 mm apart", "overlap"), ("share", 2.0, "overlap", "touch, or are")):
+            with self.subTest(name):
+                write_step(self.d / f"{name}.step", {"part": box(0, 0, 0, 3, 3, 3), "wall": box(x, 0, 0, 3, 3, 3)})
+                (self.d / f"{name}.toml").write_text(f'[project]\nname = "{name}"\nunits = "mm"\n[inputs]\na = "{name}.step"\n[parts]\npart = {{ input = "a", select = "part" }}\nwall = {{ input = "a", '
+                                                     'select = "wall" }\n[[requirement]]\nid = "gap"\nkind = "clearance"\nparts = ["part"]\nagainst = ["wall"]\nmin_clearance_mm = 0.4\nbasis = "own"\n')
+                out = self.mc("project", "check", f"{name}.toml", "--out", f"{name}.json", code=1)
+                self.mc("report", f"{name}.json", "--out", f"{name}.html")
+                r = json.loads((self.d / f"{name}.json").read_text())
+                advice = [r["requirements"][0]["items"][0]["correction"], *[x for x in r["summary"]["lines"] + r["requirements"][0]["summary"]["lines"] if "change: " in x],
+                          *[x for x in out.splitlines() if "change: " in x], *re.findall(r"[^>]*separate them[^<]*|[^>]*move them apart[^<]*", (self.d / f"{name}.html").read_text())]
+                self.assertGreaterEqual(len(advice), 5)
+                for x in advice:
+                    self.assertIn(says, x)
+                    self.assertNotIn(never, x)
+
     def test_one_rule_and_its_page(self):
         out = self.mc("check", "rule_ring.toml", "--quiet", "--out", "ring.json", code=3)
         r = json.loads((self.d / "ring.json").read_text())
@@ -285,6 +303,82 @@ class EveryKind(unittest.TestCase):
                         left = self.FINE.sub("", line)
                         self.assertIsNone(self.CLAIMS.search(left) or re.search(r"\bPASS\b", left), line[:300])
         self.assertTrue({"clearance", "insertion", "swing", "slide", "lift_off", "usb_mating", "rule"} <= kinds, kinds)
+
+    def test_the_reason_of_the_designer_is_not_the_checkers_word(self):
+        """check.py writes "requirement 0.2 mm: REASON"; a reason with "every" in it was labelled as the checker's own words in the lowered file (known error of rc5 and rc6)."""
+        from motioncheck import words
+        for x in ("requirement 0.2 mm: floor to every solid present in the state", "  requirement 1e-05 mm: never less, my own rule"):
+            self.assertEqual(words._own_words(x), x)
+        self.assertTrue(words._own_words("no interpenetration at any angle").startswith(words.OWN_WORDS))
+        self.assertTrue(words._own_words("requirement of the checker: every pair is clear").startswith(words.OWN_WORDS))
+
+    PROMISE = re.compile(r"\bPASS\b|(?<!not )(?<!not yet )(?<!un)\b(?:proven|proved|certified|guaranteed)\b", re.I)
+    NAMED = re.compile(r"the checker's own word(?:: | was )PASS|cannot PASS|to obtain a PASS hides|(?:can|could|to) be proven")
+
+    def left(self, x, theirs, path=""):
+        """[(place, sentence)] that still promises, all the way down; not under `checker_...`, nor in what a user typed or a witness holds. A pair of flat parts is proven, and is told apart by the caller."""
+        if isinstance(x, dict):
+            return [y for k, v in x.items() if not k.startswith("checker_") and k not in ("definition", "semantic", "witnesses", "basis", "name", "next_step", "next_steps")
+                    for y in self.left(v, theirs, f"{path}.{k}")]
+        if isinstance(x, list):
+            return [y for v in x for y in self.left(v, theirs, path)]
+        if not isinstance(x, str) or x.strip().startswith(("basis: ", "required: ", "assumed: ")):
+            return []
+        for t in theirs:
+            x = x.replace(t, "")
+        return [(path, x)] if self.PROMISE.search(self.NAMED.sub("", x)) else []
+
+    def test_nothing_in_the_file_promises(self):
+        """External review of rc6, A: a ring that cuts 1.376 mm into a plate was INCONCLUSIVE, and `summary.lines` said "proven >= +1.050098 mm". Every string of every recorded kind, lowered as one of
+        which nobody could look at the parts, and written as the command line writes it. A hole pattern is proven: it keeps its words, and so do its lines in the project's summary."""
+        from motioncheck import words
+        self.addCleanup(setattr, words, "_watching", words._watching)
+        self.addCleanup(words._typed.clear)
+        words._watching, kinds, was = True, set(), 0
+        for name, r in self.results():
+            with self.subTest(result=name):
+                r = json.loads(json.dumps({k: v for k, v in r.items() if k not in ("comparison", "not_proven")}))
+                words._typed.clear()
+                for f in words._files(r):
+                    words._solids.pop(f[2], None)
+                theirs = {q["basis"] for _i, q in words._checks(r) if isinstance(q.get("basis"), str)}
+                was += len(self.left(r, theirs))
+                r = words.texts(words.qualify(r))
+                holes = {i for i, q in words._checks(r) if q.get("kind") == "pcb_mounting"}
+                kinds |= {q.get("kind") or "rule" for i, q in words._checks(r) if i not in holes}
+                if isinstance(r.get("requirements"), list):
+                    r["requirements"] = [q for q in r["requirements"] if q.get("id") not in holes]
+                if holes:                                                                     # (their lines in the summary of the project, with those that belong to them)
+                    at = next(k for k, x in enumerate(r["summary"]["lines"]) if x.startswith(tuple(f"{i} (" for i in holes)))
+                    r["summary"]["lines"] = r["summary"]["lines"][:at]
+                self.assertEqual(self.left(r, theirs), [])
+        self.assertGreater(was, 100)                                                          # (what the checker had said)
+        self.assertLessEqual({"clearance", "insertion", "swing", "slide", "lift_off", "usb_mating", "rule"}, kinds)
+
+    def test_the_lines_of_a_check_that_is_proven_stay(self):
+        """By hand: `ring` is not proven and `flat` is. The lines of `ring` lose the promise, those of `flat` keep every letter, and so does a reason that says "proven"."""
+        from motioncheck import words
+        self.addCleanup(words._typed.clear)
+        words._typed.clear()
+        words._typed["proven by hand"] = True
+        lines = ["ring (clearance): PASS", "  limiting: every pair: margin +1.050098 mm; proven >= +1.050098 mm", "  basis: proven by hand", "flat (clearance): PASS",
+                 "  limiting: plate / block: margin +0.7000 mm; proven >= +0.699898 mm", "part identities are not pinned: proven or not"]
+        sm = {"lines": list(lines)}
+        words._their_lines(sm, {"ring"})
+        self.assertEqual(sm["lines"], ["ring (clearance): INCONCLUSIVE (not proven; the checker's own word: PASS)", "  limiting: every pair: margin +1.050098 mm; not proven", *lines[2:]])
+
+    def test_progress(self):
+        """While a check runs nobody knows what is proven of it: a pair with a curved part has no PASS there; two flat ones have."""
+        from motioncheck import words
+        old, some = words._watching, dict(words._solids)
+        self.addCleanup(lambda: (setattr(words, "_watching", old), words._solids.clear(), words._solids.update(some)))
+        words._solids.clear()
+        words._solids["x"] = {"plate": False, "block": False, "ring": True}
+        words._watching, seen = True, []
+        say = words.progress(seen.append)
+        for x in ("    @1:plate vs @1:block: PASS, 1.0000 mm", "    @1:plate vs @1:ring: PASS, 1.3500 mm", "    swing: PASS in 0.01s", "[ring] clearance"):
+            say(x)
+        self.assertEqual(seen, ["    @1:plate vs @1:block: PASS, 1.0000 mm", "    @1:plate vs @1:ring: no violation found, not proven, 1.3500 mm", "    swing: done, its verdict follows below in 0.01s", "[ring] clearance"])
 
     def test_the_verdict_leads(self):
         """A headline that began with PASS begins with INCONCLUSIVE when it is lowered, also when the rest of it is labelled as the checker's own words: "the checker's own words, not proven: PASS:

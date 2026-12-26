@@ -2,6 +2,7 @@ import type { EvidenceDoc } from "../contract";
 import { client } from "./api";
 import { assess, label, type Assessment } from "./logic";
 import { asRecordedDoc, asRecordedText, freshness, setFreshFor } from "./product";
+import { withCasePlaces } from "../store/logic";
 import type { StaleInfo } from "../store/store";
 
 let generation = 0;
@@ -37,16 +38,16 @@ export async function loadSnapshot(path: string, project: string | null) {
   const id = ++generation;
   const response = await client.load(path, project, id);
   // Legacy snapshots can be read as history only. rc2 (QA F10): displayed prose never claims a verified fix.
-  if ("source" in response) return asRecordedDoc(response as EvidenceDoc);
+  if ("source" in response) return withCasePlaces(asRecordedDoc(response as EvidenceDoc));
   const { claim } = response;
-  const doc = asRecordedDoc(response.document);
+  const doc = response.document && withCasePlaces(asRecordedDoc(response.document));
   if (!doc?.source || !Array.isArray(doc.findings))
     throw Error(claim?.reasons?.[0]?.message || "Malformed evidence document");
   const result = said(assess(claim, doc.source.path, doc.source.sha256, id, project));
   setFreshFor(claim.fresh_for_s);
   initial.set(doc, { project, result });
   if (response.withheld) {
-    const twin = { certified: doc, withheld: asRecordedDoc(response.withheld) };
+    const twin = { certified: doc, withheld: withCasePlaces(asRecordedDoc(response.withheld)) };
     initial.set(twin.withheld, { project, result });
     twins.set(doc, twin);
     twins.set(twin.withheld, twin);

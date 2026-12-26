@@ -8,7 +8,7 @@ import numpy as np
 from .. import geom2d as g
 from .. import occ
 from ..registration import kabsch2, mount_axes
-from .base import KERNEL, ROOM, CheckResult, Ctx, Finding, Pair, amount, decide, down, judge, others, proven, r6, scoped, tell, toward
+from .base import KERNEL, ROOM, CheckResult, Ctx, Finding, Pair, amount, asked, decide, down, judge, first, look, others, proven, r6, scoped, tell, toward, unsure
 
 
 def _pt(p):
@@ -126,6 +126,15 @@ def fit(name, hole_d, screw_d, e, dvec, min_rad, band, u_pass, head_d=None, refi
     return ("; or ".join(ways) + more + ROOM).lstrip(" .")
 
 
+def _not_there(res, board, names):
+    """A finding for every hole that the project names and the board does not have: it would be left out without a word."""
+    for n in dict.fromkeys(names):
+        if not any(n in (h.name, h.ref) for h in board.holes):
+            f = Finding(f"{res.check}/{n}", res.check, "INCONCLUSIVE", f"{n}: not on the board", subjects={"holes": [n]})
+            f.reason("unknown_ref", f"{n} is no hole of this board, so nothing was looked at there")
+            res.findings.append(f)
+
+
 def mounting(ctx: Ctx, cfg: dict) -> CheckResult:
     """Each mounting hole against the mount on its axis: axis offset, radial clearance for the screw, seating gap."""
     min_rad = float(cfg.get("min_radial_mm", 0.05))
@@ -135,8 +144,10 @@ def mounting(ctx: Ctx, cfg: dict) -> CheckResult:
         "screw_diameter_mm": cfg.get("screw_diameter_mm"), "basis": cfg.get("basis", "declared")})
     b = ctx.board
     holes = [h for h in b.holes if h.kind == "mounting"]
-    if cfg.get("holes"):
-        holes = [h for h in b.holes if h.name in cfg["holes"] or h.ref in cfg["holes"]]
+    if cfg.get("holes") or cfg.get("required"):
+        if cfg.get("holes"):
+            holes = [h for h in b.holes if h.name in cfg["holes"] or h.ref in cfg["holes"]]
+        _not_there(res, b, [*cfg.get("holes", []), *cfg.get("required", [])])
     if not holes:
         res.notes.append("the board has no mounting holes")
         return res
@@ -240,6 +251,10 @@ def mounting(ctx: Ctx, cfg: dict) -> CheckResult:
                 f.action = (f.action + "; " if f.action else "") + f"lower the support at {h.name} by {-seat_gap:.3f} mm"
             if seat:
                 f.reasons.insert(0, f.reasons.pop())                 # what decides is said first
+        elif seat_gap is not None and abs(seat_gap) > 1e-4 and abs(seat_gap) + ctx.u_reg > seat_tol + KERNEL:      # (a board that was placed on its supports touches them: its height isn't what the residuals of the holes leave open)
+            if f.verdict == "PASS":
+                f.verdict = "INCONCLUSIVE"
+            f.reason("registration_uncertain", f"whether the board is seated at {h.name} within {seat_tol} mm is not certain: {abs(seat_gap):.4f} mm, and the registration may be off by {ctx.u_reg:.4f} mm")
         elif seat_gap is None:
             f.reason("no_support_face", "no support face found under the hole (the board may rest elsewhere): the "
                                         "seating part of the requirement is unverified")
@@ -350,6 +365,7 @@ def screw_access(ctx: Ctx, cfg: dict) -> CheckResult:
     holes = [h for h in b.holes if h.kind == "mounting"]
     if cfg.get("holes"):
         holes = [h for h in b.holes if h.name in cfg["holes"] or h.ref in cfg["holes"]]
+        _not_there(res, b, cfg["holes"])
     T = b.thickness
     side = cfg.get("entry", "top")
     hd, hh = cfg.get("head_diameter_mm"), cfg.get("head_height_mm")
@@ -367,29 +383,42 @@ def screw_access(ctx: Ctx, cfg: dict) -> CheckResult:
         if not envs:
             res.notes.append("declare head_diameter_mm/head_height_mm and/or tool_diameter_mm/tool_length_mm")
             break
+        # the envelope sits on the hole: against the enclosure it shares the board's float and the enclosure
+        # profile; against parts on the same board only their profile matters
+        red_e, pn_e, desc_e = ctx.stack(["enclosure_profile", "board_thickness", "board_position"])
+        red_c, pn_c, desc_c = ctx.stack(["component_profile"])
+        far_e, far_c = look(ctx, req, red_e, pn_e, 2.0), look(ctx, req, red_c, pn_c, 2.0)
         for kind, env_b in envs:
             env = occ.moved(env_b, ctx.T)
             ebb = occ.bbox(env)
-            rows = []
+            rows, beyond, radius = [], math.inf, (hd if kind == "head" else td) / 2
             for ref, comp in ctx.components.items():
                 if comp.evidence in ("none",):
                     continue
                 if comp.evidence == "missing":
                     rp = comp.region_polygon()
-                    circ = [(h.x + (hd or td) / 2 * math.cos(t / 16 * math.pi), h.y + (hd or td) / 2 * math.sin(t / 16 * math.pi)) for t in range(32)]
-                    if rp and comp.side == side and g.polygon_distance(rp, circ) < req + 1.0:
-                        rows.append((None, ref, comp, None, None))
+                    if rp and comp.side == side:
+                        near_ = 0.0 if g.point_in_polygon((h.x, h.y), rp) else min(g.seg_point_distance((h.x, h.y), rp[i], rp[(i + 1) % len(rp)]) for i in range(len(rp)))
+                        if near_ - radius < asked(ctx, req, red_c, pn_c) + 1.0:
+                            rows.append((None, ref, comp, None, None))
+                        else:
+                            beyond = min(beyond, near_ - radius - red_c)
                     continue
                 for body, shp in ctx.bodies(ref):
-                    if occ.box_distance(body.abox, ebb) > req + 2:
+                    away = occ.box_distance(body.abox, ebb)
+                    if away > far_c:
+                        beyond = min(beyond, away - red_c - pn_c)
                         continue
                     d = occ.distance(env, shp)
                     rows.append((d, ref, comp, body, shp))
             for ob in obst:
-                if occ.box_distance(ob.bbox, ebb) > req + 2:
+                away = occ.box_distance(ob.bbox, ebb)
+                if away > far_e:
+                    beyond = min(beyond, away - red_e - pn_e)
                     continue
                 d = occ.distance(env, ob.shape)
                 rows.append((d, ob.path, None, None, ob.shape))
+            shared = {id(r_[4]): occ.common_volume(env, r_[4])[0] for r_ in rows if r_[0] is not None and r_[0].value <= 1e-6}          # at a distance of 0 they touch or overlap
             st_tag = f"{cfg['state']}/" if cfg.get("state") and cfg.get("_multi") else ""
             f = Finding(f"screw_access/{st_tag}{h.name}/{kind}", res.check, "PASS",
                         f"{h.name} {kind} envelope" + (f" ({cfg['state']})" if st_tag else ""), subjects={"holes": [h.name]})
@@ -401,36 +430,33 @@ def screw_access(ctx: Ctx, cfg: dict) -> CheckResult:
             missing = [r for r in rows if r[0] is None]
             real = [r for r in rows if r[0] is not None]
             if real:
-                # the envelope sits on the hole: against the enclosure it shares the board's float and the enclosure
-                # profile; against parts on the same board only their profile matters
-                red_e, pn_e, desc_e = ctx.stack(["enclosure_profile", "board_position"])
-                red_c, pn_c, desc_c = ctx.stack(["component_profile"])
-
                 # (each obstacle has its own play: a part on the board moves with the hole, the enclosure does not)
-                dec = decide(ctx, [Pair(r_[1], r_[1] if r_[2] is None else f"component:{r_[1]}", env, r_[4], r_[0], 0.0, red_e if r_[2] is None else red_c, pn_e if r_[2] is None else pn_c,
-                                        r_[3] is None or r_[3].evidence in ("exact", "envelope"), r_[3] is None or r_[3].evidence == "exact", (r_[1],), r_) for r_ in real], req)
+                dec = decide(ctx, [Pair(r_[1], r_[1] if r_[2] is None else f"component:{r_[1]}", env, r_[4], r_[0], shared.get(id(r_[4]), 0.0), red_e if r_[2] is None else red_c, pn_e if r_[2] is None else pn_c,
+                                        r_[3] is None or r_[3].evidence in ("exact", "envelope"), r_[3] is None or r_[3].evidence == "exact", (r_[1],), r_) for r_ in real], req, beyond)
                 d, who, comp, body, _shp = dec.pair.row
-                f.measured = {"kind": "exact_distance", "value_mm": r6(d.value), "limit": who, "overlap": None if d.value <= 1e-6 else False}
+                f.measured = {"kind": "exact_distance", "value_mm": r6(d.value), "limit": who, "overlap": shared.get(id(_shp), 0.0) > occ.VOLUME_EPS}
                 f.location = {}
                 f.evidence = {"class": "exact" if comp is None else body.evidence, "geometry": [f"declared {kind} envelope", who]}
                 tell(f, dec, desc_e if comp is None else desc_c, ctx)
                 if f.verdict != "PASS":
                     lack = dec.lacks(ctx, req)
-                    if lack and lack[0].need is None:
+                    if lack and lack[0].seen is not None:
+                        f.action = first(lack[0]) + unsure(lack[0]) + others(lack)
+                    elif lack and lack[0].need is None:
                         f.action = (f"{lack[0].who} enters or touches the {kind} envelope at {h.name}: take it out, so that a gap of {amount(lack[0].gap, lack[0].least)} "
                                     f"remains") + others(lack)
                     elif lack:
-                        f.action = (f"{lack[0].who} has to give way to the {kind} envelope at {h.name} by {amount(lack[0].need, lack[0].least)} toward "
+                        f.action = (first(lack[0]) + f"{lack[0].who} has to give way to the {kind} envelope at {h.name} by {amount(lack[0].need, lack[0].least)} toward "
                                     f"{toward(lack[0].way)}") + others(lack)
                 f.subjects["limit"] = who
                 f.viewer = {"highlight": [f"hole:{h.name}"], "segments": [f.location["points"][-2:]]}
             else:
-                f.reason("clear", f"nothing within {req + 2} mm of the {kind} envelope")
+                f.reason("clear", f"nothing within {down(min(far_e, far_c), 1)} mm of the {kind} envelope as drawn")
                 f.evidence = {"class": "exact"}
             for _, ref, comp, *_ in missing:
                 if f.verdict == "PASS":
                     f.verdict = "INCONCLUSIVE"
-                f.reason("missing_model", f"{ref} has no geometry and its region is within {req + 1.0} mm of the "
+                f.reason("missing_model", f"{ref} has no geometry and its region is within {asked(ctx, req, red_c, pn_c) + 1.0:.3f} mm of the "
                                           f"{kind} envelope")
                 f.info("missing", f"{ref}: geometry")
             res.findings.append(f)

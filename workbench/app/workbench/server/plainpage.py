@@ -43,7 +43,7 @@ def _digits(margin):
     """How many decimals the numbers of one check need: three, and more when a gap that is a little too small would read as the required one."""
     x, value, need = margin.get("margin_mm"), margin.get("value_mm"), margin.get("requirement_mm")
     for n in (3, 4, 5):
-        if (not x or round(abs(x), n) > 0) and (None in (value, need) or (value < need) == (round(value, n) < round(need, n))):
+        if (not x or round(abs(x), n) > 0) and (not value or round(abs(value), n) > 0) and (None in (value, need) or (value < need) == (round(value, n) < round(need, n))):
             return n
     return 6
 
@@ -129,7 +129,7 @@ def reasons(claim):
     some = claim.get("reasons") or []
     # another STEP file in the project is a change of the project file, and the one that says something. Whether its checks were changed as well cannot be told
     # here (the result holds the digest of the earlier file, not its text): it is not claimed
-    said = [r for r in some if r.get("code") != "project_changed" or not {"input_redeclared", "revision_input"} & {x.get("code") for x in some}]
+    said = [r for r in some if r.get("code") != "project_changed" or "input_redeclared" not in {x.get("code") for x in some}]          # (a trial brings its STEP file itself: there both are said)
     return list(dict.fromkeys(r["then"] for r in said if isinstance(r.get("then"), str)))
 
 
@@ -174,7 +174,12 @@ def scope_of(f):
     """What the check was made against and what it left out (motioncheck/scope.py), by the record of the check. The list of the parts that were there is no answer to it: a page that took it named
     a beam that the check had been told to leave out, and said that the answer holds against it (independent review of the rc4 packages, W1)."""
     c = f.get("coverage") or {}
-    return {"subject": [], "against": c.get("against"), "left_out": c.get("left_out"), "others": c.get("others") or 0}
+    return {"subject": c.get("subject") or [], "against": c.get("against"), "left_out": c.get("left_out"), "others": c.get("others") or 0, "stops": c.get("stops") or []}
+
+
+def _against(what, solid):
+    """What the check was made against. A declared end stop is named as that: the parts touch there, and that is what was asked for (known issue of rc6)."""
+    return _scope.against(what, solid) + "".join(f". {solid(x['solid'])}: {x['says']}" for x in what["stops"])
 
 
 VERDICTS = ("PASS", "FAIL", "INCONCLUSIVE", "ERROR", "NOT_RUN")
@@ -201,7 +206,9 @@ def _between(f, m, claim):
     if not claim.get("current"):
         return f"{seen}{asks} Between the measured positions the gap can be smaller. How small it can be is said only for a current result."
     if certain:
-        return f"{seen}Proven for the whole way: at least {_least(need, low)}. {asks}"
+        if g.get("proved_where") and f.get("kind") in SILENT:       # what lifts, slides or turns touches the part that it does so on: the number is said with where it holds
+            return f"{seen}Proven: at least {_least(need, low)}, {g['proved_where']}. {asks}"
+        return f"{seen}Proven for the whole way{', the end stop apart' if scope_of(f)['stops'] else ''}: at least {_least(need, low)}. {asks}"
     return f"{seen}{asks} Between the measured positions the gap can be smaller."
 
 
@@ -322,7 +329,8 @@ def _proven(f, m, current):
     low, need = g.get("proved_mm"), g.get("requirement_mm")
     if not current or f.get("verdict") != "PASS" or low is None or need is None:
         return None
-    return f"at least {_least(low)} more than required{' everywhere on the way' if m else ''}, which is a gap of {_least(need, low)}"
+    where = f" ({g['proved_where']})" if g.get("proved_where") else " everywhere on the way" if m else ""
+    return f"at least {_least(low)} more than required{where}, which is a gap of {_least(need, low)}"
 
 
 #: the checker names these for every operation; they are about a driver in its screw (the complete record keeps the whole list)
@@ -332,38 +340,98 @@ IN_WORDS = {"hand/handle access": "room for a hand or a handle"}
 
 #: codes of the checker's reasons (engine.py, procedure.py) for a reader who does not know it; its own words stay in the complete record
 OPEN = {
+    **_statements.REASONS,
     "near_threshold": "the gap is so close to the required one that the calculation cannot tell on which side it is",
     "coverage_gap": "between two measured positions too little could be proven", "evaluation_failure": "the geometry could not be measured there: the part may be broken in the file",
     "part_missing": "a part of the check is not in the file", "part_ambiguous": "a part of the check fits several parts of the file",
     "tolerance_unproven": "with the tolerances too little could be proven", "tolerance_unsupported": "the tolerances of this check cannot be calculated",
-    "prerequisite_unresolved": "a step before it has no answer", "transition_destination_unreached": "the motion before it does not reach the position that this check starts from",
+    "stop_not_reached": "the part does not reach its declared end stop", "prerequisite_unresolved": "a step before it has no answer", "transition_destination_unreached": "the motion before it does not reach the position that this check starts from",
 }
 
 
+def _where_open(way, place):
+    """The stretch of a motion that is not decided, as a part of a sentence ("from at the start of the motion to at the start of the motion": known issue of rc6)."""
+    a, b = place(way[0]), place(way[1])
+    bare = lambda x: x[3:] if x.startswith("at ") else x  # noqa: E731
+    return a if a == b else f"from {bare(a)} to {bare(b)}"
+
+
 def _undecided(f):
-    codes = [r.get("code") for r in f.get("reasons") or []]
+    codes = [r.get("code") for r in f.get("reasons") or [] if isinstance(r.get("code"), str)]
     said = list(dict.fromkeys(OPEN[c] for c in codes if c in OPEN))
     if f.get("verdict") == "NOT_RUN":
         return "this check was not made"
     return "; ".join(said[:2]) if said else "the calculation gave no answer; its own words are in the complete record"
 
 
-def _covers(f, m, top=None, solid=str):
+def _covers(f, m, top=None, solid=str, tolerance=None):
+    """What the answer holds for. `f` with the verdict of the whole check; `top`: the row that decides, `tolerance`: the finding with the declared tolerances."""
     v, what = f.get("verdict"), scope_of(f)
+    varied = bool(tolerance) and tolerance.get("verdict") in ("PASS", "FAIL", "INCONCLUSIVE")               # (not when they were declared and left out in this run)
+    if unsound(f, tolerance):
+        return "Nothing: the record of this check contradicts itself, and no conclusion is drawn from it."
     # (up to its colon: what follows explains it in the checker's own terms)
     end = [IN_WORDS.get(x, x).split(":", 1)[0] for x in f.get("not_claimed") or [] if isinstance(x, str) and (x not in OF_A_TOOL or f.get("kind") == "tool_approach")]
     if v == "PASS":
         said = ("The answer holds for this one " + ("rotation" if (m or {}).get("rotation") else "straight way") if m else
-                "The answer holds for the parts where they are drawn") + ", for rigid parts as they are drawn in the file, and against the parts named here" + \
+                "The answer holds for the parts where they are drawn") + ", for rigid parts as they are drawn in the file" + (" and in every case of the declared tolerances" if varied else "") + ", and against the parts named here" + \
             (f", not against {_scope.left(what, solid).removesuffix(', left out in the check')}." if _scope.left(what) else f"; {_scope.UNKNOWN}." if what["against"] is None else ".")
     elif v == "FAIL":
         less = not top or top["sense"] == "min" or top["quantity"] == "hole_count"
-        said = "The answer holds for the parts as they are drawn in the file: " + ("at the place above there is less room than required." if less else f"{top['says']}: more than allowed.")
+        why = "at the place above there is less room than required." if less else f"{top['says']}: more than allowed."
+        if top and top["scenario"]:
+            said = f"The answer holds for the declared tolerances, in the case that is named above: {why}"
+        else:
+            said = "The answer holds for the parts as they are drawn in the file: " + why
     else:
         said = "There is no answer: this is neither a pass nor a failure."
     others = ["parts that are not named here"] if v == "PASS" and what["against"] is not None and what["left_out"] is None else []        # (nobody recorded what else was there)
-    return said + " Not covered: " + ", ".join([*others, "other ways, bending, play and differences in manufacture" if m else "bending, play and differences in manufacture", *end[:6]]) + (
+    loose = "bending, and more play or difference in manufacture than declared" if varied else "bending, play and differences in manufacture"
+    return said + " Not covered: " + ", ".join([*others, *(["other ways"] if m else []), loose, *end[:6]]) + (
         f" and {len(end) - 6} more (complete record)" if len(end) > 6 else "") + "."
+
+
+def unsound(f, tolerance=None):
+    """Does the record of a check that is called a PASS hold a row that says otherwise? (An edited or damaged file: every row of a PASS keeps its limit, ownership._all_pass.)"""
+    def low(x):
+        m, v, need = (x.get(k) if isinstance(x.get(k), (int, float)) else None for k in ("margin_mm", "value_mm", "requirement_mm"))
+        return m is not None and m < -1e-5 or x.get("sense") in (None, "min") and None not in (v, need) and v < need - 1e-5
+    for x in (f, tolerance or {}):
+        if x.get("verdict") == "PASS" and (
+                any(i.get("status") in ("FAIL", "INCONCLUSIVE") or low(i) for i in x.get("items") or [] if isinstance(i, dict)) or low(x.get("margin") or {}) or
+                any(s.get("status") == "FAIL" or s.get("side") == "missing" and (s.get("difference") or 0) > 1e-5 for s in x.get("statements") or [] if x is not f or not s.get("scenario"))):
+            return True
+    return False
+
+
+def _counted(checks, overall, whole=True):
+    """The sentence about all checks. It says of them what each one says, and nothing where none is left, or where one contradicts the whole or itself. A step that the procedure does not require
+    decides nothing (procedure.py, `effective_required`): it is named beside them. `whole`: no contradiction and no gap was found in the file."""
+    asked = {k: x for k, x in checks.items() if not any(f.get("effective_required") is False for f in x.values())}
+    more = [k for k in checks if k not in asked]
+    n, bad = len(asked), sum(any(f.get("verdict") == "FAIL" for f in x.values()) for x in asked.values())
+    odd = sum(unsound(x.get("main") or {}, x.get("tolerance")) for x in checks.values())
+    if not checks:
+        return None, "This file records no check: its heading is all that it says, and nothing here bears it out."
+    if odd:
+        return None, f"This file contradicts itself: {'1 of its checks is' if odd == 1 else f'{odd} of its checks are'} called a pass, and the record of it says otherwise."
+    if overall == "PASS" and any(f.get("verdict") not in ("PASS", "NOT_RUN") for x in asked.values() for f in x.values()):          # (an edited file: "PASS as recorded ... All passed" stood above its own FAIL)
+        return None, f"This file contradicts itself: its heading says PASS, and {bad} of its {n} checks failed." if bad else "This file contradicts itself: its heading says PASS, and not all of its checks passed."
+    if not whole:
+        line = f"{len(checks)} check{'s are' if len(checks) != 1 else ' is'} recorded in it. Whether these are all of them is not known: the file contradicts itself or is not complete, as said above."
+    elif n == 1:
+        line = "1 check was made. " + {"FAIL": "It failed.", "PASS": "It passed."}.get(overall, "It could not be decided.")
+    else:
+        line = f"{n} checks were made. " + {"FAIL": f"{'All' if bad == n else bad} failed." if bad else "None failed by itself, but the whole does.", "PASS": "All passed."}.get(overall, "Not all could be decided.")
+    if more and whole:
+        lost = sum(any(f.get("verdict") == "FAIL" for f in checks[k].values()) for k in more)
+        line += f" {len(more)} more {'is' if len(more) == 1 else 'are'} not required, and {'decides' if len(more) == 1 else 'decide'} nothing" + (f": {'it' if len(more) == 1 else lost} failed." if lost else ".")
+    return line, None
+
+
+#: the kinds of checks for which the checker works out no advice. That is said: a report with a place and no advice read as if one was missing (review of rc4, W10)
+SILENT = ("lift_off", "slide", "swing")
+NO_ADVICE = ("No advice is worked out for a lift-off, a slide or a hinge. The place above is where the room is missing: more room there, or another way, and then the check again.")
 
 
 def _help(f, solid):
@@ -384,12 +452,12 @@ def _check(name, f, tolerance, m, solid, claim, chip):
     if m:
         rows.append(("What moves", _e(_list([solid(x) for x in m.get("moving") or []]) + (f" (group {group['name']})" if isinstance(group, dict) and group.get("name") else ""))))
         rows.append(("How", _e(said)))
-        rows.append(("Against", _e(_scope.against(what, solid))))
+        rows.append(("Against", _e(_against(what, solid))))
     else:
-        mine = [x for x in f.get("parts") or [] if x not in (what["against"] or [])]
+        mine = what["subject"] or [x for x in f.get("parts") or [] if x not in (what["against"] or [])]          # (every part that the record names, not the closest pair alone)
         rows.append(("What is checked", _e("the holes of a board over their mounts" if f.get("kind") == "pcb_mounting" else "the room between parts where they are drawn") +
                      (_e(": " + _list([solid(x) for x in mine])) if mine else "")))
-        rows.append(("Against", _e(_scope.against(what, solid))))
+        rows.append(("Against", _e(_against(what, solid))))
     if _scope.left(what):
         rows.append(("Not checked", _e(_scope.left(what, solid) + ". Nothing is said about " + ("it" if len(what["left_out"] or []) + what["others"] == 1 else "them") + " here.")))
     drawn = [deciding(f)] + (f.get("statements") or [])[1:]
@@ -397,11 +465,12 @@ def _check(name, f, tolerance, m, solid, claim, chip):
     said = _statements.together(drawn, (tolerance or {}).get("statements") or [])
     top, first = said[0], next((x for x in said[1:] if x["role"] == "first"), None)
     whole = whole_verdict(f, tolerance)
-    need = asked(top) or (_mm(f["floor_mm"]) if f.get("floor_mm") is not None else None)
+    stop = top["quantity"] in ("stop_gap", "stop_early")                         # the end stop is asked for contact at the end; the required gap is that to every other part
+    need = f"contact with the end stop at the end of the way{'; ' + _mm(f['floor_mm']) + ' to every other part' if f.get('floor_mm') is not None else ''}" if stop else asked(top) or (_mm(f["floor_mm"]) if f.get("floor_mm") is not None else None)                      # (a check that was settled by boxes alone has no row with a limit)
     rows.append(("Required", _e(need or "not stated")))
     rows.append(("Reason given", f"“{_e(f['basis'])}”" if f.get("basis") else "none"))
     if whole in ("PASS", "FAIL"):
-        more = _between(f, m, claim) if not top["scenario"] else ""
+        more = _between(f, m, claim) if not top["scenario"] and not stop else ""
         rows.append(("Found" if top["quantity"] != "gap" else "Smallest measured gap" if m and top["value"] is not None else "Smallest gap", _e(found(top, m, solid, place, whole)) + (f"<div>{_e(more)}</div>" if more else "")))
         left = left_over(top, (f.get("margin") or {}).get("searched"))
         rows += [(left[0], _e(left[1]))] if left else []
@@ -414,7 +483,7 @@ def _check(name, f, tolerance, m, solid, claim, chip):
         elif any(x["scenario"] for x in said[1:]):
             worst = next(x for x in said[1:] if x["scenario"])
             more = left_over(worst)
-            rows.append(("Worst case", _e(found(worst, m, solid, place, worst["status"]) + (f"; {more[0].lower()}: {more[1]}" if more else ""))))
+            rows.append(("Worst case" if set(worst["between"] or []) == set(top["between"] or []) else "Worst case of the parts with a tolerance", _e(found(worst, m, solid, place, worst["status"]) + (f"; {more[0].lower()}: {more[1]}" if more else ""))))
         rest = [x for x in said[1:] if x["role"] == "other" and not x["scenario"] and x is not drawn[0] and x["row"] != drawn[0]["row"] and (x["status"] == "FAIL" or f.get("kind") == "pcb_mounting")]
         if rest:
             def one(x):
@@ -425,22 +494,22 @@ def _check(name, f, tolerance, m, solid, claim, chip):
         ways = [(c["label"], w) for c in f.get("changes") or [] for w in c.get("stretches") or []] if m else []
         if ways:
             rows.append(("Where", "<ul>" + "".join(f"<li>{_e(a)}: {_e(_range(w, m))}</li>" for a, w in ways[:6]) + "</ul>"))
-        sure = _proven_with(tolerance, claim.get("current")) if top["scenario"] else _proven(f, m, claim.get("current"))
+        sure = _proven_with(tolerance, claim.get("current")) if top["scenario"] or tolerance and whole == "PASS" else _proven(f, m, claim.get("current"))
         rows += [("Proven", _e(sure))] if sure else []
         better = _help(f if f.get("changes") or not tolerance else tolerance, solid)
-        rows += [("What would help", better)] if better else []
+        rows += [("What would help", better or _e(NO_ADVICE))] if better or whole == "FAIL" and f.get("kind") in SILENT else []
     else:
         if top["value"] is not None:
             rows.append(("Found" if top["quantity"] != "gap" else "Smallest measured gap" if m else "Smallest gap", _e(found(top, m, solid, place)) + "<div>This was measured; it is no answer.</div>"))
         ways = [r["interval"] for r in f.get("reasons") or [] if place and len(r.get("interval") or []) == 2]
-        rows.append(("Why not decided", _e(_undecided(f) + (f": from {place(ways[0][0])} to {place(ways[0][1])}" if ways else ""))))
+        rows.append(("Why not decided", _e(_undecided(f) + (f": {_where_open(ways[0], place)}" if ways else ""))))
         if f.get("next_steps"):
             rows.append(("Next step", "".join(f"<div>{_e(x)}</div>" for x in f["next_steps"][:4])))
     if tolerance is None:
         rows.append(("Tolerances", "none: the dimensions of the drawing alone were checked"))
     else:
         rows.append(("With tolerances", "declared, but left out in this run" if tolerance.get("verdict") == "NOT_RUN" else _statements.half(tolerance.get("verdict"))))
-    rows.append(("What this covers", _e(_covers({**f, "verdict": whole}, m, top, solid))))
+    rows.append(("What this covers", _e(_covers({**f, "verdict": whole} if not unsound(f, tolerance) else f, m, top, solid, tolerance))))
     return f"<h2>{_e(name)}: {chip({**f, 'verdict': whole})}</h2><table>" + "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows) + "</table>"
 
 
@@ -487,16 +556,14 @@ def render(doc, raw, claim, solid, declared, picked, chip, verdict_chip, now, of
         return "".join(out) + f"<p>Its answer is not printed here.</p>{foot}"
     checks = {}
     for f in doc.get("findings") or []:
-        if f.get("aspect") != "procedure":
+        if f.get("aspect") != "procedure" and f.get("kind") != "project_setup":            # (that one stands for a result without any check)
             slot = checks.setdefault(f.get("requirement_id"), {})
             slot["tolerance" if f.get("aspect") == "tolerance" else "main"] = f
-    n, bad = len(checks), sum(any(f.get("verdict") == "FAIL" for f in x.values()) for x in checks.values())
-    if n == 1:
-        line = "1 check was made. " + {"FAIL": "It failed.", "PASS": "It passed."}.get(overall, "It could not be decided.")
+    line, wrong = _counted(checks, overall, not any(r.get("status") == "malformed" for r in claim.get("reasons") or [] if isinstance(r, dict)))
+    if wrong:
+        out.append(f"<p>{_e(wrong)}" + (" Only the checks below are told, as they are recorded." if checks else "") + "</p>")
     else:
-        line = f"{n} checks were made. " + {"FAIL": f"{'All' if bad == n else bad} failed." if bad else "None failed by itself, but the whole does.",
-                                            "PASS": "All passed."}.get(overall, "Not all could be decided.")
-    out.append(f"<p>{verdict_chip(overall)} {_e(line)}</p>")
+        out.append(f"<p>{verdict_chip(overall)} {_e(line)}</p>")
     motions = {m.get("id"): m for m in doc.get("motions") or []}
     short = names_of(checks, motions, solid)
     for name, x in checks.items():

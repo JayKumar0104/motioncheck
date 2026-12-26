@@ -15,8 +15,8 @@
    the assembly or the mounts are exact. `ambiguous` (a symmetric hole pattern) needs a datum: declared points, an
    explicit transform, or `choose = k` after looking at the alternatives. `mirrored` or `unit_mismatch` means the MCAD
    model was built from KiCad's y-down coordinates or in the wrong unit: fix the export.
-6. **Check**: `bin/mcecad check project.toml --out r.json --html r.html --brief`. Read FAILs first (each says where, and all but
-   a failed connector access say what to change), then INCONCLUSIVEs (each says what is missing: a model, a tolerance range, a datum).
+6. **Check**: `bin/mcecad check project.toml --out r.json --html r.html --brief`. Read FAILs first (each says where, and
+   what to change), then INCONCLUSIVEs (each says what is missing: a model, a tolerance range, a datum).
 7. **Pin and iterate**: `bin/mcecad pin project.toml` records the board's mechanical fingerprint; after a new board or
    enclosure revision, `revision` lists what moved, and the same project re-checks everything.
 8. **Share**: `bin/mcecad interchange findings r.json --out findings.json` gives an ECAD tool the findings keyed to
